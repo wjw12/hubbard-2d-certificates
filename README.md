@@ -1,4 +1,4 @@
-# Certified and exact results for the square-lattice Hubbard model at U = 8
+# Certified and exact results for the square-lattice Hubbard model
 
 Results for problem PC-4354 of OpenRSI-Physics, "Thermodynamic d-wave pairing and stripe order in the pure square-lattice Hubbard model". Units: hopping t = 1.
 
@@ -8,6 +8,7 @@ Each folder is self-contained: statement and limits (`README.md`), proof where t
 |---|---|---|
 | [H13-energy-bounds](H13-energy-bounds) | −0.85250429 ≤ e(7/8) ≤ −0.708408785 for the infinite lattice at density 7/8; in exact arithmetic the upper bound is −0.699347714 | both targets of the block |
 | [H12-certified-4x4-energy](H12-certified-4x4-energy) | −11.8688355695727605 ≤ E₀ ≤ −11.8688355695639313 for the 4×4 lattice with two holes; width 5.6e-13 per site | all three targets of the block |
+| [H16-charge-gap](H16-charge-gap) | charge gap at half filling for every U ≥ 15 on every L×L torus, L ≥ 4 (published: U > 19.31; issue #5421: U ≥ 15.2) | second statement of the block |
 
 None of these results shows that the model is or is not a superconductor.
 

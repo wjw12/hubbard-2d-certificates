@@ -1,0 +1,169 @@
+$ python3 check.py cert_a.json cert_b.json cert_c.json
+== cert_a.json
+U_0 = 79/5, S0 = 4121/1250, R0 = 40, C = 1/2; N = 125, M = 360, K = 40
+kernel recomputed at B = [(1, 0), (7, 4), (66, 15), (59, 45), (41, 6), (9, 6)]
+(S) S <= 3.296733588 <= S0; D(U_0) = u+G-4-S0 >= 0.819813112; S0(2f-g) <= 53.3392
+(P) |B|_inf <= 125: smallest slack/beta = 2.853e-03 at B = (35, 35)
+(P) |B|_inf >  125: slack/beta >= 0.717518  (hop 4.00111, near 2.61322, rest 0.04320)
+(R) smallest neighbour ratio >= 0.18904, needed 0.02708
+ACCEPT
+== cert_b.json
+U_0 = 193/10, S0 = 1943/1250, R0 = 12, C = 1/250; N = 125, M = 360, K = 40
+kernel recomputed at B = [(1, 0), (45, 10), (9, 0), (120, 36), (9, 5), (84, 62)]
+(S) S <= 1.554364272 <= S0; D(U_0) = u+G-4-S0 >= 4.277982966; S0(2f-g) <= 30.4960
+(P) |B|_inf <= 125: smallest slack/beta = 1.946e-04 at B = (11, 11)
+(P) |B|_inf >  125: slack/beta >= 8.073967  (hop 4.00111, near 1.26841, rest 0.00035)
+(R) smallest neighbour ratio >= 0.12722, needed 0.02280
+ACCEPT
+== cert_c.json
+U_1 = 15, D_1 = 7/10, Q = 7/50, C = 1, R0 = 64, RB = 3, RA = 1, W = 4, BM = 9; N = 200, M = 568, K = 64
+kernel recomputed at B = [(1, 0), (84, 54), (93, 45), (40, 28)]; sqrt2 sum beta(b)(n_b+1)/2 <= 3.688799
+(C1) |B|_inf <= 9, all pairs of contexts: 3904110 inequalities, 0 violated, smallest slack/beta = 8.153038e-04 at (3,0)
+(C2) all contexts: 385 inequalities, 0 violated, smallest slack/beta = 1.768810e-02 at (0,0)
+(C1) 9 < |B|_inf <= 200, inequality (2): 20246 inequalities, 0 violated, smallest slack/beta = 4.058976e-03 at (52,51)
+(C1) |B|_inf > 200, inequality (2): 1 inequalities, 0 violated, smallest slack/beta = 1.221628e-01 at (201,0)
+      T(B)/beta(B) >= -0.6594 for |B|_inf > 200  (hop 4.00042, near 2.85172, rest 0.01600)
+(C3) 79970521 hops, 0 violated, smallest ratio to the needed value = 2.330748e+00
+ACCEPT
+== D(U), rounded down; in brackets the bound sqrt((U/2-4)^2-32) of arXiv:2612.19847, rounded down
+U =  15.00  D >=  0.700   [-]
+U =  15.20  D >=  0.797   [-]
+U =  15.50  D >=  0.943   [-]
+U =  15.80  D >=  1.090   [-]
+U =  16.00  D >=  1.188   [-]
+U =  17.00  D >=  1.677   [-]
+U =  18.00  D >=  2.285   [-]
+U =  19.32  D >=  4.289   [0.188]
+U =  20.00  D >=  4.675   [2.000]
+U =  24.00  D >=  6.893   [5.656]
+U =  32.00  D >= 11.168   [10.583]
+U =  40.00  D >= 15.334   [14.966]
+VERDICT: THEOREM 1 CERTIFIED
+exit status 0
+
+$ python3 test_checker.py
+pass  one value 3% too small: exit 1, VERDICT: REJECTED (1 of 2 files)
+pass  one value 3% too large: exit 1, VERDICT: REJECTED (1 of 2 files)
+pass  U too small: exit 1, VERDICT: REJECTED (1 of 2 files)
+pass  S0 below the sum: exit 1, VERDICT: REJECTED (1 of 2 files)
+pass  S0 so large that D < 0: exit 1, VERDICT: REJECTED (1 of 2 files)
+pass  tail constant too small: exit 1, VERDICT: REJECTED (1 of 2 files)
+pass  negative value: exit 1, VERDICT: REJECTED (1 of 2 files)
+pass  floating-point value: exit 1, VERDICT: REJECTED (1 of 2 files)
+pass  missing value: exit 1, VERDICT: REJECTED (1 of 2 files)
+pass  extra value: exit 1, VERDICT: REJECTED (1 of 2 files)
+pass  unknown key: exit 1, VERDICT: REJECTED (1 of 2 files)
+pass  link: U too small: exit 1, VERDICT: REJECTED (1 of 1 files)
+pass  link: D_1 too large: exit 1, VERDICT: REJECTED (1 of 1 files)
+pass  link: one beta value 3% too small: exit 1, VERDICT: REJECTED (1 of 1 files)
+pass  link: one value in the outer table 3% too large: exit 1, VERDICT: REJECTED (1 of 1 files)
+pass  link: tail constant too small: exit 1, VERDICT: REJECTED (1 of 1 files)
+pass  link: one link function 2% larger: exit 1, VERDICT: REJECTED (1 of 1 files)
+pass  link: all potentials removed: exit 1, VERDICT: REJECTED (1 of 1 files)
+pass  link: Q > 1/2: exit 1, VERDICT: REJECTED (1 of 1 files)
+pass  link: window too small: exit 1, VERDICT: REJECTED (1 of 1 files)
+pass  link: BM too small: exit 1, VERDICT: REJECTED (1 of 1 files)
+pass  link: a link function > 1: exit 1, VERDICT: REJECTED (1 of 1 files)
+pass  link: second entry of the same orbit: exit 1, VERDICT: REJECTED (1 of 1 files)
+pass  link: potential of a self-reversed link not 0: exit 1, VERDICT: REJECTED (1 of 1 files)
+pass  link: missing value: exit 1, VERDICT: REJECTED (1 of 1 files)
+pass  link: beta and C multiplied by 2.6, all 385 inequalities (C2) violated: exit 1, VERDICT: REJECTED (1 of 1 files)
+pass  link: phi = -16 and G = 1 for one link, out of range in the inequality for |B|_inf > 200: exit 1, VERDICT: REJECTED (1 of 1 files)
+pass  link: U = 1000 and D = 10^6, outside the range of ctx.c: exit 1, VERDICT: REJECTED (1 of 1 files)
+pass  S0 larger than required but valid: exit 1, VERDICT: files accepted, but they are not the three certificates required by Theorem 1
+pass  link: D_1 smaller than required but valid: exit 1, VERDICT: files accepted, but they are not the three certificates required by Theorem 1
+pass  not a JSON file: exit 1, VERDICT: REJECTED (1 of 2 files)
+pass  file does not exist: exit 1, VERDICT: REJECTED (1 of 2 files)
+pass  only one of the three files: exit 1, VERDICT: files accepted, but they are not the three certificates required by Theorem 1
+pass  only two of the three files: exit 1, VERDICT: files accepted, but they are not the three certificates required by Theorem 1
+pass  one file twice: exit 1, VERDICT: files accepted, but they are not the three certificates required by Theorem 1
+pass  four files: exit 1, VERDICT: files accepted, but they are not the three certificates required by Theorem 1
+pass  option --other: exit 4, VERDICT: files accepted, but this run (--other) does not prove Theorem 1
+pass  option --other, link certificate: exit 4, VERDICT: files accepted, but this run (--other) does not prove Theorem 1
+pass  no arguments: exit 2, needs:  Python 3.8 or later (standard library only) and gcc, which compiles conv.c and ctx.c
+pass  unknown option: exit 2, needs:  Python 3.8 or later (standard library only) and gcc, which compiles conv.c and ctx.c
+pass  gcc missing: exit 3, VERDICT: NOT CHECKED (the program could not be run)
+pass  gcc missing, link certificate first: exit 3, VERDICT: NOT CHECKED (the program could not be run)
+pass  python -O: exit 3, VERDICT: NOT CHECKED (run without python -O)
+pass  the three certificates in another order: exit 0, VERDICT: THEOREM 1 CERTIFIED
+ALL TESTS PASSED
+exit status 0
+
+$ python3 test_lemmas.py
+Lemma 1, dimer: largest relative deviation 2.3e-15
+Lemma 1, 3-site path: largest relative deviation 8.8e-15
+Lemma 1, triangle: largest relative deviation 7.0e-15
+Lemma 1, 4-ring: largest relative deviation 1.4e-14
+Lemma 1, K4: largest relative deviation 6.0e-14
+4-site path, U = 4.0, nu = 0.0: Lemma 3 smallest slack 0.5746;  Lemma 5: exact 1.2530 >= bound -6.1535
+4-site path, U = 12.0, nu = 0.0: Lemma 3 smallest slack 0.2134;  Lemma 5: exact 4.6967 >= bound 3.9274
+4-site path, U = 4.0, nu = 0.7: Lemma 3 smallest slack 0.5746;  Lemma 5: exact 1.2521 >= bound -7.0053
+4-site path, U = 12.0, nu = 3.0: Lemma 3 smallest slack 0.2134;  Lemma 5: exact 4.6988 >= bound 3.8520
+4-site path, U = 12.0, nu = -5.0: Lemma 3 smallest slack 0.3095;  Lemma 5: exact 4.9589 >= bound 3.7053
+4-ring, U = 4.0, nu = 0.0: Lemma 3 smallest slack 0.5818;  Lemma 5: exact 1.2375 >= bound -6.8441
+4-ring, U = 12.0, nu = 0.0: Lemma 3 smallest slack 0.3843;  Lemma 5: exact 4.5631 >= bound 3.4737
+4-ring, U = 4.0, nu = 0.7: Lemma 3 smallest slack 0.6525;  Lemma 5: exact 1.1477 >= bound -6.6159
+4-ring, U = 12.0, nu = 3.0: Lemma 3 smallest slack 0.3330;  Lemma 5: exact 4.5319 >= bound 3.4966
+4-ring, U = 12.0, nu = -5.0: Lemma 3 smallest slack 0.3728;  Lemma 5: exact 4.9420 >= bound 3.6041
+K_{2,3}, U = 4.0, nu = 0.0: Lemma 3 smallest slack 0.3384;  Lemma 5: exact 0.8480 >= bound -14.1614
+K_{2,3}, U = 12.0, nu = 0.0: Lemma 3 smallest slack 0.1674;  Lemma 5: exact 4.1102 >= bound 2.5132
+K_{2,3}, U = 4.0, nu = 0.7: Lemma 3 smallest slack 0.4134;  Lemma 5: exact 0.8296 >= bound -13.0655
+K_{2,3}, U = 12.0, nu = 3.0: Lemma 3 smallest slack 0.1713;  Lemma 5: exact 4.0361 >= bound 2.1243
+K_{2,3}, U = 12.0, nu = -5.0: Lemma 3 smallest slack 0.5466;  Lemma 5: exact 4.9008 >= bound 2.6443
+ALL OK
+exit status 0
+
+$ python3 test_links.py
+Lemma 8: smallest eigenvalue + Delta = -9.20e-16 (relative to Delta 1.72e-03);  claim in Lemma 9: smallest eigenvalue 3.74e-05
+Lemma 9 with Q = 0.3, 4-site path, U = 4.0: exact 1.2479 >= bound -5.3914  (Delta > 0 for 0 chains)
+Lemma 9 with Q = 0.14, 4-site path, U = 12.0: exact 4.7008 >= bound 3.8224  (Delta > 0 for 0 chains)
+Lemma 9 with Q = 0.4, 4-site path, U = 12.0: exact 4.6595 >= bound 3.1374  (Delta > 0 for 0 chains)
+Lemma 9 with Q = 0.3, 4-ring, U = 4.0: exact 1.2972 >= bound -6.9664  (Delta > 0 for 0 chains)
+Lemma 9 with Q = 0.14, 4-ring, U = 12.0: exact 4.6110 >= bound 3.4565  (Delta > 0 for 0 chains)
+Lemma 9 with Q = 0.4, 4-ring, U = 12.0: exact 4.5529 >= bound -24.2916  (Delta > 0 for 0 chains)
+Lemma 9 with Q = 0.3, K_{2,3}, U = 4.0: exact 0.8208 >= bound -14.4804  (Delta > 0 for 0 chains)
+Lemma 9 with Q = 0.14, K_{2,3}, U = 12.0: exact 4.0362 >= bound 2.4507  (Delta > 0 for 0 chains)
+Lemma 9 with Q = 0.4, K_{2,3}, U = 12.0: exact 4.3274 >= bound -31.9750  (Delta > 0 for 0 chains)
+Lemma 9 with Q = 0.3, K_{1,4}, U = 4.0: exact 1.1106 >= bound -7.0091  (Delta > 0 for 0 chains)
+Lemma 9 with Q = 0.14, K_{1,4}, U = 12.0: exact 4.4404 >= bound 2.2919  (Delta > 0 for 0 chains)
+Lemma 9 with Q = 0.4, K_{1,4}, U = 12.0: exact 4.4191 >= bound -11.0022  (Delta > 0 for 0 chains)
+Lemma 9 with Q = 0.4, K_{1,4}, U = 12.0: exact 4.4406 >= bound -6.8390  (Delta > 0 for 2 chains)
+Lemma 9 with Q = 0.14, K_{1,4}, U = 12.0: exact 4.4417 >= bound -3.7014  (Delta > 0 for 0 chains)
+Proposition 11, Z^2 (insertions near the ends): smallest cost of 60 random chains 1.1361 >= D_1 = 0.7000, at ((0, 0),)
+Proposition 11, torus L = 4: smallest cost of 40 random chains 1.0125 >= D_1 = 0.7000, at ((0, 0),)
+Proposition 11, torus L = 5: smallest cost of 30 random chains 1.6272 >= D_1 = 0.7000, at ((0, 0), (1, 4), (1, 3))
+Proposition 11, torus L = 7: smallest cost of 12 random chains 1.1290 >= D_1 = 0.7000, at ((0, 0), (4, 0), (3, 1))
+ALL OK
+exit status 0
+
+$ python3 test_delta.py 1
+star K_{1,4}, chains around one with 1 sites: 60 cases, Delta > 0 in 60 (for more than two chains in 0), 51 need Delta;  smallest slack 2.26e-05 (2.89e-04 where Delta is needed), largest share 0.9743, largest Delta/(diagonal) 0.333  (dimension <= 156, 6 s)
+double star (8 sites), chains around one with 1 sites: 40 cases, Delta > 0 in 40 (for more than two chains in 33), 33 need Delta;  smallest slack 1.34e-06 (3.53e-04 where Delta is needed), largest share 0.9678, largest Delta/(diagonal) 0.333  (dimension <= 400, 65 s)
+double star (8 sites), chains around one with 3 sites: 40 cases, Delta > 0 in 40 (for more than two chains in 1), 35 need Delta;  smallest slack 9.43e-05 (2.97e-04 where Delta is needed), largest share 0.9741, largest Delta/(diagonal) 0.333  (dimension <= 400, 75 s)
+octahedron, chains around one with 1 sites: 30 cases, Delta > 0 in 30 (for more than two chains in 30), 25 need Delta;  smallest slack 5.41e-04 (7.42e-03 where Delta is needed), largest share 0.4780, largest Delta/(diagonal) 0.333  (dimension <= 400, 61 s)
+K_{4,4}, chains around one with 3 sites: 30 cases, Delta > 0 in 30 (for more than two chains in 0), 26 need Delta;  smallest slack 7.17e-05 (2.93e-04 where Delta is needed), largest share 0.9739, largest Delta/(diagonal) 0.333  (dimension <= 400, 60 s)
+torus L = 4, chains around one with 1 sites: 40 cases, Delta > 0 in 40 (for more than two chains in 40), 30 need Delta;  smallest slack 5.25e-07 (7.27e-03 where Delta is needed), largest share 0.4778, largest Delta/(diagonal) 0.333  (dimension <= 400, 105 s)
+torus L = 4, chains around one with 3 sites that touches itself: 60 cases, Delta > 0 in 60 (for more than two chains in 60), 48 need Delta;  smallest slack 4.66e-05 (3.08e-04 where Delta is needed), largest share 0.9735, largest Delta/(diagonal) 0.333  (dimension <= 450, 174 s)
+torus L = 4, chains around one with 5 sites that touches itself: 40 cases, Delta > 0 in 40 (for more than two chains in 40), 34 need Delta;  smallest slack 2.94e-04 (2.94e-04 where Delta is needed), largest share 0.9744, largest Delta/(diagonal) 0.333  (dimension <= 450, 118 s)
+torus L = 5, chains around one with 1 sites: 30 cases, Delta > 0 in 30 (for more than two chains in 30), 21 need Delta;  smallest slack 1.15e-04 (9.54e-03 where Delta is needed), largest share 0.4780, largest Delta/(diagonal) 0.333  (dimension <= 400, 92 s)
+torus L = 5, chains around one with 3 sites that touches itself: 50 cases, Delta > 0 in 50 (for more than two chains in 50), 42 need Delta;  smallest slack 3.15e-04 (3.15e-04 where Delta is needed), largest share 0.9728, largest Delta/(diagonal) 0.333  (dimension <= 450, 215 s)
+torus L = 5, chains around one with 5 sites that touches itself: 30 cases, Delta > 0 in 30 (for more than two chains in 30), 21 need Delta;  smallest slack 2.79e-04 (3.01e-04 where Delta is needed), largest share 0.9684, largest Delta/(diagonal) 0.333  (dimension <= 900, 108 s)
+total: 450 cases, Delta > 0 in 450, needed in 366; smallest slack 5.25e-07, largest share 0.9744
+ALL OK
+exit status 0
+
+$ python3 test_reduction.py 1
+A. torus L = 4: 600 random chains with 1 to 7 sites (338 with neighbours that are not consecutive): smallest cost(X) - low(X) for 1, 3, 5, 7 sites = 0.1667, 1.1143, 2.5966, 8.2842;  smallest cost 0.8844, smallest low(X) 0.7177;  control, stars outside the window left out: smallest difference -0.410  (51 s)
+A. torus L = 5: 480 random chains with 1 to 7 sites (223 with neighbours that are not consecutive): smallest cost(X) - low(X) for 1, 3, 5, 7 sites = 0.0791, 0.5690, 1.4862, 5.2190;  smallest cost 0.7968, smallest low(X) 0.7177;  control, stars outside the window left out: smallest difference -0.497  (69 s)
+A. torus L = 6: 300 random chains with 1 to 7 sites (123 with neighbours that are not consecutive): smallest cost(X) - low(X) for 1, 3, 5, 7 sites = 0.0411, 0.3163, 0.8608, 3.5938;  smallest cost 0.7588, smallest low(X) 0.7177;  control, stars outside the window left out: smallest difference -0.535  (78 s)
+A. torus L = 7: 180 random chains with 1 to 7 sites (68 with neighbours that are not consecutive): smallest cost(X) - low(X) for 1, 3, 5, 7 sites = 0.0229, 0.1862, 0.4550, 1.1254;  smallest cost 0.7406, smallest low(X) 0.7177;  control, stars outside the window left out: smallest difference -0.554  (83 s)
+A. torus L = 10: 36 random chains with 1 to 7 sites (14 with neighbours that are not consecutive): smallest cost(X) - low(X) for 1, 3, 5, 7 sites = 0.0063, 0.0499, 0.2630, 1.1191;  smallest cost 0.7240, smallest low(X) 0.7177;  control, stars outside the window left out: smallest difference -0.570  (89 s)
+B. window, 1 <= |B|_inf <= 9: 20063 random cases, smallest [direct slack - reduced slack] = -2.163e-13, smallest reduced slack -0.1043, with the better of the two rules for the stars 0.0028;  control, stars outside the window left out: smallest difference -1.187  (90 s)
+B. inequality (2), 10 <= |B|_inf <= 60: 20166 random cases, smallest [direct slack - reduced slack] = -1.465e-13, smallest reduced slack 0.0805, with the better of the two rules for the stars 0.0805;  control, stars outside the window left out: smallest difference -2.239  (92 s)
+C. B = (201, 0): T/beta = 0.0256 (bound of check.py: -0.6594), with the smallest X_1, X_0: 1.3917
+C. B = (201, 100): T/beta = 0.0342 (bound of check.py: -0.6594), with the smallest X_1, X_0: 1.3996
+C. B = (201, 201): T/beta = 0.0489 (bound of check.py: -0.6594), with the smallest X_1, X_0: 1.4131
+C. B = (400, 10): T/beta = 0.0561 (bound of check.py: -0.6594), with the smallest X_1, X_0: 1.4211
+C. B = (700, 700): T/beta = 0.0707 (bound of check.py: -0.6594), with the smallest X_1, X_0: 1.4328
+ALL OK
+exit status 0
