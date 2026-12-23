@@ -1,0 +1,69 @@
+{
+ "quantity": "certified upper bounds on e(n), ground-state energy per site of the infinite square-lattice Hubbard model, t=1, U=8, t'=0, no chemical-potential term",
+ "checkers": {
+  "e_upper": "python upper/check_upper.py <certificate>",
+  "e_upper_rotated": "python upper/check_upper_seam.py <certificate> <p> <q>   with tan(phi/2)=p/q"
+ },
+ "bounds": [
+  {
+   "n": "1",
+   "e_upper": "-0.461356589",
+   "e_upper_rotated": "-0.480266022",
+   "tan_half_angle": "18/200",
+   "cluster": [
+    16,
+    4
+   ],
+   "N": 64,
+   "certificate": "density/strip16x4_n1.npz"
+  },
+  {
+   "n": "15/16",
+   "e_upper": "-0.572434678",
+   "e_upper_rotated": "-0.588554295",
+   "tan_half_angle": "18/200",
+   "cluster": [
+    16,
+    4
+   ],
+   "N": 60,
+   "certificate": "density/strip16x4_n15-16.npz"
+  },
+  {
+   "n": "13/16",
+   "e_upper": "-0.772584692",
+   "e_upper_rotated": "-0.784791268",
+   "tan_half_angle": "17/200",
+   "cluster": [
+    16,
+    4
+   ],
+   "N": 52,
+   "certificate": "density/strip16x4_n13-16.npz"
+  },
+  {
+   "n": "3/4",
+   "e_upper": "-0.858592312",
+   "e_upper_rotated": "-0.868774470",
+   "tan_half_angle": "16/200",
+   "cluster": [
+    16,
+    4
+   ],
+   "N": 48,
+   "certificate": "density/strip16x4_n3-4.npz"
+  },
+  {
+   "n": "1/2",
+   "e_upper": "-0.962545650",
+   "e_upper_rotated": "-0.966147961",
+   "tan_half_angle": "14/200",
+   "cluster": [
+    16,
+    4
+   ],
+   "N": 32,
+   "certificate": "density/strip16x4_n1-2.npz"
+  }
+ ]
+}

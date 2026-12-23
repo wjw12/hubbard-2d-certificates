@@ -1,0 +1,392 @@
+
+$ python upper/check_upper.py upper/x324_C600_1.4e-4.npz
+32x4 open cluster, (N_up,N_dn)=(56, 56), U=8: norm 0.9999999999999969 +- 1.97e-09, <H> -87.74205597708615 +- 1.98e-06; isometry defect <= 3.27e-12; 148129 block products, 37 s
+ACCEPTED: e(7/8) <= -0.685484795
+{"valid": true, "n": "7/8", "U": 8, "e_upper": "-137096959/200000000", "e_upper_float": -0.685484795, "cluster": [32, 4], "N": 112}
+[exit code 0]
+
+$ python upper/check_upper_seam.py upper/x324_C600_1.4e-4.npz 17 200
+32x4 open cluster, (N_up,N_dn)=(56, 56), U=8: norm 0.9999999999999969 +- 1.97e-09, <H> -87.74205597708615 +- 1.98e-06; isometry defect <= 3.27e-12, t=102 s
+gates with tan(phi/2)=17/200: change per cluster -1.775229733 +- 3.91e-07; largest radius of a density-matrix entry 1.97e-09, t=102 s
+ACCEPTED: e(7/8) <= -0.699353774
+{"valid": true, "n": "7/8", "U": 8, "e_upper": "-349676887/500000000", "e_upper_float": -0.699353774, "cluster": [32, 4], "N": 112, "gate": [17, 200]}
+[exit code 0]
+
+$ python upper/check_upper_gates4.py upper/x324_C600_1.4e-4.npz upper/x324_C600_gates4.npz
+32x4 open cluster, (N_up,N_dn)=(56, 56), U=8: norm 0.9999999999999969 +- 1.97e-09; isometry defect <= 3.27e-12; gates orthogonal to 7.3e-12; largest radius of a density-matrix entry 1.26e-09
+energy per cluster -90.67645584688829 +- 1.31e-04 (terms inside a gate, bonds between two seams, bonds between columns: [-0.5014431827566248, -18.610643182222944, -71.56436948190874]), t=1021 s
+ACCEPTED: e(7/8) <= -0.708408785
+{"valid": true, "n": "7/8", "U": 8, "e_upper": "-141681757/200000000", "e_upper_float": -0.708408785, "cluster": [32, 4], "N": 112, "parts": [-0.5014431827566248, -18.610643182222944, -71.56436948190874]}
+[exit code 0]
+
+$ python upper/check_upper.py upper/m84_3e-4.npz
+8x4 open cluster, (N_up,N_dn)=(14, 14), U=8: norm 0.9999999999999982 +- 1.62e-10, <H> -21.210568819175545 +- 3.80e-08; isometry defect <= 1.49e-12; 28132 block products, 3 s
+ACCEPTED: e(7/8) <= -0.662830274
+{"valid": true, "n": "7/8", "U": 8, "e_upper": "-331415137/500000000", "e_upper_float": -0.662830274, "cluster": [8, 4], "N": 28}
+[exit code 0]
+
+$ python upper/check_upper_exact.py upper/m84_int.npz
+8x4 open cluster, N_up = N_dn = 14, U=8: largest block 123, <psi|psi> has 769 bits (bound 841), 39 primes, t=135 s
+energy per site h/(nu L) = -0.6643431626259373
+ACCEPTED: e(7/8) <= -0.664343162
+{"valid": true, "n": "7/8", "U": 8, "e_upper": "-332171581/500000000", "e_upper_float": -0.664343162, "cluster": [8, 4], "N": 28, "norm": "1552856426914763562696881871791098308260438515464976641180187957533747268784248485381396744344736565804779293370236389191216747458868427882819391590237415886917465880227102322184012317336996500781526246150261223643195899630464270336", "energy": "-33012145592338132051936246468649977247542619701887448920118111400784318989911782924699630892542904795661908404977042027594037063299548452591400159803649114643603399597198124243782491312942258705183861977905408031584512316198201851904"}
+[exit code 0]
+
+$ python upper/check_upper_exact.py upper/m84_int.npz 9 100
+8x4 open cluster, N_up = N_dn = 14, U=8: largest block 123, <psi|psi> has 769 bits (bound 841), 39 primes, t=355 s
+energy per site h/(nu L) = -0.6643431626259373, with rotations tan(phi/2) = 9/100: -0.6786313747049395
+ACCEPTED: e(7/8) <= -0.678631374
+{"valid": true, "n": "7/8", "U": 8, "e_upper": "-339315687/500000000", "e_upper_float": -0.678631374, "cluster": [8, 4], "N": 28, "gate": [9, 100], "norm": "1552856426914763562696881871791098308260438515464976641180187957533747268784248485381396744344736565804779293370236389191216747458868427882819391590237415886917465880227102322184012317336996500781526246150261223643195899630464270336", "energy": "-33012145592338132051936246468649977247542619701887448920118111400784318989911782924699630892542904795661908404977042027594037063299548452591400159803649114643603399597198124243782491312942258705183861977905408031584512316198201851904"}
+[exit code 0]
+
+$ python upper/check_upper_exact_par.py upper/x324_C600_int.npz 17 200 combine upper/x324_C600_int_residues.npz
+32x4 open cluster, N_up = N_dn = 56, U=8: at most 182 products summed, largest entry 6270, 3278 integers, 158 primes from 4194301 to 4191857
+2|H|B+1 has 3470 bits, the product of the primes is larger by the factor 81.3; B' has 3204 bits; wrong residues for up to 11 primes are always detected
+<psi|psi> has 3073 bits; energy per site without rotations -0.6854786761861014, with tan(phi/2) = 17/200 -0.6993477145482395; t=11 s
+if the residues of <psi|psi> are right, wrong residues of the other integers are detected for up to 17 primes
+COMBINED FROM STORED RESIDUES, NOT RECOMPUTED BY THIS RUN: they give -0.685478676 without rotations and -0.699347714 with rotations for the upper bound of e(7/8); not certified by this run
+{"valid": false, "certified_by_this_run": false, "primes_recomputed": 0, "from_stored_residues": "-349673857/500000000", "from_stored_residues_float": -0.699347714, "from_stored_residues_plain": "-171369669/250000000", "n": "7/8", "U": 8, "cluster": [32, 4], "electrons": 112, "rotation": [17, 200], "primes": 158, "norm": "5868026974430155236333289468123399209325224184786556654070180984170475576845292366655117755819455439449628293872955529966311301936488824996190260680902729850043643623195528300555604326672417460764557738370756165071940988219133497838962586035348098954641567487150514035345102308669853919046246666200093381653720065227141217483219490617505325484928137299627068239851065704733840249470318857542423994436228366669917815455866736805062181252392868601996234084053173772326222766303816629809092683003198795133675708218840853302642040058739438366126317866649349811516307979891042544111282817975884665818973713610832572602057823948831610456839536986806950309265270796343380884377841368988689394920653598374873184697398545435768755186863593161457172804336725651218193756813614216891977471560887040925056210356409387330583709565698683482233502017300626315293668052611279653215645116863729616872309010632415935200578022892501248260440064", "energy": "-514868142368859680424394159801202622647724768844212963919185962573101326228996831773567681260823507543499576287575120490413426012641452776834371342845123595306097401009190824005248137178388244715273419230679416072399962327682995219216130785294351781744952502729815649711076777832479337613487146854045574557037903166784444002744560222475281742573595138823151398931353491348808305638316754547430683288084928543014363704327793275332495005017738255448662507528253044070844061646600073923253818383003714996474621327281269055619736727494482180527482081879638733593858199485831542160592869234216887262028296392907936480933649517620003689598666704510772737437638574867260817898362266052152376901387770982609451416458716117143123217707098806249607609680021983133840262836420327389471539896215738192068838707874684323059326147934045077849556429239069655465977045233464247846370146545378119539635673331365003282056095250227693316286185472"}
+[exit code 3]
+
+$ python upper/check_upper_exact_par.py upper/x324_C600_int.npz 17 200 verify upper/x324_C600_int_residues.npz 1 random:1
+32x4 open cluster, N_up = N_dn = 56, U=8: at most 182 products summed, largest entry 6270, 3278 integers, 158 primes from 4194301 to 4191857
+2|H|B+1 has 3470 bits, the product of the primes is larger by the factor 81.3; B' has 3204 bits; wrong residues for up to 11 primes are always detected
+prime 4193171: all 3278 residues recomputed, equal to the stored ones, t=96 s
+<psi|psi> has 3073 bits; energy per site without rotations -0.6854786761861014, with tan(phi/2) = 17/200 -0.6993477145482395; t=99 s
+if the residues of <psi|psi> are right, wrong residues of the other integers are detected for up to 17 primes
+RECOMPUTED IN THIS RUN: 1 of 158 primes, equal to the stored residues; 157 primes not recomputed
+a file that gives a wrong number and passes the tests is wrong for at least 12 primes; a random selection of 1 finds it with probability >= 0.0759
+STORED RESIDUES, 1 OF 158 PRIMES RECOMPUTED BY THIS RUN: they give -0.685478676 without rotations and -0.699347714 with rotations for the upper bound of e(7/8); not certified by this run
+{"valid": false, "certified_by_this_run": false, "primes_recomputed": 1, "from_stored_residues": "-349673857/500000000", "from_stored_residues_float": -0.699347714, "from_stored_residues_plain": "-171369669/250000000", "n": "7/8", "U": 8, "cluster": [32, 4], "electrons": 112, "rotation": [17, 200], "primes": 158, "norm": "5868026974430155236333289468123399209325224184786556654070180984170475576845292366655117755819455439449628293872955529966311301936488824996190260680902729850043643623195528300555604326672417460764557738370756165071940988219133497838962586035348098954641567487150514035345102308669853919046246666200093381653720065227141217483219490617505325484928137299627068239851065704733840249470318857542423994436228366669917815455866736805062181252392868601996234084053173772326222766303816629809092683003198795133675708218840853302642040058739438366126317866649349811516307979891042544111282817975884665818973713610832572602057823948831610456839536986806950309265270796343380884377841368988689394920653598374873184697398545435768755186863593161457172804336725651218193756813614216891977471560887040925056210356409387330583709565698683482233502017300626315293668052611279653215645116863729616872309010632415935200578022892501248260440064", "energy": "-514868142368859680424394159801202622647724768844212963919185962573101326228996831773567681260823507543499576287575120490413426012641452776834371342845123595306097401009190824005248137178388244715273419230679416072399962327682995219216130785294351781744952502729815649711076777832479337613487146854045574557037903166784444002744560222475281742573595138823151398931353491348808305638316754547430683288084928543014363704327793275332495005017738255448662507528253044070844061646600073923253818383003714996474621327281269055619736727494482180527482081879638733593858199485831542160592869234216887262028296392907936480933649517620003689598666704510772737437638574867260817898362266052152376901387770982609451416458716117143123217707098806249607609680021983133840262836420327389471539896215738192068838707874684323059326147934045077849556429239069655465977045233464247846370146545378119539635673331365003282056095250227693316286185472"}
+[exit code 3]
+
+$ python lower/check_sos.py lower/sos_cert.npz
+17 blocks, 598 squares, 944319 monomials before symmetry, t=10s
+119370 monomials up to symmetry t=23s
+187258 spin relations; r_1 = -2.410736575, r_n = 3.562641061 (chemical potential 1.781321), sum |r_m| = 9.673e-04 over 70036 monomials, t=49s
+ACCEPTED: e(7/8) >= -0.85250429 at U=8
+{"valid": true, "n": "7/8", "U": 8, "e_lower": "-85250429/100000000", "e_lower_float": -0.85250429}
+[exit code 0]
+
+$ python lower/check_sos.py lower/sos_small_cert.npz
+31 blocks, 144 squares, 22227 monomials before symmetry, t=9s
+2467 monomials up to symmetry t=11s
+3105 spin relations; r_1 = -2.485670590, r_n = 3.605510780 (chemical potential 1.802755), sum |r_m| = 2.496e-03 over 1639 monomials, t=12s
+ACCEPTED: e(7/8) >= -0.90935145 at U=8
+{"valid": true, "n": "7/8", "U": 8, "e_lower": "-18187029/20000000", "e_lower_float": -0.90935145}
+[exit code 0]
+
+$ python lower/check_lower.py lower/c33.json
+weights: sums exact; mu = 1745387/1048576  Lam = -2541397/1048576
+N= 0 (up,down)=(0,0) dim 1: h - Lam >= 0 proved, smallest diagonal excess 3.00e-04  t=0s
+N= 1 (up,down)=(1,0) dim 9: h - Lam >= 0 proved, smallest diagonal excess 3.00e-04  t=0s
+N= 2 (up,down)=(1,1) dim 81: h - Lam >= 0 proved, smallest diagonal excess 2.99e-04  t=0s
+N= 3 (up,down)=(2,1) dim 324: h - Lam >= 0 proved, smallest diagonal excess 2.97e-04  t=0s
+N= 4 (up,down)=(2,2) dim 1296: h - Lam >= 0 proved, smallest diagonal excess 2.84e-04  t=0s
+N= 5 (up,down)=(3,2) dim 3024: h - Lam >= 0 proved, smallest diagonal excess 2.80e-04  t=0s
+N= 6 (up,down)=(3,3) dim 7056: h - Lam >= 0 proved, smallest diagonal excess 2.55e-04  t=4s
+N= 7 (up,down)=(4,3) dim 10584: h - Lam >= 0 proved, smallest diagonal excess 1.68e-04  t=12s
+N= 8 (up,down)=(4,4) dim 15876: h - Lam >= 0 proved, smallest diagonal excess 8.89e-05  t=32s
+N= 9 (up,down)=(5,4) dim 15876: h - Lam >= 0 proved, smallest diagonal excess 5.24e-05  t=55s
+N=10 (up,down)=(5,5) dim 15876: h - Lam >= 0 proved, smallest diagonal excess 3.38e-05  t=77s
+N=11 (up,down)=(6,5) dim 10584: h - Lam >= 0 proved, smallest diagonal excess 2.09e-04  t=86s
+N=12 (up,down)=(6,6) dim 7056: h - Lam >= 0 proved, smallest diagonal excess 2.19e-04  t=89s
+N=13 (up,down)=(7,6) dim 3024: h - Lam >= 0 proved, smallest diagonal excess 2.63e-04  t=89s
+N=14 (up,down)=(7,7) dim 1296: h - Lam >= 0 proved, smallest diagonal excess 2.82e-04  t=89s
+N=15 (up,down)=(8,7) dim 324: h - Lam >= 0 proved, smallest diagonal excess 2.95e-04  t=89s
+N=16 (up,down)=(8,8) dim 81: h - Lam >= 0 proved, smallest diagonal excess 2.99e-04  t=89s
+N=17 (up,down)=(9,8) dim 9: h - Lam >= 0 proved, smallest diagonal excess 3.00e-04  t=89s
+N=18 (up,down)=(9,9) dim 1: h - Lam >= 0 proved, smallest diagonal excess 3.00e-04  t=89s
+ACCEPTED: e(7/8) >= -8113467/8388608 = -0.96720064 at U=8  (cluster 3x3)
+{"valid": true, "n": "7/8", "U": 8, "e_lower": "-8113467/8388608", "e_lower_float": -0.9672006368637085}
+[exit code 0]
+
+$ python lower/test_sos_algebra.py lower/sos_small_cert.npz 300 full
+31 blocks, 144 squares, 22227 monomials before symmetry, t=6s
+2467 monomials up to symmetry t=8s
+3105 spin relations; r_1 = -2.485670590, r_n = 3.605510780 (chemical potential 1.802755), sum |r_m| = 2.496e-03 over 1639 monomials, t=8s
+ACCEPTED: e(7/8) >= -0.90935145 at U=8
+{"valid": true, "n": "7/8", "U": 8, "e_lower": "-18187029/20000000", "e_lower_float": -0.90935145}
+300 random products: largest |value| 0.764, largest difference 5.55e-17
+spin relations: largest violation 1.39e-17
+energy of the quasi-free state 0.009818; residual functional -0.908256; certified bound -0.909351
+full identity: energy 0.009817976 = squares 0.892777551 + commutators 0.025296169 + residual -0.908255743; difference 5.55e-16
+[exit code 0]
+
+$ python lower/check_sos.py lower/sos_free_cert.npz
+18 blocks, 44 squares, 20889 monomials before symmetry, t=8s
+4290 monomials up to symmetry t=10s
+7008 spin relations; r_1 = -1.435284564, r_n = -0.458058393 (chemical potential -0.229029), sum |r_m| = 2.875e-04 over 1639 monomials, t=11s
+ACCEPTED: e(7/8) >= -1.63581088 at U=0
+{"valid": true, "n": "7/8", "U": 0, "e_lower": "-5111909/3125000", "e_lower_float": -1.63581088}
+[exit code 0]
+
+$ python upper/test_upper.py upper/m42.npz
+independent energy per site -0.715299222921602  checker -0.715299222  difference 9.21602016923373e-10
+[exit code 0]
+
+$ python upper/test_seam.py upper/m23.npz 9 100
+norm after the gates 0.9999999999999992
+two clusters: energy without gates -9.161660772199701 change -0.07501784149696533 | checker: energy -9.161660772 change -0.07501783800000017
+[exit code 0]
+
+$ python upper/test_exact.py
+4x2 cluster: <psi|psi> = 6237489024089645816499377947599590362803388386043475525632
+             <psi|H|psi> = -35693378632911484849276092396265243622871731374998228566016
+  checker: both numbers agree in all digits
+2x3 cluster, tan(phi/2) = 9/100: energy change per cluster -0.075029562, checker -0.075029562 (bounds rounded up to 1e-9 per site)
+2x3 cluster, tan(phi/2) = -31/100: energy change per cluster 1.304775391, checker 1.304775390 (bounds rounded up to 1e-9 per site)
+[exit code 0]
+
+$ python upper/test_gates4.py
+1x4 cluster, N=4, 3 clusters, 853776 amplitudes, norm 1.000000000000
+  without gates [ 9.72490831 -0.26453187  0.        ]
+  with gates    [ 9.16350508 -0.16481227  0.        ]
+  checker       [ 9.16350508 -0.16481227  0.        ]   largest difference 5.3e-15   bound minus energy 7.7e-09
+2x4 cluster, N=2, 3 clusters, 3444736 amplitudes, norm 1.000000000000
+  without gates [ 4.87637292 -0.03050538 -0.12295106]
+  with gates    [ 4.84880079 -0.01824393 -0.09589885]
+  checker       [ 4.84880079 -0.01824393 -0.09589885]   largest difference 3.6e-15   bound minus energy 2.2e-08
+2x4 cluster, N=4, 2 clusters, 2965284 amplitudes, norm 1.000000000000
+  without gates [7.44387238 0.         0.20619736]
+  with gates    [7.03464549 0.         0.14255147]
+  checker       [7.03464549 0.         0.14255147]   largest difference 8.9e-16   bound minus energy 1.7e-08
+8x4 state, identity: -0.662830195, check_upper.py: -0.662830274 (the matrix elements of the gate are rounded to 2^-14)
+8x4 state, rotation 9/100: -0.677108816, check_upper_seam.py: -0.677109202 (the matrix elements of the gate are rounded to 2^-14)
+  gates in floating point: REJECTED: gates: arrays
+  gates as 64-bit integers: REJECTED: gates: arrays
+  one column missing: REJECTED: gates: shape
+  one more column: REJECTED: gates: shape
+  one matrix element missing: REJECTED: gates: shape
+  additional array: REJECTED: gates: arrays
+  wrong name: REJECTED: gates: arrays
+  zero gate: REJECTED: gate is not orthogonal
+  singular gate: REJECTED: gate is not orthogonal
+  state zero: REJECTED: the state in the file is zero or far from normalised
+  Ly = 3: REJECTED: Ly must be 4
+  Ly in floating point: REJECTED: Ly must be an integer in [1, 16]
+  Lx = 7: REJECTED: block labels
+  N = 27: REJECTED: final charge
+  state data truncated: REJECTED: escape codes
+  repeated block: REJECTED: repeated block
+  exponents 127: REJECTED: exponent range
+all comparisons passed, all malformed files rejected
+[exit code 0]
+
+$ python test_reject.py
+check_sos.py, undamaged bound -0.90935145
+  operator coefficient c with c^2 = -7 mod 2^64: REJECTED: operator coefficient must be an integer in [-1024, 1024], got 1852311383259529397
+  coordinates 1/2 in a commutator: REJECTED: non-integer number 0.5 in the file
+  1800 terms and a table of 2^10 entries: REJECTED: hash table full
+  operator coefficient 2^40: REJECTED: operator coefficient must be an integer in [-1024, 1024], got 1099511627776
+  operator coefficient 1.0: REJECTED: non-integer number 1.0 in the file
+  operator coefficient true: REJECTED: operator coefficient must be an integer in [-1024, 1024], got True
+  coordinate 0.5: REJECTED: non-integer number 0.5 in the file
+  coordinate 32: REJECTED: coordinate must be an integer in [-15, 15], got 32
+  coordinate NaN: REJECTED: non-integer number NaN in the file
+  spin label 2: REJECTED: spin must be an integer in [0, 1], got 2
+  annihilation before creation: REJECTED: creation operators must come first
+  operator with a term of another charge: REJECTED: operators of different charge in one block
+  character 1.0: REJECTED: non-integer number 1.0 in the file
+  character 3: REJECTED: character must be an integer in [-1, 1], got 3
+  one character value changed: REJECTED: not a group with a character
+  five of eight group elements: REJECTED: not a group with a character
+  repeated group element: REJECTED: character
+  group element 8: REJECTED: group element must be an integer in [0, 7], got 8
+  operator index -1: REJECTED: operator index must be an integer in [0, 244], got -1
+  repeated operator index: REJECTED: empty block or repeated operator
+  U = 8.0: REJECTED: non-integer number 8.0 in the file
+  density 0.875: REJECTED: non-integer number 0.875 in the file
+  density "nan": REJECTED: density
+  table size 2^60: REJECTED: table size must be an integer in [10, 26], got 60
+  multiplier 2^62: REJECTED: multiplier must be an integer in [-17592186044416, 17592186044416], got 4611686018427387904
+  multiplier 0.5: REJECTED: non-integer number 0.5 in the file
+  multiplier infinite: REJECTED: non-integer number Infinity in the file
+  R in floating point: REJECTED: R: type or shape
+  R with NaN: REJECTED: R: type or shape
+  R in 64-bit integers: REJECTED: R: type or shape
+  R with one column too many: REJECTED: R: type or shape
+  R with three indices: REJECTED: R: type or shape
+  R missing: REJECTED: arrays do not match the list of blocks
+  additional array: REJECTED: arrays do not match the list of blocks
+  all R times 0.99: bound -1.13159534
+  sign of the largest entry of one R changed: bound -6.65490877
+  all entries of R near the 32-bit limit: bound -145870.83148313
+  multipliers with the opposite sign: bound -11.1286548
+  multiplier 2^44: bound -258048.91593334
+  another character for one block: bound -13.93471335
+  sign in one operator changed: bound -1.32434257
+  coefficient 1024 in one operator: bound -1236.367215
+check_lower.py, undamaged bound -1.0862009525299072
+  bond weight one unit too large: REJECTED: bond weights do not sum to 2
+  bond weight as floating-point number: REJECTED: weight must be an integer in [-4294967296, 4294967296], got 204654.0
+  bond weight 2^62: REJECTED: weight must be an integer in [-4294967296, 4294967296], got 4611686018427387904
+  bond listed twice: REJECTED: index sets
+  bond label 0.0: REJECTED: site must be an integer in [0, 5], got 0.0
+  interaction weights do not sum to 1: REJECTED: U weights do not sum to 1
+  density weights do not cancel: REJECTED: density-density weights do not cancel
+  one mu missing: REJECTED: index sets
+  mu NaN: REJECTED: NaN in the file
+  constant 2^63: REJECTED: Lam must be an integer in [-4294967296, 4294967296], got 9223372036854775808
+  constant above the lowest eigenvalue: REJECTED: N=4 parity (1, 1): h - Lam not certified (None)
+  constant infinite: REJECTED: Infinity in the file
+  delta NaN: REJECTED: NaN in the file
+  delta negative: REJECTED: delta
+  Lx = 2.0: REJECTED: Lx must be an integer in [1, 4], got 2.0
+  Ly = -3: REJECTED: Ly must be an integer in [1, 4], got -3
+  denominator 1: REJECTED: denominator must be an integer in [1048576, 1048576], got 1
+  U = "8": REJECTED: U must be an integer in [0, 64], got 8
+  density 0/1: REJECTED: density
+  rounding exponent 60: REJECTED: s must be an integer in [10, 26], got 60
+  unknown entry: REJECTED: unexpected or missing entries
+  mu one unit larger on one site: REJECTED: reflection is not a symmetry
+  constant lower: bound -1.0871546268463135
+check_upper.py, undamaged bound -0.715299222
+  all entries zero: REJECTED: the state in the file is zero or far from normalised
+  all matrices of one site zero: REJECTED: the state in the file is zero or far from normalised
+  electron number two larger: REJECTED: final charge [(3, 3)]
+  electron number as floating-point number: REJECTED: N must be an integer in [1, 15]
+  electron number zero: REJECTED: N must be an integer in [1, 15]
+  Lx not an integer: REJECTED: Lx must be an integer in [1, 256]
+  Lx and Ly negative: REJECTED: Lx must be an integer in [1, 256]
+  Lx as a list: REJECTED: Lx must be an integer in [1, 256]
+  one more column of sites: REJECTED: malformed file or failed assertion (ValueError: max() iterable argument is empty)
+  entries NaN: REJECTED: array types or shapes
+  escape list NaN: REJECTED: array types or shapes
+  escape list too long: REJECTED: escape codes
+  exponents 127: REJECTED: exponent range
+  exponents in floating point: REJECTED: array types or shapes
+  site label -1: REJECTED: block labels
+  charge label changed: REJECTED: block labels
+  block size negative: REJECTED: block labels
+  repeated block: REJECTED: repeated block
+  data truncated: REJECTED: data too short
+  additional data: REJECTED: escape codes
+  array missing: REJECTED: unexpected or repeated arrays
+  20 entries with the opposite sign: bound -0.639293759
+  blocks listed in another order (same state): bound -0.715299222
+  one entry 2^31-1: REJECTED: the state in the file is zero or far from normalised
+check_upper_seam.py, undamaged bound -0.775974704
+  all entries zero: REJECTED: the state in the file is zero or far from normalised
+  all matrices of one site zero: REJECTED: the state in the file is zero or far from normalised
+  electron number two larger: REJECTED: final charge [(2, 2)]
+  electron number as floating-point number: REJECTED: N must be an integer in [1, 11]
+  electron number zero: REJECTED: N must be an integer in [1, 11]
+  Lx not an integer: REJECTED: Lx must be an integer in [1, 256]
+  Lx and Ly negative: REJECTED: Lx must be an integer in [1, 256]
+  Lx as a list: REJECTED: Lx must be an integer in [1, 256]
+  one more column of sites: REJECTED: malformed file or failed assertion (ValueError: max() iterable argument is empty)
+  entries NaN: REJECTED: array types or shapes
+  escape list NaN: REJECTED: array types or shapes
+  escape list too long: REJECTED: escape codes
+  exponents 127: REJECTED: exponent range
+  exponents in floating point: REJECTED: array types or shapes
+  site label -1: REJECTED: block labels
+  charge label changed: REJECTED: block labels
+  block size negative: REJECTED: block labels
+  repeated block: REJECTED: repeated block
+  data truncated: REJECTED: escape codes
+  additional data: REJECTED: escape codes
+  array missing: REJECTED: unexpected or repeated arrays
+  20 entries with the opposite sign: bound -0.694593302
+  blocks listed in another order (same state): bound -0.775974704
+  one entry 2^31-1: REJECTED: the state in the file is zero or far from normalised
+check_upper_exact.py, undamaged bound -0.715299427
+  all entries zero: REJECTED: the state is zero
+  all matrices of one site zero: REJECTED: the state is zero
+  entries in floating point: REJECTED: array types or shapes
+  entries NaN: REJECTED: array types or shapes
+  entries in 64-bit integers: REJECTED: array types or shapes
+  electron number two larger: REJECTED: final electron number
+  electron number two smaller: REJECTED: final electron number
+  electron number zero: REJECTED: N must be an integer in [1, 15]
+  electron number as floating-point number: REJECTED: N must be an integer in [1, 15]
+  Lx and Ly negative: REJECTED: Lx must be an integer in [1, 64]
+  one more column of sites: REJECTED: the state is zero
+  one column of sites less: REJECTED: block labels
+  site label -1: REJECTED: block labels
+  charge label changed: REJECTED: block labels
+  spin label changed: REJECTED: repeated block
+  block size negative: REJECTED: block labels
+  repeated block: REJECTED: repeated block
+  data truncated: REJECTED: data too short
+  additional data: REJECTED: data too long
+  array missing: REJECTED: unexpected or repeated arrays
+  additional array: REJECTED: unexpected or repeated arrays
+  20 entries with the opposite sign: bound -0.526701055
+  all entries doubled (same state): bound -0.715299427
+  one entry 32767: bound -0.489231615
+check_upper_exact_par.py, undamaged bound -775976803/1000000000
+  all primes computed in this run: exit code 0, ACCEPTED: e(2/3) <= -0.763471876 without rotations
+  the same, the residue file exists already: exit code 1, REJECTED: the residue file exists already; it is not read or replaced
+  undamaged file, combined: exit code 3, COMBINED FROM STORED RESIDUES, NOT RECOMPUTED BY THIS RUN: they give -0.763471876 without rotations and -0.775976803 with rotations for the upper bound of e(2/3); not cer
+  undamaged file, two random primes recomputed: exit code 3, STORED RESIDUES, 2 OF 9 PRIMES RECOMPUTED BY THIS RUN: they give -0.763471876 without rotations and -0.775976803 with rotations for the upper bound of e(2/3); not certifi
+  undamaged file, all primes recomputed: exit code 3, STORED RESIDUES, 9 OF 9 PRIMES RECOMPUTED BY THIS RUN: they give -0.763471876 without rotations and -0.775976803 with rotations for the upper bound of e(2/3); not certifi
+  energy residue of one prime wrong by 1: exit code 1, REJECTED: the reconstructed integers violate 0 < nu <= B', |h| <= |H| nu or |x| <= nu: wrong residues
+  energy residue of the last prime wrong by 1: exit code 1, REJECTED: the reconstructed integers violate 0 < nu <= B', |h| <= |H| nu or |x| <= nu: wrong residues
+  energy residue changed so that h becomes h - P/p: exit code 1, REJECTED: the reconstructed integers violate 0 < nu <= B', |h| <= |H| nu or |x| <= nu: wrong residues
+  energy residue of two primes doubled: exit code 1, REJECTED: the reconstructed integers violate 0 < nu <= B', |h| <= |H| nu or |x| <= nu: wrong residues
+  norm residue of one prime wrong by 1: exit code 1, REJECTED: the reconstructed integers violate 0 < nu <= B', |h| <= |H| nu or |x| <= nu: wrong residues
+  norm residue changed so that nu becomes nu + P/p: exit code 1, REJECTED: the reconstructed integers violate 0 < nu <= B', |h| <= |H| nu or |x| <= nu: wrong residues
+  first two-site residue of one prime wrong by 1: exit code 1, REJECTED: the reconstructed integers violate 0 < nu <= B', |h| <= |H| nu or |x| <= nu: wrong residues
+  last two-site residue of one prime wrong by 1: exit code 1, REJECTED: the reconstructed integers violate 0 < nu <= B', |h| <= |H| nu or |x| <= nu: wrong residues
+  a two-site residue wrong for every prime by the same integer: exit code 1, REJECTED: a two-site matrix does not have the trace nu: wrong residues
+  all residues of one prime doubled: exit code 1, REJECTED: the reconstructed integers violate 0 < nu <= B', |h| <= |H| nu or |x| <= nu: wrong residues
+  all residues of two primes doubled: exit code 1, REJECTED: the reconstructed integers violate 0 < nu <= B', |h| <= |H| nu or |x| <= nu: wrong residues
+  all residues of one prime zero: exit code 1, REJECTED: the reconstructed integers violate 0 < nu <= B', |h| <= |H| nu or |x| <= nu: wrong residues
+  one prime missing: exit code 1, REJECTED: residue file: a prime is missing, repeated or not in the list
+  one prime missing in the list only: exit code 1, REJECTED: residue file: a prime is missing, repeated or not in the list
+  one prime twice: exit code 1, REJECTED: residue file: a prime is missing, repeated or not in the list
+  residues of two primes exchanged: exit code 1, REJECTED: the reconstructed integers violate 0 < nu <= B', |h| <= |H| nu or |x| <= nu: wrong residues
+  another prime in the list: exit code 1, REJECTED: residue file: a prime is missing, repeated or not in the list
+  one integer less: exit code 1, REJECTED: residue file: number or range of the residues
+  residue plus p: exit code 1, REJECTED: residue file: number or range of the residues
+  residue negative: exit code 1, REJECTED: residue file: number or range of the residues
+  residues in floating point: exit code 1, REJECTED: residue file: array types or shapes
+  residues NaN: exit code 1, REJECTED: residue file: array types or shapes
+  tag of another angle: exit code 1, REJECTED: residue file: made for another case, rotation differs
+  tag with the angle 9.0/100: exit code 1, REJECTED: residue file: made for another case, rotation differs
+  tag of another state: exit code 1, REJECTED: residue file: made for another case, state_sha256 differs
+  no state in the tag: exit code 1, REJECTED: residue file: entries of the tag
+  no angle in the tag: exit code 1, REJECTED: residue file: entries of the tag
+  another version of the arithmetic: exit code 1, REJECTED: residue file: made for another case, arithmetic differs
+  no version in the tag: exit code 1, REJECTED: residue file: entries of the tag
+  tag is not JSON: exit code 1, REJECTED: malformed file or failed assertion (JSONDecodeError: Expecting value: line 1 column 1 (char 0))
+  no tag: exit code 1, REJECTED: residue file: unexpected, missing or repeated arrays
+  additional array: exit code 1, REJECTED: residue file: unexpected, missing or repeated arrays
+  another angle on the command line: exit code 1, REJECTED: residue file: made for another case, rotation differs
+  residues of another state: exit code 1, REJECTED: residue file: made for another case, state_sha256 differs
+  prime not in the list: exit code 1, REJECTED: primes must be different and in the list from 4194301 to 4194187
+  no prime recomputed: exit code 1, REJECTED: number of primes
+  python -O, all: exit code 1, REJECTED: do not run with -O: assertions are part of the check
+  python -O, combine: exit code 1, REJECTED: do not run with -O: assertions are part of the check
+  python -O, verify: exit code 1, REJECTED: do not run with -O: assertions are part of the check
+  energy residue doubled for every prime, combined: exit code 3, COMBINED FROM STORED RESIDUES, NOT RECOMPUTED BY THIS RUN: they give -1.526943753 without rotations and -1.539448680 with rotations for the upper bound of e(2/3); not cer
+  the same, one random prime recomputed: exit code 1, REJECTED: the stored residues of the prime 4194271 are wrong: 1 of 158 differ from the recomputed ones
+  h - nu instead of h for every prime, combined: exit code 3, COMBINED FROM STORED RESIDUES, NOT RECOMPUTED BY THIS RUN: they give -0.930138543 without rotations and -0.942643470 with rotations for the upper bound of e(2/3); not cer
+  the same, one random prime recomputed: exit code 1, REJECTED: the stored residues of the prime 4194271 are wrong: 1 of 158 differ from the recomputed ones
+  32x4 state, energy residue doubled for every prime, combined: exit code 3, COMBINED FROM STORED RESIDUES, NOT RECOMPUTED BY THIS RUN: they give -1.370957352 without rotations and -1.384826390 with rotations for the upper bound of e(7/8); not cer
+  32x4 state, energy residue of one prime wrong by 1: exit code 1, REJECTED: the reconstructed integers violate 0 < nu <= B', |h| <= |H| nu or |x| <= nu: wrong residues
+  32x4 state, one prime missing: exit code 1, REJECTED: residue file: a prime is missing, repeated or not in the list
+cases: {'malformed': 118, 'altered': 19, 'stored residues': 51}
+every malformed file was rejected; every altered file was rejected or gave a weaker bound; stored residues never gave a certified bound
+[exit code 0]
+
+$ python density/make_table.py
+{'n': '1', 'e_upper': '-0.461356589', 'e_upper_rotated': '-0.480266022', 'tan_half_angle': '18/200', 'cluster': [16, 4], 'N': 64, 'certificate': 'density/strip16x4_n1.npz'}
+{'n': '15/16', 'e_upper': '-0.572434678', 'e_upper_rotated': '-0.588554295', 'tan_half_angle': '18/200', 'cluster': [16, 4], 'N': 60, 'certificate': 'density/strip16x4_n15-16.npz'}
+{'n': '13/16', 'e_upper': '-0.772584692', 'e_upper_rotated': '-0.784791268', 'tan_half_angle': '17/200', 'cluster': [16, 4], 'N': 52, 'certificate': 'density/strip16x4_n13-16.npz'}
+{'n': '3/4', 'e_upper': '-0.858592312', 'e_upper_rotated': '-0.868774470', 'tan_half_angle': '16/200', 'cluster': [16, 4], 'N': 48, 'certificate': 'density/strip16x4_n3-4.npz'}
+{'n': '1/2', 'e_upper': '-0.962545650', 'e_upper_rotated': '-0.966147961', 'tan_half_angle': '14/200', 'cluster': [16, 4], 'N': 32, 'certificate': 'density/strip16x4_n1-2.npz'}
+[exit code 0]
+
+$ python upper/check_upper_exact_par.py upper/x324_C600_int.npz 17 200 all 4 new_residues.npz
+32x4 open cluster, N_up = N_dn = 56, U=8: at most 182 products summed, largest entry 6270, 3278 integers, 158 primes from 4194301 to 4191857
+2|H|B+1 has 3470 bits, the product of the primes is larger by the factor 81.3; B' has 3204 bits; wrong residues for up to 11 primes are always detected
+<psi|psi> has 3073 bits; energy per site without rotations -0.6854786761861014, with tan(phi/2) = 17/200 -0.6993477145482395; t=4536 s
+if the residues of <psi|psi> are right, wrong residues of the other integers are detected for up to 17 primes
+all 158 primes computed in this run, no stored residue used
+ACCEPTED: e(7/8) <= -0.685478676 without rotations
+ACCEPTED: e(7/8) <= -0.699347714
+{"valid": true, "e_upper": "-349673857/500000000", "e_upper_float": -0.699347714, "e_upper_plain": "-171369669/250000000", "e_upper_plain_float": -0.685478676, "n": "7/8", "U": 8, "cluster": [32, 4], "electrons": 112, "rotation": [17, 200], "primes": 158, "norm": "5868026974430155236333289468123399209325224184786556654070180984170475576845292366655117755819455439449628293872955529966311301936488824996190260680902729850043643623195528300555604326672417460764557738370756165071940988219133497838962586035348098954641567487150514035345102308669853919046246666200093381653720065227141217483219490617505325484928137299627068239851065704733840249470318857542423994436228366669917815455866736805062181252392868601996234084053173772326222766303816629809092683003198795133675708218840853302642040058739438366126317866649349811516307979891042544111282817975884665818973713610832572602057823948831610456839536986806950309265270796343380884377841368988689394920653598374873184697398545435768755186863593161457172804336725651218193756813614216891977471560887040925056210356409387330583709565698683482233502017300626315293668052611279653215645116863729616872309010632415935200578022892501248260440064", "energy": "-514868142368859680424394159801202622647724768844212963919185962573101326228996831773567681260823507543499576287575120490413426012641452776834371342845123595306097401009190824005248137178388244715273419230679416072399962327682995219216130785294351781744952502729815649711076777832479337613487146854045574557037903166784444002744560222475281742573595138823151398931353491348808305638316754547430683288084928543014363704327793275332495005017738255448662507528253044070844061646600073923253818383003714996474621327281269055619736727494482180527482081879638733593858199485831542160592869234216887262028296392907936480933649517620003689598666704510772737437638574867260817898362266052152376901387770982609451416458716117143123217707098806249607609680021983133840262836420327389471539896215738192068838707874684323059326147934045077849556429239069655465977045233464247846370146545378119539635673331365003282056095250227693316286185472"}
+[exit code 0]

@@ -1,0 +1,1124 @@
+Second verifier: record of finished blocks, then the output of the processes that shared the work.
+Blocks finished: 32 of 32. Not run: none
+
+k0:S4+:- rows 518 eliminated 168917 bound 0.04000 needed 0.01401 at -1519/128 PASS n=7 U=8 z=-1519/128 nu=-23/2 e1=-21/2 K=-20 ground=k0:Da:+ 119.56 s
+k4:S4+:+ rows 568 eliminated 170180 bound 0.04000 needed 0.01074 at -1519/128 PASS n=7 U=8 z=-1519/128 nu=-23/2 e1=-21/2 K=-20 ground=k0:Da:+ 211.202 s
+k4:S4+:- rows 606 eliminated 169787 bound 0.04000 needed 0.01053 at -1519/128 PASS n=7 U=8 z=-1519/128 nu=-23/2 e1=-21/2 K=-20 ground=k0:Da:+ 182.758 s
+k0:Da:+ rows 1773 eliminated 510817 bound 0.04000 needed 0.01204 at -23/2 PASS n=7 U=8 z=-1519/128 nu=-23/2 e1=-21/2 K=-20 ground=k0:Da:+ 671.184 s
+k0:S4+:+ rows 656 eliminated 171050 bound 0.04000 needed 0.00939 at -1519/128 PASS n=7 U=8 z=-1519/128 nu=-23/2 e1=-21/2 K=-20 ground=k0:Da:+ 120.506 s
+k0:V-:+ rows 1559 eliminated 510099 bound 0.04000 needed 0.01199 at -1519/128 PASS n=7 U=8 z=-1519/128 nu=-23/2 e1=-21/2 K=-20 ground=k0:Da:+ 666.595 s
+k0:Db:+ rows 1572 eliminated 509348 bound 0.04000 needed 0.01533 at -1519/128 PASS n=7 U=8 z=-1519/128 nu=-23/2 e1=-21/2 K=-20 ground=k0:Da:+ 1412.78 s
+k0:V-:- rows 1533 eliminated 509050 bound 0.04000 needed 0.01575 at -1519/128 PASS n=7 U=8 z=-1519/128 nu=-23/2 e1=-21/2 K=-20 ground=k0:Da:+ 481.974 s
+k0:Db:- rows 1550 eliminated 509730 bound 0.04000 needed 0.01240 at -1519/128 PASS n=7 U=8 z=-1519/128 nu=-23/2 e1=-21/2 K=-20 ground=k0:Da:+ 474.933 s
+k0:Da:- rows 1555 eliminated 508530 bound 0.04000 needed 0.01710 at -1519/128 PASS n=7 U=8 z=-1519/128 nu=-23/2 e1=-21/2 K=-20 ground=k0:Da:+ 993.544 s
+k4:V-:+ rows 1559 eliminated 510099 bound 0.04000 needed 0.01108 at -1519/128 PASS n=7 U=8 z=-1519/128 nu=-23/2 e1=-21/2 K=-20 ground=k0:Da:+ 521.707 s
+k4:Db:+ rows 1572 eliminated 509348 bound 0.04000 needed 0.01387 at -1519/128 PASS n=7 U=8 z=-1519/128 nu=-23/2 e1=-21/2 K=-20 ground=k0:Da:+ 482.263 s
+k4:Da:- rows 1683 eliminated 509832 bound 0.04000 needed 0.01074 at -1519/128 PASS n=7 U=8 z=-1519/128 nu=-23/2 e1=-21/2 K=-20 ground=k0:Da:+ 693.441 s
+k4:Da:+ rows 1645 eliminated 509515 bound 0.04000 needed 0.01446 at -1519/128 PASS n=7 U=8 z=-1519/128 nu=-23/2 e1=-21/2 K=-20 ground=k0:Da:+ 1443.24 s
+k1:S3+:+ rows 2213 eliminated 679695 bound 0.04000 needed 0.01505 at -1519/128 PASS n=7 U=8 z=-1519/128 nu=-23/2 e1=-21/2 K=-20 ground=k0:Da:+ 1028.65 s
+k4:V-:- rows 1533 eliminated 509050 bound 0.04000 needed 0.01613 at -1519/128 PASS n=7 U=8 z=-1519/128 nu=-23/2 e1=-21/2 K=-20 ground=k0:Da:+ 1406.59 s
+k3:S3+:+ rows 2213 eliminated 679695 bound 0.04000 needed 0.01384 at -1519/128 PASS n=7 U=8 z=-1519/128 nu=-23/2 e1=-21/2 K=-20 ground=k0:Da:+ 1033.67 s
+k4:Db:- rows 1550 eliminated 509730 bound 0.04000 needed 0.01174 at -1519/128 PASS n=7 U=8 z=-1519/128 nu=-23/2 e1=-21/2 K=-20 ground=k0:Da:+ 1280.58 s
+k1:S3+:- rows 2289 eliminated 679619 bound 0.04000 needed 0.01291 at -1519/128 PASS n=7 U=8 z=-1519/128 nu=-23/2 e1=-21/2 K=-20 ground=k0:Da:+ 1141.14 s
+k3:S3+:- rows 2289 eliminated 679619 bound 0.04000 needed 0.01395 at -1519/128 PASS n=7 U=8 z=-1519/128 nu=-23/2 e1=-21/2 K=-20 ground=k0:Da:+ 1097.38 s
+k2:++:+ rows 3337 eliminated 1020440 bound 0.04000 needed 0.01406 at -1519/128 PASS n=7 U=8 z=-1519/128 nu=-23/2 e1=-21/2 K=-20 ground=k0:Da:+ 2454.12 s
+k2:+-:+ rows 3153 eliminated 1018212 bound 0.04000 needed 0.01567 at -1519/128 PASS n=7 U=8 z=-1519/128 nu=-23/2 e1=-21/2 K=-20 ground=k0:Da:+ 2031.28 s
+k2:-+:+ rows 3281 eliminated 1019514 bound 0.04000 needed 0.01445 at -1519/128 PASS n=7 U=8 z=-1519/128 nu=-23/2 e1=-21/2 K=-20 ground=k0:Da:+ 2593.17 s
+k1:S2-:+ rows 6348 eliminated 2038310 bound 0.04000 needed 0.01867 at -1519/128 PASS n=7 U=8 z=-1519/128 nu=-23/2 e1=-21/2 K=-20 ground=k0:Da:+ 9299.29 s
+k1:S2-:- rows 6316 eliminated 2038342 bound 0.04000 needed 0.01831 at -1519/128 PASS n=7 U=8 z=-1519/128 nu=-23/2 e1=-21/2 K=-20 ground=k0:Da:+ 9353.01 s
+k2:--:+ rows 3067 eliminated 1018796 bound 0.04000 needed 0.01464 at -1519/128 PASS n=7 U=8 z=-1519/128 nu=-23/2 e1=-21/2 K=-20 ground=k0:Da:+ 2627.73 s
+k2:++:- rows 3289 eliminated 1018343 bound 0.04000 needed 0.01390 at -1519/128 PASS n=7 U=8 z=-1519/128 nu=-23/2 e1=-21/2 K=-20 ground=k0:Da:+ 2754.13 s
+k3:S2-:+ rows 6348 eliminated 2038310 bound 0.04000 needed 0.01884 at -1519/128 PASS n=7 U=8 z=-1519/128 nu=-23/2 e1=-21/2 K=-20 ground=k0:Da:+ 10841.9 s
+k3:S2-:- rows 6316 eliminated 2038342 bound 0.04000 needed 0.01851 at -1519/128 PASS n=7 U=8 z=-1519/128 nu=-23/2 e1=-21/2 K=-20 ground=k0:Da:+ 11041 s
+k2:-+:- rows 3169 eliminated 1018911 bound 0.04000 needed 0.01434 at -1519/128 PASS n=7 U=8 z=-1519/128 nu=-23/2 e1=-21/2 K=-20 ground=k0:Da:+ 2636.79 s
+k2:--:- rows 3147 eliminated 1019431 bound 0.04000 needed 0.01460 at -1519/128 PASS n=7 U=8 z=-1519/128 nu=-23/2 e1=-21/2 K=-20 ground=k0:Da:+ 2661.29 s
+k2:+-:- rows 3297 eliminated 1020213 bound 0.04000 needed 0.01420 at -1519/128 PASS n=7 U=8 z=-1519/128 nu=-23/2 e1=-21/2 K=-20 ground=k0:Da:+ 2371.15 s
+
+---- process A
+dimensions of all irreducible sectors add up to 130873600 of 130873600 states
+periodic 4x4 lattice, t = 1, U = 8, no diagonal hopping, 7 up + 7 down electrons
+n=7 U=8 z=-1519/128 nu=-23/2 e1=-21/2 K=-20 ground=k0:Da:+, 1 threads
+481 Slater determinants per spin, 6 s
+trial vector in block 1 (k0:Da:+, 512590 states): <H> = -11.86883556956401454824, squared residual 5.677e-16, 93 s
+[1] k0:Da:+
+  512590 states, 1773 without double occupancy, 17024098 matrix elements, 30 s
+  D>=1: 25021 low states, 185 in the block, matrix >= 0.0300, needed > 6.8e-05, so H >= -21/2 there
+    224 of 1773 columns, 66 s, 18.6 iterations
+    448 of 1773 columns, 134 s, 18.7 iterations
+    672 of 1773 columns, 201 s, 18.7 iterations
+    864 of 1773 columns, 262 s, 18.7 iterations
+    1088 of 1773 columns, 332 s, 18.8 iterations
+    1312 of 1773 columns, 401 s, 18.8 iterations
+    1472 of 1773 columns, 465 s, 18.8 iterations
+    1728 of 1773 columns, 535 s, 18.9 iterations
+  lowest value of the Schur complement about -0.7675
+  Schur complement at -23/2 plus a rank-one term >= 0.04000, needed > 0.01204: PASS  (asymmetry 8e-07, 576 s)
+  671 s
+[3] k0:S4+:+
+  171706 states, 656 without double occupancy, 5657484 matrix elements, 42 s
+  D>=1: 25021 low states, 69 in the block, matrix >= 0.0300, needed > 3.6e-05, so H >= -21/2 there
+    608 of 656 columns, 61 s, 16.9 iterations
+  Schur complement at -1519/128 >= 0.04000, needed > 0.00939: PASS  (asymmetry 1e-06, 67 s)
+  121 s
+[0] k0:V-:+
+  511658 states, 1559 without double occupancy, 16989564 matrix elements, 37 s
+  D>=1: 25021 low states, 169 in the block, matrix >= 0.0300, needed > 7.1e-05, so H >= -21/2 there
+    160 of 1559 columns, 63 s, 17.4 iterations
+    352 of 1559 columns, 129 s, 17.7 iterations
+    576 of 1559 columns, 191 s, 17.7 iterations
+    736 of 1559 columns, 253 s, 17.7 iterations
+    928 of 1559 columns, 314 s, 17.8 iterations
+    1152 of 1559 columns, 383 s, 17.8 iterations
+    1312 of 1559 columns, 443 s, 17.8 iterations
+    1504 of 1559 columns, 516 s, 17.9 iterations
+  Schur complement at -1519/128 >= 0.04000, needed > 0.01199: PASS  (asymmetry 8e-07, 540 s)
+  667 s
+[4] k0:V-:-
+  510583 states, 1533 without double occupancy, 16937834 matrix elements, 32 s
+  D>=1: 25021 low states, 166 in the block, matrix >= 0.0300, needed > 8.7e-05, so H >= -21/2 there
+    256 of 1533 columns, 65 s, 14.0 iterations
+    512 of 1533 columns, 126 s, 14.0 iterations
+    736 of 1533 columns, 192 s, 14.2 iterations
+    960 of 1533 columns, 255 s, 14.3 iterations
+    1248 of 1533 columns, 323 s, 14.4 iterations
+    1504 of 1533 columns, 384 s, 14.5 iterations
+  Schur complement at -1519/128 >= 0.04000, needed > 0.01575: PASS  (asymmetry 5e-07, 393 s)
+  482 s
+[6] k0:Db:-
+  511280 states, 1550 without double occupancy, 16971618 matrix elements, 31 s
+  D>=1: 25021 low states, 168 in the block, matrix >= 0.0300, needed > 7.3e-05, so H >= -21/2 there
+    288 of 1550 columns, 65 s, 15.9 iterations
+    576 of 1550 columns, 128 s, 16.2 iterations
+    896 of 1550 columns, 190 s, 16.4 iterations
+    1120 of 1550 columns, 252 s, 16.6 iterations
+    1344 of 1550 columns, 316 s, 16.8 iterations
+    1550 of 1550 columns, 383 s, 17.0 iterations
+  Schur complement at -1519/128 >= 0.04000, needed > 0.01240: PASS  (asymmetry 9e-07, 384 s)
+  475 s
+[24] k4:V-:+
+  511658 states, 1559 without double occupancy, 16989468 matrix elements, 35 s
+  D>=1: 25021 low states, 176 in the block, matrix >= 0.0300, needed > 8.8e-05, so H >= -21/2 there
+    256 of 1559 columns, 66 s, 17.5 iterations
+    480 of 1559 columns, 131 s, 17.7 iterations
+    704 of 1559 columns, 198 s, 17.8 iterations
+    928 of 1559 columns, 266 s, 17.8 iterations
+    1216 of 1559 columns, 330 s, 17.9 iterations
+    1504 of 1559 columns, 390 s, 17.9 iterations
+  Schur complement at -1519/128 >= 0.04000, needed > 0.01108: PASS  (asymmetry 6e-07, 405 s)
+  522 s
+[26] k4:Db:+
+  510920 states, 1572 without double occupancy, 16952498 matrix elements, 28 s
+  D>=1: 25021 low states, 174 in the block, matrix >= 0.0300, needed > 9.1e-05, so H >= -21/2 there
+    352 of 1572 columns, 64 s, 16.1 iterations
+    640 of 1572 columns, 129 s, 16.2 iterations
+    928 of 1572 columns, 192 s, 16.3 iterations
+    1184 of 1572 columns, 253 s, 16.4 iterations
+    1376 of 1572 columns, 317 s, 16.5 iterations
+    1568 of 1572 columns, 381 s, 16.5 iterations
+  Schur complement at -1519/128 >= 0.04000, needed > 0.01387: PASS  (asymmetry 6e-07, 395 s)
+  482 s
+[29] k4:Da:-
+  511515 states, 1683 without double occupancy, 16975968 matrix elements, 40 s
+  D>=1: 25021 low states, 172 in the block, matrix >= 0.0300, needed > 7.3e-05, so H >= -21/2 there
+    192 of 1683 columns, 61 s, 17.3 iterations
+    352 of 1683 columns, 124 s, 17.6 iterations
+    544 of 1683 columns, 188 s, 17.6 iterations
+    704 of 1683 columns, 249 s, 17.5 iterations
+    896 of 1683 columns, 323 s, 17.6 iterations
+    1088 of 1683 columns, 386 s, 17.6 iterations
+    1280 of 1683 columns, 449 s, 17.7 iterations
+    1504 of 1683 columns, 513 s, 17.7 iterations
+    1683 of 1683 columns, 575 s, 17.8 iterations
+  Schur complement at -1519/128 >= 0.04000, needed > 0.01074: PASS  (asymmetry 9e-07, 575 s)
+  693 s
+[9] k1:S3+:+
+  681908 states, 2213 without double occupancy, 22603152 matrix elements, 35 s
+  D>=1: 25021 low states, 33 in the block, matrix >= 0.0300, needed > 1.8e-05, so H >= -21/2 there
+    160 of 2213 columns, 62 s, 15.6 iterations
+    320 of 2213 columns, 132 s, 15.5 iterations
+    448 of 2213 columns, 195 s, 15.6 iterations
+    576 of 2213 columns, 262 s, 15.7 iterations
+    736 of 2213 columns, 325 s, 15.7 iterations
+    928 of 2213 columns, 396 s, 15.8 iterations
+    1056 of 2213 columns, 460 s, 15.9 iterations
+    1184 of 2213 columns, 526 s, 15.9 iterations
+    1312 of 2213 columns, 587 s, 15.9 iterations
+    1472 of 2213 columns, 650 s, 16.0 iterations
+    1600 of 2213 columns, 716 s, 16.0 iterations
+    1760 of 2213 columns, 791 s, 16.0 iterations
+    1952 of 2213 columns, 862 s, 16.0 iterations
+    2144 of 2213 columns, 930 s, 16.1 iterations
+  Schur complement at -1519/128 >= 0.04000, needed > 0.01505: PASS  (asymmetry 7e-07, 962 s)
+  1029 s
+[21] k3:S3+:+
+  681908 states, 2213 without double occupancy, 22603122 matrix elements, 28 s
+  D>=1: 25021 low states, 33 in the block, matrix >= 0.0300, needed > 1.3e-05, so H >= -21/2 there
+    160 of 2213 columns, 68 s, 15.8 iterations
+    352 of 2213 columns, 142 s, 15.9 iterations
+    544 of 2213 columns, 210 s, 15.9 iterations
+    704 of 2213 columns, 277 s, 16.0 iterations
+    864 of 2213 columns, 353 s, 16.0 iterations
+    960 of 2213 columns, 429 s, 16.0 iterations
+    1088 of 2213 columns, 500 s, 16.1 iterations
+    1248 of 2213 columns, 569 s, 16.2 iterations
+    1440 of 2213 columns, 631 s, 16.2 iterations
+    1632 of 2213 columns, 701 s, 16.3 iterations
+    1792 of 2213 columns, 766 s, 16.3 iterations
+    1920 of 2213 columns, 828 s, 16.4 iterations
+    2080 of 2213 columns, 892 s, 16.4 iterations
+    2208 of 2213 columns, 957 s, 16.5 iterations
+  Schur complement at -1519/128 >= 0.04000, needed > 0.01384: PASS  (asymmetry 1e-06, 977 s)
+  1034 s
+[12] k2:++:+
+  1023777 states, 3337 without double occupancy, 34019732 matrix elements, 40 s
+dimensions of all irreducible sectors add up to 130873600 of 130873600 states
+periodic 4x4 lattice, t = 1, U = 8, no diagonal hopping, 7 up + 7 down electrons
+n=7 U=8 z=-1519/128 nu=-23/2 e1=-21/2 K=-20 ground=k0:Da:+, 1 threads
+481 Slater determinants per spin, 6 s
+trial vector in block 1 (k0:Da:+, 512590 states): <H> = -11.86883556956401454824, squared residual 5.677e-16, 94 s
+[12] k2:++:+
+  1023777 states, 3337 without double occupancy, 34019732 matrix elements, 29 s
+  D>=1: 25021 low states, 360 in the block, matrix >= 0.0150, needed > 1.1e-04, so H >= -21/2 there
+    128 of 3337 columns, 66 s, 16.2 iterations
+    224 of 3337 columns, 150 s, 16.6 iterations
+    320 of 3337 columns, 211 s, 16.9 iterations
+    480 of 3337 columns, 290 s, 16.7 iterations
+    608 of 3337 columns, 367 s, 16.6 iterations
+    736 of 3337 columns, 450 s, 16.6 iterations
+    832 of 3337 columns, 529 s, 16.6 iterations
+    992 of 3337 columns, 607 s, 16.6 iterations
+    1120 of 3337 columns, 685 s, 16.7 iterations
+    1216 of 3337 columns, 747 s, 16.7 iterations
+    1312 of 3337 columns, 820 s, 16.7 iterations
+    1408 of 3337 columns, 889 s, 16.8 iterations
+    1504 of 3337 columns, 951 s, 16.7 iterations
+    1600 of 3337 columns, 1015 s, 16.7 iterations
+    1728 of 3337 columns, 1093 s, 16.8 iterations
+    1824 of 3337 columns, 1154 s, 16.8 iterations
+    1920 of 3337 columns, 1215 s, 16.8 iterations
+    2016 of 3337 columns, 1284 s, 16.8 iterations
+    2112 of 3337 columns, 1362 s, 16.9 iterations
+    2240 of 3337 columns, 1442 s, 16.9 iterations
+    2368 of 3337 columns, 1516 s, 16.9 iterations
+    2496 of 3337 columns, 1597 s, 16.9 iterations
+    2592 of 3337 columns, 1669 s, 16.9 iterations
+    2688 of 3337 columns, 1731 s, 16.9 iterations
+    2848 of 3337 columns, 1812 s, 16.9 iterations
+    2976 of 3337 columns, 1897 s, 17.0 iterations
+    3072 of 3337 columns, 1967 s, 17.0 iterations
+    3200 of 3337 columns, 2045 s, 17.0 iterations
+    3296 of 3337 columns, 2116 s, 17.0 iterations
+  Schur complement at -1519/128 >= 0.04000, needed > 0.01406: PASS  (asymmetry 4e-07, 2152 s)
+  2454 s
+[14] k2:-+:+
+  1022795 states, 3281 without double occupancy, 33975942 matrix elements, 281 s
+  D>=1: 25021 low states, 347 in the block, matrix >= 0.0150, needed > 9.6e-05, so H >= -21/2 there
+    160 of 3281 columns, 71 s, 17.4 iterations
+    288 of 3281 columns, 138 s, 17.7 iterations
+    416 of 3281 columns, 200 s, 17.7 iterations
+    544 of 3281 columns, 268 s, 17.5 iterations
+    672 of 3281 columns, 339 s, 17.6 iterations
+    768 of 3281 columns, 410 s, 17.6 iterations
+    864 of 3281 columns, 471 s, 17.6 iterations
+    992 of 3281 columns, 539 s, 17.6 iterations
+    1120 of 3281 columns, 609 s, 17.7 iterations
+    1248 of 3281 columns, 673 s, 17.8 iterations
+    1376 of 3281 columns, 737 s, 17.8 iterations
+    1504 of 3281 columns, 802 s, 17.8 iterations
+    1632 of 3281 columns, 863 s, 17.8 iterations
+    1760 of 3281 columns, 925 s, 17.9 iterations
+    1888 of 3281 columns, 998 s, 17.9 iterations
+    2016 of 3281 columns, 1066 s, 17.9 iterations
+    2144 of 3281 columns, 1147 s, 18.0 iterations
+    2240 of 3281 columns, 1207 s, 18.0 iterations
+    2336 of 3281 columns, 1270 s, 18.0 iterations
+    2432 of 3281 columns, 1348 s, 18.0 iterations
+    2560 of 3281 columns, 1419 s, 18.0 iterations
+    2656 of 3281 columns, 1479 s, 18.0 iterations
+    2720 of 3281 columns, 1542 s, 18.0 iterations
+    2816 of 3281 columns, 1632 s, 18.1 iterations
+    2912 of 3281 columns, 1712 s, 18.1 iterations
+    3008 of 3281 columns, 1790 s, 18.1 iterations
+    3104 of 3281 columns, 1861 s, 18.1 iterations
+    3200 of 3281 columns, 1929 s, 18.2 iterations
+    3281 of 3281 columns, 1997 s, 18.2 iterations
+  Schur complement at -1519/128 >= 0.04000, needed > 0.01445: PASS  (asymmetry 7e-07, 2001 s)
+  2593 s
+[16] k2:++:-
+  1021632 states, 3289 without double occupancy, 33918424 matrix elements, 33 s
+  D>=1: 25021 low states, 332 in the block, matrix >= 0.0150, needed > 1.0e-04, so H >= -21/2 there
+    96 of 3289 columns, 85 s, 16.7 iterations
+    192 of 3289 columns, 159 s, 17.2 iterations
+    288 of 3289 columns, 226 s, 17.4 iterations
+    384 of 3289 columns, 293 s, 17.5 iterations
+    480 of 3289 columns, 354 s, 17.3 iterations
+    576 of 3289 columns, 414 s, 17.2 iterations
+    704 of 3289 columns, 492 s, 17.2 iterations
+    800 of 3289 columns, 558 s, 17.3 iterations
+    896 of 3289 columns, 622 s, 17.2 iterations
+    992 of 3289 columns, 687 s, 17.3 iterations
+    1088 of 3289 columns, 757 s, 17.4 iterations
+    1184 of 3289 columns, 820 s, 17.4 iterations
+    1280 of 3289 columns, 906 s, 17.4 iterations
+    1376 of 3289 columns, 979 s, 17.5 iterations
+    1472 of 3289 columns, 1052 s, 17.5 iterations
+    1568 of 3289 columns, 1114 s, 17.4 iterations
+    1664 of 3289 columns, 1186 s, 17.4 iterations
+    1760 of 3289 columns, 1259 s, 17.5 iterations
+    1856 of 3289 columns, 1339 s, 17.4 iterations
+    1952 of 3289 columns, 1403 s, 17.5 iterations
+    2048 of 3289 columns, 1476 s, 17.5 iterations
+    2144 of 3289 columns, 1537 s, 17.5 iterations
+    2240 of 3289 columns, 1599 s, 17.5 iterations
+    2336 of 3289 columns, 1676 s, 17.5 iterations
+    2432 of 3289 columns, 1736 s, 17.5 iterations
+    2528 of 3289 columns, 1808 s, 17.5 iterations
+    2624 of 3289 columns, 1882 s, 17.5 iterations
+    2720 of 3289 columns, 1969 s, 17.5 iterations
+    2816 of 3289 columns, 2052 s, 17.6 iterations
+    2912 of 3289 columns, 2124 s, 17.6 iterations
+    3008 of 3289 columns, 2201 s, 17.6 iterations
+    3104 of 3289 columns, 2279 s, 17.6 iterations
+    3200 of 3289 columns, 2348 s, 17.6 iterations
+    3289 of 3289 columns, 2419 s, 17.7 iterations
+  Schur complement at -1519/128 >= 0.04000, needed > 0.01390: PASS  (asymmetry 6e-07, 2424 s)
+  2754 s
+[18] k2:-+:-
+
+---- process B
+dimensions of all irreducible sectors add up to 130873600 of 130873600 states
+periodic 4x4 lattice, t = 1, U = 8, no diagonal hopping, 7 up + 7 down electrons
+n=7 U=8 z=-1519/128 nu=-23/2 e1=-21/2 K=-20 ground=k0:Da:+, 1 threads
+481 Slater determinants per spin, 8 s
+trial vector in block 1 (k0:Da:+, 512590 states): <H> = -11.86883556956401454824, squared residual 5.677e-16, 73 s
+[7] k0:S4+:-
+  169435 states, 518 without double occupancy, 5554258 matrix elements, 42 s
+  D>=1: 25021 low states, 48 in the block, matrix >= 0.0300, needed > 2.3e-05, so H >= -21/2 there
+    512 of 518 columns, 63 s, 13.8 iterations
+  Schur complement at -1519/128 >= 0.04000, needed > 0.01401: PASS  (asymmetry 9e-07, 67 s)
+  120 s
+[27] k4:S4+:+
+  170748 states, 568 without double occupancy, 5614696 matrix elements, 108 s
+  D>=1: 25021 low states, 57 in the block, matrix >= 0.0300, needed > 2.5e-05, so H >= -21/2 there
+    480 of 568 columns, 64 s, 14.1 iterations
+  Schur complement at -1519/128 >= 0.04000, needed > 0.01074: PASS  (asymmetry 7e-07, 84 s)
+  211 s
+[31] k4:S4+:-
+  170393 states, 606 without double occupancy, 5596154 matrix elements, 88 s
+  D>=1: 25021 low states, 56 in the block, matrix >= 0.0300, needed > 2.3e-05, so H >= -21/2 there
+    480 of 606 columns, 63 s, 14.2 iterations
+  Schur complement at -1519/128 >= 0.04000, needed > 0.01053: PASS  (asymmetry 8e-07, 82 s)
+  183 s
+[2] k0:Db:+
+  510920 states, 1572 without double occupancy, 16952502 matrix elements, 140 s
+  D>=1: 25021 low states, 167 in the block, matrix >= 0.0300, needed > 7.5e-05, so H >= -21/2 there
+    96 of 1572 columns, 75 s, 16.0 iterations
+    192 of 1572 columns, 151 s, 16.0 iterations
+    288 of 1572 columns, 226 s, 16.0 iterations
+    384 of 1572 columns, 302 s, 16.0 iterations
+    512 of 1572 columns, 389 s, 16.1 iterations
+    576 of 1572 columns, 450 s, 16.1 iterations
+    672 of 1572 columns, 519 s, 16.0 iterations
+    800 of 1572 columns, 591 s, 16.1 iterations
+    928 of 1572 columns, 672 s, 16.1 iterations
+    1056 of 1572 columns, 740 s, 16.2 iterations
+    1152 of 1572 columns, 805 s, 16.2 iterations
+    1248 of 1572 columns, 875 s, 16.2 iterations
+    1344 of 1572 columns, 937 s, 16.3 iterations
+    1440 of 1572 columns, 1012 s, 16.3 iterations
+    1568 of 1572 columns, 1088 s, 16.3 iterations
+  Schur complement at -1519/128 >= 0.04000, needed > 0.01533: PASS  (asymmetry 5e-07, 1117 s)
+  1413 s
+[5] k0:Da:-
+  510085 states, 1555 without double occupancy, 16912332 matrix elements, 97 s
+  D>=1: 25021 low states, 156 in the block, matrix >= 0.0300, needed > 8.0e-05, so H >= -21/2 there
+    128 of 1555 columns, 64 s, 14.0 iterations
+    256 of 1555 columns, 127 s, 14.0 iterations
+    416 of 1555 columns, 205 s, 14.1 iterations
+    544 of 1555 columns, 286 s, 14.2 iterations
+    704 of 1555 columns, 364 s, 14.1 iterations
+    832 of 1555 columns, 439 s, 14.2 iterations
+    960 of 1555 columns, 503 s, 14.1 iterations
+    1088 of 1555 columns, 570 s, 14.1 iterations
+    1184 of 1555 columns, 631 s, 14.2 iterations
+    1344 of 1555 columns, 698 s, 14.3 iterations
+    1472 of 1555 columns, 758 s, 14.4 iterations
+  Schur complement at -1519/128 >= 0.04000, needed > 0.01710: PASS  (asymmetry 6e-07, 793 s)
+  994 s
+[25] k4:Da:+
+  511160 states, 1645 without double occupancy, 16959394 matrix elements, 74 s
+  D>=1: 25021 low states, 171 in the block, matrix >= 0.0300, needed > 1.0e-04, so H >= -21/2 there
+    128 of 1645 columns, 73 s, 14.8 iterations
+    224 of 1645 columns, 136 s, 14.7 iterations
+    320 of 1645 columns, 196 s, 14.6 iterations
+    416 of 1645 columns, 270 s, 14.7 iterations
+    544 of 1645 columns, 343 s, 14.7 iterations
+    640 of 1645 columns, 407 s, 14.7 iterations
+    736 of 1645 columns, 474 s, 14.7 iterations
+    832 of 1645 columns, 544 s, 14.7 iterations
+    928 of 1645 columns, 605 s, 14.7 iterations
+    1056 of 1645 columns, 679 s, 14.7 iterations
+    1120 of 1645 columns, 745 s, 14.7 iterations
+    1216 of 1645 columns, 805 s, 14.8 iterations
+    1312 of 1645 columns, 883 s, 14.8 iterations
+    1408 of 1645 columns, 970 s, 14.8 iterations
+    1472 of 1645 columns, 1032 s, 14.8 iterations
+    1568 of 1645 columns, 1125 s, 14.8 iterations
+    1632 of 1645 columns, 1197 s, 14.9 iterations
+  Schur complement at -1519/128 >= 0.04000, needed > 0.01446: PASS  (asymmetry 7e-07, 1225 s)
+  1443 s
+[28] k4:V-:-
+  510583 states, 1533 without double occupancy, 16937694 matrix elements, 184 s
+  D>=1: 25021 low states, 173 in the block, matrix >= 0.0300, needed > 8.3e-05, so H >= -21/2 there
+    96 of 1533 columns, 63 s, 14.3 iterations
+    224 of 1533 columns, 145 s, 14.6 iterations
+    352 of 1533 columns, 229 s, 14.7 iterations
+    448 of 1533 columns, 302 s, 14.6 iterations
+    544 of 1533 columns, 365 s, 14.6 iterations
+    672 of 1533 columns, 428 s, 14.6 iterations
+    832 of 1533 columns, 500 s, 14.7 iterations
+    928 of 1533 columns, 580 s, 14.7 iterations
+    1024 of 1533 columns, 651 s, 14.7 iterations
+    1152 of 1533 columns, 730 s, 14.8 iterations
+    1248 of 1533 columns, 791 s, 14.8 iterations
+    1344 of 1533 columns, 863 s, 14.8 iterations
+    1472 of 1533 columns, 941 s, 14.8 iterations
+  Schur complement at -1519/128 >= 0.04000, needed > 0.01613: PASS  (asymmetry 1e-06, 977 s)
+  1407 s
+[30] k4:Db:-
+  511280 states, 1550 without double occupancy, 16971446 matrix elements, 99 s
+  D>=1: 25021 low states, 175 in the block, matrix >= 0.0300, needed > 8.3e-05, so H >= -21/2 there
+    96 of 1550 columns, 64 s, 16.7 iterations
+    224 of 1550 columns, 143 s, 16.9 iterations
+    320 of 1550 columns, 224 s, 17.0 iterations
+    416 of 1550 columns, 290 s, 17.0 iterations
+    544 of 1550 columns, 364 s, 16.9 iterations
+    672 of 1550 columns, 434 s, 17.0 iterations
+    800 of 1550 columns, 504 s, 17.0 iterations
+    928 of 1550 columns, 577 s, 17.1 iterations
+    1024 of 1550 columns, 652 s, 17.2 iterations
+    1120 of 1550 columns, 717 s, 17.2 iterations
+    1248 of 1550 columns, 782 s, 17.3 iterations
+    1376 of 1550 columns, 849 s, 17.3 iterations
+    1504 of 1550 columns, 942 s, 17.4 iterations
+    1550 of 1550 columns, 1014 s, 17.4 iterations
+  Schur complement at -1519/128 >= 0.04000, needed > 0.01174: PASS  (asymmetry 8e-07, 1016 s)
+  1281 s
+[11] k1:S3+:-
+  681908 states, 2289 without double occupancy, 22599904 matrix elements, 112 s
+  D>=1: 25021 low states, 33 in the block, matrix >= 0.0300, needed > 1.5e-05, so H >= -21/2 there
+    128 of 2289 columns, 65 s, 16.5 iterations
+    320 of 2289 columns, 134 s, 16.4 iterations
+    480 of 2289 columns, 196 s, 16.4 iterations
+    672 of 2289 columns, 265 s, 16.5 iterations
+    832 of 2289 columns, 330 s, 16.6 iterations
+    992 of 2289 columns, 396 s, 16.7 iterations
+    1152 of 2289 columns, 460 s, 16.7 iterations
+    1312 of 2289 columns, 535 s, 16.6 iterations
+    1504 of 2289 columns, 606 s, 16.6 iterations
+    1664 of 2289 columns, 674 s, 16.5 iterations
+    1824 of 2289 columns, 744 s, 16.5 iterations
+    1984 of 2289 columns, 819 s, 16.6 iterations
+    2144 of 2289 columns, 890 s, 16.6 iterations
+    2289 of 2289 columns, 960 s, 16.6 iterations
+  Schur complement at -1519/128 >= 0.04000, needed > 0.01291: PASS  (asymmetry 8e-07, 963 s)
+  1141 s
+[23] k3:S3+:-
+  681908 states, 2289 without double occupancy, 22599602 matrix elements, 47 s
+  D>=1: 25021 low states, 33 in the block, matrix >= 0.0300, needed > 2.3e-05, so H >= -21/2 there
+    160 of 2289 columns, 72 s, 16.0 iterations
+    320 of 2289 columns, 139 s, 16.0 iterations
+    480 of 2289 columns, 210 s, 16.1 iterations
+    640 of 2289 columns, 284 s, 16.1 iterations
+    768 of 2289 columns, 361 s, 16.2 iterations
+    960 of 2289 columns, 429 s, 16.2 iterations
+    1120 of 2289 columns, 507 s, 16.2 iterations
+    1280 of 2289 columns, 583 s, 16.2 iterations
+    1440 of 2289 columns, 652 s, 16.2 iterations
+    1632 of 2289 columns, 727 s, 16.2 iterations
+    1760 of 2289 columns, 793 s, 16.3 iterations
+    1920 of 2289 columns, 858 s, 16.3 iterations
+    2080 of 2289 columns, 925 s, 16.3 iterations
+    2240 of 2289 columns, 989 s, 16.4 iterations
+  Schur complement at -1519/128 >= 0.04000, needed > 0.01395: PASS  (asymmetry 7e-07, 1017 s)
+  1097 s
+[13] k2:+-:+
+  1021365 states, 3153 without double occupancy, 33911270 matrix elements, 31 s
+  D>=1: 25021 low states, 324 in the block, matrix >= 0.0150, needed > 9.3e-05, so H >= -21/2 there
+    96 of 3153 columns, 60 s, 16.0 iterations
+    224 of 3153 columns, 137 s, 16.4 iterations
+    320 of 3153 columns, 205 s, 16.6 iterations
+    416 of 3153 columns, 265 s, 16.6 iterations
+    512 of 3153 columns, 327 s, 16.5 iterations
+    640 of 3153 columns, 409 s, 16.4 iterations
+    800 of 3153 columns, 477 s, 16.4 iterations
+    928 of 3153 columns, 544 s, 16.4 iterations
+    1056 of 3153 columns, 607 s, 16.4 iterations
+    1152 of 3153 columns, 669 s, 16.4 iterations
+    1280 of 3153 columns, 734 s, 16.5 iterations
+    1376 of 3153 columns, 796 s, 16.5 iterations
+    1504 of 3153 columns, 857 s, 16.5 iterations
+    1632 of 3153 columns, 924 s, 16.5 iterations
+    1760 of 3153 columns, 996 s, 16.5 iterations
+    1920 of 3153 columns, 1067 s, 16.5 iterations
+    2048 of 3153 columns, 1131 s, 16.5 iterations
+    2208 of 3153 columns, 1192 s, 16.6 iterations
+    2336 of 3153 columns, 1263 s, 16.5 iterations
+    2464 of 3153 columns, 1334 s, 16.5 iterations
+    2592 of 3153 columns, 1411 s, 16.6 iterations
+    2720 of 3153 columns, 1477 s, 16.6 iterations
+    2816 of 3153 columns, 1553 s, 16.6 iterations
+    2944 of 3153 columns, 1626 s, 16.6 iterations
+    3072 of 3153 columns, 1700 s, 16.6 iterations
+  Schur complement at -1519/128 >= 0.04000, needed > 0.01567: PASS  (asymmetry 7e-07, 1747 s)
+  2031 s
+[15] k2:--:+
+  1021863 states, 3067 without double occupancy, 33940848 matrix elements, 25 s
+  D>=1: 25021 low states, 338 in the block, matrix >= 0.0150, needed > 1.2e-04, so H >= -21/2 there
+    96 of 3067 columns, 70 s, 16.3 iterations
+    192 of 3067 columns, 144 s, 17.2 iterations
+    288 of 3067 columns, 208 s, 17.4 iterations
+    384 of 3067 columns, 276 s, 17.3 iterations
+    512 of 3067 columns, 351 s, 17.1 iterations
+    608 of 3067 columns, 413 s, 17.2 iterations
+    704 of 3067 columns, 489 s, 17.3 iterations
+    800 of 3067 columns, 569 s, 17.3 iterations
+    896 of 3067 columns, 644 s, 17.2 iterations
+    992 of 3067 columns, 711 s, 17.3 iterations
+    1088 of 3067 columns, 781 s, 17.4 iterations
+    1184 of 3067 columns, 852 s, 17.4 iterations
+    1280 of 3067 columns, 937 s, 17.5 iterations
+    1344 of 3067 columns, 1002 s, 17.5 iterations
+    1440 of 3067 columns, 1070 s, 17.5 iterations
+    1536 of 3067 columns, 1149 s, 17.5 iterations
+    1632 of 3067 columns, 1230 s, 17.5 iterations
+    1728 of 3067 columns, 1307 s, 17.6 iterations
+    1824 of 3067 columns, 1374 s, 17.6 iterations
+    1920 of 3067 columns, 1450 s, 17.6 iterations
+    2016 of 3067 columns, 1525 s, 17.7 iterations
+    2112 of 3067 columns, 1601 s, 17.7 iterations
+    2208 of 3067 columns, 1670 s, 17.7 iterations
+    2304 of 3067 columns, 1737 s, 17.7 iterations
+    2400 of 3067 columns, 1800 s, 17.7 iterations
+    2496 of 3067 columns, 1873 s, 17.7 iterations
+    2592 of 3067 columns, 1948 s, 17.7 iterations
+    2688 of 3067 columns, 2024 s, 17.8 iterations
+    2784 of 3067 columns, 2091 s, 17.8 iterations
+    2880 of 3067 columns, 2174 s, 17.8 iterations
+    2976 of 3067 columns, 2240 s, 17.8 iterations
+    3067 of 3067 columns, 2309 s, 17.9 iterations
+  Schur complement at -1519/128 >= 0.04000, needed > 0.01464: PASS  (asymmetry 7e-07, 2312 s)
+  2628 s
+[17] k2:+-:-
+  1023510 states, 3297 without double occupancy, 34010690 matrix elements, 37 s
+  D>=1: 25021 low states, 352 in the block, matrix >= 0.0150, needed > 9.6e-05, so H >= -21/2 there
+    96 of 3297 columns, 78 s, 17.0 iterations
+    192 of 3297 columns, 146 s, 17.5 iterations
+    288 of 3297 columns, 225 s, 17.7 iterations
+    384 of 3297 columns, 300 s, 17.8 iterations
+    480 of 3297 columns, 370 s, 17.8 iterations
+    576 of 3297 columns, 438 s, 17.8 iterations
+    672 of 3297 columns, 508 s, 17.8 iterations
+    768 of 3297 columns, 583 s, 17.8 iterations
+    864 of 3297 columns, 646 s, 17.8 iterations
+    960 of 3297 columns, 711 s, 17.8 iterations
+    1056 of 3297 columns, 780 s, 17.8 iterations
+    1152 of 3297 columns, 851 s, 17.9 iterations
+    1248 of 3297 columns, 919 s, 17.9 iterations
+    1344 of 3297 columns, 986 s, 18.0 iterations
+    1440 of 3297 columns, 1050 s, 18.0 iterations
+    1568 of 3297 columns, 1119 s, 17.9 iterations
+    1696 of 3297 columns, 1196 s, 18.0 iterations
+    1824 of 3297 columns, 1267 s, 18.0 iterations
+    1952 of 3297 columns, 1333 s, 18.0 iterations
+    2080 of 3297 columns, 1394 s, 18.0 iterations
+    2240 of 3297 columns, 1462 s, 18.0 iterations
+    2368 of 3297 columns, 1527 s, 18.0 iterations
+    2496 of 3297 columns, 1596 s, 18.1 iterations
+    2592 of 3297 columns, 1661 s, 18.1 iterations
+    2752 of 3297 columns, 1731 s, 18.1 iterations
+    2880 of 3297 columns, 1791 s, 18.1 iterations
+    3040 of 3297 columns, 1855 s, 18.1 iterations
+    3200 of 3297 columns, 1927 s, 18.1 iterations
+  Schur complement at -1519/128 >= 0.04000, needed > 0.01420: PASS  (asymmetry 9e-07, 1988 s)
+  2371 s
+[19] k2:--:-
+
+---- process L8
+dimensions of all irreducible sectors add up to 130873600 of 130873600 states
+periodic 4x4 lattice, t = 1, U = 8, no diagonal hopping, 7 up + 7 down electrons
+n=7 U=8 z=-1519/128 nu=-23/2 e1=-21/2 K=-20 ground=k0:Da:+, 1 threads
+481 Slater determinants per spin, 8 s
+trial vector in block 1 (k0:Da:+, 512590 states): <H> = -11.86883556956401454824, squared residual 5.677e-16, 104 s
+[8] k1:S2-:+
+  2044658 states, 6348 without double occupancy, 68106620 matrix elements, 53 s
+  D>=1: 25021 low states, 97 in the block, matrix >= 0.0300, needed > 5.6e-05, so H >= -21/2 there
+    64 of 6348 columns, 96 s, 16.5 iterations
+    128 of 6348 columns, 175 s, 16.2 iterations
+    192 of 6348 columns, 282 s, 16.3 iterations
+    256 of 6348 columns, 398 s, 16.5 iterations
+    320 of 6348 columns, 482 s, 16.6 iterations
+    384 of 6348 columns, 555 s, 16.7 iterations
+    448 of 6348 columns, 630 s, 16.6 iterations
+    512 of 6348 columns, 719 s, 16.6 iterations
+    576 of 6348 columns, 815 s, 16.7 iterations
+    640 of 6348 columns, 910 s, 16.7 iterations
+    704 of 6348 columns, 992 s, 16.7 iterations
+    768 of 6348 columns, 1090 s, 16.7 iterations
+    832 of 6348 columns, 1184 s, 16.7 iterations
+    896 of 6348 columns, 1282 s, 16.7 iterations
+    960 of 6348 columns, 1368 s, 16.7 iterations
+    1024 of 6348 columns, 1447 s, 16.7 iterations
+    1088 of 6348 columns, 1536 s, 16.7 iterations
+    1152 of 6348 columns, 1637 s, 16.7 iterations
+    1216 of 6348 columns, 1737 s, 16.7 iterations
+    1280 of 6348 columns, 1849 s, 16.7 iterations
+    1344 of 6348 columns, 1954 s, 16.7 iterations
+    1408 of 6348 columns, 2042 s, 16.7 iterations
+    1472 of 6348 columns, 2138 s, 16.7 iterations
+    1536 of 6348 columns, 2237 s, 16.8 iterations
+    1600 of 6348 columns, 2328 s, 16.8 iterations
+    1664 of 6348 columns, 2413 s, 16.8 iterations
+    1696 of 6348 columns, 2477 s, 16.8 iterations
+    1728 of 6348 columns, 2543 s, 16.8 iterations
+    1760 of 6348 columns, 2604 s, 16.8 iterations
+    1824 of 6348 columns, 2684 s, 16.8 iterations
+    1888 of 6348 columns, 2758 s, 16.8 iterations
+    1952 of 6348 columns, 2836 s, 16.8 iterations
+    2016 of 6348 columns, 2914 s, 16.8 iterations
+    2080 of 6348 columns, 2983 s, 16.8 iterations
+    2144 of 6348 columns, 3051 s, 16.8 iterations
+    2208 of 6348 columns, 3147 s, 16.8 iterations
+    2272 of 6348 columns, 3242 s, 16.8 iterations
+    2336 of 6348 columns, 3334 s, 16.8 iterations
+    2400 of 6348 columns, 3425 s, 16.8 iterations
+    2464 of 6348 columns, 3491 s, 16.8 iterations
+    2528 of 6348 columns, 3577 s, 16.8 iterations
+    2592 of 6348 columns, 3671 s, 16.8 iterations
+    2656 of 6348 columns, 3748 s, 16.8 iterations
+    2720 of 6348 columns, 3832 s, 16.8 iterations
+    2784 of 6348 columns, 3924 s, 16.8 iterations
+    2848 of 6348 columns, 4006 s, 16.8 iterations
+    2912 of 6348 columns, 4101 s, 16.8 iterations
+    2976 of 6348 columns, 4206 s, 16.8 iterations
+    3040 of 6348 columns, 4293 s, 16.8 iterations
+    3104 of 6348 columns, 4391 s, 16.9 iterations
+    3168 of 6348 columns, 4484 s, 16.9 iterations
+    3232 of 6348 columns, 4575 s, 16.9 iterations
+    3296 of 6348 columns, 4663 s, 16.9 iterations
+    3360 of 6348 columns, 4750 s, 16.9 iterations
+    3424 of 6348 columns, 4843 s, 16.9 iterations
+    3488 of 6348 columns, 4935 s, 16.9 iterations
+    3552 of 6348 columns, 5024 s, 16.9 iterations
+    3616 of 6348 columns, 5108 s, 16.9 iterations
+    3680 of 6348 columns, 5194 s, 16.9 iterations
+    3744 of 6348 columns, 5274 s, 16.9 iterations
+    3808 of 6348 columns, 5361 s, 16.9 iterations
+    3872 of 6348 columns, 5447 s, 16.9 iterations
+    3936 of 6348 columns, 5538 s, 16.9 iterations
+    4000 of 6348 columns, 5625 s, 16.9 iterations
+    4064 of 6348 columns, 5716 s, 16.9 iterations
+    4128 of 6348 columns, 5815 s, 16.9 iterations
+    4192 of 6348 columns, 5907 s, 16.9 iterations
+    4256 of 6348 columns, 6008 s, 16.9 iterations
+    4320 of 6348 columns, 6123 s, 16.9 iterations
+    4384 of 6348 columns, 6224 s, 16.9 iterations
+    4448 of 6348 columns, 6302 s, 16.9 iterations
+    4512 of 6348 columns, 6383 s, 17.0 iterations
+    4576 of 6348 columns, 6450 s, 17.0 iterations
+    4640 of 6348 columns, 6514 s, 17.0 iterations
+    4704 of 6348 columns, 6581 s, 17.0 iterations
+    4768 of 6348 columns, 6676 s, 17.0 iterations
+    4832 of 6348 columns, 6758 s, 17.0 iterations
+    4896 of 6348 columns, 6842 s, 17.0 iterations
+    4960 of 6348 columns, 6935 s, 17.0 iterations
+    5024 of 6348 columns, 7003 s, 17.0 iterations
+    5088 of 6348 columns, 7088 s, 17.0 iterations
+    5184 of 6348 columns, 7179 s, 17.0 iterations
+    5248 of 6348 columns, 7264 s, 17.0 iterations
+    5312 of 6348 columns, 7351 s, 17.0 iterations
+    5376 of 6348 columns, 7453 s, 17.0 iterations
+    5440 of 6348 columns, 7539 s, 17.0 iterations
+    5504 of 6348 columns, 7630 s, 17.0 iterations
+    5536 of 6348 columns, 7700 s, 17.0 iterations
+    5600 of 6348 columns, 7800 s, 17.0 iterations
+    5664 of 6348 columns, 7905 s, 17.0 iterations
+    5728 of 6348 columns, 8002 s, 17.0 iterations
+    5792 of 6348 columns, 8104 s, 17.0 iterations
+    5856 of 6348 columns, 8196 s, 17.0 iterations
+    5920 of 6348 columns, 8287 s, 17.0 iterations
+    5984 of 6348 columns, 8380 s, 17.0 iterations
+    6048 of 6348 columns, 8483 s, 17.0 iterations
+    6112 of 6348 columns, 8581 s, 17.1 iterations
+    6176 of 6348 columns, 8682 s, 17.1 iterations
+    6240 of 6348 columns, 8782 s, 17.1 iterations
+    6304 of 6348 columns, 8886 s, 17.1 iterations
+    6336 of 6348 columns, 8946 s, 17.1 iterations
+  Schur complement at -1519/128 >= 0.04000, needed > 0.01867: PASS  (asymmetry 3e-07, 9027 s)
+  9299 s
+INCOMPLETE RUN, nothing is proved; blocks not run: k1:S3+:+ k1:S2-:- k1:S3+:- k2:++:+ k2:+-:+ k2:-+:+ k2:--:+ k2:++:- k2:+-:- k2:-+:- k2:--:- k3:S2-:+ k3:S3+:+ k3:S2-:- k3:S3+:- k4:Da:+ k4:Db:+ k4:V-:- k4:Da:- k4:Db:-
+IF they pass, -11.86883556956401608732 <= E0 <= -11.86883556956401454824
+9403 s
+
+---- process L10
+dimensions of all irreducible sectors add up to 130873600 of 130873600 states
+periodic 4x4 lattice, t = 1, U = 8, no diagonal hopping, 7 up + 7 down electrons
+n=7 U=8 z=-1519/128 nu=-23/2 e1=-21/2 K=-20 ground=k0:Da:+, 1 threads
+481 Slater determinants per spin, 8 s
+trial vector in block 1 (k0:Da:+, 512590 states): <H> = -11.86883556956401454824, squared residual 5.677e-16, 107 s
+[10] k1:S2-:-
+  2044658 states, 6316 without double occupancy, 68108756 matrix elements, 41 s
+  D>=1: 25021 low states, 97 in the block, matrix >= 0.0300, needed > 5.3e-05, so H >= -21/2 there
+    64 of 6316 columns, 101 s, 17.0 iterations
+    128 of 6316 columns, 210 s, 16.8 iterations
+    192 of 6316 columns, 289 s, 16.8 iterations
+    256 of 6316 columns, 387 s, 16.9 iterations
+    320 of 6316 columns, 478 s, 16.9 iterations
+    384 of 6316 columns, 593 s, 16.9 iterations
+    448 of 6316 columns, 715 s, 16.9 iterations
+    512 of 6316 columns, 803 s, 16.9 iterations
+    576 of 6316 columns, 894 s, 16.9 iterations
+    640 of 6316 columns, 995 s, 16.9 iterations
+    704 of 6316 columns, 1085 s, 16.9 iterations
+    768 of 6316 columns, 1195 s, 16.9 iterations
+    832 of 6316 columns, 1285 s, 16.9 iterations
+    896 of 6316 columns, 1363 s, 16.8 iterations
+    960 of 6316 columns, 1452 s, 16.8 iterations
+    1024 of 6316 columns, 1546 s, 16.8 iterations
+    1088 of 6316 columns, 1640 s, 16.9 iterations
+    1152 of 6316 columns, 1741 s, 16.9 iterations
+    1216 of 6316 columns, 1854 s, 16.9 iterations
+    1280 of 6316 columns, 1949 s, 16.9 iterations
+    1344 of 6316 columns, 2039 s, 16.9 iterations
+    1376 of 6316 columns, 2100 s, 16.9 iterations
+    1408 of 6316 columns, 2164 s, 16.9 iterations
+    1472 of 6316 columns, 2257 s, 16.9 iterations
+    1536 of 6316 columns, 2362 s, 16.9 iterations
+    1600 of 6316 columns, 2461 s, 16.9 iterations
+    1664 of 6316 columns, 2555 s, 16.9 iterations
+    1728 of 6316 columns, 2630 s, 16.9 iterations
+    1792 of 6316 columns, 2712 s, 16.9 iterations
+    1856 of 6316 columns, 2793 s, 16.9 iterations
+    1920 of 6316 columns, 2867 s, 16.9 iterations
+    1984 of 6316 columns, 2942 s, 16.9 iterations
+    2048 of 6316 columns, 3016 s, 16.9 iterations
+    2112 of 6316 columns, 3086 s, 16.9 iterations
+    2176 of 6316 columns, 3158 s, 16.9 iterations
+    2240 of 6316 columns, 3231 s, 16.9 iterations
+    2304 of 6316 columns, 3320 s, 16.9 iterations
+    2368 of 6316 columns, 3408 s, 16.9 iterations
+    2400 of 6316 columns, 3468 s, 16.9 iterations
+    2464 of 6316 columns, 3538 s, 16.9 iterations
+    2528 of 6316 columns, 3632 s, 16.9 iterations
+    2592 of 6316 columns, 3721 s, 17.0 iterations
+    2656 of 6316 columns, 3825 s, 17.0 iterations
+    2720 of 6316 columns, 3911 s, 16.9 iterations
+    2784 of 6316 columns, 4011 s, 16.9 iterations
+    2848 of 6316 columns, 4098 s, 16.9 iterations
+    2912 of 6316 columns, 4184 s, 16.9 iterations
+    2976 of 6316 columns, 4281 s, 16.9 iterations
+    3040 of 6316 columns, 4373 s, 16.9 iterations
+    3104 of 6316 columns, 4478 s, 17.0 iterations
+    3168 of 6316 columns, 4576 s, 17.0 iterations
+    3232 of 6316 columns, 4663 s, 17.0 iterations
+    3296 of 6316 columns, 4749 s, 17.0 iterations
+    3360 of 6316 columns, 4842 s, 17.0 iterations
+    3424 of 6316 columns, 4927 s, 17.0 iterations
+    3488 of 6316 columns, 5005 s, 17.0 iterations
+    3552 of 6316 columns, 5104 s, 17.0 iterations
+    3616 of 6316 columns, 5197 s, 17.0 iterations
+    3680 of 6316 columns, 5293 s, 17.0 iterations
+    3744 of 6316 columns, 5398 s, 17.0 iterations
+    3808 of 6316 columns, 5493 s, 17.0 iterations
+    3872 of 6316 columns, 5577 s, 17.0 iterations
+    3936 of 6316 columns, 5673 s, 17.0 iterations
+    4000 of 6316 columns, 5753 s, 17.0 iterations
+    4064 of 6316 columns, 5830 s, 17.0 iterations
+    4128 of 6316 columns, 5918 s, 17.0 iterations
+    4192 of 6316 columns, 6012 s, 17.0 iterations
+    4256 of 6316 columns, 6105 s, 17.0 iterations
+    4320 of 6316 columns, 6203 s, 17.0 iterations
+    4384 of 6316 columns, 6272 s, 17.0 iterations
+    4448 of 6316 columns, 6349 s, 17.0 iterations
+    4512 of 6316 columns, 6422 s, 17.0 iterations
+    4576 of 6316 columns, 6494 s, 17.0 iterations
+    4640 of 6316 columns, 6564 s, 17.0 iterations
+    4704 of 6316 columns, 6650 s, 17.0 iterations
+    4768 of 6316 columns, 6716 s, 17.0 iterations
+    4832 of 6316 columns, 6786 s, 17.0 iterations
+    4896 of 6316 columns, 6881 s, 17.0 iterations
+    4960 of 6316 columns, 6954 s, 17.0 iterations
+    5024 of 6316 columns, 7025 s, 17.0 iterations
+    5088 of 6316 columns, 7102 s, 17.1 iterations
+    5152 of 6316 columns, 7194 s, 17.1 iterations
+    5216 of 6316 columns, 7280 s, 17.1 iterations
+    5280 of 6316 columns, 7370 s, 17.1 iterations
+    5344 of 6316 columns, 7447 s, 17.1 iterations
+    5408 of 6316 columns, 7545 s, 17.1 iterations
+    5472 of 6316 columns, 7647 s, 17.1 iterations
+    5536 of 6316 columns, 7764 s, 17.1 iterations
+    5600 of 6316 columns, 7844 s, 17.1 iterations
+    5664 of 6316 columns, 7953 s, 17.1 iterations
+    5728 of 6316 columns, 8053 s, 17.1 iterations
+    5792 of 6316 columns, 8141 s, 17.1 iterations
+    5856 of 6316 columns, 8246 s, 17.1 iterations
+    5920 of 6316 columns, 8330 s, 17.1 iterations
+    5984 of 6316 columns, 8443 s, 17.1 iterations
+    6048 of 6316 columns, 8581 s, 17.2 iterations
+    6112 of 6316 columns, 8684 s, 17.2 iterations
+    6144 of 6316 columns, 8750 s, 17.2 iterations
+    6208 of 6316 columns, 8866 s, 17.2 iterations
+    6272 of 6316 columns, 8957 s, 17.2 iterations
+    6316 of 6316 columns, 9041 s, 17.2 iterations
+  Schur complement at -1519/128 >= 0.04000, needed > 0.01831: PASS  (asymmetry 4e-07, 9074 s)
+  9353 s
+INCOMPLETE RUN, nothing is proved; blocks not run: k1:S2-:+ k1:S3+:+ k1:S3+:- k2:++:+ k2:+-:+ k2:-+:+ k2:--:+ k2:++:- k2:+-:- k2:-+:- k2:--:- k3:S2-:+ k3:S3+:+ k3:S2-:- k3:S3+:- k4:Da:+ k4:Db:+ k4:V-:- k4:Da:- k4:Db:-
+IF they pass, -11.86883556956401608732 <= E0 <= -11.86883556956401454824
+9460 s
+
+---- process M20
+dimensions of all irreducible sectors add up to 130873600 of 130873600 states
+periodic 4x4 lattice, t = 1, U = 8, no diagonal hopping, 7 up + 7 down electrons
+n=7 U=8 z=-1519/128 nu=-23/2 e1=-21/2 K=-20 ground=k0:Da:+, 1 threads
+481 Slater determinants per spin, 10 s
+trial vector in block 1 (k0:Da:+, 512590 states): <H> = -11.86883556956401454824, squared residual 5.677e-16, 140 s
+[20] k3:S2-:+
+  2044658 states, 6348 without double occupancy, 68106808 matrix elements, 42 s
+  D>=1: 25021 low states, 97 in the block, matrix >= 0.0300, needed > 5.8e-05, so H >= -21/2 there
+    32 of 6348 columns, 62 s, 16.0 iterations
+    96 of 6348 columns, 174 s, 16.7 iterations
+    160 of 6348 columns, 278 s, 16.8 iterations
+    224 of 6348 columns, 392 s, 16.9 iterations
+    288 of 6348 columns, 511 s, 16.9 iterations
+    352 of 6348 columns, 615 s, 16.9 iterations
+    416 of 6348 columns, 713 s, 16.9 iterations
+    480 of 6348 columns, 818 s, 16.9 iterations
+    544 of 6348 columns, 912 s, 16.9 iterations
+    608 of 6348 columns, 1026 s, 16.9 iterations
+    640 of 6348 columns, 1087 s, 16.9 iterations
+    672 of 6348 columns, 1155 s, 17.0 iterations
+    704 of 6348 columns, 1217 s, 17.0 iterations
+    768 of 6348 columns, 1335 s, 16.9 iterations
+    832 of 6348 columns, 1446 s, 16.9 iterations
+    896 of 6348 columns, 1537 s, 16.9 iterations
+    960 of 6348 columns, 1606 s, 16.9 iterations
+    1024 of 6348 columns, 1703 s, 17.0 iterations
+    1088 of 6348 columns, 1793 s, 17.0 iterations
+    1152 of 6348 columns, 1901 s, 17.0 iterations
+    1216 of 6348 columns, 1989 s, 17.0 iterations
+    1280 of 6348 columns, 2076 s, 17.0 iterations
+    1344 of 6348 columns, 2155 s, 17.0 iterations
+    1408 of 6348 columns, 2245 s, 17.0 iterations
+    1472 of 6348 columns, 2365 s, 17.1 iterations
+    1536 of 6348 columns, 2457 s, 17.1 iterations
+    1600 of 6348 columns, 2563 s, 17.1 iterations
+    1664 of 6348 columns, 2663 s, 17.1 iterations
+    1728 of 6348 columns, 2749 s, 17.1 iterations
+    1792 of 6348 columns, 2853 s, 17.1 iterations
+    1856 of 6348 columns, 2961 s, 17.1 iterations
+    1920 of 6348 columns, 3060 s, 17.1 iterations
+    1984 of 6348 columns, 3145 s, 17.1 iterations
+    2048 of 6348 columns, 3239 s, 17.1 iterations
+    2112 of 6348 columns, 3344 s, 17.1 iterations
+    2176 of 6348 columns, 3450 s, 17.1 iterations
+    2240 of 6348 columns, 3553 s, 17.1 iterations
+    2304 of 6348 columns, 3667 s, 17.1 iterations
+    2368 of 6348 columns, 3770 s, 17.1 iterations
+    2432 of 6348 columns, 3853 s, 17.1 iterations
+    2496 of 6348 columns, 3947 s, 17.1 iterations
+    2560 of 6348 columns, 4044 s, 17.0 iterations
+    2624 of 6348 columns, 4140 s, 17.0 iterations
+    2688 of 6348 columns, 4247 s, 17.0 iterations
+    2752 of 6348 columns, 4356 s, 17.0 iterations
+    2816 of 6348 columns, 4458 s, 17.0 iterations
+    2880 of 6348 columns, 4543 s, 17.0 iterations
+    2944 of 6348 columns, 4621 s, 17.0 iterations
+    3008 of 6348 columns, 4711 s, 17.0 iterations
+    3072 of 6348 columns, 4801 s, 17.0 iterations
+    3136 of 6348 columns, 4902 s, 17.0 iterations
+    3200 of 6348 columns, 5002 s, 17.0 iterations
+    3264 of 6348 columns, 5110 s, 17.0 iterations
+    3328 of 6348 columns, 5223 s, 17.0 iterations
+    3392 of 6348 columns, 5326 s, 17.0 iterations
+    3456 of 6348 columns, 5398 s, 17.0 iterations
+    3520 of 6348 columns, 5473 s, 17.0 iterations
+    3584 of 6348 columns, 5563 s, 17.0 iterations
+    3648 of 6348 columns, 5639 s, 17.0 iterations
+    3712 of 6348 columns, 5740 s, 17.0 iterations
+    3776 of 6348 columns, 5849 s, 17.0 iterations
+    3840 of 6348 columns, 5952 s, 17.0 iterations
+    3904 of 6348 columns, 6046 s, 17.0 iterations
+    3968 of 6348 columns, 6136 s, 17.0 iterations
+    4064 of 6348 columns, 6238 s, 17.0 iterations
+    4128 of 6348 columns, 6321 s, 17.0 iterations
+    4192 of 6348 columns, 6408 s, 17.0 iterations
+    4256 of 6348 columns, 6501 s, 17.0 iterations
+    4320 of 6348 columns, 6597 s, 17.0 iterations
+    4384 of 6348 columns, 6707 s, 17.0 iterations
+    4448 of 6348 columns, 6825 s, 17.0 iterations
+    4512 of 6348 columns, 6939 s, 17.0 iterations
+    4544 of 6348 columns, 7014 s, 17.0 iterations
+    4576 of 6348 columns, 7081 s, 17.0 iterations
+    4608 of 6348 columns, 7151 s, 17.0 iterations
+    4672 of 6348 columns, 7264 s, 17.0 iterations
+    4704 of 6348 columns, 7325 s, 17.0 iterations
+    4768 of 6348 columns, 7442 s, 17.0 iterations
+    4800 of 6348 columns, 7510 s, 17.0 iterations
+    4864 of 6348 columns, 7636 s, 17.0 iterations
+    4896 of 6348 columns, 7704 s, 17.0 iterations
+    4928 of 6348 columns, 7774 s, 17.1 iterations
+    4992 of 6348 columns, 7893 s, 17.1 iterations
+    5056 of 6348 columns, 8017 s, 17.1 iterations
+    5120 of 6348 columns, 8124 s, 17.1 iterations
+    5152 of 6348 columns, 8187 s, 17.1 iterations
+    5216 of 6348 columns, 8310 s, 17.1 iterations
+    5248 of 6348 columns, 8379 s, 17.1 iterations
+    5280 of 6348 columns, 8452 s, 17.1 iterations
+    5312 of 6348 columns, 8514 s, 17.1 iterations
+    5344 of 6348 columns, 8592 s, 17.1 iterations
+    5376 of 6348 columns, 8663 s, 17.1 iterations
+    5408 of 6348 columns, 8731 s, 17.1 iterations
+    5440 of 6348 columns, 8800 s, 17.1 iterations
+    5504 of 6348 columns, 8924 s, 17.1 iterations
+    5536 of 6348 columns, 8985 s, 17.1 iterations
+    5568 of 6348 columns, 9050 s, 17.1 iterations
+    5600 of 6348 columns, 9111 s, 17.1 iterations
+    5632 of 6348 columns, 9172 s, 17.1 iterations
+    5696 of 6348 columns, 9291 s, 17.1 iterations
+    5760 of 6348 columns, 9403 s, 17.1 iterations
+    5792 of 6348 columns, 9464 s, 17.1 iterations
+    5824 of 6348 columns, 9529 s, 17.1 iterations
+    5888 of 6348 columns, 9647 s, 17.1 iterations
+    5952 of 6348 columns, 9777 s, 17.1 iterations
+    6016 of 6348 columns, 9888 s, 17.1 iterations
+    6048 of 6348 columns, 9949 s, 17.1 iterations
+    6080 of 6348 columns, 10013 s, 17.1 iterations
+    6144 of 6348 columns, 10131 s, 17.1 iterations
+    6208 of 6348 columns, 10247 s, 17.1 iterations
+    6272 of 6348 columns, 10360 s, 17.1 iterations
+    6336 of 6348 columns, 10465 s, 17.2 iterations
+  Schur complement at -1519/128 >= 0.04000, needed > 0.01884: PASS  (asymmetry 4e-07, 10553 s)
+  10842 s
+INCOMPLETE RUN, nothing is proved; blocks not run: k1:S2-:+ k1:S3+:+ k1:S2-:- k1:S3+:- k2:++:+ k2:+-:+ k2:-+:+ k2:--:+ k2:++:- k2:+-:- k2:-+:- k2:--:- k3:S3+:+ k3:S2-:- k3:S3+:- k4:Da:+ k4:V-:- k4:Db:-
+IF they pass, -11.86883556956401608732 <= E0 <= -11.86883556956401454824
+10982 s
+
+---- process M22
+dimensions of all irreducible sectors add up to 130873600 of 130873600 states
+periodic 4x4 lattice, t = 1, U = 8, no diagonal hopping, 7 up + 7 down electrons
+n=7 U=8 z=-1519/128 nu=-23/2 e1=-21/2 K=-20 ground=k0:Da:+, 1 threads
+481 Slater determinants per spin, 10 s
+trial vector in block 1 (k0:Da:+, 512590 states): <H> = -11.86883556956401454824, squared residual 5.677e-16, 132 s
+[22] k3:S2-:-
+  2044658 states, 6316 without double occupancy, 68107720 matrix elements, 54 s
+  D>=1: 25021 low states, 97 in the block, matrix >= 0.0300, needed > 5.6e-05, so H >= -21/2 there
+    64 of 6316 columns, 117 s, 16.5 iterations
+    128 of 6316 columns, 207 s, 16.5 iterations
+    192 of 6316 columns, 303 s, 16.5 iterations
+    256 of 6316 columns, 419 s, 16.6 iterations
+    320 of 6316 columns, 540 s, 16.7 iterations
+    384 of 6316 columns, 634 s, 16.8 iterations
+    448 of 6316 columns, 734 s, 16.6 iterations
+    512 of 6316 columns, 830 s, 16.6 iterations
+    544 of 6316 columns, 890 s, 16.6 iterations
+    576 of 6316 columns, 952 s, 16.7 iterations
+    640 of 6316 columns, 1076 s, 16.8 iterations
+    704 of 6316 columns, 1200 s, 16.8 iterations
+    736 of 6316 columns, 1266 s, 16.7 iterations
+    800 of 6316 columns, 1383 s, 16.7 iterations
+    864 of 6316 columns, 1498 s, 16.7 iterations
+    928 of 6316 columns, 1605 s, 16.8 iterations
+    992 of 6316 columns, 1696 s, 16.8 iterations
+    1024 of 6316 columns, 1758 s, 16.8 iterations
+    1088 of 6316 columns, 1846 s, 16.8 iterations
+    1152 of 6316 columns, 1934 s, 16.8 iterations
+    1216 of 6316 columns, 2033 s, 16.8 iterations
+    1280 of 6316 columns, 2120 s, 16.8 iterations
+    1344 of 6316 columns, 2226 s, 16.9 iterations
+    1408 of 6316 columns, 2342 s, 16.9 iterations
+    1440 of 6316 columns, 2406 s, 16.9 iterations
+    1504 of 6316 columns, 2511 s, 16.9 iterations
+    1568 of 6316 columns, 2620 s, 16.9 iterations
+    1600 of 6316 columns, 2682 s, 16.9 iterations
+    1664 of 6316 columns, 2796 s, 16.9 iterations
+    1728 of 6316 columns, 2901 s, 16.9 iterations
+    1792 of 6316 columns, 3008 s, 16.9 iterations
+    1856 of 6316 columns, 3103 s, 16.9 iterations
+    1920 of 6316 columns, 3188 s, 16.9 iterations
+    1984 of 6316 columns, 3292 s, 16.9 iterations
+    2048 of 6316 columns, 3399 s, 16.9 iterations
+    2112 of 6316 columns, 3510 s, 16.9 iterations
+    2176 of 6316 columns, 3623 s, 16.9 iterations
+    2240 of 6316 columns, 3722 s, 16.9 iterations
+    2304 of 6316 columns, 3821 s, 16.9 iterations
+    2368 of 6316 columns, 3922 s, 16.9 iterations
+    2432 of 6316 columns, 4021 s, 16.9 iterations
+    2496 of 6316 columns, 4116 s, 16.9 iterations
+    2560 of 6316 columns, 4208 s, 16.9 iterations
+    2624 of 6316 columns, 4321 s, 16.9 iterations
+    2688 of 6316 columns, 4427 s, 16.9 iterations
+    2752 of 6316 columns, 4518 s, 16.9 iterations
+    2816 of 6316 columns, 4608 s, 16.9 iterations
+    2880 of 6316 columns, 4699 s, 16.9 iterations
+    2944 of 6316 columns, 4801 s, 16.9 iterations
+    3008 of 6316 columns, 4902 s, 16.9 iterations
+    3072 of 6316 columns, 5019 s, 16.9 iterations
+    3136 of 6316 columns, 5137 s, 16.9 iterations
+    3200 of 6316 columns, 5228 s, 16.9 iterations
+    3264 of 6316 columns, 5319 s, 16.9 iterations
+    3328 of 6316 columns, 5422 s, 17.0 iterations
+    3392 of 6316 columns, 5514 s, 17.0 iterations
+    3456 of 6316 columns, 5603 s, 17.0 iterations
+    3520 of 6316 columns, 5710 s, 17.0 iterations
+    3584 of 6316 columns, 5818 s, 17.0 iterations
+    3648 of 6316 columns, 5922 s, 17.0 iterations
+    3712 of 6316 columns, 6006 s, 17.0 iterations
+    3776 of 6316 columns, 6088 s, 17.0 iterations
+    3840 of 6316 columns, 6156 s, 17.0 iterations
+    3904 of 6316 columns, 6249 s, 17.0 iterations
+    3968 of 6316 columns, 6347 s, 17.0 iterations
+    4032 of 6316 columns, 6429 s, 17.0 iterations
+    4096 of 6316 columns, 6516 s, 17.0 iterations
+    4160 of 6316 columns, 6624 s, 17.0 iterations
+    4224 of 6316 columns, 6720 s, 17.0 iterations
+    4288 of 6316 columns, 6831 s, 17.0 iterations
+    4320 of 6316 columns, 6896 s, 17.0 iterations
+    4384 of 6316 columns, 7015 s, 17.0 iterations
+    4416 of 6316 columns, 7084 s, 17.0 iterations
+    4448 of 6316 columns, 7145 s, 17.0 iterations
+    4480 of 6316 columns, 7207 s, 17.0 iterations
+    4512 of 6316 columns, 7271 s, 17.0 iterations
+    4576 of 6316 columns, 7392 s, 17.0 iterations
+    4608 of 6316 columns, 7453 s, 17.0 iterations
+    4640 of 6316 columns, 7526 s, 17.0 iterations
+    4672 of 6316 columns, 7600 s, 17.0 iterations
+    4704 of 6316 columns, 7685 s, 17.0 iterations
+    4736 of 6316 columns, 7751 s, 17.0 iterations
+    4800 of 6316 columns, 7879 s, 17.1 iterations
+    4864 of 6316 columns, 7996 s, 17.1 iterations
+    4928 of 6316 columns, 8114 s, 17.1 iterations
+    4992 of 6316 columns, 8223 s, 17.1 iterations
+    5056 of 6316 columns, 8354 s, 17.1 iterations
+    5088 of 6316 columns, 8420 s, 17.1 iterations
+    5152 of 6316 columns, 8548 s, 17.1 iterations
+    5184 of 6316 columns, 8620 s, 17.1 iterations
+    5216 of 6316 columns, 8691 s, 17.1 iterations
+    5248 of 6316 columns, 8765 s, 17.1 iterations
+    5280 of 6316 columns, 8834 s, 17.1 iterations
+    5344 of 6316 columns, 8954 s, 17.1 iterations
+    5376 of 6316 columns, 9018 s, 17.1 iterations
+    5440 of 6316 columns, 9142 s, 17.1 iterations
+    5504 of 6316 columns, 9265 s, 17.1 iterations
+    5536 of 6316 columns, 9330 s, 17.1 iterations
+    5568 of 6316 columns, 9393 s, 17.1 iterations
+    5600 of 6316 columns, 9456 s, 17.1 iterations
+    5632 of 6316 columns, 9517 s, 17.1 iterations
+    5696 of 6316 columns, 9632 s, 17.1 iterations
+    5760 of 6316 columns, 9749 s, 17.1 iterations
+    5824 of 6316 columns, 9863 s, 17.1 iterations
+    5888 of 6316 columns, 9980 s, 17.1 iterations
+    5952 of 6316 columns, 10090 s, 17.1 iterations
+    6016 of 6316 columns, 10193 s, 17.1 iterations
+    6080 of 6316 columns, 10311 s, 17.2 iterations
+    6144 of 6316 columns, 10422 s, 17.2 iterations
+    6208 of 6316 columns, 10525 s, 17.2 iterations
+    6272 of 6316 columns, 10603 s, 17.2 iterations
+    6316 of 6316 columns, 10680 s, 17.2 iterations
+  Schur complement at -1519/128 >= 0.04000, needed > 0.01851: PASS  (asymmetry 4e-07, 10710 s)
+  11041 s
+INCOMPLETE RUN, nothing is proved; blocks not run: k1:S2-:+ k1:S3+:+ k1:S2-:- k1:S3+:- k2:++:+ k2:+-:+ k2:-+:+ k2:--:+ k2:++:- k2:+-:- k2:-+:- k2:--:- k3:S2-:+ k3:S3+:+ k3:S3+:- k4:Da:+ k4:V-:- k4:Db:-
+IF they pass, -11.86883556956401608732 <= E0 <= -11.86883556956401454824
+11173 s
+
+---- process N18
+dimensions of all irreducible sectors add up to 130873600 of 130873600 states
+periodic 4x4 lattice, t = 1, U = 8, no diagonal hopping, 7 up + 7 down electrons
+n=7 U=8 z=-1519/128 nu=-23/2 e1=-21/2 K=-20 ground=k0:Da:+, 1 threads
+481 Slater determinants per spin, 6 s
+trial vector in block 1 (k0:Da:+, 512590 states): <H> = -11.86883556956401454824, squared residual 5.677e-16, 80 s
+[18] k2:-+:-
+  1022080 states, 3169 without double occupancy, 33946822 matrix elements, 34 s
+  D>=1: 25021 low states, 345 in the block, matrix >= 0.0150, needed > 1.2e-04, so H >= -21/2 there
+    96 of 3169 columns, 70 s, 16.0 iterations
+    192 of 3169 columns, 150 s, 16.8 iterations
+    288 of 3169 columns, 233 s, 17.2 iterations
+    384 of 3169 columns, 300 s, 17.0 iterations
+    512 of 3169 columns, 385 s, 16.8 iterations
+    608 of 3169 columns, 462 s, 16.7 iterations
+    736 of 3169 columns, 544 s, 16.7 iterations
+    832 of 3169 columns, 607 s, 16.7 iterations
+    928 of 3169 columns, 677 s, 16.7 iterations
+    1024 of 3169 columns, 751 s, 16.8 iterations
+    1120 of 3169 columns, 820 s, 16.8 iterations
+    1216 of 3169 columns, 892 s, 16.9 iterations
+    1312 of 3169 columns, 968 s, 16.9 iterations
+    1408 of 3169 columns, 1040 s, 16.9 iterations
+    1504 of 3169 columns, 1114 s, 16.9 iterations
+    1600 of 3169 columns, 1178 s, 16.9 iterations
+    1696 of 3169 columns, 1249 s, 16.9 iterations
+    1792 of 3169 columns, 1319 s, 17.0 iterations
+    1888 of 3169 columns, 1387 s, 17.0 iterations
+    1984 of 3169 columns, 1456 s, 17.1 iterations
+    2080 of 3169 columns, 1524 s, 17.1 iterations
+    2176 of 3169 columns, 1587 s, 17.1 iterations
+    2272 of 3169 columns, 1652 s, 17.1 iterations
+    2368 of 3169 columns, 1720 s, 17.1 iterations
+    2464 of 3169 columns, 1790 s, 17.1 iterations
+    2560 of 3169 columns, 1855 s, 17.1 iterations
+    2656 of 3169 columns, 1921 s, 17.1 iterations
+    2752 of 3169 columns, 1987 s, 17.2 iterations
+    2848 of 3169 columns, 2051 s, 17.2 iterations
+    2944 of 3169 columns, 2120 s, 17.2 iterations
+    3072 of 3169 columns, 2197 s, 17.2 iterations
+    3168 of 3169 columns, 2257 s, 17.3 iterations
+  Schur complement at -1519/128 >= 0.04000, needed > 0.01434: PASS  (asymmetry 6e-07, 2280 s)
+  2637 s
+INCOMPLETE RUN, nothing is proved; blocks not run: k2:--:+ k2:++:- k2:+-:- k2:--:- k3:S2-:+ k3:S2-:-
+IF they pass, -11.86883556956401608732 <= E0 <= -11.86883556956401454824
+2717 s
+
+---- process N19
+dimensions of all irreducible sectors add up to 130873600 of 130873600 states
+periodic 4x4 lattice, t = 1, U = 8, no diagonal hopping, 7 up + 7 down electrons
+n=7 U=8 z=-1519/128 nu=-23/2 e1=-21/2 K=-20 ground=k0:Da:+, 1 threads
+481 Slater determinants per spin, 7 s
+trial vector in block 1 (k0:Da:+, 512590 states): <H> = -11.86883556956401454824, squared residual 5.677e-16, 98 s
+[19] k2:--:-
+  1022578 states, 3147 without double occupancy, 33972896 matrix elements, 29 s
+  D>=1: 25021 low states, 340 in the block, matrix >= 0.0150, needed > 9.7e-05, so H >= -21/2 there
+    96 of 3147 columns, 75 s, 17.7 iterations
+    192 of 3147 columns, 153 s, 17.8 iterations
+    288 of 3147 columns, 213 s, 17.9 iterations
+    416 of 3147 columns, 290 s, 17.9 iterations
+    512 of 3147 columns, 359 s, 17.9 iterations
+    608 of 3147 columns, 442 s, 17.9 iterations
+    704 of 3147 columns, 508 s, 17.9 iterations
+    800 of 3147 columns, 573 s, 17.8 iterations
+    896 of 3147 columns, 641 s, 17.9 iterations
+    992 of 3147 columns, 710 s, 17.9 iterations
+    1088 of 3147 columns, 782 s, 17.9 iterations
+    1184 of 3147 columns, 851 s, 17.9 iterations
+    1280 of 3147 columns, 927 s, 18.0 iterations
+    1376 of 3147 columns, 1008 s, 18.0 iterations
+    1472 of 3147 columns, 1088 s, 18.0 iterations
+    1568 of 3147 columns, 1159 s, 18.0 iterations
+    1664 of 3147 columns, 1223 s, 18.0 iterations
+    1760 of 3147 columns, 1300 s, 18.1 iterations
+    1856 of 3147 columns, 1374 s, 18.1 iterations
+    1952 of 3147 columns, 1459 s, 18.1 iterations
+    2048 of 3147 columns, 1540 s, 18.2 iterations
+    2144 of 3147 columns, 1609 s, 18.1 iterations
+    2240 of 3147 columns, 1681 s, 18.1 iterations
+    2336 of 3147 columns, 1757 s, 18.2 iterations
+    2432 of 3147 columns, 1825 s, 18.2 iterations
+    2528 of 3147 columns, 1898 s, 18.2 iterations
+    2656 of 3147 columns, 1978 s, 18.2 iterations
+    2752 of 3147 columns, 2048 s, 18.2 iterations
+    2848 of 3147 columns, 2110 s, 18.2 iterations
+    2944 of 3147 columns, 2170 s, 18.2 iterations
+    3072 of 3147 columns, 2253 s, 18.2 iterations
+  Schur complement at -1519/128 >= 0.04000, needed > 0.01460: PASS  (asymmetry 6e-07, 2313 s)
+  2661 s
+INCOMPLETE RUN, nothing is proved; blocks not run: k2:--:+ k2:++:- k2:+-:- k2:-+:- k3:S2-:+ k3:S2-:-
+IF they pass, -11.86883556956401608732 <= E0 <= -11.86883556956401454824
+2760 s

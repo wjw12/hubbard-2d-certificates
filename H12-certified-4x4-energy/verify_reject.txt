@@ -1,0 +1,114 @@
+== correct constants
+TEST CASE, 3 up + 3 down electrons, U = 8, all 32 blocks passed: -14.72354031790760242552 <= E0 <= -14.72354031790760242551
+exit 0
+== z above a level of another block
+NOT PROVED, blocks failed: k0:V-:+ k2:--:-; not run: none
+exit 1
+== nu above the second level of the ground block
+NOT PROVED, blocks failed: k4:V-:+; not run: none
+exit 1
+== wrong ground block
+NOT PROVED, blocks failed: k4:V-:+; not run: none
+exit 1
+== one block not run
+INCOMPLETE RUN, nothing is proved; blocks not run: k4:S4+:-
+IF they pass, -14.72354031790760242552 <= E0 <= -14.72354031790760242551
+exit 2
+== quick mode
+INCOMPLETE RUN, nothing is proved; blocks not run: k0:V-:+ k0:Da:+ k0:Db:+ k0:V-:- k0:Da:- k0:Db:- k1:S2-:+ k1:S3+:+ k1:S2-:- k1:S3+:- k2:++:+ k2:+-:+ k2:-+:+ k2:--:+ k2:++:- k2:+-:- k2:-+:- k2:--:- k3:S2-:+ k3:S3+:+ k3:S2-:- k3:S
+IF they pass, -14.72354031790760242552 <= E0 <= -14.72354031790760242551
+exit 2
+== handwritten log with 32 passed blocks
+RESUMED RUN: 32 blocks taken from the log, not proved by this run
+exit 3
+== cut -K -9
+FAILED: the cut is an even integer from -24 to 0 (line 858)
+exit 1
+== cut -K -13
+FAILED: the cut is an even integer from -24 to 0 (line 858)
+exit 1
+== cut -K -8.001
+FAILED: integer option (line 839)
+exit 1
+== cut -K nan
+FAILED: integer option (line 839)
+exit 1
+== cut -K 2
+FAILED: the cut is an even integer from -24 to 0 (line 858)
+exit 1
+== 2+2 electrons, correct constants
+TEST CASE, 2 up + 2 down electrons, U = 8, all 32 blocks passed: -11.32149713321176363503 <= E0 <= -11.32149713321176363502
+exit 0
+== 2+2 electrons, cut -9
+FAILED: the cut is an even integer from -24 to 0 (line 858)
+exit 1
+
+== 7+7 electrons, true ground-state block run at z = -1519/128, which lies above E0 (another block named as ground block)
+dimensions of all irreducible sectors add up to 130873600 of 130873600 states
+periodic 4x4 lattice, t = 1, U = 8, no diagonal hopping, 7 up + 7 down electrons
+n=7 U=8 z=-1519/128 nu=-91/8 e1=-21/2 K=-20 ground=k0:Db:+, 1 threads
+481 Slater determinants per spin, 14 s
+trial vector in block 2 (k0:Db:+, 510920 states): <H> = -11.40301737992263858763, squared residual 9.338e-19, 262 s
+[1] k0:Da:+
+  512590 states, 1773 without double occupancy, 17024098 matrix elements, 87 s
+  D>=1: 25021 low states, 185 in the block, matrix >= 0.0300, needed > 6.8e-05, so H >= -21/2 there
+    96 of 1773 columns, 65 s, 17.0 iterations
+    192 of 1773 columns, 131 s, 17.3 iterations
+    256 of 1773 columns, 192 s, 17.4 iterations
+    352 of 1773 columns, 268 s, 17.5 iterations
+    448 of 1773 columns, 359 s, 17.6 iterations
+    512 of 1773 columns, 420 s, 17.6 iterations
+    576 of 1773 columns, 497 s, 17.6 iterations
+    640 of 1773 columns, 562 s, 17.6 iterations
+    704 of 1773 columns, 640 s, 17.6 iterations
+    768 of 1773 columns, 705 s, 17.6 iterations
+    832 of 1773 columns, 791 s, 17.6 iterations
+    896 of 1773 columns, 875 s, 17.6 iterations
+    960 of 1773 columns, 945 s, 17.6 iterations
+    1024 of 1773 columns, 1025 s, 17.7 iterations
+    1088 of 1773 columns, 1111 s, 17.7 iterations
+    1184 of 1773 columns, 1189 s, 17.7 iterations
+    1280 of 1773 columns, 1258 s, 17.7 iterations
+    1376 of 1773 columns, 1333 s, 17.7 iterations
+    1472 of 1773 columns, 1421 s, 17.8 iterations
+    1568 of 1773 columns, 1496 s, 17.8 iterations
+    1696 of 1773 columns, 1573 s, 17.8 iterations
+  Schur complement at -1519/128 >= -inf, needed > 0.01108: FAIL  (asymmetry 8e-07, 1629 s)
+  1920 s
+NOT PROVED, blocks failed: k0:Da:+; not run: k0:V-:+ k0:Db:+ k0:S4+:+ k0:V-:- k0:Da:- k0:Db:- k0:S4+:- k1:S2-:+ k1:S3+:+ k1:S2-:- k1:S3+:- k2:++:+ k2:+-:+ k2:-+:+ k2:--:+ k2:++:- k2:+-:- k2:-+:- k2:--:- k3:S2-:+ k3:S3+:+ k3:S2-:- k3:S3+:- k4:V-:+ k4:Da:+ k4:Db:+ k4:S4+:+ k4:V-:- k4:Da:- k4:Db:- k4:S4+:-
+2182 s
+exit 1
+== 7+7 electrons, nu = -91/8, above the second level -11.408 of the ground-state block
+dimensions of all irreducible sectors add up to 130873600 of 130873600 states
+periodic 4x4 lattice, t = 1, U = 8, no diagonal hopping, 7 up + 7 down electrons
+n=7 U=8 z=-1519/128 nu=-91/8 e1=-21/2 K=-20 ground=k0:Da:+, 1 threads
+481 Slater determinants per spin, 15 s
+trial vector in block 1 (k0:Da:+, 512590 states): <H> = -11.86883556956401454824, squared residual 5.677e-16, 269 s
+[1] k0:Da:+
+  512590 states, 1773 without double occupancy, 17024098 matrix elements, 104 s
+  D>=1: 25021 low states, 185 in the block, matrix >= 0.0300, needed > 6.8e-05, so H >= -21/2 there
+    64 of 1773 columns, 64 s, 18.0 iterations
+    160 of 1773 columns, 133 s, 19.0 iterations
+    256 of 1773 columns, 199 s, 18.9 iterations
+    352 of 1773 columns, 267 s, 18.9 iterations
+    448 of 1773 columns, 333 s, 19.0 iterations
+    512 of 1773 columns, 397 s, 19.0 iterations
+    608 of 1773 columns, 472 s, 19.1 iterations
+    736 of 1773 columns, 552 s, 19.1 iterations
+    832 of 1773 columns, 613 s, 19.1 iterations
+    960 of 1773 columns, 687 s, 19.1 iterations
+    1056 of 1773 columns, 748 s, 19.1 iterations
+    1152 of 1773 columns, 812 s, 19.1 iterations
+    1216 of 1773 columns, 872 s, 19.1 iterations
+    1312 of 1773 columns, 936 s, 19.2 iterations
+    1440 of 1773 columns, 1001 s, 19.2 iterations
+    1568 of 1773 columns, 1074 s, 19.2 iterations
+    1632 of 1773 columns, 1146 s, 19.3 iterations
+    1696 of 1773 columns, 1224 s, 19.3 iterations
+    1760 of 1773 columns, 1290 s, 19.3 iterations
+  lowest value of the Schur complement about -1.0426
+  Schur complement at -91/8 plus a rank-one term >= -inf, needed > 0.01267: FAIL  (asymmetry 7e-07, 1398 s)
+  1679 s
+NOT PROVED, blocks failed: k0:Da:+; not run: k0:V-:+ k0:Db:+ k0:S4+:+ k0:V-:- k0:Da:- k0:Db:- k0:S4+:- k1:S2-:+ k1:S3+:+ k1:S2-:- k1:S3+:- k2:++:+ k2:+-:+ k2:-+:+ k2:--:+ k2:++:- k2:+-:- k2:-+:- k2:--:- k3:S2-:+ k3:S3+:+ k3:S2-:- k3:S3+:- k4:V-:+ k4:Da:+ k4:Db:+ k4:S4+:+ k4:V-:- k4:Da:- k4:Db:- k4:S4+:-
+1948 s
+exit 1

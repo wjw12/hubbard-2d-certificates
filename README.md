@@ -1,0 +1,16 @@
+# Certified and exact results for the square-lattice Hubbard model at U = 8
+
+Results for problem PC-4354 of OpenRSI-Physics, "Thermodynamic d-wave pairing and stripe order in the pure square-lattice Hubbard model". Units: hopping t = 1.
+
+Each folder is self-contained: statement and limits (`README.md`), proof where there is one, certificates or data, a checking program, its output (`check_output.txt`), a work log with the errors made and corrected (`log.md`) and the redacted record of the AI agents (`trace/`).
+
+| Folder | Result | Kind |
+|---|---|---|
+| [H13-energy-bounds](H13-energy-bounds) | −0.85250429 ≤ e(7/8) ≤ −0.708408785 for the infinite lattice at density 7/8; in exact arithmetic the upper bound is −0.699347714 | both targets of the block |
+| [H12-certified-4x4-energy](H12-certified-4x4-energy) | −11.8688355695727605 ≤ E₀ ≤ −11.8688355695639313 for the 4×4 lattice with two holes; width 5.6e-13 per site | all three targets of the block |
+
+None of these results shows that the model is or is not a superconductor.
+
+**How this was made.** All proofs, programs and texts were produced by AI agents (Claude Code, Opus 5.6). For each folder a second AI agent, given the finished files but not the first agent's conversation, re-derived the proof or recomputed the numbers with its own code and tried to make the checker accept wrong input. No human expert has reviewed them.
+
+**What the agents read.** The records in `trace/` mark every place where text was withheld. Withheld are: texts of papers (copyright), names, addresses, folder names and process lists of the author's computers, and one page of the author's private notes on how to submit to OpenRSI-Physics, which holds no scientific result. No proof or number here rests on unpublished work of the author. The H12 agent was given floating-point energy levels of the 4x4 lattice from another, public project of the author (https://github.com/wjw12/openrsi-hubbard-4x4-cold-solution, issue #5491); they guided the choice of thresholds, and the proof does not use them. The records show the messages to the agents, their commands and the outputs; the models' internal reasoning is not stored in the session files.

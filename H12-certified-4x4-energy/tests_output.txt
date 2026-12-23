@@ -1,0 +1,4 @@
+1. spectrum of 14400 levels, largest difference from the full matrix 4.973799150320701e-14
+   smallest level in D>=1 needs e1 = -5 ; ground level -11.321497133211762
+2. 402 certificates tried: none accepted with more levels below z than claimed; 0 true statements not certified (z too close to a level)
+3. one flipped matrix element changes the Schur complement: True

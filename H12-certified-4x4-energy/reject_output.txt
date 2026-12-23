@@ -1,0 +1,71 @@
+==== 3+3 and 2+2 electrons
+ok  damaged vector: exit 1: NOT PROVED, refused: the claimed interval ['-14.72354031790761', '-14.72354031790760'] does not follow, only -16.2063754747002638 <= E0 <= -14.4655878926378439
+ok  vector entry -2^63: exit 1: NOT PROVED, refused: vector entries below 2^50, not all zero
+ok  poor vector (Rayleigh quotient above nu): exit 1: NOT PROVED, refused: Rayleigh quotient below nu
+ok  zero vector: exit 1: NOT PROVED, refused: vector entries below 2^50, not all zero
+ok  vector of floats: exit 1: NOT PROVED, refused: integer vector of the length of the block
+ok  vector too short: exit 1: NOT PROVED, refused: integer vector of the length of the block
+ok  claimed interval too narrow: exit 1: NOT PROVED, refused: the claimed interval ['-14.72354031790760', '-14.72354031790760'] does not follow, only -14.7235403179076029 <= E0 <= -14.7235403179076023
+ok  cut -13: exit 1: NOT PROVED, refused: Kcut is an even integer from -24 to 0
+ok  cut -12.0001: exit 1: NOT PROVED, refused: Kcut is an even integer from -24 to 0
+ok  cut nan: exit 1: NOT PROVED, refused: Kcut is an even integer from -24 to 0
+ok  cut -26: exit 1: NOT PROVED, refused: Kcut is an even integer from -24 to 0
+ok  cut 2: exit 1: NOT PROVED, refused: Kcut is an even integer from -24 to 0
+ok  shifts [nan]: exit 1: NOT PROVED, refused: shifts tau in (0, 1]
+ok  shifts [inf]: exit 1: NOT PROVED, refused: shifts tau in (0, 1]
+ok  shifts [-1.0]: exit 1: NOT PROVED, refused: shifts tau in (0, 1]
+ok  shifts [0.0]: exit 1: NOT PROVED, refused: shifts tau in (0, 1]
+ok  shifts []: exit 1: NOT PROVED, refused: shifts tau in (0, 1]
+ok  threshold z above e1: exit 1: NOT PROVED, refused: z, nu < e1 < U + Kcut + 2
+ok  threshold with denominator 3: exit 1: NOT PROVED, refused: thresholds have denominator 2^k <= 1024
+ok  unknown ground block: exit 1: NOT PROVED, refused: name of the ground block
+ok  handwritten log with 32 passed blocks: exit 3: RESUMED RUN: 32 blocks taken from the log, not proved by this run
+ok  python -O, poor vector, handwritten log: exit 1: check.py refuses to run with python -O
+ok  one hop with the wrong sign: exit 1: NOT PROVED, refused: Slater determinants are exact eigenvectors of K
+ok  correct certificate: exit 0: TEST CASE, not the theorem: 3 up + 3 down electrons, U = 8: -14.7235403179076029 <= E0 <= -14.7235403179076023
+ok  the same with all blocks from its log: exit 3: RESUMED RUN: 32 blocks taken from the log, not proved by this run
+ok  the same with 5 blocks from its log: exit 3: RESUMED RUN: 5 blocks taken from the log, not proved by this run
+ok  one block omitted: exit 2: INCOMPLETE RUN, nothing is proved; blocks not run: k2:-+:-
+ok  quick mode: exit 2: INCOMPLETE RUN, nothing is proved; blocks not run: k0:D4+:+ k0:D4+:- k0:D4a:+ k0:D4a:- k0:D4b:+ k0:D4b:- k1:S2+:+ k1:S2+:- k1:S3-:+ k1:S3-:- k2:++:+ k2:++:- k2:+-:+ k2:+-:- k2:-+:+ k2:-+:- k2:--:+ k2:--:- k3:S2+:+ k3:S2+:- k3:S3-:+ k3:S3-:- k4:D4+:+ k4:D4+:- k
+ok  z above a level of another block: exit 1: certified: Schur complement >= -inf, needed > 3.06e-06 -> FAIL | certified: Schur complement >= -inf, needed > 2.49e-06 -> FAIL | NOT PROVED, blocks failed: k0:D4+:+ k2:--:- ; not run: none
+ok  nu above the second level of the ground block: exit 1: certified: Schur complement >= -inf, needed > 9.92e-07 -> FAIL | NOT PROVED, blocks failed: k4:S4-:+ ; not run: none
+ok  wrong ground block: exit 1: certified: Schur complement >= -inf, needed > 2.97e-06 -> FAIL | certified: Schur complement >= -inf, needed > 3.63e-06 -> FAIL | NOT PROVED, blocks failed: k0:D4+:+ k4:S4-:+ ; not run: none
+ok  lower bound for D >= 1, 2+2 electrons: 630 claims, 207 accepted, 0 of them wrong
+all wrong inputs refused
+
+==== 7+7 electrons
+ok  damaged vector: exit 1: NOT PROVED, refused: the claimed interval ['-11.868835569573', '-11.868835569563'] does not follow, only -37.9178925038925631 <= E0 <= -11.6433227486892871
+ok  vector entry -2^63: exit 1: NOT PROVED, refused: vector entries below 2^50, not all zero
+ok  poor vector (Rayleigh quotient above nu): exit 1: NOT PROVED, refused: Rayleigh quotient below nu
+ok  zero vector: exit 1: NOT PROVED, refused: vector entries below 2^50, not all zero
+ok  vector of floats: exit 1: NOT PROVED, refused: integer vector of the length of the block
+ok  vector too short: exit 1: NOT PROVED, refused: integer vector of the length of the block
+ok  claimed interval too narrow: exit 1: NOT PROVED, refused: the claimed interval ['-11.868835569563', '-11.868835569563'] does not follow, only -11.8688355695727605 <= E0 <= -11.8688355695639313
+ok  cut -19: exit 1: NOT PROVED, refused: Kcut is an even integer from -24 to 0
+ok  cut -18.0001: exit 1: NOT PROVED, refused: Kcut is an even integer from -24 to 0
+ok  cut nan: exit 1: NOT PROVED, refused: Kcut is an even integer from -24 to 0
+ok  cut -26: exit 1: NOT PROVED, refused: Kcut is an even integer from -24 to 0
+ok  cut 2: exit 1: NOT PROVED, refused: Kcut is an even integer from -24 to 0
+ok  shifts [nan]: exit 1: NOT PROVED, refused: shifts tau in (0, 1]
+ok  shifts [inf]: exit 1: NOT PROVED, refused: shifts tau in (0, 1]
+ok  shifts [-1.0]: exit 1: NOT PROVED, refused: shifts tau in (0, 1]
+ok  shifts [0.0]: exit 1: NOT PROVED, refused: shifts tau in (0, 1]
+ok  shifts []: exit 1: NOT PROVED, refused: shifts tau in (0, 1]
+ok  threshold z above e1: exit 1: NOT PROVED, refused: z, nu < e1 < U + Kcut + 2
+ok  threshold with denominator 3: exit 1: NOT PROVED, refused: thresholds have denominator 2^k <= 1024
+ok  unknown ground block: exit 1: NOT PROVED, refused: name of the ground block
+ok  handwritten log with 32 passed blocks: exit 3: RESUMED RUN: 32 blocks taken from the log, not proved by this run
+ok  python -O, poor vector, handwritten log: exit 1: check.py refuses to run with python -O
+ok  one hop with the wrong sign: exit 1: NOT PROVED, refused: Slater determinants are exact eigenvectors of K
+all wrong inputs refused
+
+==== restart of a block, 3+3 electrons
+ok  one error at the end of the elimination, one block | exit 0 | ['ERROR in attempt 1: MemoryError: injected'] | TEST CASE, not the theorem: 3 up + 3 down electrons, U = 8: -14.7235403179076029 <= E0 <= -14.7235403179076023
+   log: 32 blocks, pass 32 with error [('k0:D4b:+', 'MemoryError: injected', True, True)]
+ok  attempt 1 lost after the block had passed, three blocks | exit 0 | ['ERROR in attempt 1: RuntimeError: injected', 'ERROR in attempt 1: RuntimeError: injected', 'ERROR in attempt 1: RuntimeError: injected'] | TEST CASE, not the theorem: 3 up + 3 down electrons, U = 8: -14.7235403179076029 <= E0 <= -14.7235403179076023
+ok  both attempts of one block lost | exit 1 | ['ERROR in attempt 1: MemoryError: injected', 'ERROR in attempt 2: MemoryError: injected'] | NOT PROVED, blocks failed: k0:S4-:+ ; not run: none
+ok  error in every attempt | exit 1 | ['ERROR in attempt 1: MemoryError: injected', 'ERROR in attempt 2: MemoryError: injected', 'ERROR in attempt 1: MemoryError: injected', 'ERROR in attempt 2: MemoryError: injected', 'ERROR in attempt 1: MemoryError: injected', 'ERROR in attempt 2: MemoryError: injected', 'ERROR in attempt 1: MemoryError: injected', 'ERROR in attempt 2: MemoryError: injected', 'ERROR in attempt 1: MemoryError: injected', 'ERROR in attempt 2: MemoryError: injected', 'ERROR in attempt 1: MemoryError: injected', 'ERROR in attempt 2: MemoryError: injected', 'ERROR in attempt 1: MemoryError: injected', 'ERROR in attempt 2: MemoryError: injected', 'ERROR in attempt 1: MemoryError: injected', 'ERROR in attempt 2: MemoryError: injected', 'ERROR in attempt 1: MemoryError: injected', 'ERROR in attempt 2: MemoryError: injected', 'ERROR in attempt 1: MemoryError: injected', 'ERROR in attempt 2: MemoryError: injected', 'ERROR in attempt 1: MemoryError: injected', 'ERROR in attempt 2: MemoryError: injected', 'ERROR in attempt 1: MemoryError: injected', 'ERROR in attempt 2: MemoryError: injected', 'ERROR in attempt 1: MemoryError: injected', 'ERROR in attempt 2: MemoryError: injected', 'ERROR in attempt 1: MemoryError: injected', 'ERROR in attempt 2: MemoryError: injected', 'ERROR in attempt 1: MemoryError: injected', 'ERROR in attempt 2: MemoryError: injected', 'ERROR in attempt 1: MemoryError: injected', 'ERROR in attempt 2: MemoryError: injected', 'ERROR in attempt 1: MemoryError: injected', 'ERROR in attempt 2: MemoryError: injected', 'ERROR in attempt 1: MemoryError: injected', 'ERROR in attempt 2: MemoryError: injected', 'ERROR in attempt 1: MemoryError: injected', 'ERROR in attempt 2: MemoryError: injected', 'ERROR in attempt 1: MemoryError: injected', 'ERROR in attempt 2: MemoryError: injected', 'ERROR in attempt 1: MemoryError: injected', 'ERROR in attempt 2: MemoryError: injected', 'ERROR in attempt 1: MemoryError: injected', 'ERROR in attempt 2: MemoryError: injected', 'ERROR in attempt 1: MemoryError: injected', 'ERROR in attempt 2: MemoryError: injected', 'ERROR in attempt 1: MemoryError: injected', 'ERROR in attempt 2: MemoryError: injected', 'ERROR in attempt 1: MemoryError: injected', 'ERROR in attempt 2: MemoryError: injected', 'ERROR in attempt 1: MemoryError: injected', 'ERROR in attempt 2: MemoryError: injected', 'ERROR in attempt 1: MemoryError: injected', 'ERROR in attempt 2: MemoryError: injected', 'ERROR in attempt 1: MemoryError: injected', 'ERROR in attempt 2: MemoryError: injected', 'ERROR in attempt 1: MemoryError: injected', 'ERROR in attempt 2: MemoryError: injected', 'ERROR in attempt 1: MemoryError: injected', 'ERROR in attempt 2: MemoryError: injected', 'ERROR in attempt 1: MemoryError: injected', 'ERROR in attempt 2: MemoryError: injected', 'ERROR in attempt 1: MemoryError: injected', 'ERROR in attempt 2: MemoryError: injected'] | NOT PROVED, blocks failed: k0:D4+:+ k0:D4+:- k0:D4a:+ k0:D4a:- k0:D4b:+ k0:D4b:- k0:S4-:+ k0:S4-:- k1:S2+:+ k1:S2+:- k1:S3-:+ k1:S3-:- k2:++:+ k2:++:-
+ok  a refused block is not started again | exit 1 | ['FAIL test refused'] | NOT PROVED, blocks failed: k0:D4a:- ; not run: none
+   step-1 calls: 32 (32 expected)
+ok  error, then the second attempt is refused | exit 1 | ['ERROR in attempt 1: MemoryError: injected', 'FAIL test refused'] | NOT PROVED, blocks failed: k0:D4a:- ; not run: none
+all as expected

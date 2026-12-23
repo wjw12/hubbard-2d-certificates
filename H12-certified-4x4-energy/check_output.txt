@@ -1,0 +1,257 @@
+e497d90fef30313af061f757fe843ec2fe3d84be4bfa21b59a52c9bc9b2f1bf6 check.py
+dbaf16cccbc3438a5215a402bf3beff8f6f8445e6228c0cb181a1bdcb9dde442 certificate.json
+2e30a35d947d49f954c6e885e7b806ac8a27b10131137794b707185a01ca6c0e ground_vector.npy
+periodic 4x4 lattice, t = 1, U = 8, no diagonal hopping, 7 up + 7 down electrons
+130873600 states, dimensions of the symmetry blocks add up
+ground block: Rayleigh quotient -11.868835569563931, squared residual 3.257e-12
+481 Slater determinants per spin are exact eigenvectors of the hopping
+transformation rule of the Slater determinants verified for all 384 permutations
+[0] k0:D4+:+
+  513332 states, 1756 without double occupancy
+  step 1: {'min_eig': 0.027420015460749198, 'certified': 0.01371000617742579, 'needed': 2.195252143565275e-06}
+    columns 64/1756  1 s  |R|^2 so far 2.13e-11
+    columns 1344/1756  15 s  |R|^2 so far 4.06e-10
+  certified: Schur complement >= 0.03000, needed > 4.11e-04 -> PASS
+  39.0 s
+[1] k0:D4+:-
+  509402 states, 1542 without double occupancy
+  step 1: {'min_eig': 0.03803661981748217, 'certified': 0.019018309026251463, 'needed': 1.733549679342462e-06}
+    columns 64/1542  1 s  |R|^2 so far 1.59e-11
+    columns 1344/1542  12 s  |R|^2 so far 3.09e-10
+  certified: Schur complement >= 0.03000, needed > 3.31e-04 -> PASS
+  33.3 s
+[2] k0:D4a:+
+  512590 states, 1773 without double occupancy
+  step 1: {'min_eig': 0.030839885260027747, 'certified': 0.015419941084312428, 'needed': 2.316865357838931e-06}
+    columns 64/1773  1 s  |R|^2 so far 2.27e-11
+    columns 1344/1773  15 s  |R|^2 so far 4.52e-10
+  certified: Schur complement >= 0.03000, needed > 5.93e-04 -> PASS
+  42.1 s
+[3] k0:D4a:-
+  510085 states, 1555 without double occupancy
+  step 1: {'min_eig': 0.03811348221391167, 'certified': 0.01905674021735593, 'needed': 1.8797055480720503e-06}
+    columns 64/1555  1 s  |R|^2 so far 2.13e-11
+    columns 1344/1555  13 s  |R|^2 so far 4.46e-10
+  certified: Schur complement >= 0.03000, needed > 4.02e-04 -> PASS
+  31.4 s
+[4] k0:D4b:+
+  510920 states, 1572 without double occupancy
+  step 1: {'min_eig': 0.03627883842627121, 'certified': 0.018139418243372837, 'needed': 1.908441055281508e-06}
+    columns 64/1572  1 s  |R|^2 so far 1.70e-11
+    columns 1344/1572  14 s  |R|^2 so far 3.67e-10
+  certified: Schur complement >= 0.03000, needed > 3.70e-04 -> PASS
+  37.7 s
+[5] k0:D4b:-
+  511280 states, 1550 without double occupancy
+  step 1: {'min_eig': 0.03537614812690343, 'certified': 0.01768807267420201, 'needed': 1.930664088030592e-06}
+    columns 64/1550  1 s  |R|^2 so far 1.70e-11
+    columns 1344/1550  14 s  |R|^2 so far 3.64e-10
+  certified: Schur complement >= 0.03000, needed > 3.66e-04 -> PASS
+  36.3 s
+[6] k0:S4-:+
+  170032 states, 459 without double occupancy
+  step 1: {'min_eig': 0.04506819259108651, 'certified': 0.022534096181523293, 'needed': 5.485700570900038e-07}
+    columns 64/459  0 s  |R|^2 so far 5.36e-12
+  certified: Schur complement >= 0.03000, needed > 1.11e-04 -> PASS
+  16.4 s
+[7] k0:S4-:-
+  170616 states, 509 without double occupancy
+  step 1: {'min_eig': 0.04413082763616442, 'certified': 0.022065413677999975, 'needed': 6.583464159604054e-07}
+    columns 64/509  0 s  |R|^2 so far 1.15e-11
+  certified: Schur complement >= 0.03000, needed > 1.76e-04 -> PASS
+  18.6 s
+[8] k1:S2+:+
+  2045142 states, 6490 without double occupancy
+  step 1: {'min_eig': 0.06252145300413588, 'certified': 0.03126072225996838, 'needed': 1.5639854007376583e-06}
+    columns 64/6490  3 s  |R|^2 so far 7.28e-11
+    columns 1344/6490  63 s  |R|^2 so far 1.26e-09
+    columns 2624/6490  110 s  |R|^2 so far 2.41e-09
+    columns 3904/6490  138 s  |R|^2 so far 3.54e-09
+    columns 5184/6490  165 s  |R|^2 so far 4.85e-09
+    columns 6464/6490  193 s  |R|^2 so far 6.10e-09
+  certified: Schur complement >= 0.03000, needed > 1.38e-03 -> PASS
+  240.5 s
+[9] k1:S2+:-
+  2045142 states, 6586 without double occupancy
+  step 1: {'min_eig': 0.0700279794210621, 'certified': 0.03501398533699794, 'needed': 1.6832499181083546e-06}
+    columns 64/6586  1 s  |R|^2 so far 7.36e-11
+    columns 1344/6586  29 s  |R|^2 so far 1.29e-09
+    columns 2624/6586  57 s  |R|^2 so far 2.47e-09
+    columns 3904/6586  85 s  |R|^2 so far 3.64e-09
+    columns 5184/6586  113 s  |R|^2 so far 5.04e-09
+    columns 6464/6586  140 s  |R|^2 so far 6.37e-09
+  certified: Schur complement >= 0.03000, needed > 1.42e-03 -> PASS
+  191.1 s
+[10] k1:S3-:+
+  681424 states, 2071 without double occupancy
+  step 1: {'min_eig': 0.05771808065352675, 'certified': 0.028859039943811685, 'needed': 4.708865803535884e-07}
+    columns 64/2071  0 s  |R|^2 so far 2.13e-11
+    columns 1344/2071  9 s  |R|^2 so far 4.41e-10
+  certified: Schur complement >= 0.03000, needed > 4.70e-04 -> PASS
+  34.2 s
+[11] k1:S3-:-
+  681424 states, 2019 without double occupancy
+  step 1: {'min_eig': 0.05837112141814626, 'certified': 0.029185560341061012, 'needed': 4.508536612659159e-07}
+    columns 64/2019  0 s  |R|^2 so far 2.10e-11
+    columns 1344/2019  9 s  |R|^2 so far 4.34e-10
+  certified: Schur complement >= 0.03000, needed > 4.59e-04 -> PASS
+  35.6 s
+[12] k2:++:+
+  1023777 states, 3337 without double occupancy
+  step 1: {'min_eig': 0.024751528794067328, 'certified': 0.012375759837458613, 'needed': 3.1438540115210263e-06}
+    columns 64/3337  1 s  |R|^2 so far 3.67e-11
+    columns 1344/3337  14 s  |R|^2 so far 6.76e-10
+    columns 2624/3337  28 s  |R|^2 so far 1.29e-09
+  certified: Schur complement >= 0.03000, needed > 7.20e-04 -> PASS
+  66.9 s
+[13] k2:++:-
+  1021632 states, 3289 without double occupancy
+  step 1: {'min_eig': 0.026840802267172732, 'certified': 0.013420397081684826, 'needed': 2.7714254885945345e-06}
+    columns 64/3289  1 s  |R|^2 so far 3.37e-11
+    columns 1344/3289  15 s  |R|^2 so far 6.79e-10
+    columns 2624/3289  30 s  |R|^2 so far 1.29e-09
+  certified: Schur complement >= 0.03000, needed > 7.18e-04 -> PASS
+  64.1 s
+[14] k2:+-:+
+  1022795 states, 3281 without double occupancy
+  step 1: {'min_eig': 0.025149413255725048, 'certified': 0.012574702152368424, 'needed': 3.0459338723319103e-06}
+    columns 64/3281  1 s  |R|^2 so far 3.73e-11
+    columns 1344/3281  15 s  |R|^2 so far 6.74e-10
+    columns 2624/3281  30 s  |R|^2 so far 1.28e-09
+  certified: Schur complement >= 0.03000, needed > 7.14e-04 -> PASS
+  63.9 s
+[15] k2:+-:-
+  1022080 states, 3169 without double occupancy
+  step 1: {'min_eig': 0.026921945841114507, 'certified': 0.013460968599917515, 'needed': 2.9701317843407235e-06}
+    columns 64/3169  1 s  |R|^2 so far 3.43e-11
+    columns 1344/3169  14 s  |R|^2 so far 6.75e-10
+    columns 2624/3169  28 s  |R|^2 so far 1.30e-09
+  certified: Schur complement >= 0.03000, needed > 7.06e-04 -> PASS
+  64.1 s
+[16] k2:-+:+
+  1021365 states, 3153 without double occupancy
+  step 1: {'min_eig': 0.025189639901560753, 'certified': 0.01259481719429846, 'needed': 2.6652896110634134e-06}
+    columns 64/3153  2 s  |R|^2 so far 3.06e-11
+    columns 1344/3153  15 s  |R|^2 so far 6.58e-10
+    columns 2624/3153  29 s  |R|^2 so far 1.28e-09
+  certified: Schur complement >= 0.03000, needed > 6.99e-04 -> PASS
+  69.8 s
+[17] k2:-+:-
+  1023510 states, 3297 without double occupancy
+  step 1: {'min_eig': 0.026178756455683218, 'certified': 0.013089373661549976, 'needed': 3.322560348728663e-06}
+    columns 64/3297  1 s  |R|^2 so far 3.17e-11
+    columns 1344/3297  16 s  |R|^2 so far 6.47e-10
+    columns 2624/3297  30 s  |R|^2 so far 1.26e-09
+  certified: Schur complement >= 0.03000, needed > 7.13e-04 -> PASS
+  69.6 s
+[18] k2:--:+
+  1021863 states, 3067 without double occupancy
+  step 1: {'min_eig': 0.025512400898772988, 'certified': 0.012756197469049421, 'needed': 3.0634425867013944e-06}
+    columns 64/3067  1 s  |R|^2 so far 3.05e-11
+    columns 1344/3067  16 s  |R|^2 so far 6.05e-10
+    columns 2624/3067  30 s  |R|^2 so far 1.19e-09
+  certified: Schur complement >= 0.03000, needed > 6.62e-04 -> PASS
+  66.2 s
+[19] k2:--:-
+  1022578 states, 3147 without double occupancy
+  step 1: {'min_eig': 0.026174912741799818, 'certified': 0.013087453309892623, 'needed': 2.9765619793017477e-06}
+    columns 64/3147  1 s  |R|^2 so far 3.20e-11
+    columns 1344/3147  15 s  |R|^2 so far 6.38e-10
+    columns 2624/3147  30 s  |R|^2 so far 1.25e-09
+  certified: Schur complement >= 0.03000, needed > 6.90e-04 -> PASS
+  73.8 s
+[20] k3:S2+:+
+  2045142 states, 6490 without double occupancy
+  step 1: {'min_eig': 0.06313765330136793, 'certified': 0.031568822372411515, 'needed': 1.5658001443351468e-06}
+    columns 64/6490  2 s  |R|^2 so far 6.78e-11
+    columns 1344/6490  30 s  |R|^2 so far 1.24e-09
+    columns 2624/6490  57 s  |R|^2 so far 2.50e-09
+    columns 3904/6490  85 s  |R|^2 so far 3.68e-09
+    columns 5184/6490  113 s  |R|^2 so far 4.83e-09
+    columns 6464/6490  140 s  |R|^2 so far 6.07e-09
+  certified: Schur complement >= 0.03000, needed > 1.38e-03 -> PASS
+  196.2 s
+[21] k3:S2+:-
+  2045142 states, 6586 without double occupancy
+  step 1: {'min_eig': 0.0704446400480916, 'certified': 0.03522231564353422, 'needed': 1.6544202435900904e-06}
+    columns 64/6586  6 s  |R|^2 so far 6.97e-11
+    columns 1344/6586  34 s  |R|^2 so far 1.27e-09
+    columns 2624/6586  62 s  |R|^2 so far 2.58e-09
+    columns 3904/6586  89 s  |R|^2 so far 3.79e-09
+    columns 5184/6586  117 s  |R|^2 so far 4.99e-09
+    columns 6464/6586  145 s  |R|^2 so far 6.30e-09
+  certified: Schur complement >= 0.03000, needed > 1.42e-03 -> PASS
+  219.6 s
+[22] k3:S3-:+
+  681424 states, 2071 without double occupancy
+  step 1: {'min_eig': 0.05875105155142591, 'certified': 0.02937552538980531, 'needed': 4.7119552708511025e-07}
+    columns 64/2071  0 s  |R|^2 so far 2.24e-11
+    columns 1344/2071  8 s  |R|^2 so far 4.40e-10
+  certified: Schur complement >= 0.03000, needed > 4.66e-04 -> PASS
+  45.7 s
+[23] k3:S3-:-
+  681424 states, 2019 without double occupancy
+  step 1: {'min_eig': 0.059567072356754236, 'certified': 0.029783535809949375, 'needed': 4.612565117276213e-07}
+    columns 64/2019  0 s  |R|^2 so far 2.26e-11
+    columns 1344/2019  8 s  |R|^2 so far 4.56e-10
+  certified: Schur complement >= 0.03000, needed > 4.68e-04 -> PASS
+  33.9 s
+[24] k4:D4+:+
+  511902 states, 1628 without double occupancy
+  step 1: {'min_eig': 0.029959736735623396, 'certified': 0.014979867390735185, 'needed': 1.9124035411479234e-06}
+    columns 64/1628  0 s  |R|^2 so far 1.74e-11
+    columns 1344/1628  7 s  |R|^2 so far 3.28e-10
+  certified: Schur complement >= 0.03000, needed > 3.53e-04 -> PASS
+  32.8 s
+[25] k4:D4+:-
+  510832 states, 1670 without double occupancy
+  step 1: {'min_eig': 0.03507914606871333, 'certified': 0.01753957206262517, 'needed': 2.0197258185809657e-06}
+    columns 64/1670  0 s  |R|^2 so far 1.76e-11
+    columns 1344/1670  6 s  |R|^2 so far 3.46e-10
+  certified: Schur complement >= 0.03000, needed > 3.68e-04 -> PASS
+  29.5 s
+[26] k4:D4a:+
+  511160 states, 1645 without double occupancy
+  step 1: {'min_eig': 0.03222513404201094, 'certified': 0.016112566042521308, 'needed': 1.9071015298686031e-06}
+    columns 64/1645  0 s  |R|^2 so far 1.74e-11
+    columns 1344/1645  7 s  |R|^2 so far 3.30e-10
+  certified: Schur complement >= 0.03000, needed > 3.56e-04 -> PASS
+  34.0 s
+[27] k4:D4a:-
+  511515 states, 1683 without double occupancy
+  step 1: {'min_eig': 0.03436893304534424, 'certified': 0.01718446552305172, 'needed': 2.111849941331981e-06}
+    columns 64/1683  0 s  |R|^2 so far 1.80e-11
+    columns 1344/1683  7 s  |R|^2 so far 3.54e-10
+  certified: Schur complement >= 0.03000, needed > 3.74e-04 -> PASS
+  37.5 s
+[28] k4:D4b:+
+  510920 states, 1572 without double occupancy
+  step 1: {'min_eig': 0.03323062742527269, 'certified': 0.0166153126897519, 'needed': 2.016565256780722e-06}
+    columns 64/1572  0 s  |R|^2 so far 1.70e-11
+    columns 1344/1572  6 s  |R|^2 so far 3.70e-10
+  certified: Schur complement >= 0.03000, needed > 3.71e-04 -> PASS
+  34.6 s
+[29] k4:D4b:-
+  511280 states, 1550 without double occupancy
+  step 1: {'min_eig': 0.0331964844474844, 'certified': 0.016598241204201336, 'needed': 2.0080386196804064e-06}
+    columns 64/1550  0 s  |R|^2 so far 1.70e-11
+    columns 1344/1550  6 s  |R|^2 so far 3.67e-10
+  certified: Schur complement >= 0.03000, needed > 3.68e-04 -> PASS
+  32.1 s
+[30] k4:S4-:+
+  170504 states, 499 without double occupancy
+  step 1: {'min_eig': 0.044083724565747176, 'certified': 0.02204186213033413, 'needed': 7.732804337879702e-07}
+    columns 64/499  0 s  |R|^2 so far 9.07e-12
+  certified: Schur complement >= 0.03000, needed > 1.55e-04 -> PASS
+  34.2 s
+[31] k4:S4-:-
+  170144 states, 469 without double occupancy
+  step 1: {'min_eig': 0.042003526137168345, 'certified': 0.021001762931189678, 'needed': 6.950022665054419e-07}
+    columns 64/469  0 s  |R|^2 so far 5.98e-12
+  certified: Schur complement >= 0.03000, needed > 1.19e-04 -> PASS
+  35.0 s
+all 32 blocks passed in this run; exact lower bound -646026925757375493672/54430522857149192389
+exact upper bound -875765488833794792712/73786976296106104045
+CLAIM HOLDS: -11.868835569573 <= E0 <= -11.868835569563
+PROVED for 7 up + 7 down electrons, U = 8: -11.8688355695727605 <= E0 <= -11.8688355695639313
+per site: -0.74180222309829754 <= E0/16 <= -0.74180222309774570, width 5.52e-13
