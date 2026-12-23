@@ -1,0 +1,10 @@
+2597438 integers, largest 1024
+16x4 open cluster, N_up = N_dn = 32, U=8: largest block 122, <psi|psi> has 1281 bits (bound 1462), 67 primes, t=1425 s
+energy per site h/(nu L) = -0.4613102317330354, with rotations tan(phi/2) = 9/100: -0.48022312232562614
+ACCEPTED: e(1) <= -0.480223122
+{"valid": true, "n": "1", "U": 8, "e_upper": "-240111561/500000000", "e_upper_float": -0.480223122, "cluster": [16, 4], "N": 64, "gate": [9, 100], "norm": "208647008276995273506957199341424260082364949272273817509758147040835928432877970642905219969979793970437105665151393677543145136962099818551526
+2858083 integers, largest 1024
+16x4 open cluster, N_up = N_dn = 16, U=8: largest block 137, <psi|psi> has 1280 bits (bound 1436), 66 primes, t=1046 s
+energy per site h/(nu L) = -0.9624711989938319, with rotations tan(phi/2) = 7/100: -0.9660732219989433
+ACCEPTED: e(1/2) <= -0.966073221
+{"valid": true, "n": "1/2", "U": 8, "e_upper": "-966073221/1000000000", "e_upper_float": -0.966073221, "cluster": [16, 4], "N": 32, "gate": [7, 100], "norm": "208154171021933382003250544616315095287042398627914802091599182999935414245851986854248626902733589139430236026582923196922996412235187441100

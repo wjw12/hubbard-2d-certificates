@@ -1,0 +1,388 @@
+Output of the checker, the tests and the energy programs.  Versions (SHA-256):
+232f1cb693b15bea23330d2775707b5f66d3690c26fbe01c8eff673d8bf76784  check_ceiling.py (all full checks and tests of the ceiling)
+9a8ab212cce931b7e253cc117f04ba6eff2416aaa37f9617894c7d27bee503ab  energy/check_sos.py
+44425705e7afd7eacc80834d7a9acd3116c5e7e5f6571df572e59930ce16f5e3  energy/check_upper_exact.py
+6b5815868cfa0d107f1e5ff2b4959b6c8cb30a710795b417cf9be2c80fbb1b52  energy/check_upper_exact_par.py
+
+=== Full check, case (a); inputs_exact.json has SHA-256 827a7658a993f12c32ac48360ac60aef42dea2ad4cf13bc91e10e562c3735a8d
+$ python check_ceiling.py inputs_exact.json
+a_0.25.npz: mu=1/4 lambda=6.505382; 11 blocks, 454 squares, 895 multipliers, 1852751 monomials, 106066 independent; r_1=-3.727164734 sum|r_m|b_m=6.471e-04; e - lambda F >= -1.13616446 + 2.961883 (n - 7/8)  t=42s
+a_0.75.npz: mu=3/4 lambda=6.505382; 10 blocks, 450 squares, 893 multipliers, 1852748 monomials, 106066 independent; r_1=-3.602358121 sum|r_m|b_m=5.496e-04; e - lambda F >= -1.24019459 + 2.700244 (n - 7/8)  t=48s
+a_1.25.npz: mu=5/4 lambda=6.505382; 11 blocks, 445 squares, 891 multipliers, 1852751 monomials, 106066 independent; r_1=-3.578402424 sum|r_m|b_m=5.132e-04; e - lambda F >= -1.26618263 + 2.643123 (n - 7/8)  t=64s
+a_1.75.npz: mu=7/4 lambda=6.505382; 11 blocks, 440 squares, 891 multipliers, 1852751 monomials, 106066 independent; r_1=-3.465622310 sum|r_m|b_m=4.882e-04; e - lambda F >= -1.26555755 + 2.514918 (n - 7/8)  t=55s
+a_2.25.npz: mu=9/4 lambda=6.505382; 10 blocks, 437 squares, 889 multipliers, 1852751 monomials, 106066 independent; r_1=-3.259883238 sum|r_m|b_m=4.587e-04; e - lambda F >= -1.24995883 + 2.297581 (n - 7/8)  t=60s
+a_3.15.npz: mu=63/20 lambda=6.505382; 11 blocks, 444 squares, 898 multipliers, 1852751 monomials, 106066 independent; r_1=-2.584944581 sum|r_m|b_m=5.660e-04; e - lambda F >= -1.19174893 + 1.592870 (n - 7/8)  t=54s
+a_0.25_0.75.npz: middle of [1/4,3/4] lambda=6.505382; 8 blocks, 444 squares, 365 multipliers, 1852751 monomials, 106066 independent; r_1=-3.703211623 sum|r_m|b_m=8.468e-04; e - lambda F >= -1.22963197 + 2.827916 (n - 7/8)  t=73s
+a_0.75_1.25.npz: middle of [3/4,5/4] lambda=6.505382; 8 blocks, 443 squares, 359 multipliers, 1852751 monomials, 106066 independent; r_1=-3.636553407 sum|r_m|b_m=5.200e-04; e - lambda F >= -1.26878703 + 2.706613 (n - 7/8)  t=70s
+a_1.25_1.75.npz: middle of [5/4,7/4] lambda=6.505382; 8 blocks, 439 squares, 362 multipliers, 1852751 monomials, 106066 independent; r_1=-3.551106556 sum|r_m|b_m=6.977e-04; e - lambda F >= -1.27380057 + 2.603433 (n - 7/8)  t=66s
+a_1.75_2.25.npz: middle of [7/4,9/4] lambda=6.505382; 8 blocks, 434 squares, 355 multipliers, 1852751 monomials, 106066 independent; r_1=-3.386183561 sum|r_m|b_m=4.738e-04; e - lambda F >= -1.26393999 + 2.425963 (n - 7/8)  t=63s
+a_2.25_3.15.npz: middle of [9/4,63/20] lambda=6.505382; 9 blocks, 439 squares, 355 multipliers, 1852751 monomials, 106066 independent; r_1=-3.009102919 sum|r_m|b_m=4.465e-04; e - lambda F >= -1.24470427 + 2.016966 (n - 7/8)  t=55s
+l_0.25.npz: mu=1/4 lambda=6.505382; 7 blocks, 443 squares, 890 multipliers, 1852748 monomials, 106066 independent; r_1=-2.364667230 sum|r_m|b_m=6.131e-04; e - lambda F >= -1.27153126 + 1.249999 (n - 7/8)  t=53s
+l_0.75.npz: mu=3/4 lambda=6.505382; 7 blocks, 441 squares, 895 multipliers, 1852748 monomials, 106066 independent; r_1=-2.613332964 sum|r_m|b_m=6.322e-04; e - lambda F >= -1.30146596 + 1.499999 (n - 7/8)  t=51s
+l_1.25.npz: mu=5/4 lambda=6.505382; 8 blocks, 437 squares, 916 multipliers, 1852751 monomials, 106066 independent; r_1=-3.031428182 sum|r_m|b_m=1.161e-03; e - lambda F >= -1.28259062 + 1.999999 (n - 7/8)  t=51s
+l_1.75.npz: mu=7/4 lambda=6.505382; 8 blocks, 434 squares, 918 multipliers, 1852751 monomials, 106066 independent; r_1=-3.026888824 sum|r_m|b_m=1.296e-03; e - lambda F >= -1.27818609 + 1.999999 (n - 7/8)  t=58s
+l_2.25.npz: mu=9/4 lambda=6.505382; 8 blocks, 440 squares, 905 multipliers, 1852751 monomials, 106066 independent; r_1=-3.006616487 sum|r_m|b_m=6.463e-04; e - lambda F >= -1.25726355 + 1.999999 (n - 7/8)  t=59s
+l_3.15.npz: mu=63/20 lambda=6.505382; 8 blocks, 438 squares, 907 multipliers, 1852751 monomials, 106066 independent; r_1=-2.316183739 sum|r_m|b_m=7.610e-04; e - lambda F >= -1.22319614 + 1.249998 (n - 7/8)  t=55s
+l_0.25_0.75.npz: middle of [1/4,3/4] lambda=6.505382; 7 blocks, 439 squares, 360 multipliers, 1852748 monomials, 106066 independent; r_1=-2.508364890 sum|r_m|b_m=5.953e-04; e - lambda F >= -1.30583602 + 1.374999 (n - 7/8)  t=49s
+l_0.75_1.25.npz: middle of [3/4,5/4] lambda=6.505382; 8 blocks, 440 squares, 366 multipliers, 1852751 monomials, 106066 independent; r_1=-2.832082699 sum|r_m|b_m=6.348e-04; e - lambda F >= -1.30146839 + 1.749999 (n - 7/8)  t=53s
+l_1.25_1.75.npz: middle of [5/4,7/4] lambda=6.505382; 8 blocks, 437 squares, 368 multipliers, 1852751 monomials, 106066 independent; r_1=-3.037284003 sum|r_m|b_m=6.916e-04; e - lambda F >= -1.28797669 + 1.999999 (n - 7/8)  t=51s
+l_1.75_2.25.npz: middle of [7/4,9/4] lambda=6.505382; 8 blocks, 436 squares, 370 multipliers, 1852751 monomials, 106066 independent; r_1=-3.021584169 sum|r_m|b_m=6.350e-04; e - lambda F >= -1.27221998 + 1.999999 (n - 7/8)  t=50s
+l_2.25_3.15.npz: middle of [9/4,63/20] lambda=6.505382; 9 blocks, 435 squares, 359 multipliers, 1852751 monomials, 106066 independent; r_1=-2.680211124 sum|r_m|b_m=6.590e-04; e - lambda F >= -1.25899584 + 1.624999 (n - 7/8)  t=61s
+r_0.25.npz: mu=1/4 lambda=6.505382; 8 blocks, 439 squares, 899 multipliers, 1852751 monomials, 106066 independent; r_1=-5.723683664 sum|r_m|b_m=9.610e-04; e - lambda F >= -1.34964562 + 4.999999 (n - 7/8)  t=62s
+r_0.75.npz: mu=3/4 lambda=6.505382; 8 blocks, 441 squares, 908 multipliers, 1852751 monomials, 106066 independent; r_1=-5.752909885 sum|r_m|b_m=1.018e-03; e - lambda F >= -1.37892946 + 4.999999 (n - 7/8)  t=56s
+r_1.25.npz: mu=5/4 lambda=6.505382; 7 blocks, 440 squares, 909 multipliers, 1852748 monomials, 106066 independent; r_1=-5.053196839 sum|r_m|b_m=1.037e-03; e - lambda F >= -1.33548513 + 4.249999 (n - 7/8)  t=63s
+r_1.75.npz: mu=7/4 lambda=6.505382; 8 blocks, 439 squares, 905 multipliers, 1852751 monomials, 106066 independent; r_1=-4.589765293 sum|r_m|b_m=9.255e-04; e - lambda F >= -1.30944190 + 3.749999 (n - 7/8)  t=54s
+r_2.25.npz: mu=9/4 lambda=6.505382; 8 blocks, 434 squares, 896 multipliers, 1852751 monomials, 106066 independent; r_1=-4.121752430 sum|r_m|b_m=7.911e-04; e - lambda F >= -1.27879429 + 3.249999 (n - 7/8)  t=74s
+r_3.15.npz: mu=63/20 lambda=6.505382; 9 blocks, 436 squares, 903 multipliers, 1852751 monomials, 106066 independent; r_1=-3.872213502 sum|r_m|b_m=8.426e-04; e - lambda F >= -1.24805676 + 2.999999 (n - 7/8)  t=95s
+r_0.25_0.75.npz: middle of [1/4,3/4] lambda=6.505382; 8 blocks, 439 squares, 358 multipliers, 1852751 monomials, 106066 independent; r_1=-5.741544081 sum|r_m|b_m=9.481e-04; e - lambda F >= -1.36749321 + 4.999999 (n - 7/8)  t=78s
+r_0.75_1.25.npz: middle of [3/4,5/4] lambda=6.505382; 7 blocks, 441 squares, 367 multipliers, 1852748 monomials, 106066 independent; r_1=-5.407505458 sum|r_m|b_m=1.008e-03; e - lambda F >= -1.36163928 + 4.624999 (n - 7/8)  t=80s
+r_1.25_1.75.npz: middle of [5/4,7/4] lambda=6.505382; 8 blocks, 438 squares, 360 multipliers, 1852751 monomials, 106066 independent; r_1=-4.826039415 sum|r_m|b_m=9.147e-04; e - lambda F >= -1.32695515 + 3.999999 (n - 7/8)  t=78s
+r_1.75_2.25.npz: middle of [7/4,9/4] lambda=6.505382; 8 blocks, 434 squares, 361 multipliers, 1852751 monomials, 106066 independent; r_1=-4.359764193 sum|r_m|b_m=8.078e-04; e - lambda F >= -1.29807278 + 3.499999 (n - 7/8)  t=84s
+r_2.25_3.15.npz: middle of [9/4,63/20] lambda=6.505382; 9 blocks, 434 squares, 365 multipliers, 1852751 monomials, 106066 independent; r_1=-4.006460246 sum|r_m|b_m=8.076e-04; e - lambda F >= -1.27289343 + 3.124999 (n - 7/8)  t=93s
+window of chemical potentials [0.3029,2.9782]
+mu in [0.3029,0.7500]: 3 families; A <= 0.23515 if all components have density 7/8, A <= 0.24262 in general
+mu in [0.7500,1.2500]: 3 families; A <= 0.24655 if all components have density 7/8, A <= 0.24831 in general
+mu in [1.2500,1.7500]: 3 families; A <= 0.24804 if all components have density 7/8, A <= 0.24861 in general
+mu in [1.7500,2.2500]: 3 families; A <= 0.24618 if all components have density 7/8, A <= 0.24648 in general
+mu in [2.2500,2.9782]: 3 families; A <= 0.21239 if all components have density 7/8, A <= 0.21239 in general
+{"U": 8, "density": "7/8", "A_max": "12431/50000", "A_max_float": 0.24862, "e_upper": [["7/8", "-349673857/500000000"], ["1", "-240111561/500000000"], ["1/2", "-966073221/1000000000"]], "e_lower": "-85250429/100000000"} t=2102s
+VERDICT: ACCEPTED: A = 2 limsup sqrt(P_L) <= 0.24862 for all ground states at density 7/8, U=8, given these energy bounds
+exit code 0
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 35:10.74
+	Maximum resident set size (kbytes): 1467088
+
+=== Full check, case (b); inputs.json has SHA-256 eb177e213211d0a96e75806f1ef041af1148c131a2919f144bfa49422f2fb1ee
+$ python check_ceiling.py inputs.json
+a_0.25.npz: mu=1/4 lambda=6.505382; 11 blocks, 454 squares, 895 multipliers, 1852751 monomials, 106066 independent; r_1=-3.727164734 sum|r_m|b_m=6.471e-04; e - lambda F >= -1.13616446 + 2.961883 (n - 7/8)  t=61s
+a_0.75.npz: mu=3/4 lambda=6.505382; 10 blocks, 450 squares, 893 multipliers, 1852748 monomials, 106066 independent; r_1=-3.602358121 sum|r_m|b_m=5.496e-04; e - lambda F >= -1.24019459 + 2.700244 (n - 7/8)  t=49s
+a_1.25.npz: mu=5/4 lambda=6.505382; 11 blocks, 445 squares, 891 multipliers, 1852751 monomials, 106066 independent; r_1=-3.578402424 sum|r_m|b_m=5.132e-04; e - lambda F >= -1.26618263 + 2.643123 (n - 7/8)  t=58s
+a_1.75.npz: mu=7/4 lambda=6.505382; 11 blocks, 440 squares, 891 multipliers, 1852751 monomials, 106066 independent; r_1=-3.465622310 sum|r_m|b_m=4.882e-04; e - lambda F >= -1.26555755 + 2.514918 (n - 7/8)  t=61s
+a_2.25.npz: mu=9/4 lambda=6.505382; 10 blocks, 437 squares, 889 multipliers, 1852751 monomials, 106066 independent; r_1=-3.259883238 sum|r_m|b_m=4.587e-04; e - lambda F >= -1.24995883 + 2.297581 (n - 7/8)  t=66s
+a_3.15.npz: mu=63/20 lambda=6.505382; 11 blocks, 444 squares, 898 multipliers, 1852751 monomials, 106066 independent; r_1=-2.584944581 sum|r_m|b_m=5.660e-04; e - lambda F >= -1.19174893 + 1.592870 (n - 7/8)  t=74s
+a_0.25_0.75.npz: middle of [1/4,3/4] lambda=6.505382; 8 blocks, 444 squares, 365 multipliers, 1852751 monomials, 106066 independent; r_1=-3.703211623 sum|r_m|b_m=8.468e-04; e - lambda F >= -1.22963197 + 2.827916 (n - 7/8)  t=65s
+a_0.75_1.25.npz: middle of [3/4,5/4] lambda=6.505382; 8 blocks, 443 squares, 359 multipliers, 1852751 monomials, 106066 independent; r_1=-3.636553407 sum|r_m|b_m=5.200e-04; e - lambda F >= -1.26878703 + 2.706613 (n - 7/8)  t=70s
+a_1.25_1.75.npz: middle of [5/4,7/4] lambda=6.505382; 8 blocks, 439 squares, 362 multipliers, 1852751 monomials, 106066 independent; r_1=-3.551106556 sum|r_m|b_m=6.977e-04; e - lambda F >= -1.27380057 + 2.603433 (n - 7/8)  t=71s
+a_1.75_2.25.npz: middle of [7/4,9/4] lambda=6.505382; 8 blocks, 434 squares, 355 multipliers, 1852751 monomials, 106066 independent; r_1=-3.386183561 sum|r_m|b_m=4.738e-04; e - lambda F >= -1.26393999 + 2.425963 (n - 7/8)  t=63s
+a_2.25_3.15.npz: middle of [9/4,63/20] lambda=6.505382; 9 blocks, 439 squares, 355 multipliers, 1852751 monomials, 106066 independent; r_1=-3.009102919 sum|r_m|b_m=4.465e-04; e - lambda F >= -1.24470427 + 2.016966 (n - 7/8)  t=74s
+l_0.25.npz: mu=1/4 lambda=6.505382; 7 blocks, 443 squares, 890 multipliers, 1852748 monomials, 106066 independent; r_1=-2.364667230 sum|r_m|b_m=6.131e-04; e - lambda F >= -1.27153126 + 1.249999 (n - 7/8)  t=75s
+l_0.75.npz: mu=3/4 lambda=6.505382; 7 blocks, 441 squares, 895 multipliers, 1852748 monomials, 106066 independent; r_1=-2.613332964 sum|r_m|b_m=6.322e-04; e - lambda F >= -1.30146596 + 1.499999 (n - 7/8)  t=76s
+l_1.25.npz: mu=5/4 lambda=6.505382; 8 blocks, 437 squares, 916 multipliers, 1852751 monomials, 106066 independent; r_1=-3.031428182 sum|r_m|b_m=1.161e-03; e - lambda F >= -1.28259062 + 1.999999 (n - 7/8)  t=75s
+l_1.75.npz: mu=7/4 lambda=6.505382; 8 blocks, 434 squares, 918 multipliers, 1852751 monomials, 106066 independent; r_1=-3.026888824 sum|r_m|b_m=1.296e-03; e - lambda F >= -1.27818609 + 1.999999 (n - 7/8)  t=69s
+l_2.25.npz: mu=9/4 lambda=6.505382; 8 blocks, 440 squares, 905 multipliers, 1852751 monomials, 106066 independent; r_1=-3.006616487 sum|r_m|b_m=6.463e-04; e - lambda F >= -1.25726355 + 1.999999 (n - 7/8)  t=55s
+l_3.15.npz: mu=63/20 lambda=6.505382; 8 blocks, 438 squares, 907 multipliers, 1852751 monomials, 106066 independent; r_1=-2.316183739 sum|r_m|b_m=7.610e-04; e - lambda F >= -1.22319614 + 1.249998 (n - 7/8)  t=67s
+l_0.25_0.75.npz: middle of [1/4,3/4] lambda=6.505382; 7 blocks, 439 squares, 360 multipliers, 1852748 monomials, 106066 independent; r_1=-2.508364890 sum|r_m|b_m=5.953e-04; e - lambda F >= -1.30583602 + 1.374999 (n - 7/8)  t=57s
+l_0.75_1.25.npz: middle of [3/4,5/4] lambda=6.505382; 8 blocks, 440 squares, 366 multipliers, 1852751 monomials, 106066 independent; r_1=-2.832082699 sum|r_m|b_m=6.348e-04; e - lambda F >= -1.30146839 + 1.749999 (n - 7/8)  t=55s
+l_1.25_1.75.npz: middle of [5/4,7/4] lambda=6.505382; 8 blocks, 437 squares, 368 multipliers, 1852751 monomials, 106066 independent; r_1=-3.037284003 sum|r_m|b_m=6.916e-04; e - lambda F >= -1.28797669 + 1.999999 (n - 7/8)  t=68s
+l_1.75_2.25.npz: middle of [7/4,9/4] lambda=6.505382; 8 blocks, 436 squares, 370 multipliers, 1852751 monomials, 106066 independent; r_1=-3.021584169 sum|r_m|b_m=6.350e-04; e - lambda F >= -1.27221998 + 1.999999 (n - 7/8)  t=55s
+l_2.25_3.15.npz: middle of [9/4,63/20] lambda=6.505382; 9 blocks, 435 squares, 359 multipliers, 1852751 monomials, 106066 independent; r_1=-2.680211124 sum|r_m|b_m=6.590e-04; e - lambda F >= -1.25899584 + 1.624999 (n - 7/8)  t=60s
+r_0.25.npz: mu=1/4 lambda=6.505382; 8 blocks, 439 squares, 899 multipliers, 1852751 monomials, 106066 independent; r_1=-5.723683664 sum|r_m|b_m=9.610e-04; e - lambda F >= -1.34964562 + 4.999999 (n - 7/8)  t=64s
+r_0.75.npz: mu=3/4 lambda=6.505382; 8 blocks, 441 squares, 908 multipliers, 1852751 monomials, 106066 independent; r_1=-5.752909885 sum|r_m|b_m=1.018e-03; e - lambda F >= -1.37892946 + 4.999999 (n - 7/8)  t=71s
+r_1.25.npz: mu=5/4 lambda=6.505382; 7 blocks, 440 squares, 909 multipliers, 1852748 monomials, 106066 independent; r_1=-5.053196839 sum|r_m|b_m=1.037e-03; e - lambda F >= -1.33548513 + 4.249999 (n - 7/8)  t=68s
+r_1.75.npz: mu=7/4 lambda=6.505382; 8 blocks, 439 squares, 905 multipliers, 1852751 monomials, 106066 independent; r_1=-4.589765293 sum|r_m|b_m=9.255e-04; e - lambda F >= -1.30944190 + 3.749999 (n - 7/8)  t=65s
+r_2.25.npz: mu=9/4 lambda=6.505382; 8 blocks, 434 squares, 896 multipliers, 1852751 monomials, 106066 independent; r_1=-4.121752430 sum|r_m|b_m=7.911e-04; e - lambda F >= -1.27879429 + 3.249999 (n - 7/8)  t=61s
+r_3.15.npz: mu=63/20 lambda=6.505382; 9 blocks, 436 squares, 903 multipliers, 1852751 monomials, 106066 independent; r_1=-3.872213502 sum|r_m|b_m=8.426e-04; e - lambda F >= -1.24805676 + 2.999999 (n - 7/8)  t=66s
+r_0.25_0.75.npz: middle of [1/4,3/4] lambda=6.505382; 8 blocks, 439 squares, 358 multipliers, 1852751 monomials, 106066 independent; r_1=-5.741544081 sum|r_m|b_m=9.481e-04; e - lambda F >= -1.36749321 + 4.999999 (n - 7/8)  t=61s
+r_0.75_1.25.npz: middle of [3/4,5/4] lambda=6.505382; 7 blocks, 441 squares, 367 multipliers, 1852748 monomials, 106066 independent; r_1=-5.407505458 sum|r_m|b_m=1.008e-03; e - lambda F >= -1.36163928 + 4.624999 (n - 7/8)  t=62s
+r_1.25_1.75.npz: middle of [5/4,7/4] lambda=6.505382; 8 blocks, 438 squares, 360 multipliers, 1852751 monomials, 106066 independent; r_1=-4.826039415 sum|r_m|b_m=9.147e-04; e - lambda F >= -1.32695515 + 3.999999 (n - 7/8)  t=69s
+r_1.75_2.25.npz: middle of [7/4,9/4] lambda=6.505382; 8 blocks, 434 squares, 361 multipliers, 1852751 monomials, 106066 independent; r_1=-4.359764193 sum|r_m|b_m=8.078e-04; e - lambda F >= -1.29807278 + 3.499999 (n - 7/8)  t=68s
+r_2.25_3.15.npz: middle of [9/4,63/20] lambda=6.505382; 9 blocks, 434 squares, 365 multipliers, 1852751 monomials, 106066 independent; r_1=-4.006460246 sum|r_m|b_m=8.076e-04; e - lambda F >= -1.27289343 + 3.124999 (n - 7/8)  t=52s
+window of chemical potentials [0.3030,2.9779]
+mu in [0.3030,0.7500]: 3 families; A <= 0.20225 if all components have density 7/8, A <= 0.21060 in general
+mu in [0.7500,1.2500]: 3 families; A <= 0.24072 if all components have density 7/8, A <= 0.24175 in general
+mu in [1.2500,1.7500]: 3 families; A <= 0.24410 if all components have density 7/8, A <= 0.24468 in general
+mu in [1.7500,2.2500]: 3 families; A <= 0.24224 if all components have density 7/8, A <= 0.24254 in general
+mu in [2.2500,2.9779]: 3 families; A <= 0.21237 if all components have density 7/8, A <= 0.21237 in general
+{"U": 8, "density": "7/8", "A_max": "24469/100000", "A_max_float": 0.24469, "e_upper": [["7/8", "-141681757/200000000"], ["1", "-240133011/500000000"], ["15/16", "-117710859/200000000"], ["13/16", "-196197817/250000000"], ["3/4", "-86877447/100000000"], ["1/2", "-966147961/1000000000"]], "e_lower": "-85250429/100000000"} t=2178s
+VERDICT: ACCEPTED: A = 2 limsup sqrt(P_L) <= 0.24469 for all ground states at density 7/8, U=8, given these energy bounds
+exit code 0
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 36:24.73
+	Maximum resident set size (kbytes): 1468184
+
+=== Case (c): evaluation of the inequalities saved by a full run (same certificates)
+$ python check_ceiling.py inputs_seam.json --lines lines.json
+window of chemical potentials [0.3030,2.9779]
+mu in [0.3030,0.7500]: 3 families; A <= 0.20225 if all components have density 7/8, A <= 0.21060 in general
+mu in [0.7500,1.2500]: 3 families; A <= 0.24072 if all components have density 7/8, A <= 0.24175 in general
+mu in [1.2500,1.7500]: 3 families; A <= 0.24804 if all components have density 7/8, A <= 0.24861 in general
+mu in [1.7500,2.2500]: 3 families; A <= 0.24618 if all components have density 7/8, A <= 0.24648 in general
+mu in [2.2500,2.9779]: 3 families; A <= 0.21237 if all components have density 7/8, A <= 0.21237 in general
+VERDICT: NOT A CHECK.  No certificate was read.  If this program wrote lines.json (--save), these energies give A <= 0.24862
+exit code 2
+
+=== Density average as a linear program, case (a)
+$ python tests/test_average.py inputs_exact.json lines.json
+mu 0.3029: A at density 7/8 0.13152, largest average 0.18287, densities [0.     0.9813]
+mu 0.3363: A at density 7/8 0.14174, largest average 0.18616, densities [0.     0.9853]
+mu 0.3697: A at density 7/8 0.15163, largest average 0.18933, densities [0.     0.9893]
+mu 0.4032: A at density 7/8 0.16120, largest average 0.19239, densities [0.     0.9933]
+mu 0.4366: A at density 7/8 0.17045, largest average 0.19533, densities [0.     0.9973]
+mu 0.4701: A at density 7/8 0.17938, largest average 0.19928, densities [0.8132 1.0013]
+mu 0.5035: A at density 7/8 0.18799, largest average 0.20566, densities [0.8152 1.0053]
+mu 0.5369: A at density 7/8 0.19627, largest average 0.21189, densities [0.817  1.0093]
+mu 0.5704: A at density 7/8 0.20423, largest average 0.21801, densities [0.8188 1.0133]
+mu 0.6038: A at density 7/8 0.21187, largest average 0.22425, densities [0.8202 1.0187]
+mu 0.6373: A at density 7/8 0.21918, largest average 0.23003, densities [0.8215 1.0227]
+mu 0.6707: A at density 7/8 0.22618, largest average 0.23564, densities [0.8227 1.0267]
+mu 0.7042: A at density 7/8 0.23285, largest average 0.24129, densities [0.8235 1.032 ]
+mu 0.7376: A at density 7/8 0.23490, largest average 0.24226, densities [0.824  1.0333]
+mu 0.7710: A at density 7/8 0.23617, largest average 0.24291, densities [0.825 1.036]
+mu 0.8045: A at density 7/8 0.23770, largest average 0.24382, densities [0.827  1.0387]
+mu 0.8379: A at density 7/8 0.23910, largest average 0.24463, densities [0.8288 1.0413]
+mu 0.8714: A at density 7/8 0.24039, largest average 0.24534, densities [0.8305 1.044 ]
+mu 0.9048: A at density 7/8 0.24155, largest average 0.24595, densities [0.8322 1.0467]
+mu 0.9383: A at density 7/8 0.24259, largest average 0.24665, densities [0.8338 1.0507]
+mu 0.9717: A at density 7/8 0.24351, largest average 0.24706, densities [0.8355 1.0533]
+mu 1.0051: A at density 7/8 0.24431, largest average 0.24752, densities [0.8372 1.0573]
+mu 1.0386: A at density 7/8 0.24498, largest average 0.24771, densities [0.839 1.06 ]
+mu 1.0720: A at density 7/8 0.24554, largest average 0.24795, densities [0.8405 1.064 ]
+mu 1.1055: A at density 7/8 0.24597, largest average 0.24808, densities [0.8422 1.068 ]
+mu 1.1389: A at density 7/8 0.24628, largest average 0.24809, densities [0.844 1.072]
+mu 1.1724: A at density 7/8 0.24647, largest average 0.24798, densities [0.8455 1.076 ]
+mu 1.2058: A at density 7/8 0.24654, largest average 0.24778, densities [0.8472 1.08  ]
+mu 1.2392: A at density 7/8 0.24649, largest average 0.24754, densities [0.849  1.0853]
+mu 1.2727: A at density 7/8 0.24674, largest average 0.24756, densities [0.8498 1.0893]
+mu 1.3061: A at density 7/8 0.24711, largest average 0.24781, densities [0.85  0.917]
+mu 1.3396: A at density 7/8 0.24742, largest average 0.24807, densities [0.8502 0.9165]
+mu 1.3730: A at density 7/8 0.24766, largest average 0.24826, densities [0.8502 0.916 ]
+mu 1.4065: A at density 7/8 0.24785, largest average 0.24839, densities [0.8505 0.9152]
+mu 1.4399: A at density 7/8 0.24797, largest average 0.24847, densities [0.8507 0.9148]
+mu 1.4733: A at density 7/8 0.24803, largest average 0.24849, densities [0.8507 0.9142]
+mu 1.5068: A at density 7/8 0.24803, largest average 0.24845, densities [0.8508 0.9138]
+mu 1.5402: A at density 7/8 0.24797, largest average 0.24835, densities [0.851  0.9133]
+mu 1.5737: A at density 7/8 0.24785, largest average 0.24819, densities [0.851  0.9128]
+mu 1.6071: A at density 7/8 0.24766, largest average 0.24797, densities [0.851  0.9122]
+mu 1.6405: A at density 7/8 0.24742, largest average 0.24770, densities [0.851  0.9118]
+mu 1.6740: A at density 7/8 0.24711, largest average 0.24736, densities [0.8508 0.9112]
+mu 1.7074: A at density 7/8 0.24674, largest average 0.24697, densities [0.8507 0.911 ]
+mu 1.7409: A at density 7/8 0.24631, largest average 0.24651, densities [0.8508 0.9105]
+mu 1.7743: A at density 7/8 0.24494, largest average 0.24511, densities [0.851 0.91 ]
+mu 1.8078: A at density 7/8 0.24297, largest average 0.24312, densities [0.8515 0.9098]
+mu 1.8412: A at density 7/8 0.24095, largest average 0.24108, densities [0.852  0.9093]
+mu 1.8746: A at density 7/8 0.23888, largest average 0.23899, densities [0.8522 0.9088]
+mu 1.9081: A at density 7/8 0.23677, largest average 0.23686, densities [0.8528 0.9085]
+mu 1.9415: A at density 7/8 0.23460, largest average 0.23468, densities [0.853 0.908]
+mu 1.9750: A at density 7/8 0.23239, largest average 0.23245, densities [0.853  0.9078]
+mu 2.0084: A at density 7/8 0.23013, largest average 0.23018, densities [0.8532 0.9072]
+mu 2.0419: A at density 7/8 0.22783, largest average 0.22786, densities [0.8532 0.907 ]
+mu 2.0753: A at density 7/8 0.22547, largest average 0.22550, densities [0.8532 0.9067]
+mu 2.1087: A at density 7/8 0.22307, largest average 0.22309, densities [0.853  0.9062]
+mu 2.1422: A at density 7/8 0.22062, largest average 0.22063, densities [0.8528 0.906 ]
+mu 2.1756: A at density 7/8 0.21812, largest average 0.21812, densities [0.8522 0.9058]
+mu 2.2091: A at density 7/8 0.21557, largest average 0.21557, densities [0.8515 0.9055]
+mu 2.2425: A at density 7/8 0.21297, largest average 0.21297, densities [0.8507 0.9052]
+mu 2.2760: A at density 7/8 0.21083, largest average 0.21083, densities [0.8498 0.9048]
+mu 2.3094: A at density 7/8 0.20876, largest average 0.20877, densities [0.8485 0.9045]
+mu 2.3428: A at density 7/8 0.20665, largest average 0.20665, densities [0.847  0.9042]
+mu 2.3763: A at density 7/8 0.20447, largest average 0.20448, densities [0.8458 0.9042]
+mu 2.4097: A at density 7/8 0.20224, largest average 0.20226, densities [0.8442 0.904 ]
+mu 2.4432: A at density 7/8 0.19995, largest average 0.19998, densities [0.8425 0.904 ]
+mu 2.4766: A at density 7/8 0.19760, largest average 0.19770, densities [0.176 0.904]
+mu 2.5101: A at density 7/8 0.19520, largest average 0.19565, densities [0.2413 0.9042]
+mu 2.5435: A at density 7/8 0.19274, largest average 0.19355, densities [0.2973 0.9042]
+mu 2.5769: A at density 7/8 0.19022, largest average 0.19142, densities [0.344  0.9045]
+mu 2.6104: A at density 7/8 0.18764, largest average 0.18923, densities [0.3853 0.9048]
+mu 2.6438: A at density 7/8 0.18501, largest average 0.18700, densities [0.4227 0.9052]
+mu 2.6773: A at density 7/8 0.18232, largest average 0.18473, densities [0.4547 0.9055]
+mu 2.7107: A at density 7/8 0.17957, largest average 0.18245, densities [0.4827 0.906 ]
+mu 2.7442: A at density 7/8 0.17677, largest average 0.18013, densities [0.508  0.9065]
+mu 2.7776: A at density 7/8 0.17391, largest average 0.17774, densities [0.532 0.907]
+mu 2.8110: A at density 7/8 0.17099, largest average 0.17536, densities [0.552  0.9075]
+mu 2.8445: A at density 7/8 0.16801, largest average 0.17292, densities [0.572  0.9082]
+mu 2.8779: A at density 7/8 0.16498, largest average 0.17047, densities [0.5893 0.9088]
+mu 2.9114: A at density 7/8 0.16188, largest average 0.16801, densities [0.6053 0.9095]
+mu 2.9448: A at density 7/8 0.15874, largest average 0.16550, densities [0.62   0.9102]
+mu 2.9782: A at density 7/8 0.15553, largest average 0.16294, densities [0.6347 0.911 ]
+largest 0.2484928427303233
+
+=== Quasi-free paired states
+$ python tests/test_gauss.py cert/a_1.25.npz cert/a_1.75.npz cert/a_1.25_1.75.npz
+a_1.25.npz: mu=5/4 lambda=6.505382; 11 blocks, 445 squares, 891 multipliers, 1852751 monomials, 106066 independent; r_1=-3.578402424 sum|r_m|b_m=5.132e-04; e - lambda F >= -1.26618263 + 2.643123 (n - 7/8)  t=55s
+a_1.75.npz: mu=7/4 lambda=6.505382; 11 blocks, 440 squares, 891 multipliers, 1852751 monomials, 106066 independent; r_1=-3.465622310 sum|r_m|b_m=4.882e-04; e - lambda F >= -1.26555755 + 2.514918 (n - 7/8)  t=47s
+a_1.25_1.75.npz: middle of [5/4,7/4] lambda=6.505382; 8 blocks, 439 squares, 362 multipliers, 1852751 monomials, 106066 independent; r_1=-3.551106556 sum|r_m|b_m=6.977e-04; e - lambda F >= -1.27380057 + 2.603433 (n - 7/8)  t=65s
+cert/a_1.25.npz state 0: n=0.7373 F=+0.0232 e=-0.1232 <S>=1.52175 <H>=-0.21074 mu<C>=-0.04471 left -1.6296615153 right -1.6296615153 ok; left+<S>-(c+nu d)=1.5223>=0
+cert/a_1.25.npz state 1: n=0.8395 F=+0.1472 e=+0.0626 <S>=0.89913 <H>=-0.48252 mu<C>=-0.04777 left -1.3595718508 right -1.3595718508 ok; left+<S>-(c+nu d)=0.8996>=0
+cert/a_1.25.npz state 2: n=1.1792 F=+0.0279 e=+1.5045 <S>=2.10389 <H>=-0.36267 mu<C>=-0.04308 left -0.4615180114 right -0.4615180114 ok; left+<S>-(c+nu d)=2.1044>=0
+cert/a_1.25.npz state 3: n=1.1325 F=+0.0918 e=+1.2222 <S>=1.92711 <H>=-0.85499 mu<C>=-0.13822 left -0.5851516515 right -0.5851516515 ok; left+<S>-(c+nu d)=1.9276>=0
+cert/a_1.25.npz state 4: n=1.0033 F=+0.0000 e=+0.7313 <S>=1.85071 <H>=-0.23140 mu<C>=-0.03856 left -0.9265613811 right -0.9265613811 ok; left+<S>-(c+nu d)=1.8512>=0
+cert/a_1.75.npz state 0: n=0.7373 F=+0.0232 e=-0.1232 <S>=1.49437 <H>=-0.19802 mu<C>=-0.04111 left -1.6114058505 right -1.6114058505 ok; left+<S>-(c+nu d)=1.4949>=0
+cert/a_1.75.npz state 1: n=0.8395 F=+0.1472 e=+0.0626 <S>=0.92870 <H>=-0.45749 mu<C>=+0.01198 left -1.3544170049 right -1.3544170049 ok; left+<S>-(c+nu d)=0.9292>=0
+cert/a_1.75.npz state 2: n=1.1792 F=+0.0279 e=+1.5045 <S>=2.12693 <H>=-0.34457 mu<C>=-0.04034 left -0.4999235595 right -0.4999235595 ok; left+<S>-(c+nu d)=2.1274>=0
+cert/a_1.75.npz state 3: n=1.1325 F=+0.0918 e=+1.2222 <S>=1.90159 <H>=-0.80918 mu<C>=-0.15034 left -0.6175603099 right -0.6175603099 ok; left+<S>-(c+nu d)=1.9021>=0
+cert/a_1.75.npz state 4: n=1.0033 F=+0.0000 e=+0.7313 <S>=1.85638 <H>=-0.22939 mu<C>=-0.04672 left -0.9424098400 right -0.9424098400 ok; left+<S>-(c+nu d)=1.8569>=0
+cert/a_1.25_1.75.npz state 0: n=0.7373 F=+0.0232 e=-0.1232 <S>=1.51763 <H>=-0.20593 mu<C>=-0.04598 left -1.6316290328 right -1.6316290328 ok; left+<S>-(c+nu d)=1.5183>=0
+cert/a_1.25_1.75.npz state 1: n=0.8395 F=+0.1472 e=+0.0626 <S>=0.91352 <H>=-0.47227 mu<C>=-0.02916 left -1.3655952114 right -1.3655952114 ok; left+<S>-(c+nu d)=0.9142>=0
+cert/a_1.25_1.75.npz state 2: n=1.1792 F=+0.0279 e=+1.5045 <S>=2.11524 <H>=-0.35599 mu<C>=-0.04456 left -0.4810269616 right -0.4810269616 ok; left+<S>-(c+nu d)=2.1159>=0
+cert/a_1.25_1.75.npz state 3: n=1.1325 F=+0.0918 e=+1.2222 <S>=1.91372 <H>=-0.83618 mu<C>=-0.15045 left -0.6028040751 right -0.6028040751 ok; left+<S>-(c+nu d)=1.9144>=0
+cert/a_1.25_1.75.npz state 4: n=1.0033 F=+0.0000 e=+0.7313 <S>=1.85835 <H>=-0.23164 mu<C>=-0.04368 left -0.9390870164 right -0.9390870164 ok; left+<S>-(c+nu d)=1.8590>=0
+PASS
+
+=== Incomplete, contradictory and forged input
+$ python tests/test_final.py
+ok    the undamaged family is accepted | exit 0 | VERDICT: ACCEPTED: A = 2 limsup sqrt(P_L) <= 0.46741 for all ground states at density 7/8, U=8, given these energy bounds
+ok    window larger than the family, upper side | exit 1 | VERDICT: REJECTED: incomplete family: no certificate covers mu in [1.75,1.76]
+ok    window larger than the family, lower side | exit 1 | VERDICT: REJECTED: incomplete family: no certificate covers mu in [1.2,1.25]
+ok    no density above 7/8 | exit 1 | VERDICT: REJECTED: incomplete family: no certificate covers mu in [1.75,12.0]
+ok    no density below 7/8 | exit 1 | VERDICT: REJECTED: incomplete family: no certificate covers mu in [-12.0,1.25]
+ok    no bound at density 7/8 | exit 1 | VERDICT: REJECTED: an upper bound at density 7/8 is required
+ok    density given twice | exit 1 | VERDICT: REJECTED: density out of range or repeated
+ok    window of zero width | exit 1 | VERDICT: REJECTED: the window of chemical potentials is empty or a point: contradictory energy bounds
+ok    empty window | exit 1 | VERDICT: REJECTED: the window of chemical potentials is empty or a point: contradictory energy bounds
+ok    upper bound below the lower bound | exit 1 | VERDICT: REJECTED: contradictory energy bounds at density 7/8
+ok    density above 2 | exit 1 | VERDICT: REJECTED: density out of range or repeated
+ok    energy given as a floating-point number | exit 1 | VERDICT: REJECTED: non-integer number -0.7 in the file
+ok    no family | exit 1 | VERDICT: REJECTED: no certificates
+ok    one end only | exit 1 | VERDICT: REJECTED: family: ends in increasing order and one middle per interval
+ok    middle certificate missing | exit 1 | VERDICT: REJECTED: family: ends in increasing order and one middle per interval
+ok    ends in the wrong order | exit 1 | VERDICT: REJECTED: family: ends in increasing order and one middle per interval
+ok    end used as middle certificate | exit 1 | VERDICT: REJECTED: kind of the block must be an integer in [0, 0], got 1
+ok    middle used as end certificate | exit 1 | VERDICT: REJECTED: family: ends in increasing order and one middle per interval
+ok    file does not exist | exit 1 | VERDICT: REJECTED: malformed file or failed assertion (FileNotFoundError: [Errno 2] No such file or directory: 'nothing.npz')
+ok    U = 6 | exit 1 | VERDICT: REJECTED: U differs from the input file
+ok    python -O | exit 1 | VERDICT: REJECTED: do not run with -O: assertions are part of the check
+ok    --lines with an earlier result is not a check | exit 2 | VERDICT: NOT A CHECK.  No certificate was read.  If this program wrote l.json (--save), these energies give A <= 0.46741
+ok    --lines with a forged file is not a check | exit 2 | VERDICT: NOT A CHECK.  No certificate was read.  If this program wrote forged.json (--save), these energies give A <= 1e-05
+PASS
+
+=== Damaged and forged certificates
+$ python tests/test_reject.py tests/small/a_1.25.npz tests/small/a_1.75.npz tests/small/a_1.25_1.75.npz
+a_1.25.npz: mu=5/4 lambda=7.071068; 11 blocks, 74 squares, 65 multipliers, 20294 monomials, 1198 independent; r_1=-3.799165854 sum|r_m|b_m=2.129e-05; e - lambda F >= -1.39322262 + 2.749674 (n - 7/8)  t=5s
+a_1.75.npz: mu=7/4 lambda=7.071068; 14 blocks, 73 squares, 65 multipliers, 20661 monomials, 1200 independent; r_1=-3.649440573 sum|r_m|b_m=7.619e-05; e - lambda F >= -1.39281164 + 2.579092 (n - 7/8)  t=1s
+VERDICT: REJECTED: non-integer number 1.5 in the file
+ok    rejects: coefficient 1.5
+VERDICT: REJECTED: operator coefficient must be an integer in [-1024, 1024], got 1099511627776
+ok    rejects: coefficient 2^40
+VERDICT: REJECTED: non-integer number 0.5 in the file
+ok    rejects: coordinate 0.5
+VERDICT: REJECTED: coordinate must be an integer in [-15, 15], got 40
+ok    rejects: coordinate 40
+VERDICT: REJECTED: spin must be an integer in [0, 1], got 2
+ok    rejects: spin 2
+VERDICT: REJECTED: operator type must be an integer in [0, 1], got True
+ok    rejects: boolean operator type
+VERDICT: REJECTED: creation operators must come first
+ok    rejects: creation operator after an annihilation operator
+VERDICT: REJECTED: operator without a definite charge, zero, or too large
+ok    rejects: operator without definite charge
+VERDICT: REJECTED: multiplier must be an integer in [-17592186044416, 17592186044416], got 1125899906842624
+ok    rejects: multiplier 2^50
+VERDICT: REJECTED: non-integer number 0.25 in the file
+ok    rejects: multiplier 0.25
+VERDICT: REJECTED: operator format
+ok    rejects: odd multiplier
+VERDICT: REJECTED: operator format
+ok    rejects: multiplier on a monomial with a repeated orbital
+VERDICT: REJECTED: not a group with a character
+ok    rejects: sign list that is not a character
+VERDICT: REJECTED: not a group with a character
+ok    rejects: group not closed
+VERDICT: REJECTED: character
+ok    rejects: repeated group element
+VERDICT: REJECTED: empty block or repeated operator
+ok    rejects: repeated operator in a block
+VERDICT: REJECTED: operator index must be an integer in [0, 267], got -1
+ok    rejects: negative operator index
+VERDICT: REJECTED: kind of the block must be an integer in [0, 1], got 2
+ok    rejects: unknown kind of block
+VERDICT: REJECTED: even and odd operators in one block
+ok    rejects: even and odd operators in one block
+VERDICT: REJECTED: U differs from the input file
+ok    rejects: U = 7
+VERDICT: REJECTED: mu: not a rational number
+ok    rejects: mu = nan
+VERDICT: REJECTED: lambda or mu out of range
+ok    rejects: lambda negative
+VERDICT: REJECTED: R: type or shape
+ok    rejects: matrix of floating-point numbers
+VERDICT: REJECTED: R: type or shape
+ok    rejects: matrix of 64-bit integers
+VERDICT: REJECTED: R: type or shape
+ok    rejects: matrix of wrong shape
+VERDICT: REJECTED: arrays do not match the list of blocks
+ok    rejects: missing matrix
+VERDICT: REJECTED: arrays do not match the list of blocks
+ok    rejects: additional array
+VERDICT: REJECTED: integer range
+ok    rejects: entries that would overflow 64-bit sums
+VERDICT: REJECTED: charged multiplier in a middle certificate
+ok    rejects: charged multiplier in a middle certificate
+VERDICT: REJECTED: kind of the block must be an integer in [0, 0], got 1
+ok    rejects: ground-state block in a middle certificate
+x.npz: mu=5/4 lambda=7.071068; 11 blocks, 74 squares, 65 multipliers, 20294 monomials, 1198 independent; r_1=-3.709368046 sum|r_m|b_m=6.302e+00; e - lambda F >= -7.60552480 + 2.750080 (n - 7/8)  t=1s
+ok    weaker:  one matrix scaled by 0.9: -7.605525 < -1.393223
+x.npz: mu=5/4 lambda=7.071068; 11 blocks, 74 squares, 65 multipliers, 20294 monomials, 1198 independent; r_1=-3.799165854 sum|r_m|b_m=1.200e-02; e - lambda F >= -1.40544812 + 2.749387 (n - 7/8)  t=1s
+ok    weaker:  one entry changed by 2^-6: -1.405448 < -1.393223
+x.npz: mu=5/4 lambda=7.071068; 11 blocks, 74 squares, 65 multipliers, 20294 monomials, 1198 independent; r_1=-3.799165854 sum|r_m|b_m=1.539e+01; e - lambda F >= -16.78732973 + 2.749674 (n - 7/8)  t=1s
+ok    weaker:  one multiplier with the wrong sign: -16.787330 < -1.393223
+x.npz: mu=5/4 lambda=7.071068; 10 blocks, 73 squares, 65 multipliers, 20294 monomials, 1198 independent; r_1=-3.799644125 sum|r_m|b_m=1.389e+00; e - lambda F >= -2.78203251 + 2.750918 (n - 7/8)  t=1s
+ok    weaker:  blocks removed: -2.782033 < -1.393223
+x.npz: mu=27/20 lambda=7.071068; 11 blocks, 74 squares, 65 multipliers, 20294 monomials, 1198 independent; r_1=-3.799076183 sum|r_m|b_m=1.642e-01; e - lambda F >= -1.55833523 + 2.748551 (n - 7/8)  t=1s
+ok    weaker:  certificate used at another mu: -1.558335 < -1.393223
+a_1.25_1.75.npz: middle of [5/4,7/4] lambda=7.071068; 9 blocks, 69 squares, 21 multipliers, 20294 monomials, 1198 independent; r_1=-3.746093421 sum|r_m|b_m=3.308e-05; e - lambda F >= -1.40148640 + 2.679589 (n - 7/8)  t=1s
+VERDICT: REJECTED: incomplete family: no certificate covers mu in [0.2934436266666667,1.25]
+ok    rejects: window not covered
+PASS
+
+=== Energy inputs of case (a): lower bound at density 7/8
+$ cd energy; python check_sos.py sos_cert.npz
+17 blocks, 598 squares, 944319 monomials before symmetry, t=8s
+119370 monomials up to symmetry t=15s
+187258 spin relations; r_1 = -2.410736575, r_n = 3.562641061 (chemical potential 1.781321), sum |r_m| = 9.673e-04 over 70036 monomials, t=28s
+ACCEPTED: e(7/8) >= -0.85250429 at U=8
+{"valid": true, "n": "7/8", "U": 8, "e_lower": "-85250429/100000000", "e_lower_float": -0.85250429}
+
+=== Energy inputs of case (a): densities 1 and 1/2 (long integers cut).  After these runs two references to the proof in the comments of the program were changed, nothing else (SHA-256 of the version that ran: e39bf12ccfee915b6f33226704e94dd6c9ae912cf04d37b2823838ac5d4ad8fe)
+$ python check_upper_exact.py n1.npz 9 100;  python check_upper_exact.py n1-2.npz 7 100
+16x4 open cluster, N_up = N_dn = 32, U=8: largest block 122, <psi|psi> has 1281 bits (bound 1462), 67 primes, t=1425 s
+energy per site h/(nu L) = -0.4613102317330354, with rotations tan(phi/2) = 9/100: -0.48022312232562614
+ACCEPTED: e(1) <= -0.480223122
+{"valid": true, "n": "1", "U": 8, "e_upper": "-240111561/500000000", "e_upper_float": -0.480223122, "cluster": [16, 4], "N": 64, "gate": [9, 100], "norm": "208647008276995273506957199341424260082364949272273817509758147040835928432877970642905219969979793970437105665151393677543145136962099818551526
+16x4 open cluster, N_up = N_dn = 16, U=8: largest block 137, <psi|psi> has 1280 bits (bound 1436), 66 primes, t=1046 s
+energy per site h/(nu L) = -0.9624711989938319, with rotations tan(phi/2) = 7/100: -0.9660732219989433
+ACCEPTED: e(1/2) <= -0.966073221
+{"valid": true, "n": "1/2", "U": 8, "e_upper": "-966073221/1000000000", "e_upper_float": -0.966073221, "cluster": [16, 4], "N": 32, "gate": [7, 100], "norm": "208154171021933382003250544616315095287042398627914802091599182999935414245851986854248626902733589139430236026582923196922996412235187441100
+
+=== Energy inputs of case (a): density 7/8, complete computation (long integers cut)
+$ python check_upper_exact_par.py x324_C600_int.npz 17 200 all 4
+32x4 open cluster, N_up = N_dn = 56, U=8: at most 182 products summed, largest entry 6270, 3278 integers, 158 primes from 4194301 to 4191857
+2|H|B+1 has 3470 bits, the product of the primes is larger by the factor 81.3; B' has 3204 bits; wrong residues for up to 11 primes are always detected
+<psi|psi> has 3073 bits; energy per site without rotations -0.6854786761861014, with tan(phi/2) = 17/200 -0.6993477145482395; t=4536 s
+if the residues of <psi|psi> are right, wrong residues of the other integers are detected for up to 17 primes
+all 158 primes computed in this run, no stored residue used
+ACCEPTED: e(7/8) <= -0.685478676 without rotations
+ACCEPTED: e(7/8) <= -0.699347714
+{"valid": true, "e_upper": "-349673857/500000000", "e_upper_float": -0.699347714, "e_upper_plain": "-171369669/250000000", "e_upper_plain_float": -0.685478676, "n": "7/8", "U": 8, "cluster": [32, 4], "electrons": 112, "rotation": [17, 200], "primes": 158, "norm": "586802697443015523633328946812339920932522418478655665407018098417047557684529236665511775581945543944962829387295552996631130193648882
+
+=== Energy inputs of case (a): density 7/8, stored residues; not a certificate (long integers cut)
+$ python check_upper_exact_par.py x324_C600_int.npz 17 200 combine x324_C600_int_residues.npz
+32x4 open cluster, N_up = N_dn = 56, U=8: at most 182 products summed, largest entry 6270, 3278 integers, 158 primes from 4194301 to 4191857
+2|H|B+1 has 3470 bits, the product of the primes is larger by the factor 81.3; B' has 3204 bits; wrong residues for up to 11 primes are always detected
+<psi|psi> has 3073 bits; energy per site without rotations -0.6854786761861014, with tan(phi/2) = 17/200 -0.6993477145482395; t=10 s
+if the residues of <psi|psi> are right, wrong residues of the other integers are detected for up to 17 primes
+COMBINED FROM STORED RESIDUES, NOT RECOMPUTED BY THIS RUN: they give -0.685478676 without rotations and -0.699347714 with rotations for the upper bound of e(7/8); not certified by this run
+{"valid": false, "certified_by_this_run": false, "primes_recomputed": 0, "from_stored_residues": "-349673857/500000000", "from_stored_residues_float": -0.699347714, "from_stored_residues_plain": "-171369669/250000000", "n": "7/8", "U": 8, "cluster": [32, 4], "electrons": 112, "rotation": [17, 200], "primes": 158, "norm": "5868026974430155236333289468123399209325224184786556654070180984170475576845
+Command exited with non-zero status 3
+11.09 s
+exit code 3
+
+=== Energy inputs of case (a): density 7/8, two random primes recomputed (long integers cut)
+$ python check_upper_exact_par.py x324_C600_int.npz 17 200 verify x324_C600_int_residues.npz 1 random:2
+32x4 open cluster, N_up = N_dn = 56, U=8: at most 182 products summed, largest entry 6270, 3278 integers, 158 primes from 4194301 to 4191857
+2|H|B+1 has 3470 bits, the product of the primes is larger by the factor 81.3; B' has 3204 bits; wrong residues for up to 11 primes are always detected
+prime 4192519: all 3278 residues recomputed, equal to the stored ones, t=137 s
+prime 4192381: all 3278 residues recomputed, equal to the stored ones, t=292 s
+<psi|psi> has 3073 bits; energy per site without rotations -0.6854786761861014, with tan(phi/2) = 17/200 -0.6993477145482395; t=295 s
+if the residues of <psi|psi> are right, wrong residues of the other integers are detected for up to 17 primes
+RECOMPUTED IN THIS RUN: 2 of 158 primes, equal to the stored residues; 156 primes not recomputed
+a file that gives a wrong number and passes the tests is wrong for at least 12 primes; a random selection of 2 finds it with probability >= 0.1466
+STORED RESIDUES, 2 OF 158 PRIMES RECOMPUTED BY THIS RUN: they give -0.685478676 without rotations and -0.699347714 with rotations for the upper bound of e(7/8); not certified by this run
+{"valid": false, "certified_by_this_run": false, "primes_recomputed": 2, "from_stored_residues": "-349673857/500000000", "from_stored_residues_float": -0.699347714, "from_stored_residues_plain": "-171369669/250000000", "n": "7/8", "U": 8, "cluster": [32, 4], "electrons": 112, "rotation": [17, 200], "primes": 158, "norm": "5868026974430155236333289468123399209325224184786556654070180984170475576845
+exit code 3
+
+=== Energy inputs of case (a): sizes that the exactness proof limits
+$ python margins.py x324_C600_int.npz
+sites 128 bonds 220 | largest number of products summed in a matrix product 182 (limit 1000)
+largest entry of A_i[s] 6270 = 2^12.61 (limit 2^21-1)
+largest partial sum in G_i = 2^31.22 (limit 2^53)
+largest absolute row sum of G_i = 2^27.47 (int64 limit 2^63), margin factor 4.95e+10
+modular products: at most 182 terms of size (2^21+2)^2: 2^49.508 (limit 2^53 - 2^22)
+2||H||B+1 has 3470 bits; 158 distinct primes, 4191857 to 4194301, product 3476 bits; 295947 primes below 2^22 exist
