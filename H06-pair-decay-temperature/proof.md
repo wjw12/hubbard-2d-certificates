@@ -1,17 +1,19 @@
-# Decay of pair correlations at U = 8 for T >= 0.25, grand canonical and at fixed particle number, even L
+# Decay of pair correlations at U = 8 for T >= 0.25 in every sector (N_↑,N_↓), at fixed particle number and grand canonical, even L
 
-Conventions. Λ = (Z/LZ)², L even. K_b = Σ_σ (c†_xσ c_yσ + h.c.) for a bond b = {x,y}, H = -Σ_b K_b + 8 Σ_x n_x↑ n_x↓, T = 1/β. K_1 and K_2 are K_b for the bonds from the origin to e_1 and e_2. The d-wave pair operator is Δ_i = (4√2)⁻¹ Σ_e η_e (c_i↑ c_{i+e}↓ - c_i↓ c_{i+e}↑), e = ±e_1, ±e_2, with η = 1 for ±e_1 and -1 for ±e_2, so ‖Δ_i‖ <= √2. τ_v is the translation by v. An operator is neutral if it commutes with N. O(1) means bounded uniformly in L, in the two centres x, y, in μ or N, in b in [0,1] and in T >= 0.25.
+Conventions. Λ = (Z/LZ)², L even. K_b = Σ_σ (c†_xσ c_yσ + h.c.) for a bond b = {x,y}, H = -Σ_b K_b + 8 Σ_x n_x↑ n_x↓, T = 1/β. K_1 and K_2 are K_b for the bonds from the origin to e_1 and e_2. The d-wave pair operator is Δ_i = (4√2)⁻¹ Σ_e η_e (c_i↑ c_{i+e}↓ - c_i↓ c_{i+e}↑), e = ±e_1, ±e_2, with η = 1 for ±e_1 and -1 for ±e_2, so ‖Δ_i‖ <= √2. τ_v is the translation by v. An operator is neutral if it commutes with N. O(1) means bounded uniformly in L, in the two centres x, y, in μ, N or (N_↑,N_↓), in b in [0,1] and in T >= 0.25.
 
 **Theorem.** Let T* = 0.25. There are constants C and η > 1/4 such that for all T >= T*, all even L and all i, j
 
 - (grand canonical) |<Δ†_iΔ_j>| <= C (1+|i-j|)^{-η} for all real μ;
-- (fixed particle number) the same bound holds in the Gibbs state of H on the space of N particles, all values of S_z, for every N from 0 to 2L².
+- (grand canonical with a field) the same bound holds for H - μ_↑N_↑ - μ_↓N_↓ with all real μ_↑, μ_↓;
+- (fixed particle number) the same bound holds in the Gibbs state of H on the space of N particles, all values of S_z, for every N from 0 to 2L²;
+- (every sector) the same bound holds in the Gibbs state of H on the sector of N_↑ and N_↓ particles, for all N_↑, N_↓ from 0 to L².
 
-C depends neither on L nor on μ or N. At fixed N the proof shows that C exists, by a compactness argument, and does not give a value for it.
+C depends neither on L nor on the chemical potentials or the particle numbers. At fixed N and in the sectors (N_↑,N_↓) the proof shows that C exists, by a compactness argument, and does not give a value for it.
 
-Not covered: sectors in which N_↑ and N_↓ are both fixed. #5393 (T >= 0.29649) and #5449 (T >= 0.28470) prove the exponent 1/4 there. By averaging, their results also hold at fixed N and in the grand canonical ensemble.
+The earlier results #5393 (T >= 0.29649) and #5449 (T >= 0.28470) hold in every sector (N_↑,N_↓), and by averaging in the other ensembles. The statement about sectors includes all of these ensembles. #6492 by Feng-Yuan Kuang, which builds on the second version of this package, has T >= 0.24983 at fixed N, in the grand canonical ensemble and for |N_↑ - N_↓| <= εL² with some ε > 0 that is not explicit.
 
-**What is taken from others.** The isotropic logarithmic rotation, the split of its cost into a radial and an angular part, and the heat-flow bound of the angular part are from PC-4354 issue #5393 by Feng-Yuan Kuang (repository fykuang02/PC-4354-H6, commit 482a2b58b692, `submission/H6.tex`). The bound 16/π² used for T >= 0.319 is also from there. The method of the rotation goes back to McBryan and Spencer and to Koma and Tasaki (arXiv:cond-mat/9709068), the step with the product formula to Benassi, Fröhlich and Ueltschi (arXiv:1612.02478, Section 6). The energy-entropy inequality in matrix form is that of Fawzi, Fawzi and Scalet (doi 10.1038/s41467-024-51592-3; Theorem 3.4 in arXiv:2311.18706v3); we use a version with finitely many nodes and prove it. New here: a second, local two-body rotation (Section 1), the bound of the angular part on blocks (Section 2), certificates for the resulting cost at temperature T, valid on wide cells (Section 4), and the argument for fixed particle number (Section 5).
+**What is taken from others.** The isotropic logarithmic rotation, the split of its cost into a radial and an angular part, and the heat-flow bound of the angular part are from PC-4354 issue #5393 by Feng-Yuan Kuang (repository fykuang02/PC-4354-H6, commit 482a2b58b692, `submission/H6.tex`). The bound 16/π² used for T >= 0.319 is also from there. The method of the rotation goes back to McBryan and Spencer and to Koma and Tasaki (arXiv:cond-mat/9709068), the step with the product formula to Benassi, Fröhlich and Ueltschi (arXiv:1612.02478, Section 6). The energy-entropy inequality in matrix form is that of Fawzi, Fawzi and Scalet (doi 10.1038/s41467-024-51592-3; Theorem 3.4 in arXiv:2311.18706v3); we use a version with finitely many nodes and prove it. New here: a second, local two-body rotation (Section 1), the bound of the angular part on blocks (Section 2), certificates for the resulting cost at temperature T, valid on wide cells (Section 4), the argument for fixed particle number (Section 5), and certificates without spin rotation symmetry on the plane of two chemical potentials, which give every sector (N_↑,N_↓) (Section 6).
 
 **Idea.** The rotation exp(Σφ_in_i) costs the kinetic energy. This is the cost of a rigid twist, the diamagnetic term of the superfluid stiffness. Hazra, Verma and Randeria (arXiv:1811.12428, equations (2) and (3)) bound the stiffness by this term and T_c by π/2 times the bound. For nearest-neighbour hopping on the square lattice this is T_c <= π<K_1+K_2>/16 (our conversion), the same number as in the condition κ < 16T/π below. The electrons can lower it by a local response to the twist, the paramagnetic term of the superfluid stiffness. A second rotation, generated by an explicit local operator B times the gradient of φ, builds part of this response into the proof. The kinetic energy <K> is then replaced by <K> - 2a<[B,J]> + a²<[B,[H,B]]> with the current J.
 
@@ -42,12 +44,12 @@ and B_2 is its image under the exchange of the axes. Both are real, Hermitian, n
 
 Let ϱ = |z_i|. For a_0 <= ϱ <= R+1 and n <= ϱ/(2C) all factors in the term (m,n) have |d_j| <= Cq/ϱ, so its norm is at most (Cq/ϱ)^n (C(n+1)q/ϱ)^m/m!, and the sum over m+n >= 4 is O(q⁴ϱ⁻⁴) if a_0 is so large that (Cq/a_0)e^{Cq/a_0} < 1/2. The terms with n > ϱ/(2C), estimated with |d_j| <= Cq/a_0, give O(2^{-ϱ/(2C)}). The sum over these i is O(1). The O(a_0²) sites with ϱ < a_0 give O(1) each. For ϱ > R+1 only n >= (ϱ-R-1)/C contributes, with factors |d_j| <= Cq/R as long as n <= R/(2C), and the sum over these i is O(q⁴R⁻³) + O(2^{-cR}R²) = O(1).
 
-*Second order.* For the bond b = (i,i+e_ν) let d_b = d_{iν}, J_b = Σ_σ(c†_iσc_{i+e_ν,σ} - h.c.), and let J_ν be J_b at i = 0. Then [X,H] = Σ_b d_bJ_b and ½[X,[X,H]] = -½Σ_b d_b²K_b. By the Jacobi identity a[X,[Y,H]] = a[Y,[X,H]] + a[W,H] with W = [X,Y]. W is a sum of local terms with coefficients O(|d|²) = O(q²w_i). In the products d_{iμ}d_{jν} with |i-j| bounded replace both factors by the gradient of φ at i. The error is O(q²|z_i|⁻³), which is summable, plus O(q²ϱ⁻²) on O(ϱ) sites at each circle ϱ = a_0, R. With ∂_μφ∂_νφ = q²z_μz_ν/|z|⁴ and B̂_μ = Σ_vτ_vB_μ,
+*Second order.* For the bond b = (i,i+e_ν) let d_b = d_{iν}, J_b = Σ_σ(c†_iσc_{i+e_ν,σ} - h.c.), and let J_ν be J_b at i = 0. Then [X,H] = Σ_b d_bJ_b and ½[X,[X,H]] = -½Σ_b d_b²K_b. By the Jacobi identity a[X,[Y,H]] = a[Y,[X,H]] + a[W,H] with W = [X,Y]. W is a sum of local terms with coefficients O(|d|²) = O(q²w̃_i), where w̃_i is the largest weight w_j at a bounded distance from i. (Not O(q²w_i): a bond that crosses the circle ϱ = a_0 or ϱ = R can have d ≠ 0 at a site i with w_i = 0. One of its ends lies in the annulus, so w̃_i covers it. Feng-Yuan Kuang pointed this out in #6492.) In the products d_{iμ}d_{jν} with |i-j| bounded replace both factors by the gradient of φ at i. The error is O(q²|z_i|⁻³), which is summable, plus O(q²ϱ⁻²) on O(ϱ) sites at each circle ϱ = a_0, R. With ∂_μφ∂_νφ = q²z_μz_ν/|z|⁴ for a_0 < |z| < R, z counted from the nearer centre, and 0 elsewhere (so the sum in (2) runs over the two annuli), and B̂_μ = Σ_vτ_vB_μ,
 
     S = H - ½Σ_iΣ_{μν} (q²z_μz_ν/|z_i|⁴) τ_iQ_μν + a[W,H] + O(1),
     Q_μν = δ_μν K_μ + 𝒟_μν,   𝒟_μν = symmetric part in μ,ν of  -2a[B̂_μ,J_ν] + a²[B̂_μ,[H,B_ν]].               (2)
 
-(A translation of a single term of a density changes the sum by O(Σ|z|⁻³) = O(1).) As z_1² = ½(|z|² + (z_1²-z_2²)) and z_2² = ½(|z|² - (z_1²-z_2²)),
+(A translation of a single term of a density changes the sum by O(Σ|z|⁻³) + O(1) = O(1). The second term comes from the circles, with O(ϱ) sites and O(ϱ⁻²) each, as in Appendix A.1.) As z_1² = ½(|z|² + (z_1²-z_2²)) and z_2² = ½(|z|² - (z_1²-z_2²)),
 
     S = H - δ_g(Rad + A) + a[W,H] + O(1),    Rad = Σ_i w_i τ_iQ,    Q = K_1 + K_2 + 𝒟_11 + 𝒟_22,               (3)
     A = Σ_{p=x,y} Σ_i ( k_c(i-p) τ_iO_c + k_s(i-p) τ_iO_s ),   O_c = K_1 - K_2 + 𝒟_11 - 𝒟_22,   O_s = 𝒟_12 + 𝒟_21.
@@ -58,21 +60,21 @@ Let ϱ = |z_i|. For a_0 <= ϱ <= R+1 and n <= ϱ/(2C) all factors in the term (m
 
 The term a[W,H] is as large as the others and must stay in H_b, but its mean is bounded: since <[W,H_b]>_b = 0,
 
-    <[W,H]>_b = <[W, δ_gA + b(δ_gRad - a[W,H])]>_b = O(Σ_i q⁴w_iw̃_i) = O(1),
+    <[W,H]>_b = <[W, δ_gA + b(δ_gRad - a[W,H])]>_b = O(Σ_i q⁴w̃_i²) = O(1),
 
-because W and the second operator are sums of local terms with coefficients O(q²w_i) and O(q²w̃_i), where w̃_i is the largest weight near i, circles included.
+because W and the second operator are both sums of local terms with coefficients O(q²w̃_i), and Σ_i w̃_i² = O(Σ_i w_i²) = O(1) (Appendix A.1).
 
 **What has to be shown.** Σ_iw_i = 4π ln(R/a_0) + O(1) (Appendix A.1). (1) holds for every sector, so after summation at fixed N and, with weights e^{βμN}, in the grand canonical ensemble. Suppose that
 
     <Rad>_b <= κ Σ_i w_i + O(1)   for all b in [0,1],        Tr e^{-βH_0} <= C Tr e^{-βH}.                      (5)
 
-Then |<Δ†_xΔ_y>| <= O(1)·(R/a_0)^{-(4q - πβκq²)}. For T* <= T <= 0.319 we use q = λ/8 with one number λ, 1 < λ <= 1.1, which Section 4 fixes. If 0 < κ <= 16T/(πλ), the exponent is at least λ/2 - λ/4 = λ/4 > 1/4. So the task is to prove (5) with κ <= 16T/(πλ) in this range.
+Then |<Δ†_xΔ_y>| <= O(1)·(R/a_0)^{-(4q - πβκq²)}. For T* <= T <= 0.319 we use q = λ/8 with one number λ, 1 < λ <= 1.1, which Section 4 fixes, or Section 6 for the sectors (N_↑,N_↓). If 0 < κ <= 16T/(πλ), the exponent is at least λ/2 - λ/4 = λ/4 > 1/4. So the task is to prove (5) with κ <= 16T/(πλ) in this range.
 
 **High temperature.** For T >= 0.319 put a = 0 and q = 0.319π/8. Then Q = K_1+K_2, and the first part of (5) holds with κ = 16/π² = 1.6211 as an operator inequality, shown below. The second part follows from Section 2, because 2βδ_gN = q²/T < 0.05 with N = 2. The exponent is
 
     4q - πβκq² = 4q - 16q²/(πT) >= 4q - 16q²/(0.319π) = 0.319π/4 = 0.2505... > 1/4.
 
-The exponent of the theorem is η = min(λ, 0.319π)/4, and C is the larger of the two constants. The operator inequality holds for all U and in every ensemble (#5393, equations (8) and (9)): write dΓ(M) = Σ_σΣ_ij M_ij c†_iσc_jσ, let h be the adjacency matrix of Λ, h_+ its positive part and D = diag(w_i). Rad and dΓ(√D h √D) differ by O(Σ|w_i - w_{i+e_μ}|) = O(1) in norm, √D h √D <= M := √D h_+ √D, M >= 0, and dΓ(M) <= 2 tr M = 2Σ_iw_i(h_+)_ii, where (h_+)_ii = L⁻²Σ_k(2cos k_1 + 2cos k_2)_+ = 8/π² + O(1/L). (2cos k_1 + 2cos k_2 = 4 cos s cos t with s, t = (k_1 ± k_2)/2, and the mean of |cos s cos t| is (2/π)². Σ_iw_i/L = O(1).) The rest of the text treats T* <= T <= 0.319, except that Section 2 is used in both ranges.
+The exponent of the theorem is η = min(λ, 0.319π)/4 with the λ of Section 4 (at least 1.018368) or, for the sectors (N_↑,N_↓) and with a field, that of Section 6 (at least 1.013498). As 0.319π = 1.00217..., this is 0.2505... in all cases. C is the larger of the two constants. The operator inequality holds for all U and in every ensemble (#5393, equations (8) and (9)): write dΓ(M) = Σ_σΣ_ij M_ij c†_iσc_jσ, let h be the adjacency matrix of Λ, h_+ its positive part and D = diag(w_i). Rad and dΓ(√D h √D) differ by O(Σ|w_i - w_{i+e_μ}|) = O(1) in norm, √D h √D <= M := √D h_+ √D, M >= 0, and dΓ(M) <= 2 tr M = 2Σ_iw_i(h_+)_ii, where (h_+)_ii = L⁻²Σ_k(2cos k_1 + 2cos k_2)_+ = 8/π² + O(1/L). (2cos k_1 + 2cos k_2 = 4 cos s cos t with s, t = (k_1 ± k_2)/2, and the mean of |cos s cos t| is (2/π)². Σ_iw_i/L = O(1).) The rest of the text treats T* <= T <= 0.319, except that Section 2 is used in both ranges.
 
 ## 2. The angular part
 
@@ -94,7 +96,7 @@ For ℓ large uN(O)/ϑ < 1/π, and Lemma A (Appendix A.2) bounds the average ove
 
 *(ii) Two centres and two kernels.* A has four parts. Use convexity with the weights N(O_c)/(2(N(O_c)+N(O_s))) for k_c and N(O_s)/(2(N(O_c)+N(O_s))) for k_s, for each centre. Each part then appears alone, with u = βδ_g divided by its weight, so uN = 2βδ_g(N(O_c)+N(O_s)) in all four cases. ∎
 
-**The condition.** For T* <= T <= 0.319 and q = λ/8 it reads N(O_c)+N(O_s) < 128T/(πλ²). It is strongest at the lowest temperature, and the program tests it at T* with the λ that it prints.
+**The condition.** For T* <= T <= 0.319 and q = λ/8 it reads N(O_c)+N(O_s) < 128T/(πλ²). It is strongest at the lowest temperature, and the program tests it at T* with the λ of Section 4 and with 3.14159266 for π.
 
 **The norm bound.** K_1-K_2: the one-body matrix h' on a rectangle has tr h' = 0 and tr h'² <= 4|Λ'|, so the norm is at most tr|h'| <= 2|Λ'|. For the terms with a, `angular.py` splits [B̂_μ,J_ν] and [B̂_μ,[H,B_ν]] into commutators of single terms (one bond or site of H, one bond of J, one translate of B). Each is an integer Hermitian matrix M on at most six sites, and ‖M‖ <= (largest row sum of |M^k|)^{1/k}, computed in integers. The program also tests that the pieces add up to the commutators. The sum is
 
@@ -158,7 +160,7 @@ under Ω, that is after the identifications in (a). The m are monomials in c†,
 
     <Rad>_b <= κ(T,μ) Σ_iw_i + O(1),       κ(T,μ) = Σ_c p_cκ_c.                                                   (10)
 
-Suppose that 0 < κ_c < 16T_c/π at every corner of every cell. Let λ be the smallest value of 16T_c/(πκ_c) over all corners, or 1.1 if that is smaller. Then λ > 1, κ_c <= 16T_c/(πλ), and with the weights p_c 0 < κ(T,μ) <= 16T/(πλ) on every cell. This is the λ of Section 1. (The program computes it with a rational number slightly above π, so its λ is slightly smaller and the inequality is strict.)
+Let Π = 3.14159266 > π, and suppose that 0 < κ_c < 16T_c/Π at every corner of every cell. Let λ be the smallest value of 16T_c/(Πκ_c) over all corners, or 1.1 if that is smaller. This is the λ of Sections 1, 2 and 5, a rational number that the program computes exactly. Then λ > 1, κ_c <= 16T_c/(Πλ) < 16T_c/(πλ), and with the weights p_c 0 < κ(T,μ) < 16T/(πλ) on every cell.
 
 A cell without lower end, -∞ < μ <= μ_2, uses only operators with ch = +1 and the two corners (T_c,μ_2). For μ < μ_2 the expression with μ_2 is larger by (μ_2-μ)P†P, which is a square.
 
@@ -168,20 +170,20 @@ A cell without lower end, -∞ < μ <= μ_2, uses only operators with ch = +1 an
 
 **Cover.** Let θ(c_x) = (-1)^{x_1+x_2}c†_x. θ maps H - μN to H - (8-μ)N up to a constant and leaves every K_b unchanged (L is even). As n → 1-n, θ(B_1) = -B_1, and θ(J_1) = -J_1. The same holds for B_2 and J_2. So [B̂_μ,J_ν] and [B̂_μ,[H,B_ν]] do not change: θ(Q) = Q, θ(O_c) = O_c and θ(O_s) = O_s. (The program tests this for K_1, [B̂_1,J_1] and [B̂_1,[H,B_1]].) As θ(X) = -X + const and θ(Y) = -Y, also θ(W) = W. So θ maps H_b - μN to H_b - (8-μ)N up to a constant, and it leaves Rad unchanged. So <Rad>_b is the same at μ and at 8-μ, and cells with μ <= 4 suffice. The program tests that the cells join from μ = -∞ to 4 in the strip T* <= T <= 0.319. With Section 1, Section 2 and (10) this proves the grand canonical part of the theorem. ∎
 
-**Result.** The program finds these bounds κ_c at the corners (T_c,μ_c), rounded to six digits. Needed: κ_c < 16T_c/π, that is 1.27323 at T = 0.25 and 1.62466 at 0.319.
+**Result.** The program finds these bounds κ_c at the corners (T_c,μ_c), rounded up in the sixth decimal. Needed: κ_c < 16T_c/π, that is 1.27323 at T = 0.25 and 1.62465 at 0.319.
 
 | μ | (0.25, lower end) | (0.25, upper end) | (0.319, lower end) | (0.319, upper end) |
 |---|---|---|---|---|
-| (-∞, -1] | - | 1.241184 | - | 1.239211 |
-| [-1, 0.25] | 1.200893 | 1.247835 | 1.230663 | 1.250272 |
-| [0.25, 0.75] | 1.242546 | 1.248477 | 1.241582 | 1.247260 |
-| [0.75, 1.25] | 1.249331 | 1.242713 | 1.244236 | 1.237795 |
-| [1.25, 1.75] | 1.250274 | 1.233824 | 1.242288 | 1.227304 |
-| [1.75, 2.25] | 1.237067 | 1.217710 | 1.228734 | 1.212179 |
-| [2.25, 3] | 1.201516 | 1.177782 | 1.191757 | 1.175360 |
-| [3, 4] | 1.176800 | 1.204031 | 1.169341 | 1.208799 |
+| (-∞, -1] | - | 1.241184 | - | 1.239212 |
+| [-1, 0.25] | 1.200893 | 1.247836 | 1.230663 | 1.250273 |
+| [0.25, 0.75] | 1.242546 | 1.248478 | 1.241582 | 1.247260 |
+| [0.75, 1.25] | 1.249332 | 1.242713 | 1.244236 | 1.237796 |
+| [1.25, 1.75] | 1.250274 | 1.233825 | 1.242289 | 1.227304 |
+| [1.75, 2.25] | 1.237067 | 1.217711 | 1.228735 | 1.212180 |
+| [2.25, 3] | 1.201517 | 1.177782 | 1.191757 | 1.175360 |
+| [3, 4] | 1.176801 | 1.204031 | 1.169342 | 1.208799 |
 
-The largest value at T = 0.25 is 1.250274, so λ = 1.018369, and the exponent is at least λ/4 >= 0.2545 for 0.25 <= T <= 0.319 and at least 0.319π/4 = 0.2505 for T >= 0.319. The full output of the program is in `check_output.txt`.
+The largest value at T = 0.25 is at most 1.250274, so λ >= 1.018368, and the exponent is at least λ/4 >= 0.2545 for 0.25 <= T <= 0.319 and at least 0.319π/4 = 0.2505 for T >= 0.319. The full output of the program is in `check_output.txt`. The program rounds every bound that it prints to the safe side: κ_c up, λ and λ/4 down.
 
 **What the program tests.** It computes K_1, [B̂,J] and [B̂,[H,B]] from the definition of B_1; only a is read from a file. It proves (6) for its nodes in rational arithmetic. For each file it tests number types and ranges; that each 𝓗 is a group and χ a character; that all operators of a block change N by the same amount and the operators A are neutral; for a cell without lower end that ch = +1. It expands all products in (9) into normal ordered monomials, computes [H,O] itself, collects them under translations, D4, spin flip and adjoint, eliminates the spin relations over the rationals, and adds up κ_c exactly. It tests that K_1, [B̂_1,J_1] and [B̂_1,[H,B_1]] do not change under θ. Then it requires one temperature range with upper end at least 0.319 and one amplitude for all cells, 0 < κ_c < 16T_c/π at every corner with a rational bound of π, cells that join from -∞ to 4 (a cell that misses the bound at a corner is not used), and the condition of Section 2 with the λ of this section. It prints λ/4.
 ## 5. Fixed particle number
@@ -192,7 +194,7 @@ The certificates of Section 4 add inequalities for operators that lower N and fo
 
     f(u,v) = u ln(u/v) = sup_x [(1+x)u - e^x v]   for u, v >= 0,   f(0,v) = 0,  f(u,0) = +∞ for u > 0.
 
-Then f(u,v) >= u - v, and f(ab,cd) = b f(a,c) + a f(b,d) for a, b, c, d > 0. Let I = [T*,0.319], and let κ(T) be the largest bound κ(T,μ) of (10) over all cells and μ <= 4. All cells have the temperature range I. For fixed T the bound (10) is affine in μ on a cell, so κ(T) is the largest of finitely many affine functions of T. In particular it is continuous. κ(T) < κ̃(T) := 16T/(πλ) with the λ that the program prints, which is slightly smaller than the one of Section 4.
+Then f(u,v) >= u - v, and f(ab,cd) = b f(a,c) + a f(b,d) for a, b, c, d > 0. Let I = [T*,0.319], and let κ(T) be the largest bound κ(T,μ) of (10) over all cells and μ <= 4. All cells have the temperature range I. For fixed T the bound (10) is affine in μ on a cell, so κ(T) is the largest of finitely many affine functions of T. In particular it is continuous. κ(T) < κ̃(T) := 16T/(πλ) with the λ of Section 4, where this strict inequality is shown.
 
 **Theorem F.** There is C' such that for all T in I, 0 < q <= 1, 0 <= b <= 1, all even L, all N and all x, y with r >= 8a_0
 
@@ -296,9 +298,75 @@ So ω_s(Q) <= κ(T) for almost every s. Integrate over s: ω(Q) <= κ(T) < κ̃(
 **Remarks.**
 
 - *The constant is not explicit.* The proof is by contradiction and compactness. It shows that C' exists, uniformly in L, N and T, but it gives no value and no method to compute one.
-- *What is not covered.* For a sector of fixed N_↑ and N_↓ the same steps give two numbers μ_↑ and μ_↓, which can differ. Our certificates use spin rotations and one chemical potential, so they do not apply. Our result covers the sum over all S_z at fixed N, and every mixture of such states.
+- *Two spin numbers.* For a sector of fixed N_↑ and N_↓ the same steps give two numbers μ_↑ and μ_↓, which can differ. The certificates of Section 4 use spin rotations and one chemical potential, so they do not apply. Section 6 has certificates that do.
 
-## 6. What each part rests on
+## 6. Fixed N_↑ and N_↓
+
+In a sector of fixed N_↑ and N_↓ a component of the limit state has one chemical potential for each spin, and they can differ. The certificates of Section 4 use one chemical potential and rotations about all spin axes. This section uses a second set of certificates, `cert/c` and `cert/d`, for all pairs (μ_↑,μ_↓). `check_field.py` tests them.
+
+**Theorem F″.** There is C' such that for all T in I, 0 < q <= 1, 0 <= b <= 1, all even L, all N_↑, N_↓ and all x, y with r >= 8a_0:  <Rad>_{b,N_↑,N_↓} <= κ̃(T) Σ_i w_i + C'.
+
+Here <.>_{b,N_↑,N_↓} is the Gibbs state of H_b on the sector (N_↑,N_↓), and κ̃(T) = 16T/(πλ). In this section λ is the number defined as in Section 4, but from the vertices in the table below. `check_field.py` computes it exactly and tests the condition of Section 2 with it. (1), (4) and the Proposition of Section 2 hold in every such sector. So Section 1 gives the theorem in every sector for T* <= T <= 0.319. For T >= 0.319 the operator inequality there holds in every sector.
+
+*Proof.* 𝒜 is now the algebra of local operators that commute with N_↑ and with N_↓. 𝒱_σ is the space of local operators that lower N_σ by one and leave N_{-σ}.
+
+**Steps 1 to 3** of Section 5 apply word for word with this 𝒜. In Step 1 the operators B no longer change S_z, and the state is in general not invariant under spin rotations. Neither was used there.
+
+**Step 4, for each spin.** Let ω_s be a component and n_σ its density of spin σ.
+
+There are two cases: n_σ is 0 or 1 for some σ, or 0 < n_σ < 1 for both.
+
+*n_σ is 0 or 1 for some σ.* If n_σ = 0, ω_s has no particle of spin σ in any finite region. Every term of B contains operators of both spins, and in normal order so does every term of [B̂,J] and [B̂,[H,B]], and there is no constant term. So their means vanish, and ω_s(Q) is the mean kinetic density of the other species, at most 8/π² < 0.811, because the two-point function of a translation-invariant state is positive definite, so that the occupation of every momentum lies between 0 and 1, and the mean of (2cos k_1 + 2cos k_2)_+ over the zone is 8/π². This holds for every such state; no thermal inequality and no chemical potential is used. If n_σ = 1, θ, which leaves Q unchanged, maps this case to n_σ = 0. As λ <= 1.1, κ̃(T) >= 16·0.25/(1.1π) > 1.15 for T >= T*. So ω_s(Q) < κ̃(T).
+
+*0 < n_σ < 1 for both σ.* Then <c†_σc_σ> > 0 and <c_σc†_σ> > 0 for both σ. Fix σ. For X, X_j, R in 𝒱_σ the operators XR_v† and X_jR_v† are in 𝒜, so (11), the definitions of μ_R and ν_Y, Lemma 2 and Lemma 3 hold with 𝒱_σ for 𝒱. (Lemma 3 starts from X = c_σ, and δ maps 𝒱_σ to itself.) This gives a number μ_{σ,s} with (12) for all X, X_j in 𝒱_σ. Nothing relates the two numbers, and no inequality is needed that mixes 𝒱_↑ and 𝒱_↓.
+
+**Step 5.** Extend ω_s by zero to local operators that change N_↑ or N_↓. This is a state, as before. Average it over D4 and complex conjugation only. The result satisfies stationarity and, for X in 𝒱_σ, the inequalities of Lemma 1 with μ_{σ,s}.
+
+*Certificates without spin symmetry.* At a point (T,μ_↑,μ_↓) `check_field.py` verifies an identity
+
+    -Q = Σ squares + Σ_σ Σ_k E_{T,μ_σ}(P^k; P^k_j; x_k) + Σ_A λ_A[H,A] + r_1 + Σ_m r_m m + s                      (13)
+
+up to translations, D4 and transposition, where in each expression P^k and all P^k_j change N_σ by the same amount, all by -1 or all by +1, and leave N_{-σ}, and s is a combination of operators ad(S⁺)²A with S_z(A) = -2. No spin flip and no other spin rotation is used. For O that commutes with N_↑ and N_↓ let P(O) be the average of the rotated operators α_U(O) over all spin rotations U with the weight 1 + 3cos θ_U, θ_U the angle by which U turns the z axis, followed by the average over rotations about z. The part of O of total spin l is multiplied by ½∫_{-1}^{1}(1+3c)P_l(c)dc, which is 1 for l = 0 and l = 1 and 0 for l >= 2. As ½∫_{-1}^{1}|1+3c|dc = 5/3, ‖P(O)‖ <= (5/3)‖O‖. P commutes with δ, and P(O) again commutes with N_↑ and N_↓. Apply P to (13):
+
+- "Up to translations, D4 and transposition" means up to a sum of differences O - τ_vO, O - gO, O - Oᵀ. P maps such differences to such differences: it commutes with translations and D4, and P(Oᵀ) = P(O)ᵀ, because α_U(Oᵀ) = (α_Ū(O))ᵀ, and U and Ū turn the z axis by the same angle. Their means in ω_s vanish.
+- Q is invariant under spin rotations (the program tests [S^±,·] = 0 for K_1, [B̂_1,J_1] and [B̂_1,[H,B_1]]), so P(Q) = Q.
+- Squares X†X and XX† with X of pure spin 0 or 1/2 have total spin at most 1. For X of spin 1 and S_z = ±1 the program uses 4X†X + (ad(S^∓)X)†(ad(S^∓)X). Its part of spin 2 cancels: with the components T_m, X = T_{±1} and ad(S^∓)X = √2T_0, and T_m†T_m = c_0 + mc_1 + (3m²-2)c_2 with c_l of spin l. So P leaves all squares unchanged, and their means are nonnegative. That every operator X has pure spin |S_z| is tested by ad(S^±)X = 0, with the upper sign for S_z > 0 and the lower one for S_z <= 0.
+- The expressions E contain only products of two operators of spin 1/2, so they are unchanged.
+- P([H,A]) = [H,P(A)] has mean zero, P(s) = 0, and the mean of P(m) is at most 5/3 in absolute value.
+
+So ω_s(Q) <= κ_c := -r_1 + (5/3)Σ_m|r_m| at the point c = (T,μ_↑,μ_↓). ω_s itself need not be invariant under spin rotations.
+
+*Cells.* For fixed P^k, P^k_j, x_k the expressions are affine in (T,μ_↑,μ_↓). If (13) holds at the vertices of a convex set with the same list, averaging gives the bound inside, as in Section 4, with κ the same average of the κ_c. The expression for X in 𝒱_σ contains +μ_σX†X, and the one for an adjoint contains -μ_σXX†. So if all expressions for the spin σ are of the first kind, the cell extends to μ_σ → -∞, and if all are of the second kind, to μ_σ → +∞. If the list is the same for both spins, the spin-flipped identities hold at the mirrored vertices with the same list, so the cell contains their convex hull too.
+
+*Region.* Spin flip exchanges μ_↑ and μ_↓ and leaves Q unchanged. θ maps (μ_↑,μ_↓) to (8-μ_↑,8-μ_↓), by the computation at the end of Section 5 for each spin. So it is enough to cover μ_↑ >= μ_↓, μ_↑+μ_↓ <= 8. The program subtracts all cells from this region with exact rational polygons and requires that no piece of positive area is left. This is enough, because the cells are closed. It works in the box |μ_σ| <= 100. This is enough too: all vertices have |μ_σ| < 50, so a cell that reaches an edge of the box is unbounded in that direction, and a point outside the box lies in every cell that contains its projection to the box. There are 13 cells for T* <= T <= 0.319 (κ_c rounded up in the sixth decimal):
+
+| Cell | (μ_↑,μ_↓) | extends to | κ_c at T = 0.25 | κ_c at T = 0.319 | certificate |
+|---|---|---|---|---|---|
+| `s1` | (1, -3), (2.25, -1.75) | mirrored vertices | 1.206670, 1.251830 | 1.236073, 1.258324 | `cert/c` |
+| `s2` | (2.25, -1.75), (2.75, -1.25) | mirrored vertices | 1.244756, 1.250913 | 1.244012, 1.249770 | `cert/c` |
+| `s3` | (2.75, -1.25), (3.25, -0.75) | mirrored vertices | 1.252015, 1.245707 | 1.247153, 1.241347 | `cert/c` |
+| `s4` | (3.25, -0.75), (3.75, -0.25) | mirrored vertices | 1.256282, 1.239400 | 1.247959, 1.233728 | `cert/c` |
+| `s5` | (3.75, -0.25), (4.25, 0.25) | mirrored vertices | 1.243412, 1.224684 | 1.236094, 1.220319 | `cert/c` |
+| `s6` | (4.25, 0.25), (5, 1) | mirrored vertices | 1.210554, 1.186060 | 1.200569, 1.185219 | `cert/c` |
+| `s7` | (5, 1), (6, 2) | mirrored vertices | 1.183349, 1.210838 | 1.174398, 1.214392 | `cert/c` |
+| `low` | (1, -3) | mirrored vertices, all smaller μ_↑, μ_↓ | 1.253374 | 1.251362 | `cert/d` |
+| `q1` | (1, -2) | all larger μ_↑, all smaller μ_↓ | 1.150207 | 1.144364 | `cert/d` |
+| `q2` | (2, -1) | all larger μ_↑, all smaller μ_↓ | 1.220271 | 1.204066 | `cert/d` |
+| `q3` | (3, 0) | all larger μ_↑, all smaller μ_↓ | 1.185929 | 1.175590 | `cert/d` |
+| `q4` | (4, 1) | all larger μ_↑, all smaller μ_↓ | 1.119643 | 1.114352 | `cert/d` |
+| `q5` | (5, 2) | all larger μ_↑, all smaller μ_↓ | 1.072090 | 1.070617 | `cert/d` |
+
+The largest value at T = 0.25 is at most 1.256282, below 1.27323, so λ >= 1.013498 and the exponent in every sector is at least λ/4 >= 0.2533 for 0.25 <= T <= 0.319 and at least 0.2505 for T >= 0.319. The full output is in `check_output_field.txt`.
+
+The strips `s1` to `s7` use the vectors of the seven cells of `cert/a`, now for each spin, and only the squares and commutators are new. They cover |μ_↑-μ_↓| <= 4, -2 <= μ_↑+μ_↓ <= 8. The rest is covered by cells with one vertex.
+
+So ω_s(Q) <= κ̃(T) with strict inequality for almost every s, and the proof ends as in Section 5. ∎
+
+**Grand canonical state with a field.** For H - μ_↑N_↑ - μ_↓N_↓ Section 3 applies with μ_σ for μ: H_b commutes with N_↑ and N_↓, Ω is invariant up to O(1) under translations, D4 and transposition, and (13) gives <Rad>_b <= κ_c Σ_iw_i + O(1) by the same steps. So the bound holds for all real μ_↑, μ_↓, and here no limit argument is needed.
+
+**Remark.** Averaging over sectors gives the results at fixed N and in the grand canonical ensemble again, also with a field. Sections 4 and 5 prove them with fewer certificates and more spin symmetry. `balanced.md` proves the case |N_↑-N_↓| <= 1 from the certificates of Section 4 alone.
+
+## 7. What each part rests on
 
 | Part | Status |
 |---|---|
@@ -308,12 +376,15 @@ So ω_s(Q) <= κ(T) for almost every s. Integrate over s: ω(Q) <= κ(T) < κ̃(
 | Lemma 1, cells | proved in Sections 3 and 4 |
 | (9) at each corner | verified by `check_dressed.py` with integers; used in both ensembles |
 | fixed N | proved in Section 5, constant not explicit |
+| (13) at each vertex, cover of the plane of (μ_↑,μ_↓) | verified by `check_field.py` with integers and rational numbers |
+| every sector (N_↑,N_↓) | proved in Section 6, constant not explicit |
+| sectors with \|N_↑-N_↓\| <= 1 without the certificates of Section 6 | proved in `balanced.md`, constant not explicit |
 | the search that produced the vectors | floating point; nothing depends on it |
-| `test_dressed.py` | tests of the programs, not part of the proof |
+| `test_dressed.py`, `test_field.py` | tests of the programs, not part of the proof |
 
 The proof and the programs were checked by other AI agents, not by a human expert. README.md says who checked what and which repairs they asked for.
 
-**Not proved here:** the exponent 1/4 at any T below 0.25; anything for sectors in which N_↑ and N_↓ are both fixed (there #5449 has T >= 0.28470); a value of C at fixed N. The statement gives a lower bound on a decay exponent. It says nothing on whether or where there is a transition.
+**Not proved here:** the exponent 1/4 at any T below 0.25 (#6492 has T >= 0.24983 for small |N_↑-N_↓|/L²); a value of C at fixed N or in a sector (N_↑,N_↓). The statement gives a lower bound on a decay exponent. It says nothing on whether or where there is a transition.
 
 ## Appendix A. Weights and the angular kernel
 

@@ -1,6 +1,6 @@
 # Sectors with |N_↑ - N_↓| <= 1: the exponent 1/4 for T >= 0.25
 
-This text extends `proof.md` to sectors in which N_↑ and N_↓ are both fixed and differ by at most 1. It uses the certificates of `proof.md` and no new ones. Notation and the numbers of sections, equations and theorems are those of `proof.md`. The statement there that sectors with both numbers fixed are not covered refers to that text alone.
+This text extends `proof.md` to sectors in which N_↑ and N_↓ are both fixed and differ by at most 1. It uses the certificates of `proof.md` and no new ones. Notation and the numbers of sections, equations and theorems are those of `proof.md`. Section 6 of `proof.md` covers all sectors with a second set of certificates. This text is an independent proof for the sectors named, from the certificates of Section 4 alone.
 
 **Theorem B.** Let T* = 0.25. There are C and η > 1/4 (the η of the theorem in `proof.md`) such that for all T >= T*, all even L, all i, j and all (N_↑, N_↓) with |N_↑ - N_↓| <= 1, |<Δ†_iΔ_j>| <= C(1+|i-j|)^{-η} in the Gibbs state of H on the sector (N_↑, N_↓). C does not depend on L, on T or on the particle numbers. As in Section 5, C exists by compactness and has no value.
 
@@ -50,4 +50,4 @@ So the new term is at most T(D+1)(D/K)‖B‖² for the translated operators τ_
 
 - Nothing is assumed about the distribution of the total spin. In particular it is not needed that small total spin is rare.
 - In ω the operators B may change S_z. That is why one chemical potential serves both spins (Step 4), as at fixed N.
-- |N_↑ - N_↓| = 2m > 1: the sector contains only S >= m. For bounded m, (B1) becomes Tr_{N,m}M <= Tr_N g_K M <= K Tr_{N,m_0}M with m_0 = 0 or 1/2, so one needs in addition Tr_{N,m_0}e^{-βH} <= C_m Tr_{N,m}e^{-βH}. This is not proved here. For m of the order L² the weight of the multiplets with S >= m has an edge, which acts like a field, and the argument does not apply. These sectors would need certificates with two chemical potentials, one for each spin. For them the best threshold that we know is T >= 0.28470 of #5449.
+- |N_↑ - N_↓| = 2m > 1: the sector contains only S >= m. For bounded m, (B1) becomes Tr_{N,m}M <= Tr_N g_K M <= K Tr_{N,m_0}M with m_0 = 0 or 1/2, so one needs in addition Tr_{N,m_0}e^{-βH} <= C_m Tr_{N,m}e^{-βH}. This is not proved here. For m of the order L² the weight of the multiplets with S >= m has an edge, which acts like a field, and the argument does not apply. For these sectors Section 6 of `proof.md` uses certificates with two chemical potentials, one for each spin. #6492 closes the step from bounded m to m <= εL² in another way, by a comparison of partition functions.

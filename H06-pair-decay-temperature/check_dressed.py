@@ -25,6 +25,17 @@ t0=time.time(); SH=34; QB=24; QC=1<<QB; AQ=4096
 class Bad(Exception): pass
 def need(c,msg):
   if not c: raise Bad(msg)
+PI_HI=F(314159266,10**8); PI_LO=F(314159265,10**8)               # PI_LO < pi < PI_HI
+def down(x,d=6): n=math.floor(F(x)*10**d); return '-'*(n<0)+f'{abs(n)//10**d}.{abs(n)%10**d:0{d}d}'     # decimal number <= x; every printed bound is rounded to the safe side
+def up(x,d=6): n=math.ceil(F(x)*10**d); return '-'*(n<0)+f'{abs(n)//10**d}.{abs(n)%10**d:0{d}d}'         # decimal number >= x
+def finite(z,name,n):
+  """n finite real numbers from a file, as fractions"""
+  v=z[name]; need(v.dtype.kind in 'fiu' and v.shape==(n,) and bool(np.isfinite(v).all()),name); return [F(float(x)).limit_denominator(10**6) for x in v]
+def main(run):
+  """any error means that nothing is accepted; texts from files are printed escaped"""
+  try: quadrature(); run()
+  except Bad as e: print('REJECTED:',ascii(str(e))[1:-1]); sys.exit(1)
+  except Exception as e: print('REJECTED: damaged input,',type(e).__name__,ascii(str(e)[:200])); sys.exit(1)
 # ---------------------------------------------------------------- algebra.  orbital = ((x+64)<<8 | (y+64)<<1 | spin); monomial = (P,Q): c+_P0 c+_P1 .. c_Q0 c_Q1 ..
 D4=[(1,0,0,1),(-1,0,0,1),(1,0,0,-1),(-1,0,0,-1),(0,1,1,0),(0,-1,1,0),(0,1,-1,0),(0,-1,-1,0)]
 orb=lambda s,x,y:((x+64)<<8)|((y+64)<<1)|s
@@ -151,7 +162,7 @@ def dressed(U=8):
   need(adj(B)==B,'B is not Hermitian'); J=poly([[g,[[0,s,*i],[1,s,*j]]] for s in(0,1) for g,i,j in((1,(0,0),(1,0)),(-1,(1,0),(0,0)))])
   K=poly([[1,[[0,s,*i],[1,s,*j]]] for s in(0,1) for i,j in(((0,0),(1,0)),((1,0),(0,0)))]); r=(K,commute(B,J),commute(B,comH(B,U))); need(all(origin(holes(p))==origin(p) for p in r),'not invariant under particles <-> holes'); return r
 def load_ops(DIR):
-  z=json.load(open(os.path.join(DIR,'ops.json'))); U=z['U']; need(U==8,'U'); out=[]; M=[np.array(D4[a]).reshape(2,2) for a in range(8)]
+  z=json.load(open(os.path.join(DIR,'ops.json')),parse_constant=lambda c:need(False,'NaN or infinity in ops.json')); U=z['U']; need(U==8,'U'); out=[]; M=[np.array(D4[a]).reshape(2,2) for a in range(8)]
   for b in z['blocks']:
     need(b['kind'] in('sos','eeb'),'kind'); H=b['H']; g=[h[0] for h in H]; ch=dict(map(tuple,H)); need(len(set(g))==len(g) and 0 in g and all(type(a) is int and 0<=a<8 and c in(1,-1) for a,c in H),'group')
     for a in g:
@@ -265,7 +276,7 @@ def finish(res,lam,ST,full):
 def square(z,name,e): R=vectors(z,name,e); need(R.shape[1]==1,'shape'); return contract(e['G'],gram(R[:,0])*QC,len(mons))
 def cell(fn,BL,ST,Q,full):
   """returns the cell, a, [(T_c, kappa_c) for the corners], and the largest rest"""
-  z=np.load(fn,allow_pickle=False); T1,T2,m1,m2=[F(float(v)).limit_denominator(10**6) for v in z['cell']]; need(0<T1<T2 and m1<m2,'cell'); n=len(mons); a,res=start(z,Q)
+  z=np.load(fn,allow_pickle=False); T1,T2,m1,m2=finite(z,'cell',4); need(0<T1<T2 and m1<m2,'cell'); n=len(mons); a,res=start(z,Q)
   B=ints(z,'eblocks',2); need(B.shape[1]==2 and len(B)<=5000,'blocks'); out=[]; mt=0.; low=m1<=-99     # without lower end: only operators that lower N, <B+B> >= 0 has the coefficient mu <= m2
   for q,(b,x4) in enumerate(B.tolist()): need(0<=b<len(BL) and BL[b]['kind']=='eeb' and (BL[b]['ch']==1 or not low),'block')
   for c,(T,m) in enumerate(((T1,m2),(T2,m2)) if low else ((T1,m1),(T1,m2),(T2,m1),(T2,m2))):
@@ -277,12 +288,12 @@ def cell(fn,BL,ST,Q,full):
 def folder(DIR):
   ids.clear(); mons.clear(); memo.clear(); canon(((),())); BL,ST,Q=load_ops(DIR); full=spin_reduction(); print(f'{len(BL)} blocks, {len(mons)} moments, {sum(len(v)==1 and v.get(k)==1 for k,v in enumerate(full))} independent, t={time.time()-t0:.0f}s',flush=True); done=[]
   for fn in sorted(glob.glob(os.path.join(DIR,'k_*.npz'))):
-    c,a,k,tot=cell(fn,BL,ST,Q,full); done.append((c,a,k)); print('T [%g,%g] mu [%s,%g]'%(c[0],c[1],'-inf' if c[2]<=-99 else '%g'%c[2],c[3]),'a = %d/4096'%a,'kappa <= '+' '.join('%.6f'%v for _,v in k),'residual %.1e'%tot,'margin %.5f'%min(16*float(T)/math.pi-v for T,v in k),'t=%.0fs'%(time.time()-t0),flush=True)
+    c,a,k,tot=cell(fn,BL,ST,Q,full); done.append((c,a,k)); print('T [%.12g,%.12g] mu [%s,%.12g]'%(c[0],c[1],'-inf' if c[2]<=-99 else '%.12g'%c[2],c[3]),'a = %d/4096'%a,'kappa <= '+' '.join(up(v) for _,v in k),'residual %.1e'%tot,'margin '+down(min(16*T/PI_HI-v for T,v in k),5),'t=%.0fs'%(time.time()-t0),flush=True)
   return done
 AMAX=200                                                        # |a| <= 200/4096 = 0.0488, the range of the angular norm bound (angular.py)
 def verdict(done,norms=None):
   """cover: one strip [T1,T2] with T2 >= 0.319, one amplitude, cells joining from mu = -infinity to mu = 4 (particle-hole symmetry gives mu > 4)"""
-  PI_HI=F(314159266,10**8); PI_LO=F(314159265,10**8); top=None; good=[]
+  top=None; good=[]
   need(len({c[:2] for c,_,_ in done})==1 and len({a for _,a,_ in done})==1,'exactly one strip and one amplitude needed'); (T1,T2,_,_),a,_=done[0]
   for (_,_,m1,m2),_,k in sorted(done,key=lambda q:q[0]):
     if not all(0<v<16*T/PI_HI for T,v in k): print('not closed: mu [%g,%g]'%(m1,m2)); continue
@@ -292,9 +303,8 @@ def verdict(done,norms=None):
   need(T2>=F(319,1000) and top is not None and top>=4,'NO COMPLETE COVER')
   # rotation with q = lam/8 for T1 <= T <= T2: kappa <= 16 T/(pi lam) gives the exponent 4q - pi kappa q^2/T >= lam/4; angular condition 2 (q^2/4) N/T < 1/pi, strongest at T1
   import angular; nb=angular.bound(abs(a),norms); lam=min(min(16*T/(PI_HI*v) for T,v in good),F(11,10)); al=128*T1/(PI_HI*lam*lam); need(lam>1 and nb<al,'angular part')
-  print(f'angular part: N <= {float(nb):.3f} for |a| = {abs(a)}/4096, allowed {float(al):.3f}')
-  print(f'ACCEPTED: 0 < kappa(T,mu) <= 16 T/(pi lambda) for all mu and {float(T1):g} <= T <= {float(T2):g}, lambda = {float(lam):.6f}; decay exponent at least lambda/4 = {float(lam/4):.6f} there')
-  print(f'for T >= 0.319, with a = 0, kappa = 16/pi^2 and q = 0.319 pi/8 (operator inequality, see the text): at least 0.319 pi/4 = {float(F(319,4000)*PI_LO):.6f}'); return lam
+  print(f'angular part: N <= {up(nb,3)} for |a| = {abs(a)}/4096, allowed {down(al,3)}')
+  print(f'ACCEPTED: 0 < kappa(T,mu) <= 16 T/(pi lambda) for all mu and {float(T1):.12g} <= T <= {float(T2):.12g}, lambda >= {down(lam)}; decay exponent at least lambda/4 >= {down(lam/4)} there')
+  print(f'for T >= 0.319, with a = 0, kappa = 16/pi^2 and q = 0.319 pi/8 (operator inequality, see the text): at least 0.319 pi/4 >= {down(F(319,4000)*PI_LO)}'); return lam
 if __name__=='__main__':
-  try: quadrature(); verdict([c for d in sys.argv[1:] for c in folder(d)])
-  except Bad as e: print('REJECTED:',e); sys.exit(1)
+  main(lambda:verdict([c for d in sys.argv[1:] for c in folder(d)]))

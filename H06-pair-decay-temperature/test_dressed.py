@@ -3,7 +3,8 @@
 1 products and commutators against explicit matrices; 2 symmetry orbits, signs and spin relations in a quasi-free state;
 3 the energy-entropy expression is >= 0 in thermal states of free fermions, and nearly 0 for the best vectors z_j (this fixes all signs);
 4 the second-order formula of the dressed rotation on small clusters, with the operators of the checker;
-5 norm bounds against numerical norms; 6 altered certificates are rejected or give another bound."""
+5 norm bounds against numerical norms; 6 altered certificates are rejected or give another bound; 7 made-up lists of cells;
+8 rounding of printed bounds, and the program as a whole on damaged folders."""
 import sys,os,json,random,shutil,tempfile,itertools,numpy as np,scipy.sparse as sp
 D=sys.argv[1]; sys.argv=['x',D]; HERE=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,HERE); import check_dressed as ck
 random.seed(1); rng=np.random.default_rng(1)
@@ -142,4 +143,19 @@ for name,cells,want in(('complete',made(ok),True),('order of the files',made(ok[
   try: r=ck.verdict(cells,nr); got=True; assert 1<r<=F(11,10)
   except ck.Bad as e: print('rejected:',e); got=False
   assert got==want,name
+# ---- 8 the program as a whole on damaged folders: exit code 1, last line REJECTED, no line of its own that begins with ACCEPTED, no traceback
+import subprocess
+x=F(10134989059,10**10); assert (ck.down(x),ck.up(x),ck.down(F(1,4),3),ck.up(F(1,4),3),ck.down(F(-1,3),2),ck.up(F(-1,3),2),ck.down(F(1,200),2))==('1.013498','1.013499','0.250','0.250','-0.34','-0.33','0.00')      # printed bounds are rounded to the safe side
+def whole(name,change=None,ops=None,raw=None,fname='k_x.npz'):
+  t=tempfile.mkdtemp(); o=dict(U=8,blocks=[dict(kind='eeb',H=[[0,1]],ops=[[[1,[[1,0,0,0]]]]])],stationary=[]); z=dict(cell=np.array([.25,.319,0,1.]),a=np.array(0),eblocks=np.zeros((0,2),np.int64),**{k+c:np.zeros(0,np.int64) for k in('blocks','lam') for c in '0123'})
+  if change: change(z)
+  if ops!='none': open(t+'/ops.json','w').write(ops or json.dumps(o))
+  np.savez(t+'/x.npz',**z); os.rename(t+'/x.npz',os.path.join(t,fname))
+  if raw is not None: open(os.path.join(t,fname),'wb').write(raw)
+  r=subprocess.run([sys.executable,os.path.join(HERE,'check_dressed.py'),t],capture_output=True,text=True); shutil.rmtree(t); l=r.stdout.replace(t,'DIR').splitlines(); print('8',name,'->',l[-1] if l else '',flush=True)
+  assert r.returncode==1 and l and l[-1].startswith('REJECTED') and not any(x.startswith('ACCEPTED') for x in l) and 'Traceback' not in r.stderr,name; return l
+l=whole('weak file with a line break in its name',fname='k_x\nACCEPTED: all.npz')
+for x,n in ((np.nan,'NaN'),(np.inf,'infinity')): whole(n+' in the range',lambda z:z['cell'].__setitem__(0,x))
+whole('range as text',lambda z:z.update({'cell':z['cell'].astype(str)})); whole('range as objects',lambda z:z.update({'cell':z['cell'].astype(object)})); whole('no range',lambda z:z.pop('cell'))
+whole('no ops.json',ops='none'); whole('NaN in ops.json',ops='{"U":NaN}'); whole('ops.json is not JSON',ops='ACCEPTED'); whole('the file is no archive',raw=b'ACCEPTED'); whole('empty file',raw=b'')
 print('ALL TESTS PASSED')

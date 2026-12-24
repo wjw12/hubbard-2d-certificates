@@ -63,4 +63,4 @@ def bound(a4,r=None):
 if __name__=='__main__':
   r=pieces()
   for k,v in sorted(r.items()): print(k,float(v))
-  for a4 in (100,150,170,200): print('|a| <= %d/4096: N(O_c)+N(O_s) <= %.4f'%(a4,float(bound(a4,r))))
+  for a4 in (100,150,170,200): print('|a| <= %d/4096: N(O_c)+N(O_s) <= %s'%(a4,ck.up(bound(a4,r),4)))

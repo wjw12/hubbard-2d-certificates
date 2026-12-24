@@ -1,0 +1,65 @@
+$ python test_field.py test_data_field
+1 spin reduction: 531 of 2500 monomials reduced, error in P(state) 8.3e-17, in the state itself 1.1e-01
+2 108 vectors: smallest energy-entropy value 1.33e-04 (chemical potential shifted by 6: -5.00e+00); smallest square 3.04e-03
+3 unchanged -> 1.196527 1.193582
+3 unbounded in all directions -> rejected (Bad: unbounded direction)
+3 unbounded the wrong way -> rejected (Bad: unbounded direction)
+3 spin labels exchanged -> rejected (Bad: unbounded direction)
+3 spin labels exchanged, bounded cell -> 44.569787 43.483760
+3 vertex moved by (3,3) -> 15.178211 15.175285
+3 mu_up and mu_down exchanged -> 15.289408 15.286472
+3 vertices as floats -> rejected (Bad: vertices)
+3 vertex far away -> rejected (Bad: vertices)
+3 one vector entry changed -> 60.368637 58.800897
+3 one square entry changed -> 2.364436 1.193582
+3 one multiplier changed -> 14.529857 1.193582
+3 multipliers missing -> rejected (KeyError: 'lam1 is not a file in the archive')
+3 spin label 2 -> rejected (Bad: block)
+3 spin label 1 on a block that is the same for both spins -> rejected (Bad: block)
+3 huge entry -> rejected (Bad: R0_0)
+3 another amplitude -> 15.976158 15.973228
+3 amplitude outside the range -> rejected (Bad: a)
+3 strip reversed -> rejected (Bad: strip)
+3 NaN strip -> rejected (Bad: strip)
+4 c_up -> accepted
+4 c+_d c_d c_u on three sites, spin 1/2 and 3/2 -> rejected (not of pure spin)
+4 sum_s c+_s c_s c_u, spin 1/2 -> accepted
+4 c_d as a lowering operator of spin up -> rejected (charge of an energy-entropy block)
+4 n_u - n_d as a spin 0 square -> rejected (not of pure spin)
+4 c_u c_u, spin 1 -> accepted
+4 c+_d c+_d c_u, 2S_z = -3 -> rejected (spin)
+4 U = 7 -> rejected (U)
+4 stationarity of c+_u c_d -> rejected (neutral operators only)
+4 the parts of Q are singlets, an altered one is not
+5 the 13 cells -> ACCEPTED
+5 other order -> ACCEPTED
+5 one cell left out: accepted 0 of 13
+5 quadrant q2 moved up by 1e-4 in mu_up -> rejected: NO COMPLETE COVER
+5 the same cell moved down (larger) -> ACCEPTED
+5 strip s3 lowered by 1e-4 in h (its point mu = 1, h = 2 is needed) -> rejected: NO COMPLETE COVER
+5 strip s4 lowered by 1e-4 in h (the quadrants cover h >= 1.75 there) -> ACCEPTED
+5 strip s4 lowered by 0.2501 in h -> rejected: NO COMPLETE COVER
+5 half-infinite cell moved down by 1e-4 -> rejected: NO COMPLETE COVER
+5 strips without the mirrored vertices -> rejected: NO COMPLETE COVER
+5 quadrants without unbounded directions -> rejected: NO COMPLETE COVER
+5 one bound at 16T/pi -> rejected: NO COMPLETE COVER
+5 one bound 0 -> rejected: NO COMPLETE COVER
+5 one bound negative -> rejected: NO COMPLETE COVER
+5 one cell with another amplitude -> rejected: exactly one strip and one amplitude needed
+5 one cell with another strip -> rejected: exactly one strip and one amplitude needed
+5 strip ends at 0.3 -> rejected: NO COMPLETE COVER
+5 no cells -> rejected: exactly one strip and one amplitude needed
+5 T = 0.2, a = 200, small bounds: angular part -> rejected: angular part
+6 weak file with a line break in its name -> REJECTED: NO COMPLETE COVER
+6 NaN in the range -> REJECTED: strip
+6 infinity in the range -> REJECTED: strip
+6 range as text -> REJECTED: strip
+6 range as objects -> REJECTED: damaged input, ValueError 'Object arrays cannot be loaded when allow_pickle=False'
+6 no range -> REJECTED: damaged input, KeyError "'strip is not a file in the archive'"
+6 no ops.json -> REJECTED: damaged input, FileNotFoundError "[Errno 2] No such file or directory: 'DIR/ops.json'"
+6 NaN in ops.json -> REJECTED: NaN or infinity in ops.json
+6 ops.json is not JSON -> REJECTED: damaged input, JSONDecodeError 'Expecting value: line 1 column 1 (char 0)'
+6 the file is no archive -> REJECTED: damaged input, ValueError 'This file contains pickled (object) data. If you trust the file you can load it unsafely using the `allow_pickle=` keyword argument or `pickle.load()`.'
+6 empty file -> REJECTED: damaged input, EOFError 'No data left in file'
+ALL TESTS PASSED
+elapsed 1.4 min, 0.28 GB

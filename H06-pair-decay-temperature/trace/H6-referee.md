@@ -8648,3 +8648,2366 @@ Details: HOME
 {"success":false,"message":"Nothing was sent: an earlier report of yours was already delivered (SubagentHandback delivers one report), so this one did not reach your caller. Use SendMessage to send anything further, then stop."}
 ~~~~
 
+
+### 2026-12-24T02:58:56Z tool call: SendMessage
+
+~~~~
+H6 final certificates: all 8 cells (30 corners) are now recomputed with my own code, and every bound holds. This replaces my earlier report of 3 cells.
+
+1. Positivity: every block is R^T R in exact integers, so positive by construction.
+2. Residual: cost 8.6e-5 to 4.1e-3 per corner. It is exact up to the spin average, which is floating point (allowance at most 3e-8).
+3. Kappa: mine is 8e-6 to 6.7e-4 above the printed values, because I treat spin rotations differently. The tightest corner is (T, mu) = (0.25, 1.25): 1.250299, margin 0.02294.
+4. Cover: the cells join from -inf to 4 without a gap. Mu > 4 follows by particle-hole symmetry. The junction at T = 0.319 holds because 0.319 > 1/pi.
+
+Also checked: rounding of the quadrature nodes (effect 7e-23, eta = 1e-9) and the angular bound (mine 6.454, allowed 9.822).
+Not checked: Lemma A, the grid averages, the fixed-N proof, the uniformity of the constants.
+
+Details: HOME
+~~~~
+
+### 2026-12-24T02:58:56Z output
+
+~~~~
+{"success":true,"message":"Message queued for the main conversation's next turn."}
+~~~~
+
+### 2026-12-24T02:58:59Z agent
+
+~~~~
+All eight final H6 certificates (30 corners) are now recomputed with my own code, and every bound holds. This replaces my earlier report, which covered three cells.
+
+- **Tightest corner:** at T = 0.25, mu = 1.25, my kappa is 1.250299, which leaves a margin of 0.02294.
+- **Agreement with the printed values:** my kappas are 8e-6 to 6.7e-4 higher, because I treat spin rotations differently.
+- **Cover:** the cells join from mu = -inf to 4 without a gap. Particle-hole symmetry gives mu > 4, and the operator inequality takes over at T = 0.319.
+- **Not checked:** Lemma A, the grid averages, the fixed-N proof and the uniformity of the constants.
+
+The full table is in `HOME`. None of my jobs is still running.
+~~~~
+
+### 2026-12-24T17:45:47Z message from the lead agent
+
+~~~~
+The coordinator sent a message while you were working:
+Next task for you as the numerical referee of H6: the extension to every sector (N_up, N_down). Package: HOME (cert/c, cert/d, check_field.py, test_field.py, Section 6 of proof.md). The authors' program accepts all 13 cells together (lambda = 1.013499, exponent at least 0.253375 for T <= 0.319 and 0.2505 above, largest kappa at T = 0.25 1.256281 against 1.273240 allowed). Please, with your own code and without reading theirs first:
+1. Derive from Section 6 the statement that a cell certifies (temperatures, chemical potential, field/polarization, order of the reflection of h and of particle-hole), and test it with your own evaluation of several cells: worst corners, seams between neighbouring cells, the largest field, T = 0.25 and T = 0.319.
+2. Completeness of the cover: every (mu, h) that can occur for a sector is in a certified cell or in the analytic large-field part; no gap at the borders, also between cert/c, cert/d and the older certificates.
+3. The value of lambda: the proof must use the exact value in the program, not the rounded printed one; check that the final inequality holds with it, rounding in the safe direction.
+4. Altered files (gap in the cover, wrong labels, a cell replaced by a copy, NaN, text that imitates a verdict) must be refused.
+Run what is long on server3 through its core ledger (one or two cores, wait in line) or here with one thread; split it so that parts run side by side. Report in at most 15 lines: publishable or not, must fix, should fix, plus the two lines for the file pack/agent3.txt (line 1 a table row for the README on what you checked, line 2 one sentence for the comment); do not change the package yourself.
+
+Address this before completing your current task.
+~~~~
+
+### 2026-12-24T17:45:53Z tool call: Bash
+
+~~~~
+cd HOME date; find . -type f | xargs ls -la; ls .. ; ls ../pack 2>/dev/null; grep -n "^#" proof.md; free -g | sed -n 2p; python3 cores.py status | tail -1
+~~~~
+
+### 2026-12-24T17:45:53Z tool call: Bash
+
+~~~~
+cd HOME awk '/^## 6/,/^## 7/' proof.md
+~~~~
+
+### 2026-12-24T17:45:54Z tool call: Bash
+
+~~~~
+cat HOME ls HOME tail -30 HOME
+~~~~
+
+### 2026-12-24T17:45:57Z output
+
+~~~~
+Thu Dec 24 12:45:54 EST 2026
+-rw-rw-r-- 1 USER USER   17908 Dec 24 12:45 ./README.md
+-rw-rw-r-- 1 USER USER    4107 Dec 24 03:35 ./angular.py
+-rw-rw-r-- 1 USER USER    6338 Dec 24 12:45 ./balanced.md
+-rw-rw-r-- 1 USER USER 1888888 Dec 24 03:35 ./cert/a/k_0.25_0.319_-1_0.25.npz
+-rw-rw-r-- 1 USER USER 1768077 Dec 24 03:35 ./cert/a/k_0.25_0.319_0.25_0.75.npz
+-rw-rw-r-- 1 USER USER 1843969 Dec 24 03:35 ./cert/a/k_0.25_0.319_0.75_1.25.npz
+-rw-rw-r-- 1 USER USER 1877202 Dec 24 03:35 ./cert/a/k_0.25_0.319_1.25_1.75.npz
+-rw-rw-r-- 1 USER USER 1903553 Dec 24 03:35 ./cert/a/k_0.25_0.319_1.75_2.25.npz
+-rw-rw-r-- 1 USER USER 1989166 Dec 24 03:35 ./cert/a/k_0.25_0.319_2.25_3.npz
+-rw-rw-r-- 1 USER USER 2080600 Dec 24 03:35 ./cert/a/k_0.25_0.319_3_4.npz
+-rw-rw-r-- 1 USER USER  303195 Dec 24 03:35 ./cert/a/ops.json
+-rw-rw-r-- 1 USER USER  266256 Dec 24 03:35 ./cert/b/k_0.25_0.319_-99_-1.npz
+-rw-rw-r-- 1 USER USER  140721 Dec 24 03:35 ./cert/b/ops.json
+-rw-rw-r-- 1 USER USER 3792567 Dec 24 03:55 ./cert/c/f_s1.npz
+-rw-rw-r-- 1 USER USER 3543168 Dec 24 03:55 ./cert/c/f_s2.npz
+-rw-rw-r-- 1 USER USER 3749504 Dec 24 03:41 ./cert/c/f_s3.npz
+-rw-rw-r-- 1 USER USER 3804518 Dec 24 03:41 ./cert/c/f_s4.npz
+-rw-rw-r-- 1 USER USER 3817806 Dec 24 03:24 ./cert/c/f_s5.npz
+-rw-rw-r-- 1 USER USER 3980594 Dec 24 04:08 ./cert/c/f_s6.npz
+-rw-rw-r-- 1 USER USER 4086545 Dec 24 03:26 ./cert/c/f_s7.npz
+-rw-rw-r-- 1 USER USER  343157 Dec 24 04:12 ./cert/c/ops.json
+-rw-rw-r-- 1 USER USER  549384 Dec 24 03:43 ./cert/d/f_low.npz
+-rw-rw-r-- 1 USER USER  562553 Dec 24 03:48 ./cert/d/f_q1.npz
+-rw-rw-r-- 1 USER USER  544218 Dec 24 03:41 ./cert/d/f_q2.npz
+-rw-rw-r-- 1 USER USER  532790 Dec 24 03:45 ./cert/d/f_q3.npz
+-rw-rw-r-- 1 USER USER  541418 Dec 24 03:51 ./cert/d/f_q4.npz
+-rw-rw-r-- 1 USER USER  535448 Dec 24 03:53 ./cert/d/f_q5.npz
+-rw-rw-r-- 1 USER USER  155163 Dec 24 03:54 ./cert/d/ops.json
+-rw-rw-r-- 1 USER USER   20274 Dec 24 03:35 ./check_dressed.py
+-rw-rw-r-- 1 USER USER   24582 Dec 24 12:45 ./check_field.py
+-rw-rw-r-- 1 USER USER    1476 Dec 24 03:35 ./check_output.txt
+-rw-rw-r-- 1 USER USER    2710 Dec 24 12:45 ./check_output_field.txt
+-rw-rw-r-- 1 USER USER    7318 Dec 24 12:45 ./log.md
+-rw-rw-r-- 1 USER USER   53060 Dec 24 12:45 ./proof.md
+-rw-rw-r-- 1 USER USER      65 Dec 24 03:35 ./requirements.txt
+-rw-rw-r-- 1 USER USER    1610 Dec 24 12:45 ./search/README.md
+-rw-rw-r-- 1 USER USER    6452 Dec 24 03:35 ./search/build.py
+-rw-rw-r-- 1 USER USER    7499 Dec 24 03:35 ./search/cellrun3.py
+-rw-rw-r-- 1 USER USER   13015 Dec 24 03:35 ./search/cellrun5.py
+-rw-rw-r-- 1 USER USER    1641 Dec 24 03:35 ./search/comm.py
+-rw-rw-r-- 1 USER USER     131 Dec 24 03:3
+[... 3072 characters omitted ...]
+_output.txt
+-rw-rw-r-- 1 USER USER    3087 Dec 24 12:45 ./test_output_field.txt
+-rw-rw-r-- 1 USER USER 1695628 Dec 24 03:35 ./trace/H6-author.md
+-rw-rw-r-- 1 USER USER  386713 Dec 24 03:35 ./trace/H6-proof-referee.md
+-rw-rw-r-- 1 USER USER  530305 Dec 24 03:35 ./trace/H6-referee.md
+-rw-rw-r-- 1 USER USER   10692 Dec 24 03:35 ./trace/H6-review-1.md
+-rw-rw-r-- 1 USER USER    1086 Dec 24 03:35 ./trace/README.md
+PLAN.md
+b
+balanced.md
+chk
+clean
+cover
+ed
+issue6492
+log
+log.md
+pack
+partB.md
+release
+release2
+review
+s
+s0
+s1
+scan
+scan1.ledger
+section5_spin.md
+src_backup
+t
+t0
+val
+BODY_6249_step2.md
+COMMENT_6249.md
+COMMENT_6249_step1.md
+body.py
+build.py
+check_output_field.txt
+comment.md
+edits.py
+log_new.md
+posted_step1.md
+section6.md
+test_output_field.txt
+1:# Decay of pair correlations at U = 8 for T >= 0.25 in every sector (N_↑,N_↓), at fixed particle number and grand canonical, even L
+20:## 1. The rotation
+79:## 2. The angular part
+107:## 3. Local inequalities in the states <.>_b
+149:## 4. The certificates
+189:## 5. Fixed particle number
+303:## 6. Fixed N_↑ and N_↓
+367:## 7. What each part rests on
+387:## Appendix A. Weights and the angular kernel
+391:### A.1 The sums of weights
+395:### A.2 The exponential moment
+Mem:              50          34           3          21          34          16
+free cores: 0 (first CPUs none)
+~~~~
+
+### 2026-12-24T17:45:58Z output
+
+~~~~
+## 6. Fixed N_↑ and N_↓
+
+In a sector of fixed N_↑ and N_↓ a component of the limit state has one chemical potential for each spin, and they can differ. The certificates of Section 4 use one chemical potential and rotations about all spin axes. This section uses a second set of certificates, `cert/c` and `cert/d`, for all pairs (μ_↑,μ_↓). `check_field.py` tests them.
+
+**Theorem F″.** There is C' such that for all T in I, 0 < q <= 1, 0 <= b <= 1, all even L, all N_↑, N_↓ and all x, y with r >= 8a_0:  <Rad>_{b,N_↑,N_↓} <= κ̃(T) Σ_i w_i + C'.
+
+Here <.>_{b,N_↑,N_↓} is the Gibbs state of H_b on the sector (N_↑,N_↓), and κ̃(T) = 16T/(πλ) with the λ that `check_field.py` computes, again with a rational number above π. (1), (4) and the Proposition of Section 2 hold in every such sector. So Section 1 gives the theorem in every sector for T* <= T <= 0.319. For T >= 0.319 the operator inequality there holds in every sector.
+
+*Proof.* 𝒜 is now the algebra of local operators that commute with N_↑ and with N_↓. 𝒱_σ is the space of local operators that lower N_σ by one and leave N_{-σ}.
+
+**Steps 1 to 3** of Section 5 apply word for word with this 𝒜. In Step 1 the operators B no longer change S_z, and the state is in general not invariant under spin rotations. Neither was used there.
+
+**Step 4, for each spin.** Let ω_s be a component and n_σ its density of spin σ.
+
+*n_σ is 0 or 1 for some σ.* If n_σ = 0, ω_s has no particle of spin σ in any finite region. Every term of B contains operators of both spins, and in normal order so does every term of [B̂,J] and [B̂,[H,B]], and there is no constant term. So their means vanish, and ω_s(Q) is the mean kinetic density of the other species, at most 8/π² < 0.811, because the occupation of every momentum lies between 0 and 1 and the mean of (2cos k_1 + 2cos k_2)_+ over the zone is 8/π². If n_σ = 1, θ, which leaves Q unchanged, maps this case to n_σ = 0. As λ <= 1.1, κ̃(T) >= 16·0.25/(1.1π) > 1.15 for T >= T*. So ω_s(Q) < κ̃(T).
+
+*0 < n_σ < 1 for both σ.* Then <c†_σc_σ> > 0 and <c_σc†_σ> > 0 for both σ. Fix σ. For X, X_j, R in 𝒱_σ the operators XR_v† and X_jR_v† are in 𝒜, so (11), the definitions of μ_R and ν_Y, Lemma 2 and Lemma 3 hold with 𝒱_σ for 𝒱. (Lemma 3 starts from X = c_σ, and δ maps 𝒱_σ to itself.) This gives a number μ_{σ,s} with (12) for all X, X_j in 𝒱_σ. Nothing relates the two numbers, and no inequality is needed that mixes 𝒱_↑ and 𝒱_↓.
+
+**Step 5.** Extend ω_s by zero to local operators that change N_↑ or N_↓. This is a state, as before. Average it over D4 and complex conjugation only. The result satisfies stationarity and, for X in 𝒱_σ, the inequalities of Lemma 1 with μ_{σ,s}.
+
+*Ce
+[... 4389 characters omitted ...]
+2 | `cert/d` |
+| `q5` | (5, 2) | all larger μ_↑, all smaller μ_↓ | 1.072090 | 1.070617 | `cert/d` |
+
+The largest value at T = 0.25 is 1.256281, below 1.27323, so λ = 1.013499 and the exponent in every sector is at least λ/4 >= 0.2533 for 0.25 <= T <= 0.319 and at least 0.2505 for T >= 0.319. The full output is in `check_output_field.txt`.
+
+The strips `s1` to `s7` use the vectors of the seven cells of `cert/a`, now for each spin, and only the squares and commutators are new. They cover |μ_↑-μ_↓| <= 4, -2 <= μ_↑+μ_↓ <= 8. The rest is covered by cells with one vertex.
+
+So ω_s(Q) <= κ̃(T) with strict inequality for almost every s, and the proof ends as in Section 5. ∎
+
+**Grand canonical state with a field.** For H - μ_↑N_↑ - μ_↓N_↓ Section 3 applies with μ_σ for μ: H_b commutes with N_↑ and N_↓, Ω is invariant up to O(1) under translations, D4 and transposition, and (13) gives <Rad>_b <= κ_c Σ_iw_i + O(1) by the same steps. So the bound holds for all real μ_↑, μ_↓, and here no limit argument is needed.
+
+**Remark.** Averaging over sectors gives the results at fixed N and in the grand canonical ensemble again, also with a field. Sections 4 and 5 prove them with fewer certificates and more spin symmetry. `balanced.md` proves the case |N_↑-N_↓| <= 1 from the certificates of Section 4 alone.
+
+## 7. What each part rests on
+~~~~
+
+### 2026-12-24T17:45:58Z output
+
+~~~~
+[output withheld: it contains files of a private repository, notes or texts of papers]
+~~~~
+
+### 2026-12-24T17:46:05Z tool call: Bash
+
+~~~~
+cd HOME python - <<'E'
+import json,glob,numpy as np
+from collections import Counter
+for d in('cert/c','cert/d'):
+    z=json.load(open(d+'/ops.json')); print(d,list(z.keys()),z.get('U'),'nblocks',len(z['blocks']),{k:(type(v).__name__,len(v) if hasattr(v,'__len__') else v) for k,v in z.items()}); print('block keys',z['blocks'][0].keys())
+    def q(b):
+        s=set()
+        for p in b['ops']:
+            for t in p: s.add(tuple(sum((1-2*o[0]) for o in t[1] if o[1]==sp) for sp in(0,1)))
+        return s
+    for i,b in enumerate(z['blocks']): print(i,b['kind'],{k:v for k,v in b.items() if k not in('ops','H','kind')},len(b['H']),len(b['ops']),q(b),end='; ')
+    print(); print('stat charges',Counter(tuple(sum((1-2*o[0]) for o in m if o[1]==s) for s in(0,1)) for m in z['stationary']), 'maxcoord',max(abs(c) for m in z['stationary'] for o in m for c in o[2:]))
+    for k in z:
+        if k not in('blocks','stationary','U'): print(k,str(z[k])[:600])
+    for f in sorted(glob.glob(d+'/*.npz')):
+        c=np.load(f); ks=[k for k in c.files if not(k[0] in 'ER' and k[1:2].isdigit())]; print(f,len(c.files),{k:(c[k].dtype.str,c[k].shape,c[k].tolist() if c[k].size<14 else '') for k in ks}); 
+    print([ (k,c[k].shape) for k in c.files][:60])
+E
+~~~~
+
+### 2026-12-24T17:46:05Z output
+
+~~~~
+cert/c ['U', 'blocks', 'stationary'] 8 nblocks 50 {'U': ('int', 8), 'blocks': ('list', 50), 'stationary': ('list', 970)}
+block keys dict_keys(['kind', 'name', 'H', 'irrep', 'ops'])
+0 sos {'name': 'a1/2', 'irrep': 'A1'} 8 225 {(-1, 0)}; 1 sos {'name': 'a1/2', 'irrep': 'A2'} 8 139 {(-1, 0)}; 2 sos {'name': 'a1/2', 'irrep': 'B1'} 8 212 {(-1, 0)}; 3 sos {'name': 'a1/2', 'irrep': 'B2'} 8 150 {(-1, 0)}; 4 sos {'name': 'a1/2', 'irrep': 'E'} 4 362 {(-1, 0)}; 5 sos {'name': 'c1/2', 'irrep': 'A1'} 8 225 {(1, 0)}; 6 sos {'name': 'c1/2', 'irrep': 'A2'} 8 139 {(1, 0)}; 7 sos {'name': 'c1/2', 'irrep': 'B1'} 8 212 {(1, 0)}; 8 sos {'name': 'c1/2', 'irrep': 'B2'} 8 150 {(1, 0)}; 9 sos {'name': 'c1/2', 'irrep': 'E'} 4 362 {(1, 0)}; 10 sos {'name': 'n0', 'irrep': 'A1'} 8 25 {(0, 0)}; 11 sos {'name': 'n0', 'irrep': 'A2'} 8 9 {(0, 0)}; 12 sos {'name': 'n0', 'irrep': 'B1'} 8 21 {(0, 0)}; 13 sos {'name': 'n0', 'irrep': 'B2'} 8 11 {(0, 0)}; 14 sos {'name': 'n0', 'irrep': 'E'} 4 32 {(0, 0)}; 15 sos {'name': 'n1', 'irrep': 'A1'} 8 24 {(1, -1)}; 16 sos {'name': 'n1', 'irrep': 'A2'} 8 9 {(1, -1)}; 17 sos {'name': 'n1', 'irrep': 'B1'} 8 21 {(1, -1)}; 18 sos {'name': 'n1', 'irrep': 'B2'} 8 11 {(1, -1)}; 19 sos {'name': 'n1', 'irrep': 'E'} 4 32 {(1, -1)}; 20 sos {'name': 'p0', 'irrep': 'A1'} 8 16 {(-1, -1)}; 21 sos {'name': 'p0', 'irrep': 'A2'} 8 4 {(-1, -1)}; 22 sos {'name': 'p0', 'irrep': 'B1'} 8 13 {(-1, -1)}; 23 sos {'name': 'p0', 'irrep': 'B2'} 8 6 {(-1, -1)}; 24 sos {'name': 'p0', 'irrep': 'E'} 4 18 {(-1, -1)}; 25 sos {'name': 'p1', 'irrep': 'A1'} 8 12 {(-2, 0)}; 26 sos {'name': 'p1', 'irrep': 'A2'} 8 5 {(-2, 0)}; 27 sos {'name': 'p1', 'irrep': 'B1'} 8 12 {(-2, 0)}; 28 sos {'name': 'p1', 'irrep': 'B2'} 8 5 {(-2, 0)}; 29 sos {'name': 'p1', 'irrep': 'E'} 4 18 {(-2, 0)}; 30 sos {'name': 'q0', 'irrep': 'A1'} 8 16 {(1, 1)}; 31 sos {'name': 'q0', 'irrep': 'A2'} 8 4 {(1, 1)}; 32 sos {'name': 'q0', 'irrep': 'B1'} 8 13 {(1, 1)}; 33 sos {'name': 'q0', 'irrep': 'B2'} 8 6 {(1, 1)}; 34 sos {'name': 'q0', 'irrep': 'E'} 4 18 {(1, 1)}; 35 sos {'name': 'q1', 'irrep': 'A1'} 8 12 {(2, 0)}; 36 sos {'name': 'q1', 'irrep': 'A2'} 8 5 {(2, 0)}; 37 sos {'name': 'q1', 'irrep': 'B1'} 8 12 {(2, 0)}; 38 sos {'name': 'q1', 'irrep': 'B2'} 8 5 {(2, 0)}; 39 sos {'name': 'q1', 'irrep': 'E'} 4 18 {(2, 0)}; 40 eeb {'name': 'a1/2e', 'irrep': 'A1'} 8 38 {(-1, 0)}; 41 eeb {'name': 'a1/2e', 'irrep': 'A2'} 8 8 {(-1, 0)}; 42 eeb {'name': 'a1/2e', 'irrep': 'B1'} 8 34 {(-1, 0)}; 43 eeb {'name': 'a1/2e', 'irrep': 'B2'} 8 10 {(-1, 0)}; 44 eeb {'name': 'a1/2e', 'irrep': 'E'} 4 44 {(-1, 0)}; 45 eeb {'name': 'c1/2e', 'irrep': 'A1'} 8 38 {(1, 0)}; 46 eeb {'name': 'c1/2e', 'irrep': 'A2'} 8 8 {
+[... 9136 characters omitted ...]
+0': ('<i8', (34, 2), ''), 'lam0': ('<i8', (342,), ''), 'blocks1': ('<i8', (34, 2), ''), 'lam1': ('<i8', (342,), '')}
+[('strip', (2,)), ('a', ()), ('vertices', (1, 2)), ('unbounded', (2,)), ('E0', (1, 1, 10)), ('E1', (1, 1, 10)), ('E2', (1, 1, 10)), ('E3', (1, 1, 10)), ('E4', (1, 1, 8)), ('E5', (1, 1, 8)), ('E6', (1, 1, 8)), ('E7', (1, 1, 10)), ('E8', (2, 1, 10)), ('E9', (2, 1, 10)), ('E10', (1, 1, 10)), ('E11', (1, 1, 8)), ('E12', (1, 1, 8)), ('E13', (1, 1, 8)), ('E14', (1, 1, 8)), ('E15', (1, 1, 8)), ('E16', (1, 1, 8)), ('E17', (2, 8, 10)), ('E18', (2, 8, 10)), ('E19', (1, 8, 10)), ('E20', (1, 8, 8)), ('E21', (1, 8, 8)), ('E22', (1, 8, 8)), ('E23', (1, 8, 8)), ('E24', (1, 8, 8)), ('E25', (2, 8, 10)), ('E26', (2, 8, 10)), ('E27', (2, 8, 10)), ('E28', (1, 8, 8)), ('E29', (1, 8, 8)), ('E30', (1, 8, 8)), ('E31', (1, 8, 8)), ('E32', (1, 8, 8)), ('E33', (1, 8, 8)), ('E34', (2, 8, 10)), ('E35', (2, 8, 10)), ('E36', (1, 8, 10)), ('E37', (1, 8, 8)), ('E38', (1, 8, 8)), ('E39', (1, 8, 8)), ('E40', (1, 8, 8)), ('E41', (1, 8, 8)), ('E42', (2, 8, 10)), ('E43', (2, 8, 10)), ('E44', (1, 8, 10)), ('E45', (1, 8, 8)), ('E46', (1, 8, 8)), ('E47', (1, 8, 8)), ('E48', (1, 8, 8)), ('E49', (1, 8, 8)), ('E50', (1, 8, 8)), ('eblocks', (51, 3)), ('R0_0', (26, 1, 118)), ('R0_1', (28, 1, 118)), ('R0_2', (10, 1, 59)), ('R0_3', (12, 1, 59))]
+~~~~
+
+### 2026-12-24T17:47:02Z tool call: Bash
+
+~~~~
+cd HOME python - <<'E'
+import numpy as np,glob
+for f in ('cert/c/f_s1.npz','cert/c/f_s4.npz','cert/d/f_low.npz','cert/d/f_q1.npz','cert/d/f_q5.npz'):
+    c=np.load(f); e=c['eblocks']; print(f,[sorted(set(e[:,i].tolist())) for i in range(3)],e[:6].tolist()); b=c['blocks0']; print('  blocks',[sorted(set(b[:,i].tolist())) for i in range(2)],b[:8].tolist())
+    same=all((c[f'E{2*k}']==c[f'E{2*k+1}']).all() for k in range(len(e)//2) if c[f'E{2*k}'].shape==c[f'E{2*k+1}'].shape); print('  pairs equal',same, 'per spin charges',{(s):sorted({(int(b)) for b,*r in e.tolist() if r[-1]==s or r[0]==s}) for s in(0,1)})
+E
+[line removed: private text]
+~~~~
+
+### 2026-12-24T17:47:07Z output
+
+~~~~
+[entry withheld for now: it is about other work that is not published yet]
+~~~~
+
+### 2026-12-24T17:47:40Z tool call: Bash
+
+~~~~
+D=HOME mkdir -p $D; cd $D; S=../../H6/review_F; cp $S/final/alg.cpp $S/alg.py $S/states.py $S/fock.py .; cp -r ../release2/cert cert; ls ../review ../clean | head -20
+python3 - <<'E'
+s=open('alg.cpp').read()
+def r(a,b,n=1):
+    global s
+    assert s.count(a)==n,(a,s.count(a)); s=s.replace(a,b)
+r("for(int f=0;f<2;f++){","for(int f=0;f<1;f++){")     # no spin flip in the orbits
+r("""for(int J=k;J>=1;J--){ w=v; for(int e=0;e<D;e++) if(v[e]) for(auto&p:C[e]) w[p.first]-=p.second*v[e]/(J*(J+1.)); v=w; } double r=0; for(int e=0;e<D;e++) PR[k][(size_t)D*d+e]=v[e]; fill(w.begin(),w.end(),0.); for(int e=0;e<D;e++) for(auto&p:C[e]) w[p.first]+=p.second*v[e]; for(double q:w) r=max(r,fabs(q)); CHECK(r<1e-11);""",
+"""auto app=[&](const vector<double>&x){ vector<double> y(D,0.); for(int e=0;e<D;e++) if(x[e]) for(auto&p:C[e]) y[p.first]+=p.second*x[e]; return y; };
+    // projector on total spin 0 and 1: p0 = prod_{J>=1}(1-C/J(J+1)), p1 = C/2 prod_{J>=2}(J(J+1)-C)/(J(J+1)-2)
+    vector<double> u=v; for(int J=k;J>=2;J--){ w=app(u); for(int e=0;e<D;e++) u[e]=(J*(J+1.)*u[e]-w[e])/(J*(J+1.)-2); w=app(v); for(int e=0;e<D;e++) v[e]-=w[e]/(J*(J+1.)); }
+    w=app(v); for(int e=0;e<D;e++) v[e]-=w[e]/2; w=app(u); for(int e=0;e<D;e++) v[e]+=w[e]/2; double r=0; for(int e=0;e<D;e++) PR[k][(size_t)D*d+e]=v[e];
+    w=app(v); vector<double> w2=app(w); for(int e=0;e<D;e++) r=max(r,fabs(w2[e]-2*w[e])); CHECK(r<1e-10);""")
+r("""int norb(){ return rep.size(); }""","""int norb(){ return rep.size(); }
+// spin flip of an orbit: the operator c_u <-> c_d applied to its representative; returns the id, sign in *sg (0: expectation value zero)
+""")
+s=s.rstrip(); assert s.endswith('}'); s=s[:-1]+"""int flip(int o,int*sg){ int n,xa[8],ya[8],sa[8],xb[8],yb[8],sb[8]; unpack(o,n,xa,ya,sa,xb,yb,sb); M m; m.na=m.nb=n; for(int i=0;i<n;i++){ m.a[i]=(xa[i]+32)<<7|(ya[i]+32)<<1|(1-sa[i]); m.b[i]=(xb[i]+32)<<7|(yb[i]+32)<<1|(1-sb[i]); } int s=sortsign(m.a,n)*sortsign(m.b,n); auto q=orbit(m); *sg=s*q.second; return q.first; }
+}
+"""
+open('alg.cpp','w').write(s)
+E
+g++ -O2 -shared -fPIC -o libalg.so alg.cpp 2>&1 | grep -i error; ls -la libalg.so
+cat > fa.py <<'E'
+# referee: constraint matrices without spin symmetry, from ops.json and my algebra.   usage: fa.py DIR CACHE [test]
+import sys,json,ctypes as ct,numpy as np,time,pickle,scipy.sparse as sp
+from alg import adj,act,comH,hat,B,J,K,D4
+L=ct.CDLL('./libalg.so'); I=ct.c_int; Pi=ct.POINTER(ct.c_int); L.nout.restype=ct.c_long; ar=lambda v:np.ascontiguousarray(np.array(v,np.int32)); pt=lambda a:a.ctypes.data_as(Pi)
+def add(p): c=ar([t[0] for t in p]); n=ar([len(t[1]) for t in p]); o=ar([x for t in p for q in t[1] for x in q]); return L.add_poly(I(len(p)),pt(c),pt(n),pt(o))
+def out(): n=L.nout(); a=[np.empty(n,np.int32) for _ in range(4)]; L.get(*[pt(x) for x in a]); return a
+def prod(l,r,sw=False): a,b=ar(l),ar(r); L.prod(I(len(a)),pt(a),I(len(b)),pt(b),I(int(sw))); return out()
+def single(l): a=ar(l); L.single(I(len(a)),pt(a)); return out()
+def adS(p,up):                        # [S+,p] or [S-,p]; spin 0 = up. [S+,c+_d]=c+_u, [S+,c_u]=-c_d, [S-,c+_u]=c+_d, [S-,c_d]=-c_u
+    r=[]
+    for c,m in p:
+        for i,(t,s,x,y) in enumerate(m):
+            if t==0 and s==(1 if up else 0): r.append((c,m[:i]+[(0,1-s,x,y)]+m[i+1:]))
+            if t==1 and s==(0 if up else 1): r.append((-c,m[:i]+[(1,1-s,x,y)]+m[i+1:]))
+    return r
+zero=lambda p:(not p) or L.poly_size(I(add(p)))==0
+def build(DIR,log=print):
+    t0=time.time(); z=json.load(open(DIR+'/ops.json')); assert z['U']==8; BL=[]; Mx=[np.array(g).reshape(2,2) for g in D4]; kinds={}
+    for b in z['blocks']:
+        ch=dict(map(tuple,b['H'])); g=list(ch); assert len(g)==len(b['H'])
+        for a in g:
+            for c in g: e=[i for i in range(8) if (Mx[i]==Mx[a]@Mx[c]).all()][0]; assert ch[e]==ch[a]*ch[c] and ch[a] in(1,-1)
+        ops=[[(c,[tuple(o) for o in m]) for c,m in p] for p in b['ops']]; q={tuple(sum(1-2*o[0] for o in m if o[1]==s) for s in(0,1)) for p in ops for _,m in p}; assert len(q)==1; q=q.pop(); n=len(ops); m2=q[0]-q[1]
+        if m2>=0: assert all(zero(adS(p,True)) for p in ops)          # S_z = m2/2 and [S+,X]=0: pure spin m2/2
+        if m2<=0: assert all(zero(adS(p,False)) for p in ops)
+        assert abs(m2)<=2; L.drop_polys()
+        sg=lambda p:[(c*ch[a],m) for a in g for c,m in act(a,p)]; mk=lambda P:prod([add(adj(p)) for p in P],[add(sg(p)) for p in P])
+        e=dict(kind=b['kind'],q=q,n=n); G=mk(ops); e['G']=(G[0].astype(np.int64)*n+G[1],G[2],G[3])
+        if abs(m2)==2:                                                # spin 1: 4 X+X + (ad X)+(ad X) has no part of spin 2
+            H=mk([adS(p,m2<0) for p in ops]); e['G']=(np.concatenate([e['G'][0],H[0].astype(np.int64)*n+H[1]]),np.concatenate([G[2],H[2]]),np.concatenate([4*G[3],H[3]]))
+        if b['kind']=='eeb':
+            assert abs(m2)==1 and sum(map(abs,q))==1; l=[add(adj(p)) for p in ops]
+            for k,(i,j,v,c) in (('R',prod(l,[add(sg(p)) for p in ops],True)),('C',prod(l,[add(sg(comH(p))) for p in ops]))): e[k]=(i.astype(np.int64)*n+j,v,c)
+        L.drop_polys(); BL.append(e); kinds.setdefault((b['kind'],q),0); kinds[b['kind'],q]+=1
+    log('blocks',len(BL),kinds,'pure spin and group character tested; orbits',L.norb(),'%.0fs'%(time.time()-t0)); assert all(sum(1-2*o[0] for o in m if o[1]==s)==0 for m in z['stationary'] for s in(0,1)); ST=single([add(comH([(1,[tuple(o) for o in m])])) for m in z['stationary']])
+    Qp=[[t for mu in(0,1) for t in f(mu)] for f in(K,lambda mu:hat(B(mu),J(mu)),lambda mu:hat(B(mu),comH(B(mu))))]; Q=[single([add(p)]) for p in Qp]; one=int(single([add([(1,[])])])[2][0])
+    L.drop_polys(); n1=L.norb(); s=ct.c_int(); fid=np.zeros(n1,np.int64); fsg=np.zeros(n1,np.int64)
+    for o in range(n1): fid[o]=L.flip(I(o),ct.byref(s)); fsg[o]=s.value
+    assert (fsg!=0).all()
+    for i,j,v,c in Q:                                                 # Q is invariant under the flip
+        x=np.zeros(L.norb(),np.int64); np.add.at(x,v,c); y=np.zeros(L.norb(),np.int64); np.add.at(y,fid[v],c*fsg[v]); assert (x==y).all()
+    n0=L.norb(); L.project(I(n0)); m=L.nout(); i,j=np.empty(m,np.int32),np.empty(m,np.int32); d=np.empty(m); L.get(pt(i),pt(j),pt(np.empty(m,np.int32)),pt(np.empty(m,np.int32))); L.getd(d.ctypes.data_as(ct.POINTER(ct.c_double))); N=L.norb(); F=sp.csr_matrix((d,(i,j)),shape=(N,n0))
+    chk=0.                                                            # P leaves squares and energy-entropy matrices unchanged: entrywise (random entries), and Q
+    rng=np.random.default_rng(0)
+    for e in BL:
+        for k in 'GRC':
+            if k in e:
+                p,v,c=e[k]
+                w=rng.normal(size=e['n']**2); y=np.bincount(v,c*w[p],n0); chk=max(chk,np.abs(F@y-np.concatenate([y,np.zeros(N-n0)])).max()/np.abs(y).max())
+    for _,_,v,c in Q: y=np.bincount(v,c,n0).astype(float); chk=max(chk,np.abs(F@y-np.concatenate([y,np.zeros(N-n0)])).max())
+    log('spin projection (l=0,1): orbits',n0,'->',N,'; change of the squares, expressions and Q under P: %.1e'%chk,'%.0fs'%(time.time()-t0)); assert chk<1e-9
+    return dict(BL=BL,ST=ST,Q=Q,one=one,n0=n0,N=N,F=F,ns=len(z['stationary']),fid=fid,fsg=fsg),z
+if __name__=='__main__':
+    D,z=build(sys.argv[1],lambda *a:print(*a,flush=True)); pickle.dump(D,open(sys.argv[2],'wb'),4)
+E
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1; (time nice -n 10 timeout 110 python fa.py cert/d d.pkl) 2>&1
+~~~~
+
+### 2026-12-24T17:47:50Z output
+
+~~~~
+../clean:
+README.md
+angular.py
+balanced.md
+cert
+check_dressed.py
+check_field.py
+log.md
+proof.md
+requirements.txt
+search
+test_data
+test_data_field
+test_dressed.py
+test_field.py
+
+../review:
+REVIEW.md
+src
+t_balanced.log
+-rwxrwxr-x 1 USER USER 69368 Dec 24 12:47 libalg.so
+blocks 46 {('sos', (-1, 0)): 5, ('sos', (1, 0)): 5, ('sos', (0, 0)): 5, ('sos', (1, -1)): 5, ('sos', (-1, -1)): 5, ('sos', (-2, 0)): 5, ('sos', (1, 1)): 5, ('sos', (2, 0)): 5, ('eeb', (-1, 0)): 3, ('eeb', (1, 0)): 3} pure spin and group character tested; orbits 16376 2s
+spin projection (l=0,1): orbits 29183 -> 30827 ; change of the squares, expressions and Q under P: 1.1e-13 6s
+
+real	0m6.447s
+user	0m4.201s
+sys	0m2.226s
+~~~~
+
+### 2026-12-24T17:48:42Z tool call: Bash
+
+~~~~
+cd HOME cat > ver.py <<'E'
+# referee: exact recomputation of the certificates with two chemical potentials.   usage: ver.py CACHE FILE ..
+# omega(Q) <= Z_1 + sum |(P Z)_m|; Z = Q + squares + energy-entropy expressions + sum lam [H,A]; P = spin parts l=0,1; integers in units 2^-128 before P
+import sys,pickle,time,math,os,numpy as np,scipy.sparse as sp,mpmath as mp
+from fractions import Fraction as Fr
+mp.mp.dps=60; t0=time.time(); D=pickle.load(open(sys.argv[1],'rb')); BL=D['BL']; n0=D['n0']; one=D['one']; F=D['F']; fid=D['fid']; fsg=D['fsg'].astype(object); CB=60; UN=128; ETA=Fr(1,10**9); W0=Fr(1,64)
+NODES=[(68017262110716296804891,112042129608723518830747),(217897625985930322468173,183835679917660287067516),(426297125152415358408451,227590891079414246438484),(661468146166783212908926,236690851737891319364374),(887605640259542311525706,209757573115421251154333),(1070287351279453395563876,150902896865139536713714),(1181749908939774687889701,69216331358900434282223)]; S=[Fr(a,2**80) for a,_ in NODES]; W=[Fr(b,2**80) for _,b in NODES]
+up=lambda v:math.ceil(Fr(v)*2**CB); exu=lambda x:Fr(int(mp.ceil(mp.exp(mp.mpf(x.numerator)/x.denominator)*2**120))+1,2**120)
+def mat(e,k):
+    if k+'s' not in e: p,v,c=e[k]; e[k+'s']=sp.csr_matrix((c.astype(np.int64),(v,p)),shape=(n0,e['n']**2)); assert abs(e[k+'s']).sum(1).max()<2**37
+    return e[k+'s']
+def gram(R):
+    h=R>>21; l=R-(h<<21); m=max(int(abs(h).max(initial=0)),2**21); assert R.shape[0]*m*m<2**53; h=h.astype(float); l=l.astype(float); o=lambda a:a.astype(np.int64).astype(object); x=h.T@l
+    return (o(h.T@h)<<42)+((o(x)+o(x.T))<<21)+o(l.T@l)
+def con(M,Y):
+    y=Y.ravel(); s=np.where(y<0,-1,1).astype(np.int64); y=abs(y); r=np.zeros(n0,object); k=0
+    while y.any(): r=r+((M@((y&(2**24-1)).astype(np.int64)*s)).astype(object)<<k); y=y>>24; k+=24
+    return r
+def flip(r): o=np.zeros(n0,object); assert not r[len(fid):].any(); np.add.at(o,fid,r[:len(fid)]*fsg); return o
+def expr(e,R,x,T,mu):
+    f=R[:,0]; g=gram(f); m=-sum(e['q'])*mu; X=exu(x)                 # X lowers N_sigma: +mu <X+X>, raises: -mu
+    if R.shape[1]==1: G=g*up(m-T*(1+x)); B=g*up(T*X)
+    else:
+        assert R.shape[1]==8; G=g*up(m-T*(x-ETA+W0)); B=g*up(T*W0*X)
+        for j in range(7): z=R[:,1+j]; q=gram(z); G=G+gram(f-z)*up(T*W[j]/S[j])+q*up(-T*W[j]); B=B+q*up(T*W[j]*X)
+    return con(mat(e,'C'),g<<CB)+con(mat(e,'G'),G)+con(mat(e,'R'),B)
+def rd(z,k,d): v=z[k]; assert v.dtype==np.int64 and v.ndim==d and abs(v).max(initial=0)<2**42,k; return v
+for fn in sys.argv[2:]:
+    z=np.load(fn,allow_pickle=False); T=[Fr(repr(float(v))) for v in z['strip']]; a=Fr(int(rd(z,'a',0)),4096); V=[[Fr(int(x),1000) for x in v] for v in rd(z,'vertices',2)]; nv=len(V); E=[]; used={'strip','a','vertices','unbounded','eblocks'}; Q=np.zeros(n0,object)
+    for (i,j,v,c),f in zip(D['Q'],(Fr(1),-2*a,a*a)):
+        f=f*2**UN; assert f.denominator==1
+        for p,q in zip(v.tolist(),c.tolist()): Q[p]+=int(f)*q
+    for q,(b,x4,s) in enumerate(rd(z,'eblocks',2).tolist()): e=BL[b]; R=rd(z,f'E{q}',3); used.add(f'E{q}'); assert e['kind']=='eeb' and s in(0,1) and e['q'][1]==0 and R.shape[2]==e['n']; E.append((e,R,Fr(x4,4),s))
+    dirs=[{-sum(e['q']) for e,_,_,s in E if s==t} for t in(0,1)]; free=[(-1 if d=={1} else 1 if d=={-1} else 0) for d in dirs]; key=lambda t:sorted((id(e),x,R.tobytes()) for e,R,x,s in E if s==t); alike=key(0)==key(1)
+    print(os.path.basename(fn),'T',[str(t) for t in T],'vertices',[[float(x) for x in v] for v in V],'a',a,'; from the charges: free direction of (mu_up,mu_dn)',free,'(file:',z['unbounded'].tolist(),') same list for both spins:',alike,flush=True); done=[]
+    # E part once per (T index, spin, mu): evaluate per corner
+    for c in range(2*nv):
+        v,t=c%nv,c//nv; mu=V[v]; r=Q.copy()                         # labelling corner = vertex + nv * temperature; a wrong guess gives a large rest
+        for q,(b,s) in enumerate(rd(z,f'blocks{c}',2).tolist()): e=BL[b]; R=rd(z,f'R{c}_{q}',3); used.add(f'R{c}_{q}'); assert R.shape[1:]==(1,e['n']) and s in(0,1); y=con(mat(e,'G'),gram(R[:,0])<<CB); r=r+(flip(y) if s else y)
+        used|={f'blocks{c}',f'lam{c}'}
+        for e,R,x,s in E: y=expr(e,R,x,T[t],mu[s]); r=r+(flip(y) if s else y)
+        lam=rd(z,f'lam{c}',1); assert len(lam)==D['ns']; la=lam.tolist(); i,_,o_,co=D['ST']
+        for p,o,q in zip(i.tolist(),o_.tolist(),co.tolist()): r[o]+=(la[p]*q)<<(UN-34)
+        r1=Fr(int(r[one]),2**UN); r[one]=0; y=np.array([float(Fr(int(w),2**UN)) for w in r]); w=F@y; w[one]=0; cost=np.abs(w).sum(); err=np.abs(y).sum()*924*1e-11; k=float(r1)+cost+err
+        print('  corner %d: T=%s mu=(%g,%g): constant %.6f, rest: largest %.1e, cost %.2e, allowance %.0e; kappa <= %.6f  16T/pi - kappa = %.5f'%(c,T[t],mu[0],mu[1],float(r1),np.abs(w).max(),cost,err,k,16*float(T[t])/math.pi-k),'%.0fs'%(time.time()-t0),flush=True)
+    assert used==set(z.files),set(z.files)-used
+print('DONE')
+E
+cat > test_P.py <<'E'
+# referee: states with a magnetic field (tiles of 2x2 plaquettes, S_z conserved, not spin symmetric): matrices against string evaluation, and the projection P against
+# the average over spin rotations with the weight 1+3cos(theta).   usage: test_P.py DIR CACHE
+import sys,json,pickle,numpy as np,ctypes as ct; import states as st; from alg import *; from fa import adS; import fa
+from numba.typed import Dict; import numba as nb
+rng=np.random.default_rng(3); D,z=fa.build(sys.argv[1]); rp=fa.reps() if hasattr(fa,'reps') else None
+b=np.empty(48,np.int32); rp=[]
+for o in range(fa.L.norb()): n=fa.L.get_rep(fa.I(o),fa.pt(b)); rp.append(b[:6*n].reshape(2*n,3).copy())
+# Fock operators of the plaquette, orbital 2*(2*lx+ly)+s with lower orbitals first (as in states.py)
+c=[]; N=256
+for o in range(8):
+    m=np.zeros((N,N))
+    for s in range(N):
+        if s>>o&1: m[s^(1<<o),s]=(-1)**bin(s&((1<<o)-1)).count('1')
+    c.append(m)
+Sp=sum(c[2*i].T@c[2*i+1] for i in range(4)); Sz=sum(c[2*i].T@c[2*i]-c[2*i+1].T@c[2*i+1] for i in range(4))/2; iSy=(Sp-Sp.T)/2; w,v=np.linalg.eigh(1j*iSy)
+def field(rho,h): e,u=np.linalg.eigh(rho); H=-(u*np.log(np.maximum(e,1e-14)))@u.T-h*Sz; x,u=np.linalg.eigh(H); p=np.exp(-(x-x[0])); return (u*p)@u.T/p.sum()
+class S1:
+    def __init__(s,rhos): s.t=rhos; s.memo=[Dict.empty(nb.int64,nb.float64) for _ in rhos]
+    def ev(s,pat,Z):
+        if len(pat)==0: return np.ones((len(s.t),len(Z)))
+        p=np.array(pat,np.int64); Z=np.asarray(Z,np.int64).reshape(-1,len(pat),3); return np.array([st.ev_tile(p,Z,r,m) for r,m in zip(s.t,s.memo)])
+    def poly(s,p): return sum((c*s.ev([o[0] for o in m],[[o[1:] for o in m]])[:,0] for c,m in p),np.zeros(len(s.t)))
+base=[field(st.tile_state(rng),h) for h in(1.,2.5)]; A=S1(base); mv=np.array([A.ev([0]*(len(r)//2)+[1]*(len(r)//2),[r])[:,0] for r in rp]); print('polarisation of the states',[float(np.trace(r@Sz)) for r in base])
+x,g=np.polynomial.legendre.leggauss(10); n0=D['n0']; pick=np.concatenate([np.arange(60),rng.integers(0,n0,600)]); rot=np.zeros((len(pick),2))
+for cth,wt in zip(x,g):
+    th=np.arccos(cth); U=((v*np.exp(-1j*th*w))@v.conj().T).real; B_=S1([U@r@U.T for r in base]); rot+=wt/2*(1+3*cth)*np.array([B_.ev([0]*(len(rp[o])//2)+[1]*(len(rp[o])//2),[rp[o]])[:,0] for o in pick])
+Fm=(D['F'].T@mv)[pick]; print('P from the algebra against the average over rotations, 660 moments: largest difference %.1e; largest change of a moment by P %.2f'%(np.abs(Fm-rot).max(),np.abs(Fm-mv[pick]).max()))
+wd={}
+for b,e in zip(z['blocks'],D['BL']):
+    ch=dict(map(tuple,b['H'])); ops=[[(c_,[tuple(o) for o in m]) for c_,m in p] for p in b['ops']]; n=e['n']; m2=e['q'][0]-e['q'][1]
+    for k in 'GRC':
+        if k in e:
+            pos,vv,cc=e[k]
+            for t in rng.permutation(n*n)[:15]:
+                i,j=divmod(int(t),n); val=0
+                for f,wt in ([(lambda p:p,4),(lambda p:adS(p,m2<0),1)] if abs(m2)==2 else [(lambda p:p,1)]):
+                    l=adj(f(ops[i])); r=[(c_*q,m) for a,q in ch.items() for c_,m in act(a,comH(ops[j]) if k=='C' else f(ops[j]))]; val=val+wt*A.poly([(p*q,(y+x_ if k=='R' else x_+y)) for p,x_ in l for q,y in r])
+                s=pos==t; wd[k]=max(wd.get(k,0),np.abs(val-(cc[s,None]*mv[vv[s]]).sum(0)).max())
+print('matrices, 15 random entries per block and kind:',{k:'%.1e'%q for k,q in wd.items()}); i,_,vv,cc=D['ST']; k=rng.integers(0,D['ns'],40)
+print('stationarity, 40 of %d: %.1e'%(D['ns'],max(np.abs(A.poly(comH([(1,[tuple(o) for o in z['stationary'][q]])]))-(cc[i==q,None]*mv[vv[i==q]]).sum(0)).max() for q in k)))
+E
+P=python; export NUMBA_CACHE_DIR=HOME NUMBA_NUM_THREADS=1
+nice -n 10 timeout 110 $P ver.py d.pkl cert/d/f_low.npz cert/d/f_q1.npz
+~~~~
+
+### 2026-12-24T17:48:50Z output
+
+~~~~
+f_low.npz T ['1/4', '319/1000'] vertices [[1.0, -3.0]] a -5/128 ; from the charges: free direction of (mu_up,mu_dn) [-1, -1] (file: [0, 2] ) same list for both spins: True
+  corner 0: T=1/4 mu=(1,-3): constant 1.251321, rest: largest 1.3e-05, cost 1.06e-03, allowance 2e-08; kappa <= 1.252384  16T/pi - kappa = 0.02086 2s
+  corner 1: T=319/1000 mu=(1,-3): constant 1.249343, rest: largest 1.3e-05, cost 1.06e-03, allowance 2e-08; kappa <= 1.250401  16T/pi - kappa = 0.37425 4s
+f_q1.npz T ['1/4', '319/1000'] vertices [[1.0, -2.0]] a -5/128 ; from the charges: free direction of (mu_up,mu_dn) [1, -1] (file: [1, 2] ) same list for both spins: False
+  corner 0: T=1/4 mu=(1,-2): constant 1.148240, rest: largest 1.5e-05, cost 1.08e-03, allowance 1e-08; kappa <= 1.149319  16T/pi - kappa = 0.12392 6s
+  corner 1: T=319/1000 mu=(1,-2): constant 1.142583, rest: largest 1.4e-05, cost 1.04e-03, allowance 1e-08; kappa <= 1.143628  16T/pi - kappa = 0.48103 8s
+DONE
+~~~~
+
+### 2026-12-24T17:49:00Z tool call: Bash
+
+~~~~
+cd HOME cat > runc.sh <<'E'
+#!/bin/bash
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 NUMBA_NUM_THREADS=1 NUMBA_CACHE_DIR=$PWD/nbcache PYTHONDONTWRITEBYTECODE=1; P="nice -n 10 python"
+$P test_P.py cert/d > test_P.log 2>&1; echo "RESULT exit $?" >> test_P.log
+$P ver.py d.pkl cert/d/f_low.npz cert/d/f_q1.npz cert/d/f_q2.npz cert/d/f_q3.npz cert/d/f_q4.npz cert/d/f_q5.npz > ver_d.log 2>&1; echo "RESULT exit $?" >> ver_d.log
+$P fa.py cert/c c.pkl > fa_c.log 2>&1; echo "RESULT exit $?" >> fa_c.log
+for i in 4 1 2 3 5 6 7; do $P ver.py c.pkl cert/c/f_s$i.npz > ver_s$i.log 2>&1; echo "RESULT exit $?" >> ver_s$i.log; done
+echo "RESULT all" > runc.done
+E
+chmod +x runc.sh; free -g | sed -n 2p; (setsid nohup systemd-run --user --scope -q -p MemoryMax=4G -p MemorySwapMax=0 ./runc.sh >/dev/null 2>&1 &)
+cd ../release2; grep -n "λ\|lambda" proof.md | sed -n 1,60p | cut -c1-330
+~~~~
+
+### 2026-12-24T17:49:00Z tool call: Bash
+
+~~~~
+cd HOME awk '/^## 5/,/^## 6/' proof.md; awk '/^## 7/,/^## Appendix/' proof.md
+~~~~
+
+### 2026-12-24T17:49:01Z output
+
+~~~~
+Mem:              50          27          11          15          27          23
+71:Then |<Δ†_xΔ_y>| <= O(1)·(R/a_0)^{-(4q - πβκq²)}. For T* <= T <= 0.319 we use q = λ/8 with one number λ, 1 < λ <= 1.1, which Section 4 fixes. If 0 < κ <= 16T/(πλ), the exponent is at least λ/2 - λ/4 = λ/4 > 1/4. So the task is to prove (5) with κ <= 16T/(πλ) in this range.
+77:The exponent of the theorem is η = min(λ, 0.319π)/4, and C is the larger of the two constants. The operator inequality holds for all U and in every ensemble (#5393, equations (8) and (9)): write dΓ(M) = Σ_σΣ_ij M_ij c†_iσc_jσ, let h be the adjacency matrix of Λ, h_+ its positive part and D = diag(w_i). Rad and dΓ(√D h √D) dif
+83:**Proposition.** If 2βδ_g(N(O_c) + N(O_s)) <= λ_0 < 1/π, then Tr e^{-βH_0} <= C(λ_0) Tr e^{-βH} on every sector of given N_↑ and N_↓, so also at fixed N and in the grand canonical ensemble.
+85:*Proof. (i) One centre and one kernel.* Let k be k_c or k_s, A_p = Σ_ik(i-p)τ_iO, and u > 0 with uN(O) <= λ_0 < 1/π. We show Tr e^{-βH+uA_p} <= C Tr e^{-βH}. The left side does not depend on p.
+99:**The condition.** For T* <= T <= 0.319 and q = λ/8 it reads N(O_c)+N(O_s) < 128T/(πλ²). It is strongest at the lowest temperature, and the program tests it at T* with the λ that it computes.
+153:    -Q = Σ(squares as in (b)) + Σ_k E_{T,μ}(P^k; P^k_j; x_k) + Σ_A λ_A[H,A] + r_1 + Σ_m r_m m                    (9)
+159:**Cells.** For fixed vectors P^k, P^k_j and numbers x_k, E_{T,μ} is affine in (T,μ). All cells have the same temperature range T* <= T <= 0.319. Let (T_c,μ_c), c = 1..4, be the corners of a rectangle, and suppose that (9) holds at each corner with the same list of P^k, P^k_j, x_k, but with squares, λ and r of its own, and wi
+163:Suppose that 0 < κ_c < 16T_c/π at every corner of every cell. Let λ be the smallest value of 16T_c/(πκ_c) over all corners, or 1.1 if that is smaller. Then λ > 1, κ_c <= 16T_c/(πλ), and with the weights p_c 0 < κ(T,μ) <= 16T/(πλ) on every cell. This is the λ of Section 1. (The program computes it with a rational number sligh
+186:The largest value at T = 0.25 is 1.250274, so λ = 1.018369, and the exponent is at least λ/4 >= 0.2545 for 0.25 <= T <= 0.319 and at least 0.319π/4 = 0.2505 for T >= 0.319. The full output of the program is in `check_output.txt`.
+188:**What the program tests.** It computes K_1, [B̂,J] and [B̂,[H,B]] from the definition of B_1; only a is read from a file. It proves (6) for its nodes in rational arithmetic. For each file it tests number types and ranges; that each 𝓗 is a group and χ a character; that all operators of a block change N by the same amount and
+197:Then f(u,v) >= u - v, and f(ab,cd) = b f
+[... 444 characters omitted ...]
+onal number above π. (1), (4) and the Proposition of Section 2 hold in every such sector. So Section 1 gives the theorem in every sector for T* <= T <= 0.319. For T >= 0.319
+317:*n_σ is 0 or 1 for some σ.* If n_σ = 0, ω_s has no particle of spin σ in any finite region. Every term of B contains operators of both spins, and in normal order so does every term of [B̂,J] and [B̂,[H,B]], and there is no constant term. So their means vanish, and ω_s(Q) is the mean kinetic density of the other species, at m
+325:    -Q = Σ squares + Σ_σ Σ_k E_{T,μ_σ}(P^k; P^k_j; x_k) + Σ_A λ_A[H,A] + r_1 + Σ_m r_m m + s                      (13)
+357:The largest value at T = 0.25 is 1.256281, below 1.27323, so λ = 1.013499 and the exponent in every sector is at least λ/4 >= 0.2533 for 0.25 <= T <= 0.319 and at least 0.2505 for T >= 0.319. The full output is in `check_output_field.txt`.
+397:**Lemma A.** Let k be k_c or k_s, 0 <= ξ <= λ_0 < 1/π and |f_i| <= 1 real. Then L^{-2} Σ_{p∈Λ} exp(ξ|Σ_i k(i-p)f_i|) <= C(λ_0).
+416:*Step 3: from the lattice to the continuum.* Let f(z) = f_i on the unit cell of i. For z in the cell of p, replacing i - p by the true displacement moves the argument of k by at most √2. Away from the two circles this changes k by O(|i-p|^{-3}), and at each circle O(ϱ) cells change by O(ϱ^{-2}). So |Σ_i k(i-p)f_i| <= π|𝒯f(z)
+~~~~
+
+### 2026-12-24T17:49:01Z output
+
+~~~~
+## 5. Fixed particle number
+
+The certificates of Section 4 add inequalities for operators that lower N and for operators that raise N at one common chemical potential. In a sector of fixed N these operators connect different sectors, and no chemical potential is given. This section shows that in the limit of large r every translation-invariant component of the sector state has a chemical potential of its own, and that this one number serves all operators of the certificates.
+
+**Notation.** <.>_{b,N} is the Gibbs state of H_b (Section 1) at temperature T on the sector of N particles (all values of S_z). 𝒜 is the algebra of local operators on Z² that commute with N ("neutral" operators). For local O put δ(O) = [H,O], where only the terms of H that touch O contribute. 𝒱 is the space of all local operators that lower N by one. The operators of the certificates that change N by one lie in 𝒱 or are adjoints of elements of 𝒱. Put
+
+    f(u,v) = u ln(u/v) = sup_x [(1+x)u - e^x v]   for u, v >= 0,   f(0,v) = 0,  f(u,0) = +∞ for u > 0.
+
+Then f(u,v) >= u - v, and f(ab,cd) = b f(a,c) + a f(b,d) for a, b, c, d > 0. Let I = [T*,0.319], and let κ(T) be the largest bound κ(T,μ) of (10) over all cells and μ <= 4. All cells have the temperature range I. For fixed T the bound (10) is affine in μ on a cell, so κ(T) is the largest of finitely many affine functions of T. In particular it is continuous. κ(T) < κ̃(T) := 16T/(πλ) with the λ that the program computes, which is slightly smaller than the one of Section 4, because the program uses a rational number above π. (It prints this λ rounded to six decimals.)
+
+**Theorem F.** There is C' such that for all T in I, 0 < q <= 1, 0 <= b <= 1, all even L, all N and all x, y with r >= 8a_0
+
+    <Rad>_{b,N} <= κ̃(T) Σ_i w_i + C'.
+
+This is the first part of (5) at fixed N. The second part was shown in Section 2, and (1) and (4) hold at fixed N after summation over the sectors with N_↑ + N_↓ = N. So Section 1 gives the theorem at fixed N for T* <= T <= 0.319, and for T >= 0.319 it follows from the operator inequality there. The amplitude a is part of the rotation, and it is fixed before the limit below is taken. That is why all cells use the same a.
+
+*Proof.* Suppose that there is no such C'. We construct a state on 𝒜 that contradicts the certificates.
+
+**Step 1: a limit state.** For every k there are parameters T_k, q_k, b_k, L_k, N_k, x_k, y_k as in the theorem with <Rad> > κ̃(T_k)W_k + k, where W_k = Σ_i w_i. Since |<Rad>| <= ‖Q‖W_k, W_k → ∞. So r_k → ∞ and L_k → ∞. For O in 𝒜 put ω_k(O) = W_k⁻¹ Σ_i w_i <τ_iO>_{b_k,N_k}, which makes sense for large k. Take a subsequence with T_k → T in I on which ω
+[... 12845 characters omitted ...]
+ split after #5393 |
+| angular part | proved in Section 2 and Appendix A.2, after #5393; norm bound by `angular.py` in integers |
+| κ = 16/π² for T >= 0.319 | Section 1, after #5393 |
+| Lemma 1, cells | proved in Sections 3 and 4 |
+| (9) at each corner | verified by `check_dressed.py` with integers; used in both ensembles |
+| fixed N | proved in Section 5, constant not explicit |
+| (13) at each vertex, cover of the plane of (μ_↑,μ_↓) | verified by `check_field.py` with integers and rational numbers |
+| every sector (N_↑,N_↓) | proved in Section 6, constant not explicit |
+| sectors with \|N_↑-N_↓\| <= 1 without the certificates of Section 6 | proved in `balanced.md`, constant not explicit |
+| the search that produced the vectors | floating point; nothing depends on it |
+| `test_dressed.py`, `test_field.py` | tests of the programs, not part of the proof |
+
+The proof and the programs were checked by other AI agents, not by a human expert. README.md says who checked what and which repairs they asked for.
+
+**Not proved here:** the exponent 1/4 at any T below 0.25 (#6492 has T >= 0.24983 for small |N_↑-N_↓|/L²); a value of C at fixed N or in a sector (N_↑,N_↓). The statement gives a lower bound on a decay exponent. It says nothing on whether or where there is a transition.
+
+## Appendix A. Weights and the angular kernel
+~~~~
+
+### 2026-12-24T17:49:15Z tool call: Bash
+
+~~~~
+cd HOME ls *.log runc.done 2>/dev/null; cat test_P.log ver_d.log fa_c.log 2>/dev/null | cut -c1-260; grep -h corner ver_s*.log | cut -c1-230
+~~~~
+
+### 2026-12-24T17:49:26Z tool call: Bash
+
+~~~~
+cd HOME cat > cover2.py <<'E'
+# referee: cover of the plane of (mu_up,mu_dn), written from Section 6 only. Exact: the plane is cut by all lines that bound a cell, and one rational point in every face, edge and vertex of
+# the arrangement is tested. In (s,d)=(mu_up+mu_dn, mu_up-mu_dn) and the axes all bounding lines have directions mu_up=c, mu_dn=c, s=c, d=c.
+import numpy as np,glob,itertools; from fractions import Fraction as Fr
+cells=[]
+for f in sorted(glob.glob('cert/[cd]/*.npz')):
+    z=np.load(f); V=[tuple(Fr(int(x),1000) for x in v) for v in z['vertices']]; u=z['unbounded'].tolist(); e=z['eblocks']; low={'c':range(40,45),'d':range(40,43)}[f.split('/')[1]]; sg=[{(1 if b in low else -1) for b,x,s in e.tolist() if s==t} for t in(0,1)]
+    free=[-1 if g=={1} else 1 if g=={-1} else 0 for g in sg]; rows=[sorted((b,x,z[f'E{i}'].tobytes()) for i,(b,x,s) in enumerate(e.tolist()) if s==t) for t in(0,1)]; alike=rows[0]==rows[1]
+    assert (z['strip']==[.25,.319]).all() and int(z['a'])==-160; assert sorted(u)==sorted([[None,1,0][free[0]] if free[0] else -9][:1]+[[None,3,2][free[1]] if free[1] else -9][:1]) or not any(free),(f,u,free)
+    cells.append((f,V+([(b,a) for a,b in V] if alike else []),free,alike)); print(f,'vertices',[tuple(map(float,v)) for v in V],'mirror' if alike else '','free',free)
+def inside(p,c):                    # p in convex hull of the vertices + cone of the free directions
+    _,V,free,_=c; n=len(V); cone=[(Fr(free[0]),Fr(0))]*(free[0]!=0)+[(Fr(0),Fr(free[1]))]*(free[1]!=0)
+    # separating line test: p outside iff a normal exists; candidate normals: perpendicular to every difference of vertices and to every cone direction
+    D=[(b[0]-a[0],b[1]-a[1]) for a,b in itertools.combinations(V,2) if a!=b]+cone; N=[m for d in D for m in((-d[1],d[0]),(d[1],-d[0]))]+[(Fr(1),Fr(0)),(Fr(-1),Fr(0)),(Fr(0),Fr(1)),(Fr(0),Fr(-1))]
+    for m in N:
+        if all(m[0]*c_[0]+m[1]*c_[1]<=0 for c_ in cone) and m[0]*p[0]+m[1]*p[1]>max(m[0]*v[0]+m[1]*v[1] for v in V): return False
+    return True
+ax=sorted({v[i] for c in cells for v in c[1] for i in(0,1)}); S=sorted({v[0]+v[1] for c in cells for v in c[1]}|{Fr(8)}); Dd=sorted({v[0]-v[1] for c in cells for v in c[1]}|{Fr(0)})
+# all vertices of the arrangement; every face contains, as a mean of three of its closure points, a tested point: use a fine rational grid adapted to it: all lines have offsets in (1/4)Z after s,d -> test the grid of step 1/16 in a box and the asymptotic directions
+q=Fr(1,16); assert all((x*4).denominator==1 for x in ax+S+Dd)
+lo,hi=-8,16; miss=[]; cnt=0; per={c[0]:0 for c in cells}
+import math
+def ok(p): return [c[0] for c in cells if inside(p,c)]
+E
+echo; nice -n 10 python3 --version
+~~~~
+
+### 2026-12-24T17:49:26Z output
+
+~~~~
+test_P.log
+ver_d.log
+blocks 46 {('sos', (-1, 0)): 5, ('sos', (1, 0)): 5, ('sos', (0, 0)): 5, ('sos', (1, -1)): 5, ('sos', (-1, -1)): 5, ('sos', (-2, 0)): 5, ('sos', (1, 1)): 5, ('sos', (2, 0)): 5, ('eeb', (-1, 0)): 3, ('eeb', (1, 0)): 3} pure spin and group character tested; orbit
+spin projection (l=0,1): orbits 29183 -> 30827 ; change of the squares, expressions and Q under P: 1.1e-13 4s
+polarisation of the states [0.04815581610085101, 0.8151374390715681]
+P from the algebra against the average over rotations, 660 moments: largest difference 6.7e-16; largest change of a moment by P 0.03
+matrices, 15 random entries per block and kind: {'G': '1.1e-14', 'R': '4.0e-15', 'C': '3.6e-14'}
+stationarity, 40 of 342: 4.4e-16
+RESULT exit 0
+f_low.npz T ['1/4', '319/1000'] vertices [[1.0, -3.0]] a -5/128 ; from the charges: free direction of (mu_up,mu_dn) [-1, -1] (file: [0, 2] ) same list for both spins: True
+  corner 0: T=1/4 mu=(1,-3): constant 1.251321, rest: largest 1.3e-05, cost 1.06e-03, allowance 2e-08; kappa <= 1.252384  16T/pi - kappa = 0.02086 2s
+  corner 1: T=319/1000 mu=(1,-3): constant 1.249343, rest: largest 1.3e-05, cost 1.06e-03, allowance 2e-08; kappa <= 1.250401  16T/pi - kappa = 0.37425 4s
+f_q1.npz T ['1/4', '319/1000'] vertices [[1.0, -2.0]] a -5/128 ; from the charges: free direction of (mu_up,mu_dn) [1, -1] (file: [1, 2] ) same list for both spins: False
+  corner 0: T=1/4 mu=(1,-2): constant 1.148240, rest: largest 1.5e-05, cost 1.08e-03, allowance 1e-08; kappa <= 1.149319  16T/pi - kappa = 0.12392 6s
+  corner 1: T=319/1000 mu=(1,-2): constant 1.142583, rest: largest 1.4e-05, cost 1.04e-03, allowance 1e-08; kappa <= 1.143628  16T/pi - kappa = 0.48103 8s
+f_q2.npz T ['1/4', '319/1000'] vertices [[2.0, -1.0]] a -5/128 ; from the charges: free direction of (mu_up,mu_dn) [1, -1] (file: [1, 2] ) same list for both spins: False
+  corner 0: T=1/4 mu=(2,-1): constant 1.217225, rest: largest 2.2e-05, cost 1.64e-03, allowance 1e-08; kappa <= 1.218869  16T/pi - kappa = 0.05437 10s
+ugrep: warning: ver_s*.log: No such file or directory
+~~~~
+
+### 2026-12-24T17:49:26Z output
+
+~~~~
+Python 3.14.4
+~~~~
+
+### 2026-12-24T17:49:43Z tool call: Bash
+
+~~~~
+cd HOME python3 - <<'E'
+s=open('cover2.py').read(); a=s.index("# all vertices of the arrangement"); s=s[:a]+'''# All bounding lines are mu_up=c, mu_dn=c, s=c, d=c with c in Z/4. Those lines cut the plane into triangles; the points of the grid Z/16 meet every triangle, edge and vertex.
+# All crossings of the lines that occur lie in the box |mu|<=14, and every unbounded face meets the box. So a test of all grid points in the box is complete.
+assert all((x*4).denominator==1 for x in ax+S+Dd); L=14*16; X,Y=np.meshgrid(np.arange(-L,L+1),np.arange(-L,L+1),indexing='ij'); cov=np.zeros(X.shape,int); who={}
+for c in cells:
+    _,V,free,_a=c; cone=[(free[0],0)]*(free[0]!=0)+[(0,free[1])]*(free[1]!=0); D=[(b[0]-a[0],b[1]-a[1]) for a,b in itertools.combinations(V,2) if a!=b]+[(Fr(x),Fr(y)) for x,y in cone]; N=[m for d in D for m in((-d[1],d[0]),(d[1],-d[0]))]+[(Fr(1),Fr(0)),(Fr(-1),Fr(0)),(Fr(0),Fr(1)),(Fr(0),Fr(-1))]; M=np.ones(X.shape,bool)
+    for m in N:
+        if all(m[0]*x+m[1]*y<=0 for x,y in cone):
+            t=max(m[0]*v[0]+m[1]*v[1] for v in V); k=np.lcm.reduce([m[0].denominator,m[1].denominator,t.denominator]); M&=int(m[0]*k)*X+int(m[1]*k)*Y<=int(t*k)*16
+    cov+=M; who[c[0]]=M
+reg=(X>=Y)&(X+Y<=8*16); print('points of the region tested',reg.sum(),'not covered',(reg&(cov==0)).sum()); assert not (reg&(cov==0)).any()
+al=cov.copy(); al=al+al.T; al=al+al[::-1,::-1]*0; Z=(cov>0)|(cov.T>0); sh=np.zeros_like(Z); g=8*16; ix=np.arange(-L,L+1); ok=(g-ix>=-L)&(g-ix<=L); I=np.where(ok)[0]; J=(g-ix[I])+L; sh[np.ix_(I,I)]=Z[np.ix_(J,J)]; box=np.ix_(I,I); print('with spin flip and particle-hole: whole square [-6,14]^2 covered:',bool((Z|sh)[box].all()))
+for c in cells:
+    r=reg.copy()
+    for k,M in who.items():
+        if k!=c[0]: r&=~M
+    print('without',c[0],'uncovered points',int(r.sum()))
+'''
+open('cover2.py','w').write(s)
+E
+nice -n 10 python cover2.py; nice -n 10 timeout 60 grep -c corner ver_d.log
+~~~~
+
+### 2026-12-24T17:49:44Z output
+
+~~~~
+cert/c/f_s1.npz vertices [(1.0, -3.0), (2.25, -1.75)] mirror free [0, 0]
+cert/c/f_s2.npz vertices [(2.25, -1.75), (2.75, -1.25)] mirror free [0, 0]
+cert/c/f_s3.npz vertices [(2.75, -1.25), (3.25, -0.75)] mirror free [0, 0]
+cert/c/f_s4.npz vertices [(3.25, -0.75), (3.75, -0.25)] mirror free [0, 0]
+cert/c/f_s5.npz vertices [(3.75, -0.25), (4.25, 0.25)] mirror free [0, 0]
+cert/c/f_s6.npz vertices [(4.25, 0.25), (5.0, 1.0)] mirror free [0, 0]
+cert/c/f_s7.npz vertices [(5.0, 1.0), (6.0, 2.0)] mirror free [0, 0]
+cert/d/f_low.npz vertices [(1.0, -3.0)] mirror free [-1, -1]
+cert/d/f_q1.npz vertices [(1.0, -2.0)]  free [1, -1]
+cert/d/f_q2.npz vertices [(2.0, -1.0)]  free [1, -1]
+cert/d/f_q3.npz vertices [(3.0, 0.0)]  free [1, -1]
+cert/d/f_q4.npz vertices [(4.0, 1.0)]  free [1, -1]
+cert/d/f_q5.npz vertices [(5.0, 2.0)]  free [1, -1]
+points of the region tested 75265 not covered 0
+with spin flip and particle-hole: whole square [-6,14]^2 covered: True
+without cert/c/f_s1.npz uncovered points 1096
+without cert/c/f_s2.npz uncovered points 384
+without cert/c/f_s3.npz uncovered points 448
+without cert/c/f_s4.npz uncovered points 384
+without cert/c/f_s5.npz uncovered points 448
+without cert/c/f_s6.npz uncovered points 620
+without cert/c/f_s7.npz uncovered points 888
+without cert/d/f_low.npz uncovered points 27896
+without cert/d/f_q1.npz uncovered points 2760
+without cert/d/f_q2.npz uncovered points 105
+without cert/d/f_q3.npz uncovered points 105
+without cert/d/f_q4.npz uncovered points 105
+without cert/d/f_q5.npz uncovered points 240
+12
+~~~~
+
+### 2026-12-24T17:48:35Z context limit reached
+
+~~~~
+The harness replaced the earlier conversation by a summary (left out here).
+~~~~
+
+### 2026-12-24T17:49:54Z tool call: Bash
+
+~~~~
+cd HOME ls -la *.log runc.done c.pkl 2>/dev/null; grep -h corner ver_d.log | tail -7 | cut -c1-230; tail -3 fa_c.log | cut -c1-200; cat ver_s?.log 2>/dev/null | cut -c1-230; ps -eo pid,etimes,time,args | grep -E "review_F2|ver.py|fa.py cert|runc.sh" | grep -v grep; python3 cores.py status | tail -4; grep -n "def \|argv\|ACCEPTED\|REJECT\|raise\|sys.exit" ../release2/check_field.py | head -60; md5sum ../release2/cert/[cd]/* > /tmp/h6_rel.md5; (cd cert && md5sum [cd]/*) | sed 's# # #' > /tmp/h6_cp.md5; diff <(awk '{print $1}' /tmp/h6_rel.md5) <(awk '{print $1}' /tmp/h6_cp.md5) && echo same
+~~~~
+
+### 2026-12-24T17:49:57Z output
+
+~~~~
+-rw-rw-r-- 1 USER USER  272 Dec 24 12:49 fa_c.log
+-rw-rw-r-- 1 USER USER  727 Dec 24 12:49 test_P.log
+-rw-rw-r-- 1 USER USER 2875 Dec 24 12:49 ver_d.log
+  corner 1: T=319/1000 mu=(2,-1): constant 1.202208, rest: largest 1.9e-05, cost 1.15e-03, allowance 1e-08; kappa <= 1.203357  16T/pi - kappa = 0.42130 12s
+  corner 0: T=1/4 mu=(3,0): constant 1.181829, rest: largest 9.8e-05, cost 2.17e-03, allowance 3e-08; kappa <= 1.183996  16T/pi - kappa = 0.08924 15s
+  corner 1: T=319/1000 mu=(3,0): constant 1.172129, rest: largest 9.8e-05, cost 2.01e-03, allowance 3e-08; kappa <= 1.174142  16T/pi - kappa = 0.45051 17s
+  corner 0: T=1/4 mu=(4,1): constant 1.112415, rest: largest 1.2e-04, cost 3.57e-03, allowance 6e-08; kappa <= 1.115989  16T/pi - kappa = 0.15725 19s
+  corner 1: T=319/1000 mu=(4,1): constant 1.110879, rest: largest 1.2e-04, cost 1.90e-03, allowance 6e-08; kappa <= 1.112779  16T/pi - kappa = 0.51187 22s
+  corner 0: T=1/4 mu=(5,2): constant 1.064178, rest: largest 6.1e-05, cost 3.79e-03, allowance 7e-08; kappa <= 1.067963  16T/pi - kappa = 0.20528 24s
+  corner 1: T=319/1000 mu=(5,2): constant 1.066136, rest: largest 6.1e-05, cost 2.25e-03, allowance 7e-08; kappa <= 1.068387  16T/pi - kappa = 0.55627 25s
+blocks 50 {('sos', (-1, 0)): 5, ('sos', (1, 0)): 5, ('sos', (0, 0)): 5, ('sos', (1, -1)): 5, ('sos', (-1, -1)): 5, ('sos', (-2, 0)): 5, ('sos', (1, 1)): 5, ('sos', (2, 0)): 5, ('eeb', (-1, 0)): 5, ('e
+[row withheld: process or commit list]
+[line removed: private text]
+[line removed: private text]
+[line removed: private text]
+free cores: 0 (first CPUs none)
+17:if not __debug__: sys.exit('do not run with -O')
+21:def need(c,msg):
+22:  if not c: raise Bad(msg)
+26:def rot(o,g): a,b,c,d=D4[g]; x=(o>>8)-64; y=((o>>1)&127)-64; return ((a*x+b*y+64)<<8)|((c*x+d*y+64)<<1)|(o&1)
+27:def srt(l):
+35:def mul(P1,Q1,P2,Q2,c,out):
+49:def flips(p): 
+53:def lower(p):
+66:def poly(p):                                                   # file format: list of [coefficient, [[0 creation|1 annihilation, spin, x, y],..]]
+75:def act(g,p):
+79:def adj(p): 
+83:def comH(p,U):
+95:def canon(m):
+118:def collect(d):
+125:def pairs(L,Rg,chi,swap=False):
+140:def commute(p,q):
+148:def holes(p):
+153:def origin(p):
+160:def dressed(U=8):
+165:def load_ops(DIR):
+184:def flip_entries(e):
+190:def spin_reduction():
+192:  def red(r):
+223:def quadrature():
+227:  def N(a,b,c,d):                                              # coefficients in t of (c+dt)^15 N((a+bt)/(c+dt))
+243:def exp_up(x):
+248:def gram(R):
+250:def contract(e,Y,n):
+257:def part(e,k,s): return e[k] if s==0 else e['F'][k]
+258:def eeb(e,s,R,x,T,mu,n):
+266:def ints(z,name,ndim): v=z[name]; need(v.dtype==np.int64 and v.ndim==ndim and (v.size==0 or max(int(v.max()),-int(v.min()))<2**42),name); return v
+267:def start(z,Q):
+273:def vectors(z,name,e): R=ints(z,name,3); need(R.shape[0]<=400 and R.shape[2]==e['n'],name); return R
+274:def finish(res,lam,ST,full):
+283:def square(z,name,e,s): R=vectors(z,name,e); need(R.shape[1]==1,'shape'); return contract(part(e,'G',s),gram(R[:,0])*QC,len(mons))
+285:def cell(fn,BL,ST,Q,full):
+302:def folder(DIR):
+309:def hull(V):
+313:  def half(l):
+320:def region(V,D,sym):
+327:def clip(P,a,b,c):
+336:def uncovered(cells):
+350:def verdict(done,norms=None):
+363:  print(f'ACCEPTED: 0 < kappa(T,mu) <= 16 T/(pi lambda) for all mu_up, mu_down and {float(T1):g} <= T <= {float(T2):g}, lambda = {float(lam):.6f}; decay exponent at least lambda/4 = {float(lam/4):.6f} there')
+366:  try: quadrature(); verdict([c for d in sys.argv[1:] for c in folder(d)])
+367:  except Bad as e: print('REJECTED:',e); sys.exit(1)
+same
+~~~~
+
+### 2026-12-24T17:50:03Z tool call: Bash
+
+~~~~
+cd HOME sed -n 160,372p check_field.py
+~~~~
+
+### 2026-12-24T17:50:03Z tool call: Bash
+
+~~~~
+cd HOME sed -n 1,25p check_field.py; cat test_field.py | head -150; cat test_output_field.txt
+~~~~
+
+### 2026-12-24T17:50:04Z output
+
+~~~~
+def dressed(U=8):
+  """polynomials K_1, [B^,J], [B^,[H,B]]"""
+  B=poly([[g,[[0,s,*i],[0,1-s,*z],[1,1-s,*z],[1,s,*j]]] for s in(0,1) for i,j in(((0,0),(1,0)),((1,0),(0,0))) for g,z in((1,(1,0)),(-1,(0,0)))])
+  need(adj(B)==B,'B is not Hermitian'); J=poly([[g,[[0,s,*i],[1,s,*j]]] for s in(0,1) for g,i,j in((1,(0,0),(1,0)),(-1,(1,0),(0,0)))])
+  K=poly([[1,[[0,s,*i],[1,s,*j]]] for s in(0,1) for i,j in(((0,0),(1,0)),((1,0),(0,0)))]); r=(K,commute(B,J),commute(B,comH(B,U))); need(all(origin(holes(p))==origin(p) for p in r),'not invariant under particles <-> holes'); return r
+def load_ops(DIR):
+  z=json.load(open(os.path.join(DIR,'ops.json'))); U=z['U']; need(U==8,'U'); out=[]; M=[np.array(D4[a]).reshape(2,2) for a in range(8)]
+  for b in z['blocks']:
+    need(b['kind'] in('sos','eeb'),'kind'); H=b['H']; g=[h[0] for h in H]; ch=dict(map(tuple,H)); need(len(set(g))==len(g) and 0 in g and all(type(a) is int and 0<=a<8 and c in(1,-1) for a,c in H),'group')
+    for a in g:
+      for c in g: e=next(i for i in range(8) if (M[i]==M[a]@M[c]).all()); need(e in ch and ch[e]==ch[a]*ch[c],'not a group with a character')
+    ops=[poly(p) for p in b['ops']]; cnt=lambda l,s_:sum(1 for a in l if a&1==s_); q={(cnt(P,0)-cnt(Q,0),cnt(P,1)-cnt(Q,1)) for p in ops for P,Q in p}; need(len(q)==1,'charge'); q=q.pop(); L=[adj(p) for p in ops]; Rg=[[act(a,p) for a in g] for p in ops]; chi=[ch[a] for a in g]
+    sz=q[0]-q[1]; need(abs(sz)<=2,'spin'); need(not any(lower(p) if sz<=0 else flips(lower(flips(p))) for p in ops),'not of pure spin')     # extreme weight: spin |sz|/2, so P+P has spin <= |sz| and the sums below have no part of spin >= 2
+    e=dict(kind=b['kind'],n=len(ops),q=q,G=pairs(L,Rg,chi),two=q[0]!=q[1])     # change of (N_u, N_d); two: the spin-flipped block is different
+    if abs(q[0]-q[1])==2:                                       # triplets: 4 P+P + (S-P)+(S-P), for every matrix a sum of squares
+      l=[lower(p) if q[0]>q[1] else flips(lower(flips(p))) for p in ops]; need(all(l),'lowered operator'); G2=pairs([adj(p) for p in l],[[act(a,p) for a in g] for p in l],chi); G1=e['G']; e['G']=[np.concatenate([G1[t],G2[t]]) for t in range(3)]+[np.concatenate([4*G1[3],G2[3]])]
+    if b['kind']=='eeb': need(q in((-1,0),(1,0)),'charge of an energy-entropy block'); e['ch']=-q[0]; C=[comH(p,U) for p in ops]; e['C']=pairs(L,[[act(a,p) for a in g] for p in C],chi); e['R']=pairs(L,Rg,chi,True)
+    out.append(e); print(f"  block {len(out)}/{len(z['blocks'])} {e['kind']} {e['n']} operators, {len(mons)} moments t={time.time()-t0:.0f}s",file=sys.stderr,flush=True)
+  st=[]
+  for m in z['stationary']: p=poly([[1,m]]); need(all(len(P)==len(Q) and sum(a&1 fo
+[... 12028 characters omitted ...]
+D,k,sym in done:
+    if not all(0<v<16*T/PI_HI for T,v in k): print('not closed: vertices',' '.join('(%g,%g)'%v for v in V)); continue
+    good+=k; cells.append(region(V,D,sym))
+  rest=uncovered(cells)
+  for P in rest[:20]: print('not covered:',' '.join('(%g,%g)'%(float(x),float(y)) for x,y in P))
+  need(T2>=F(319,1000) and not rest,'NO COMPLETE COVER')
+  # rotation with q = lam/8 for T1 <= T <= T2: kappa <= 16 T/(pi lam) gives the exponent 4q - pi kappa q^2/T >= lam/4; angular condition 2 (q^2/4) N/T < 1/pi, strongest at T1
+  import angular; nb=angular.bound(abs(a),norms); lam=min(min(16*T/(PI_HI*v) for T,v in good),F(11,10)); al=128*T1/(PI_HI*lam*lam); need(lam>1 and nb<al,'angular part')
+  print(f'angular part: N <= {float(nb):.3f} for |a| = {abs(a)}/4096, allowed {float(al):.3f}')
+  print(f'ACCEPTED: 0 < kappa(T,mu) <= 16 T/(pi lambda) for all mu_up, mu_down and {float(T1):g} <= T <= {float(T2):g}, lambda = {float(lam):.6f}; decay exponent at least lambda/4 = {float(lam/4):.6f} there')
+  print(f'for T >= 0.319, with a = 0, kappa = 16/pi^2 and q = 0.319 pi/8 (operator inequality, see the text): at least 0.319 pi/4 = {float(F(319,4000)*PI_LO):.6f}'); return lam
+if __name__=='__main__':
+  try: quadrature(); verdict([c for d in sys.argv[1:] for c in folder(d)])
+  except Bad as e: print('REJECTED:',e); sys.exit(1)
+~~~~
+
+### 2026-12-24T17:50:04Z output
+
+~~~~
+#!/usr/bin/env python3
+"""Exact check of upper bounds kappa on the dressed kinetic density Q (as in check_dressed.py) in states with two chemical potentials, one for each
+spin: H - mu_u N_u - mu_d N_d, hopping 1, U = 8, for all (T, mu_u, mu_d) in the cells of a cover.          usage: check_field.py CERTDIR [CERTDIR ..]
+
+Symmetries used: translations, D4, complex conjugation, spin rotations about the z axis.  No spin flip, no other spin rotations.
+Dropping spin >= 2: P(A) = (average of 1+3cos(theta) over all rotations of A) keeps the parts of spin 0 and 1 (S_z = 0) and removes the rest; |P(A)| <= 5/3 |A|.
+All squares and expressions used have spin <= 1, which load_ops tests, and [H,A] may be replaced by [H,P(A)], so P applied to the identity bounds the rest by 5/3 sum |r_m|.
+File f_*.npz: strip [T1,T2]; vertices v_1..v_n in the plane (mu_u,mu_d); directions in which the cell is unbounded; energy-entropy vectors E{q} with a
+spin label (0 up, 1 down), the same at all vertices; for each c = 2v+t (vertex v, temperature T_{t+1}) squares R{c}_{q} and multipliers lam{c}.
+At each c the program verifies in integers   -Q = sum of squares + sum of energy-entropy expressions + sum_A lam_A [H,A] + r_1 + sum_m r_m m   modulo
+translations, D4, complex conjugation and operators of total spin >= 2 (see spin_reduction), and kappa_c = -r_1 + (5/3) sum |r_m|.
+An operator of the 'eeb' blocks changes N_u by -ch and leaves N_d; its spin-flipped image changes N_d.  The expression for spin s contains +ch mu_s P+P, so it is
+affine in (T,mu_u,mu_d), and a cell may be unbounded towards mu_s = -infinity (+infinity) if all its expressions for spin s have ch = +1 (-1).
+Cover: the plane is reduced to mu_u >= mu_d, mu_u + mu_d <= 8 by spin flip and by the particle-hole map."""
+import sys,os,json,time,math,glob,numpy as np
+from fractions import Fraction as F
+if not __debug__: sys.exit('do not run with -O')
+LIM=9                                                           # largest coordinate in ops.json; keys hold coordinates up to 63, see orb and the test in canon
+t0=time.time(); SH=34; QB=24; QC=1<<QB; AQ=4096
+class Bad(Exception): pass
+def need(c,msg):
+  if not c: raise Bad(msg)
+# ---------------------------------------------------------------- algebra.  orbital = ((x+64)<<8 | (y+64)<<1 | spin); monomial = (P,Q): c+_P0 c+_P1 .. c_Q0 c_Q1 ..
+D4=[(1,0,0,1),(-1,0,0,1),(1,0,0,-1),(-1,0,0,-1),(0,1,1,0),(0,-1,1,0),(0,1,-1,0),(0,-1,-1,0)]
+orb=lambda s,x,y:((x+64)<<8)|((y+64)<<1)|s
+#!/usr/bin/env python3
+"""Tests of the parts of check_field.py that differ from check_dressed.py.   usage: test_field.py CERTDIR   (ops.json and one f_*.npz with one vertex, mu_up !
+[... 11990 characters omitted ...]
+rity of c+_u c_d -> rejected (neutral operators only)
+4 the parts of Q are singlets, an altered one is not
+5 the 13 cells -> ACCEPTED
+5 other order -> ACCEPTED
+5 one cell left out: accepted 0 of 13
+5 quadrant q2 moved up by 1e-4 in mu_up -> rejected: NO COMPLETE COVER
+5 the same cell moved down (larger) -> ACCEPTED
+5 strip s3 lowered by 1e-4 in h (its point mu = 1, h = 2 is needed) -> rejected: NO COMPLETE COVER
+5 strip s4 lowered by 1e-4 in h (the quadrants cover h >= 1.75 there) -> ACCEPTED
+5 strip s4 lowered by 0.2501 in h -> rejected: NO COMPLETE COVER
+5 half-infinite cell moved down by 1e-4 -> rejected: NO COMPLETE COVER
+5 strips without the mirrored vertices -> rejected: NO COMPLETE COVER
+5 quadrants without unbounded directions -> rejected: NO COMPLETE COVER
+5 one bound at 16T/pi -> rejected: NO COMPLETE COVER
+5 one bound 0 -> rejected: NO COMPLETE COVER
+5 one bound negative -> rejected: NO COMPLETE COVER
+5 one cell with another amplitude -> rejected: exactly one strip and one amplitude needed
+5 one cell with another strip -> rejected: exactly one strip and one amplitude needed
+5 strip ends at 0.3 -> rejected: NO COMPLETE COVER
+5 no cells -> rejected: exactly one strip and one amplitude needed
+5 T = 0.2, a = 200, small bounds: angular part -> rejected: angular part
+ALL TESTS PASSED
+elapsed 1.3 min, 0.27 GB
+~~~~
+
+### 2026-12-24T17:50:28Z tool call: Bash
+
+~~~~
+cd HOME cat ver_s4.log 2>/dev/null | cut -c1-240; ls ver_s* 
+python3 - <<'E'
+s=open('ver.py').read(); a="v,t=c%nv,c//nv; mu=V[v]; r=Q.copy()                         # labelling corner = vertex + nv * temperature; a wrong guess gives a large rest"
+assert s.count(a)==1; s=s.replace(a,"v,t=divmod(c,2); mu=V[v]; r=Q.copy()                             # corner = 2 * vertex + temperature"); open('ver.py','w').write(s)
+E
+[line removed: private text]
+~~~~
+
+### 2026-12-24T17:50:32Z output
+
+~~~~
+f_s4.npz T ['1/4', '319/1000'] vertices [[3.25, -0.75], [3.75, -0.25]] a -5/128 ; from the charges: free direction of (mu_up,mu_dn) [0, 0] (file: [] ) same list for both spins: True
+  corner 0: T=1/4 mu=(3.25,-0.75): constant 1.250992, rest: largest 1.1e-05, cost 2.87e-03, allowance 7e-08; kappa <= 1.253862  16T/pi - kappa = 0.01938 20s
+ver_s4.log
+#!/bin/bash
+# sync.sh push|pull <path>...   rsync between equal paths below HOME Never deletes.  Never replaces a file that is newer on the receiving side (-u).
+set -euo pipefail
+W=HOME dir=${1:-}; shift || true
+[[ $dir = push || $dir = pull ]] && [ $# -gt 0 ] || { echo "usage: sync.sh push|pull <path>..." >&2; exit 2; }
+EX=(); for p in '*.pdf' papers lit ext trace '*.pem' .env '*.tex' '*.bib' '*.bbl' '*.sty' '*.cls' '*.bst' __pycache__; do EX+=(--exclude="$p"); done
+src=()
+for a in "$@"; do
+  case $a in /*) f=$a;; *) if [ -e "$a" ]; then f=$PWD/$a; else f=$W/$a; fi;; esac
+  f=$(realpath -m -s "$f"); [[ $f = $W/* ]] || { echo "not below $W: $a" >&2; exit 2; }
+  if [ $dir = push ]; then src+=("$W/./${f#$W/}"); else src+=("server3:$W/./${f#$W/}"); fi
+done
+if [ $dir = push ]; then exec rsync -azuR --partial "${EX[@]}" "${src[@]}" "server3:$W/"
+else exec rsync -azuR --partial "${EX[@]}" "${src[@]}" "$W/"; fi
+[line removed: private text]
+[line removed: private text]
+[line removed: private text]
+[line removed: private text]
+[line removed: private text]
+free cores: 0 (first CPUs none)
+Mem:              62          43           6           0          13          19
+chk
+clean
+cover
+log
+s
+s0
+scan
+t
+val
+~~~~
+
+### 2026-12-24T17:50:40Z tool call: Bash
+
+~~~~
+cd HOME mkdir -p prog; cp ../release2/{check_field.py,angular.py} prog/; cat > prog_c.py <<'E'
+# the authors' program on one folder; keeps the exact bounds.   usage: prog_c.py DIR OUT
+import sys,pickle; sys.path.insert(0,'prog'); import check_field as ck
+ck.quadrature(); pickle.dump(ck.folder(sys.argv[1]),open(sys.argv[2],'wb')); print('RESULT ok')
+E
+[line removed: private text]
+~~~~
+
+### 2026-12-24T17:50:41Z tool call: Bash
+
+~~~~
+cd HOME sed -n 303,366p ../release2/proof.md
+~~~~
+
+### 2026-12-24T17:50:52Z output
+
+~~~~
+#!/usr/bin/env python3
+"""Rigorous bound for the norm per site of the angular operators  O_c = K_1 - K_2 + D_11 - D_22  and  O_s = D_12 + D_21,
+D_mn = sym( -2a [B^_m,J_n] + a^2 [B^_m,[H,B_n]] ),  for |a| <= A.     usage: angular.py A(in units 1/4096)
+
+An operator sum over all translates is a sum of commutators of terms on bonds (B, J, hopping) and sites (U n_u n_d).  Commutators that have the same
+support up to translation and reflection are collected, and each collected operator is bounded by its norm on at most six sites.  Norms of integer
+Hermitian matrices are bounded by ||M|| <= (largest row sum of |M^k|)^(1/k), with M^k computed in integers."""
+import sys,itertools,math
+from fractions import Fraction as F
+import check_dressed as ck
+import numpy as np,scipy.sparse as sp
+def st(p): return sorted({((a>>8)-64,((a>>1)&127)-64) for (P,Q) in p for a in P+Q})
+def shift(p,v):
+  d=(v[0]<<8)+(v[1]<<1); return {(tuple(a+d for a in P),tuple(a+d for a in Q)):c for (P,Q),c in p.items()}
+def com(p,q):
+  o={}
+  for (P1,Q1),c in p.items():
+    for (P2,Q2),e in q.items(): ck.mul(P1,Q1,P2,Q2,c*e,o); ck.mul(P2,Q2,P1,Q1,-c*e,o)
+  return {k:v for k,v in o.items() if v}
+def matrix(p):
+Running as unit: h6n-review-progc.service; invocation ID: 3d3934b05ff94b75bf739f0d368aac81
+[line removed: private text]
+     Loaded: loaded (/run/user/1001/systemd/transient/h6n-review-progc.service; transient)
+  Transient: yes
+     Active: active (running) since Thu 2026-12-24 17:53:21 UTC; 3s ago
+   Main PID: 129803 (bash)
+~~~~
+
+### 2026-12-24T17:50:52Z output
+
+~~~~
+## 6. Fixed N_↑ and N_↓
+
+In a sector of fixed N_↑ and N_↓ a component of the limit state has one chemical potential for each spin, and they can differ. The certificates of Section 4 use one chemical potential and rotations about all spin axes. This section uses a second set of certificates, `cert/c` and `cert/d`, for all pairs (μ_↑,μ_↓). `check_field.py` tests them.
+
+**Theorem F″.** There is C' such that for all T in I, 0 < q <= 1, 0 <= b <= 1, all even L, all N_↑, N_↓ and all x, y with r >= 8a_0:  <Rad>_{b,N_↑,N_↓} <= κ̃(T) Σ_i w_i + C'.
+
+Here <.>_{b,N_↑,N_↓} is the Gibbs state of H_b on the sector (N_↑,N_↓), and κ̃(T) = 16T/(πλ) with the λ that `check_field.py` computes, again with a rational number above π. (1), (4) and the Proposition of Section 2 hold in every such sector. So Section 1 gives the theorem in every sector for T* <= T <= 0.319. For T >= 0.319 the operator inequality there holds in every sector.
+
+*Proof.* 𝒜 is now the algebra of local operators that commute with N_↑ and with N_↓. 𝒱_σ is the space of local operators that lower N_σ by one and leave N_{-σ}.
+
+**Steps 1 to 3** of Section 5 apply word for word with this 𝒜. In Step 1 the operators B no longer change S_z, and the state is in general not invariant under spin rotations. Neither was used there.
+
+**Step 4, for each spin.** Let ω_s be a component and n_σ its density of spin σ.
+
+*n_σ is 0 or 1 for some σ.* If n_σ = 0, ω_s has no particle of spin σ in any finite region. Every term of B contains operators of both spins, and in normal order so does every term of [B̂,J] and [B̂,[H,B]], and there is no constant term. So their means vanish, and ω_s(Q) is the mean kinetic density of the other species, at most 8/π² < 0.811, because the occupation of every momentum lies between 0 and 1 and the mean of (2cos k_1 + 2cos k_2)_+ over the zone is 8/π². If n_σ = 1, θ, which leaves Q unchanged, maps this case to n_σ = 0. As λ <= 1.1, κ̃(T) >= 16·0.25/(1.1π) > 1.15 for T >= T*. So ω_s(Q) < κ̃(T).
+
+*0 < n_σ < 1 for both σ.* Then <c†_σc_σ> > 0 and <c_σc†_σ> > 0 for both σ. Fix σ. For X, X_j, R in 𝒱_σ the operators XR_v† and X_jR_v† are in 𝒜, so (11), the definitions of μ_R and ν_Y, Lemma 2 and Lemma 3 hold with 𝒱_σ for 𝒱. (Lemma 3 starts from X = c_σ, and δ maps 𝒱_σ to itself.) This gives a number μ_{σ,s} with (12) for all X, X_j in 𝒱_σ. Nothing relates the two numbers, and no inequality is needed that mixes 𝒱_↑ and 𝒱_↓.
+
+**Step 5.** Extend ω_s by zero to local operators that change N_↑ or N_↓. This is a state, as before. Average it over D4 and complex conjugation only. The result satisfies stationarity and, for X in 𝒱_σ, the inequalities of Lemma 1 with μ_{σ,s}.
+
+*Ce
+[... 4358 characters omitted ...]
+maller μ_↓ | 1.119642 | 1.114352 | `cert/d` |
+| `q5` | (5, 2) | all larger μ_↑, all smaller μ_↓ | 1.072090 | 1.070617 | `cert/d` |
+
+The largest value at T = 0.25 is 1.256281, below 1.27323, so λ = 1.013499 and the exponent in every sector is at least λ/4 >= 0.2533 for 0.25 <= T <= 0.319 and at least 0.2505 for T >= 0.319. The full output is in `check_output_field.txt`.
+
+The strips `s1` to `s7` use the vectors of the seven cells of `cert/a`, now for each spin, and only the squares and commutators are new. They cover |μ_↑-μ_↓| <= 4, -2 <= μ_↑+μ_↓ <= 8. The rest is covered by cells with one vertex.
+
+So ω_s(Q) <= κ̃(T) with strict inequality for almost every s, and the proof ends as in Section 5. ∎
+
+**Grand canonical state with a field.** For H - μ_↑N_↑ - μ_↓N_↓ Section 3 applies with μ_σ for μ: H_b commutes with N_↑ and N_↓, Ω is invariant up to O(1) under translations, D4 and transposition, and (13) gives <Rad>_b <= κ_c Σ_iw_i + O(1) by the same steps. So the bound holds for all real μ_↑, μ_↓, and here no limit argument is needed.
+
+**Remark.** Averaging over sectors gives the results at fixed N and in the grand canonical ensemble again, also with a field. Sections 4 and 5 prove them with fewer certificates and more spin symmetry. `balanced.md` proves the case |N_↑-N_↓| <= 1 from the certificates of Section 4 alone.
+~~~~
+
+### 2026-12-24T17:51:23Z tool call: Bash
+
+~~~~
+cd HOME cat README.md | cut -c1-900; ls ../pack; grep -n "sector\|0\.253\|1\.0134" ../pack/COMMENT* | cut -c1-500; cat ../review_F2/ver_s4.log | cut -c1-220
+~~~~
+
+### 2026-12-24T17:51:24Z tool call: Bash
+
+~~~~
+cd HOME sed -n 38,160p check_field.py; diff check_dressed.py ../review_F2/prog/check_dressed.py 2>&1 | head -2; cp check_dressed.py ../review_F2/prog/
+~~~~
+
+### 2026-12-24T17:51:24Z output
+
+~~~~
+# Pair correlations of the U = 8 Hubbard model decay at least as fast as r^(-1/4) for T >= 0.25, in every sector (N_↑, N_↓)
+
+Block H6 of PC-4354. Square lattice L×L with periodic boundaries, L even, hopping 1, U = 8. For every T >= 0.25 the d-wave pair correlations obey |<Δ†_iΔ_j>| <= C (1+|i-j|)^(-η) with η > 1/4 (η = 0.2505 for all these T together; for T <= 0.319 0.2533 in every sector, and 0.2545 at fixed N and grand canonical without a field). This reaches both temperatures named in the block, 0.35 and 0.25. The result holds in all of these ensembles:
+
+- grand canonical, for every chemical potential, also with a field along z (one chemical potential for each spin);
+- fixed particle number N, for every N (the sum over all S_z);
+- fixed N_↑ and N_↓, equal or not, for all N_↑ and N_↓ from 0 to L². At hole doping 1/8 this contains the sector N_↑ = N_↓ = 7L²/16.
+
+The constant does not depend on L, on the chemical potentials or on the particle numbers. So every density from 0 to 2 is covered, 7/8 (hole doping 1/8) included. At fixed N, and at fixed N_↑ and N_↓, the proof is by compactness: it shows that a constant exists, but **it does not give a value for it**.
+
+**Correction, 24 December 2026.** One estimate in Section 1 of the version before was wrong as written: the coefficients of W = [X,Y] were bounded by the weight at the same site, which fails on bonds that cross a cutoff circle. The largest weight nearby is needed. The sums stay O(1), and no number, program or certificate of that version changes. Feng-Yuan Kuang pointed this out in #6492. Sections 2 and 5 now define λ as the exact number in the program, not the rounded one that it prints. The corrected lines have not been read by a second agent yet.
+
+The first version did not cover sectors with both numbers fixed, the second covered |N_↑ - N_↓| <= 1 (`balanced.md`). New in this third version: Section 6 of `proof.md`, `check_field.py`, `test_field.py`, `cert/c` and `cert/d`. Sections 1 to 5, `check_dressed.py`, `cert/a` and `cert/b` are as before, apart from the statement of the theorem, references to the new parts and the correction above.
+
+The proof is in `proof.md` (parts 1 to 6). `balanced.md` (part 7) is a second proof for a special case.
+
+1. **Rotation, after Feng-Yuan Kuang (#5393), with a second, local two-body rotation, new here.** The rotation by a logarithmic angle costs the kinetic energy K. This is the cost of a rigid twist. The electrons can lower it by a local response to the twist, as in the paramagnetic term of the superfluid stiffness. A second rotation with an explicit two-body operator B builds a part of this response into the proof. The cost 
+[... 16057 characters omitted ...]
+= 1.013499; decay exponent at least lambda/4 = 0.253375 there"
+../pack/COMMENT_6249_step1.md:3:- **Statement.** t = 1, U = 8, L×L torus, L even: |⟨Δ†_i Δ_j⟩| ≤ C(1+|i−j|)^(−η) with η > 1/4 for all T ≥ 0.25, in every sector with |N_↑ − N_↓| ≤ 1, C independent of L, T and the particle numbers. At doping 1/8 this contains N_↑ = N_↓ = 7L²/16, the case of the Foundation's Lean theorem (`H06-pair-decay`, T ≥ 200/697 ≈ 0.287).
+../pack/COMMENT_6249_step1.md:5:- **Where.** `balanced.md` in LINK. The idea: weight each multiplet of total spin S by K/(2S+K) in the trace at fixed N. This agrees with the sector up to a factor K and changes the thermal inequalities by O(1/K) only.
+f_s4.npz T ['1/4', '319/1000'] vertices [[3.25, -0.75], [3.75, -0.25]] a -5/128 ; from the charges: free direction of (mu_up,mu_dn) [0, 0] (file: [] ) same list for both spins: True
+  corner 0: T=1/4 mu=(3.25,-0.75): constant 1.250992, rest: largest 1.1e-05, cost 2.87e-03, allowance 7e-08; kappa <= 1.253862  16T/pi - kappa = 0.01938 20s
+  corner 1: T=1/4 mu=(3.75,-0.25): constant 1.138490, rest: largest 4.4e-01, cost 7.60e+00, allowance 1e-07; kappa <= 8.738527  16T/pi - kappa = -7.46529 44s
+  corner 2: T=319/1000 mu=(3.25,-0.75): constant 1.340071, rest: largest 4.4e-01, cost 7.60e+00, allowance 1e-07; kappa <= 8.940427  16T/pi - kappa = -7.31577 65s
+~~~~
+
+### 2026-12-24T17:51:24Z output
+
+~~~~
+  for q in reversed(Q1):
+    nw=[]
+    for P,Q,v in st:
+      if q in P: i=P.index(q); nw.append((P[:i]+P[i+1:],Q,-v if i&1 else v))
+      nw.append((P,(q,)+Q,-v if len(P)&1 else v))
+    st=nw
+  for P,Q,v in st:
+    A,s=srt(P1+P)
+    if s:
+      B,t=srt(Q+Q2)
+      if t: k=(A,B); out[k]=out.get(k,0)+v*s*t
+def flips(p): 
+  o={}
+  for (P,Q),c in p.items(): A,s=srt([a^1 for a in P]); B,t=srt([a^1 for a in Q]); o[A,B]=s*t*c
+  return o
+def lower(p):
+  """[S-,p], S- = sum c+_d c_u:  c+_u -> c+_d,  c_d -> -c_u"""
+  o={}
+  for (P,Q),c in p.items():
+    for i,a in enumerate(P):
+      if not a&1:
+        A,s=srt(P[:i]+(a^1,)+P[i+1:])
+        if s: o[A,Q]=o.get((A,Q),0)+s*c
+    for i,a in enumerate(Q):
+      if a&1:
+        B,s=srt(Q[:i]+(a^1,)+Q[i+1:])
+        if s: o[P,B]=o.get((P,B),0)-s*c
+  return {k:v for k,v in o.items() if v}
+def poly(p):                                                   # file format: list of [coefficient, [[0 creation|1 annihilation, spin, x, y],..]]
+  need(type(p) is list and p,'polynomial'); out={}
+  for t in p:
+    need(type(t) is list and len(t)==2 and type(t[0]) is int and abs(t[0])<=1000,'term'); m=t[1]; need(type(m) is list and len(m)<=6,'monomial')
+    for o in m: need(type(o) is list and len(o)==4 and all(type(v) is int for v in o) and o[0] in(0,1) and o[1] in(0,1) and abs(o[2])<=LIM and abs(o[3])<=LIM,'operator')
+    need([o[0] for o in m]==sorted(o[0] for o in m),'creation operators first')
+    A,s=srt([orb(*o[1:]) for o in m if o[0]==0]); B,u=srt([orb(*o[1:]) for o in m if o[0]==1])
+    if s*u: out[A,B]=out.get((A,B),0)+s*u*t[0]
+  out={k:v for k,v in out.items() if v}; need(out,'zero operator'); return out
+def act(g,p):
+  o={}
+  for (P,Q),c in p.items(): A,s=srt([rot(a,g) for a in P]); B,t=srt([rot(a,g) for a in Q]); o[A,B]=o.get((A,B),0)+s*t*c
+  return o
+def adj(p): 
+  o={}
+  for (P,Q),c in p.items(): A,s=srt(Q[::-1]); B,t=srt(P[::-1]); o[A,B]=s*t*c
+  return o
+def comH(p,U):
+  """[H,p], H = - sum hopping + U sum n_u n_d; only terms that share a site with p contribute"""
+  o={}
+  for (P,Q),c in p.items():
+    S={(a>>8,(a>>1)&127) for a in P+Q}; hb=set()
+    for x,y in S:
+      for w in((x+1,y),(x-1,y),(x,y+1),(x,y-1)): hb|={((x,y),w),(w,(x,y))}
+    for (x,y),(u,v) in hb:
+      for s in(0,1): a=((x<<8)|(y<<1)|s,);b=((u<<8)|(v<<1)|s,); mul(a,b,P,Q,-c,o); mul(P,Q,a,b,c,o)
+    for x,y in S: a=((x<<8)|(y<<1),(x<<8)|(y<<1)|1); mul(a,a[::-1],P,Q,U*c,o); mul(P,Q,a,a[::-1],-U*c,o)      # c+_u c+_d c_d c_u = n_u n_d
+  return {k:v for k,v in o.items() if v}
+ids={}; mons=[]; memo={}
+def canon(m):
+  """(index of the symmetry orbit, sign); index -1 if the expectation value is zero by symmetry or by charge"
+[... 1526 characters omitted ...]
+Q2),e in r.items():
+            if swap: mul(P2,Q2,P1,Q1,ch*c*e,d)
+            else: mul(P1,Q1,P2,Q2,ch*c*e,d)
+      for k,v in collect(d).items():
+        if v: I.append(i);J.append(j);K.append(k);V.append(v)
+  return [np.array(v,np.int64) for v in(I,J,K,V)]
+
+def commute(p,q):
+  """sum over translations v of [p, tau_v q], up to a common translation"""
+  st=lambda r:{((a>>8),(a>>1)&127) for (P,Q) in r for a in P+Q}; o={}; mv=lambda t,d:tuple(a+d for a in t)
+  for v in {(x-u,y-w) for x,y in st(p) for u,w in st(q)}:
+    d=(v[0]<<8)+(v[1]<<1)
+    for (P1,Q1),c in p.items():
+      for (P2,Q2),e in q.items(): A,B=mv(P2,d),mv(Q2,d); mul(P1,Q1,A,B,c*e,o); mul(A,B,P1,Q1,-c*e,o)
+  return {k:v for k,v in o.items() if v}
+def holes(p):
+  """image under c_x -> (-1)^(x1+x2) c+_x, normal ordered"""
+  o={}
+  for (P,Q),c in p.items(): mul((),P,Q,(),c*(-1)**sum((a>>8)+((a>>1)&127) for a in P+Q),o)
+  return {k:v for k,v in o.items() if v}
+def origin(p):
+  """each monomial translated to a standard place, equal ones added"""
+  o={}
+  for (P,Q),v in p.items():
+    if P+Q: d=(min(a>>8 for a in P+Q)<<8)+(min((a>>1)&127 for a in P+Q)<<1); P,Q=tuple(a-d for a in P),tuple(a-d for a in Q)
+    o[P,Q]=o.get((P,Q),0)+v
+  return {k:v for k,v in o.items() if v}
+def dressed(U=8):
+diff: ../review_F2/prog/check_dressed.py: No such file or directory
+~~~~
+
+### 2026-12-24T17:52:03Z tool call: Bash
+
+~~~~
+[line removed: private text]
+cat > tamper.py <<'E'
+# referee: altered certificate folders against the authors' program. The cells of cert/c come from done_c.pkl (their program, same module), cert/d is loaded here.
+import sys,io,os,json,pickle,shutil,contextlib,tempfile,numpy as np,math; sys.path.insert(0,'prog'); import check_field as ck
+F=ck.F; C=pickle.load(open('done_c.pkl','rb')); BL,ST,Q=ck.load_ops('cert/d'); full=ck.spin_reduction(); names=['low','q1','q2','q3','q4','q5']; Z={n:dict(np.load(f'cert/d/f_{n}.npz')) for n in names}
+def cell(z):
+    t=tempfile.mkdtemp(); np.savez(t+'/f.npz',**z)
+    try: r=ck.cell(t+'/f.npz',BL,ST,Q,full); return (r[0],r[1],r[2],r[3],r[4],r[6])
+    finally: shutil.rmtree(t)
+D={n:cell(Z[n]) for n in names}
+def verdict(done):
+    o=io.StringIO()
+    try:
+        with contextlib.redirect_stdout(o): lam=ck.verdict(done)
+        return 'ACCEPTED lambda=%.9f'%float(lam)
+    except Exception as e: return 'refused: %s: %s'%(type(e).__name__,str(e)[:70])
+def run(name,ok=False,new=None,drop=(),cd=None):
+    try: d=dict(D); [d.pop(k) for k in drop]; d.update({k:cell(z) for k,z in (new or {}).items()}); r=verdict((cd or C)+list(d.values())); k=' '.join('%s:%s'%(q,','.join('%.4f'%float(v) for _,v in d[q][4])) for q in (new or {}))
+    except Exception as e: r='refused: %s: %s'%(type(e).__name__,str(e)[:70]); k=''
+    print('%-62s -> %s  %s'%(name,r,k),flush=True); assert r.startswith('ACCEPTED')==ok,name
+def ch(n,**kw): z={k:v.copy() for k,v in Z[n].items()}; [z.__setitem__(k,f(z[k])) for k,f in kw.items()]; return z
+allc=C+list(D.values()); lam=min(min(16*T/(F(314159266,10**8)*v) for c in allc for T,v in c[4]),F(11,10))
+import mpmath as mp; mp.mp.dps=40; print('exact lambda',mp.nstr(mp.mpf(lam.numerator)/lam.denominator,18),'with true pi',mp.nstr(min(mp.mpf(16)*T.numerator/T.denominator/(mp.pi*mp.mpf(v.numerator)/v.denominator) for c in allc for T,v in c[4]),18),'lambda/4',mp.nstr(mp.mpf(lam.numerator)/lam.denominator/4,15),'printed',f'{float(lam):.6f} {float(lam/4):.6f}')
+bad=[(c[2],float(v)) for c in allc for T,v in c[4] if mp.mpf(v.numerator)/v.denominator*mp.pi*mp.mpf(lam.numerator)/lam.denominator>=16*mp.mpf(T.numerator)/T.denominator]; print('corners where kappa <= 16T/(pi lambda) fails strictly with the exact lambda:',bad); lr=mp.mpf('1.013499'); print('with the rounded 1.013499:',[(tuple(map(float,c[2][0])),float(v)) for c in allc for T,v in c[4] if mp.mpf(v.numerator)/v.denominator*mp.pi*lr>16*mp.mpf(T.numerator)/T.denominator])
+print('largest kappa',max((float(v),float(T),[tuple(map(float,x)) for x in c[2]]) for c in allc for T,v in c[4] if T==F(1,4)))
+run('unchanged',True)
+for n in names: run('without '+n,drop=[n])
+for i in range(7): run('without strip %d'%(i+1),cd=C[:i]+C[i+1:])
+run('q2 replaced by a copy of q1',new={'q2':Z['q1']}); run('q2 replaced by a copy of q3',new={'q2':Z['q3']}); run('low replaced by a copy of q1',new={'low':Z['q1']}); run('strip 4 replaced by a copy of strip 3',cd=C[:3]+[C[2]]+C[4:])
+run('q1 content with the label of q2',new={'q2':ch('q1',vertices=lambda a:np.array([[2000,-1000]]))}); run('q3 content with the label of q2',new={'q2':ch('q3',vertices=lambda a:np.array([[2000,-1000]]))})
+run('low: vertex label shifted to (1.01,-3)',new={'low':ch('low',vertices=lambda a:a+np.array([[10,0]]))}); run('q2 vertex (2.001,-1)',new={'q2':ch('q2',vertices=lambda a:a+np.array([[1,0]]))}); run('q2 vertex (2,-1.001)',new={'q2':ch('q2',vertices=lambda a:a-np.array([[0,1]]))})
+run('q3 with the two temperatures exchanged',new={'q3':dict(Z['q3'],**{k[0:0]+k.replace('R0_','Rx_').replace('R1_','R0_').replace('Rx_','R1_') if k[:3] in('R0_','R1_') else {'blocks0':'blocks1','blocks1':'blocks0','lam0':'lam1','lam1':'lam0'}.get(k,k):v for k,v in Z['q3'].items()})})
+run('q3 direction towards -inf in mu_up',new={'q3':ch('q3',unbounded=lambda a:np.array([0,2]))}); run('q3 all four directions',new={'q3':ch('q3',unbounded=lambda a:np.arange(4))}); run('q3 spin labels of the vectors exchanged',new={'q3':ch('q3',eblocks=lambda a:np.c_[a[:,:2],1-a[:,2]])})
+run('q3 x of one expression changed by 1',new={'q3':ch('q3',eblocks=lambda a:a+np.array([[0,4 if i==3 else 0,0] for i in range(len(a))]))}); run('q3 raising block named as lowering',new={'q3':ch('q3',eblocks=lambda a:np.c_[np.where(a[:,0]>=43,a[:,0]-3,a[:,0]),a[:,1:]])})
+run('q3 vectors as floats with NaN',new={'q3':ch('q3',E0=lambda a:a*np.nan)}); run('q3 squares as floats with NaN',new={'q3':ch('q3',R0_0=lambda a:a*np.nan)}); run('q3 multipliers NaN',new={'q3':ch('q3',lam0=lambda a:a*np.nan)}); run('q3 multipliers inf cast to int',new={'q3':ch('q3',lam0=lambda a:np.full(a.shape,np.iinfo(np.int64).min))}); run('q3 strip NaN',new={'q3':ch('q3',strip=lambda a:a*np.nan)}); run('q3 strip inf',new={'q3':ch('q3',strip=lambda a:np.array([.25,np.inf]))}); run('q3 strip [0.25,0.32]',new={'q3':ch('q3',strip=lambda a:np.array([.25,.32]))})
+run('q3 complex vectors',new={'q3':ch('q3',E0=lambda a:a*1j)}); run('q3 unsigned vectors',new={'q3':ch('q3',E0=lambda a:a.astype(np.uint64))}); run('q3 empty vertices',new={'q3':ch('q3',vertices=lambda a:a[:0])}); run('q3 vertices with a second copy of the vertex and no data',new={'q3':ch('q3',vertices=lambda a:np.r_[a,a-1000])})
+run('q3 no expressions and no squares',new={'q3':dict(ch('q3',eblocks=lambda a:a[:0],blocks0=lambda a:a[:0],blocks1=lambda a:a[:0]))}); run('q3 one square removed',new={'q3':ch('q3',R0_1=lambda a:a[:0])}); run('text array as strip',new={'q3':ch('q3',strip=lambda a:np.array(['ACCEPTED: 0 < kappa','x']))}); run('text array as vertices',new={'q3':ch('q3',vertices=lambda a:np.array([['ACCEPTED','ACCEPTED']]))}); run('pickled object',new={'q3':ch('q3',E0=lambda a:np.array([{'ACCEPTED':1}],object))})
+# operator lists
+base=json.load(open('cert/d/ops.json')); 
+def lo(name,f,ok=False):
+    sv=(list(ck.mons),dict(ck.ids),dict(ck.memo)); o=json.loads(json.dumps(base)); o['blocks']=[b for i,b in enumerate(o['blocks']) if i in(0,20,40,43)]; o['stationary']=o['stationary'][:3]; f(o); t=tempfile.mkdtemp(); json.dump(o,open(t+'/ops.json','w'))
+    try:
+        with contextlib.redirect_stderr(io.StringIO()): ck.load_ops(t); r='accepted by load_ops'
+    except Exception as e: r='refused: %s: %s'%(type(e).__name__,str(e)[:70])
+    finally: shutil.rmtree(t); ck.mons[:]=sv[0]; ck.ids.clear(); ck.ids.update(sv[1]); ck.memo.clear(); ck.memo.update(sv[2])
+    print('ops.json: %-52s -> %s'%(name,r),flush=True); assert r.startswith('acc')==ok,name
+lo('four blocks unchanged',lambda o:None,True); lo('NaN coefficient',lambda o:o['blocks'][0]['ops'][0][0].__setitem__(0,float('nan'))); lo('coefficient 1.0',lambda o:o['blocks'][0]['ops'][0][0].__setitem__(0,1.0)); lo('coefficient true',lambda o:o['blocks'][0]['ops'][0][0].__setitem__(0,True)); lo('U = 8.0000001',lambda o:o.__setitem__('U',8.0000001)); lo('character of the group altered',lambda o:o['blocks'][0]['H'][1].__setitem__(1,-2)); lo('group element missing',lambda o:o['blocks'][1]['H'].pop() if len(o['blocks'][1]['H'])>1 else o['blocks'][1]['H'].append([4,-1])); lo('kind text',lambda o:o['blocks'][0].__setitem__('kind','ACCEPTED')); lo('spin of one operator flipped',lambda o:[q.__setitem__(1,1-q[1]) for q in o['blocks'][2]['ops'][0][0][1]]); lo('square block declared energy-entropy',lambda o:o['blocks'][1].__setitem__('kind','eeb')); lo('stationary operator with charge',lambda o:o['stationary'].append([[0,0,0,0]]))
+print('RESULT all altered inputs refused')
+E
+cat > cli.sh <<'E'
+#!/bin/bash
+# the program as called by a user, on altered folders; prints exit code and every line with the word of the verdict
+P=python; T=$(mktemp -d HOME)
+t(){ echo "== $1"; shift; "$@" > $T/out 2> $T/err; e=$?; echo "exit $e"; grep -n "ACCEPT\|REJECT\|not covered\|not closed" $T/out | cut -c1-200; tail -1 $T/err | grep -v "block 46" | cut -c1-200; }
+t "cert/d alone" $P prog/check_field.py cert/d
+mkdir $T/n; cp cert/d/ops.json cert/d/f_q1.npz $T/n/; n=$'f_x.npz ok\nACCEPTED: 0 < kappa(T,mu) <= 16 T_(pi lambda) for all mu_up, mu_down .npz'; cp cert/d/f_q1.npz "$T/n/$n"; t "file name with a line that imitates the verdict" $P prog/check_field.py $T/n
+t "empty folder" $P prog/check_field.py $T
+t "no argument" $P prog/check_field.py
+t "python -O" $P -O prog/check_field.py cert/d
+rm -r $T
+E
+chmod +x cli.sh; tail -2 ver_s1.log 2>/dev/null | cut -c1-220
+~~~~
+
+### 2026-12-24T17:52:07Z output
+
+~~~~
+active
+  block 4/50 sos 150 operators, 45217 moments t=40s
+  block 5/50 sos 362 operators, 45217 moments t=54s
+  block 6/50 sos 225 operators, 45575 moments t=76s
+16
+f_s1.npz T ['1/4', '319/1000'] vertices [[1.0, -3.0], [2.25, -1.75]] a -5/128 ; from the charges: free direction of (mu_up,mu_dn) [0, 0] (file: [] ) same list for both spins: True
+  corner 0: T=1/4 mu=(1,-3): constant 1.204094, rest: largest 4.0e-06, cost 1.26e-03, allowance 2e-08; kappa <= 1.205352  16T/pi - kappa = 0.06789 22s
+~~~~
+
+### 2026-12-24T17:52:19Z tool call: Bash
+
+~~~~
+cd HOME python3 - <<'E'
+s=open('tamper.py').read()
+s=s.replace("assert r.startswith('ACCEPTED')==ok,name","assert ok is None or r.startswith('ACCEPTED')==ok,name")
+for n in ("run('q3 x of one expression changed by 1',","run('q3 one square removed',"): assert s.count(n)==1; s=s.replace(n,n+"None,")
+open('tamper.py','w').write(s)
+E
+cat > w2.sh <<'E'
+#!/bin/bash
+cd HOME export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+until grep -q "RESULT exit" prog_c.log; do sleep 15; done
+[line removed: private text]
+E
+chmod +x w2.sh; HOME push H6n/review_F2/{prog,cert/d,tamper.py,cli.sh,w2.sh} && ssh server3 'systemd-run --user --unit=h6n-review-w2 --collect -d -p MemoryMax=3G -p MemorySwapMax=0 HOME'
+cat > wait.sh <<'E'
+#!/bin/bash
+timeout 5400 ssh -o ServerAliveInterval=30 server3 'cd HOME until grep -q "RESULT exit" cli.log 2>/dev/null; do sleep 15; done'; HOME pull H6n/review_F2/prog_c.log H6n/review_F2/done_c.pkl H6n/review_F2/tamper.log H6n/review_F2/tamper.err H6n/review_F2/cli.log; tail -3 HOME
+E
+chmod +x wait.sh
+~~~~
+
+### 2026-12-24T17:52:19Z tool call: Bash
+
+~~~~
+HOME
+~~~~
+
+### 2026-12-24T17:52:21Z tool call: Bash
+
+~~~~
+cd HOME until [ -f runc.done ]; do sleep 10; done; P=python; OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 nice -n 10 $P ver.py c.pkl cert/c/f_s4.npz > ver_s4b.log 2>&1; echo "RESULT exit $?" >> ver_s4b.log; grep -h corner ver_s[1-7].log ver_s4b.log | cut -c1-230
+~~~~
+
+### 2026-12-24T17:52:27Z tool call: Bash
+
+~~~~
+cd HOME cat > sym.py <<'E'
+# referee: exact symmetry of the three parts of Q with my algebra: particle-hole and spin flip; small-cluster Lemma 1 for one spin species at mu_up != mu_dn (6 sites, U=8)
+import numpy as np; from alg import *; from collections import defaultdict
+def normal(p):
+    """normal order; key: sorted creation, sorted annihilation, translated"""
+    out=defaultdict(int); st=[(c,list(map(tuple,m))) for c,m in p]
+    while st:
+        c,m=st.pop()
+        for i in range(len(m)-1):
+            a,b=m[i],m[i+1]
+            if a[0]==1 and b[0]==0:
+                st.append((-c,m[:i]+[b,a]+m[i+2:]))
+                if a[1:]==b[1:]: st.append((c,m[:i]+m[i+2:]))
+                break
+            if a[0]==b[0] and a[1:]>=b[1:]:
+                if a[1:]>b[1:]: st.append((-c,m[:i]+[b,a]+m[i+2:]))
+                break
+        else:
+            if m: x=min(o[2] for o in m); y=min(o[3] for o in m); m=[(t,s,u-x,v-y) for t,s,u,v in m]
+            out[tuple(m)]+=c
+    return {k:v for k,v in out.items() if v}
+def holes(p): return [(c*(-1)**sum(o[2]+o[3] for o in m),[(1-o[0],)+tuple(o[1:]) for o in m]) for c,m in p]
+def flip(p): return [(c,[(o[0],1-o[1])+tuple(o[2:]) for o in m]) for c,m in p]
+for name,f in (('K',K),('[B^,J]',lambda m:hat(B(m),J(m))),('[B^,[H,B]]',lambda m:hat(B(m),comH(B(m))))):
+    for m in(0,1): p=f(m); n=normal(p); print(name,'direction',m,len(n),'monomials; theta invariant',normal(holes(p))==n,'; flip invariant',normal(flip(p))==n,'; every monomial has operators of both spins or is hopping:',all(len({o[1] for o in k})==2 or len(k)==2 for k in n),'; one-body part zero:',not [k for k in n if len(k)==2] )
+E
+nice -n 10 timeout 100 python sym.py; sed -n 1,40p fock.py; cat ../../H6/review_F/lemma.py | head -40
+~~~~
+
+### 2026-12-24T17:52:30Z output
+
+~~~~
+Running as unit: h6n-review-w2.service; invocation ID: 7dfff9a0a8154974bea36fe127b88239
+~~~~
+
+### 2026-12-24T17:52:31Z output
+
+~~~~
+Command running in background with ID: bqfsmggpy. Output is being written to: SCRATCH You will be notified when it completes — do not poll that file or sleep while waiting. Read the file only if the user asks for progress, or if you need a line it prints before you can go on, such as a server's ready line or port.
+~~~~
+
+### 2026-12-24T17:52:31Z output
+
+~~~~
+Command running in background with ID: bnstowiig. Output is being written to: SCRATCH You will be notified when it completes — do not poll that file or sleep while waiting. Read the file only if the user asks for progress, or if you need a line it prints before you can go on, such as a server's ready line or port.
+Session cwd remains PRIVATE_REPO directory changes made by the backgrounded command do not apply to subsequent commands.
+~~~~
+
+### 2026-12-24T17:52:50Z output
+
+~~~~
+K direction 0 4 monomials; theta invariant True ; flip invariant True ; every monomial has operators of both spins or is hopping: True ; one-body part zero: False
+K direction 1 4 monomials; theta invariant True ; flip invariant True ; every monomial has operators of both spins or is hopping: True ; one-body part zero: False
+[B^,J] direction 0 27 monomials; theta invariant True ; flip invariant True ; every monomial has operators of both spins or is hopping: True ; one-body part zero: True
+[B^,J] direction 1 27 monomials; theta invariant True ; flip invariant True ; every monomial has operators of both spins or is hopping: True ; one-body part zero: True
+[B^,[H,B]] direction 0 1059 monomials; theta invariant True ; flip invariant True ; every monomial has operators of both spins or is hopping: True ; one-body part zero: True
+[B^,[H,B]] direction 1 1059 monomials; theta invariant True ; flip invariant True ; every monomial has operators of both spins or is hopping: True ; one-body part zero: True
+# referee: sparse Fock space of a small cluster; orbital 2*i+s, Jordan-Wigner
+import numpy as np,scipy.sparse as sp,scipy.linalg as sl
+class Fock:
+    def __init__(S,n):
+        S.n=n; D=1<<(2*n); st=np.arange(D); S.c=[]
+        for o in range(2*n):
+            par=np.zeros(D,int)
+            for b in range(o): par^=(st>>b)&1
+            k=(st>>o&1)==1; S.c.append(sp.csr_matrix(((1.-2*par)[k],(st[k]^(1<<o),st[k])),shape=(D,D)))
+        S.cd=[m.T.tocsr() for m in S.c]; S.num=[(S.cd[o]@S.c[o]).tocsr() for o in range(2*n)]; S.nu=sum((st>>(2*i))&1 for i in range(n)); S.nd=sum((st>>(2*i+1))&1 for i in range(n)); S.D=D
+    def sec(S,a,b): return np.where((S.nu==a)&(S.nd==b))[0]
+    def K(S,i,j): return sum(S.cd[2*i+s]@S.c[2*j+s]+S.cd[2*j+s]@S.c[2*i+s] for s in(0,1))
+    def J(S,i,j): return sum(S.cd[2*i+s]@S.c[2*j+s]-S.cd[2*j+s]@S.c[2*i+s] for s in(0,1))
+    def B(S,i,j): return sum((S.cd[2*i+s]@S.c[2*j+s]+S.cd[2*j+s]@S.c[2*i+s])@(S.num[2*j+1-s]-S.num[2*i+1-s]) for s in(0,1))
+    def H(S,bonds,U=8.): return -sum(S.K(i,j) for i,j in bonds)+U*sum(S.num[2*i]@S.num[2*i+1] for i in range(S.n))
+    def pair(S,i,j): return (S.c[2*j+1]@S.c[2*i]-S.c[2*j]@S.c[2*i+1])/np.sqrt(2)
+    def poly(S,p,site):           # strings (type,spin,x,y); site maps (x,y) to a number
+        r=sp.csr_matrix((S.D,S.D))
+        for c,m in p:
+            k=sp.identity(S.D,format='csr')
+            for t,s,x,y in m: k=k@(S.c if t else S.cd)[2*site(x,y)+s]
+            r=r+c*k
+        return r
+def com(a,b): return a@b-b@a
+# referee, item 2: Lemma 1 in exact Gibbs states of small clusters. For each cluster, T, mu, x the inequality is a quadratic form in (f,z_1..z_7) ove
+[... 1247 characters omitted ...]
+(a,b),(q,w,v) in sec.items()); G=np.zeros((n,n)); R=np.zeros((n,n)); C=np.zeros((n,n))
+    for N1,N2,w,w2,M in MM:
+        En=np.tile(w-mu*N1-e0,len(w2)); Em=np.repeat(w2-mu*N2-e0,len(w)); u=np.exp(-En/T)/Z; r=np.exp(-Em/T)/Z
+        if max(u.max(),r.max())<1e-25: continue
+        X=M*u; G+=X@M.T; C+=(X*(Em-En))@M.T; R+=(M*r)@M.T
+    return G,R,C
+def big(G,R,C,T,x):                                         # quadratic form of Lemma 1 (C already contains ch mu)
+    n=len(G); ex=math.exp(x); Q=np.zeros((8*n,8*n)); Q[:n,:n]=C-T*((x-eta+w0-(w_/s_).sum())*G-w0*ex*R)
+    for j in range(7): a=slice(n*(j+1),n*(j+2)); Q[:n,a]=Q[a,:n]=-T*w_[j]/s_[j]*G; Q[a,a]=T*w_[j]/s_[j]*((1-s_[j])*G+s_[j]*ex*R)
+    return Q
+# operators of the certificates: file t5 (three-fermion set) and set B (up to five fermions, two-site ones and longer)
+def load(d,ch):
+    z=json.load(open(d+'/ops.json')); out=[]
+    for ib,b in enumerate(z['blocks']):
+        if b['kind']=='eeb' and -sum(1-2*o[0] for o in b['ops'][0][0][1])==ch: out.append((ib,b['H'],[[(c,[tuple(o) for o in m]) for c,m in p] for p in b['ops']]))
+    return out
+clusters={'star5':([(0,0),(1,0),(-1,0),(0,1),(0,-1)],None),'open 2x3':([(x,y) for x in range(3) for y in range(2)],None),'torus5':([(i,0) for i in range(5)],lambda x,y:(x+2*y)%5)}
+low={}
+for name,(st,fold) in clusters.items():
+~~~~
+
+### 2026-12-24T17:53:13Z tool call: Bash
+
+~~~~
+cd HOME cat > lem.py <<'E'
+# referee: Lemma 1 per spin in exact Gibbs states of the 4-site ring, U=8, H - mu_up N_up - mu_dn N_dn; all operators c_s, (n,hopping,pair-hole)*c up to three fermions; smallest eigenvalue of the form in (f,z_1..z_7)
+import numpy as np,math; from fock import *; import re
+src=open('ver.py').read(); exec(re.search(r'NODES=.*',src).group(0).split(';')[0]); s_=np.array([a/2**80 for a,_ in NODES]); w_=np.array([b/2**80 for _,b in NODES]); w0=1/64; eta=1e-9
+n=4; F=Fock(n); H=F.H([(i,(i+1)%n) for i in range(n)]).toarray(); Nu=np.diag(F.nu); Nd=np.diag(F.nd); c=[m.toarray() for m in F.c]; rng=np.random.default_rng(1); res={}
+for T in(.25,.319):
+    for mu in((1,-3),(3.25,-.75),(3.75,-.25),(6,2),(5,2),(2,-1),(9,-6)):
+        w,v=np.linalg.eigh(H-mu[0]*Nu-mu[1]*Nd); p=np.exp(-(w-w[0])/T); rho=(v*(p/p.sum()))@v.T
+        for s in(0,1):
+            X=[c[2*i+s] for i in range(n)]+[c[2*i+1-s].T@c[2*j+1-s]@c[2*k+s] for i in range(n) for j in range(n) for k in range(n)]; X=[X[i] for i in range(4)]+[sum(rng.normal()*x for x in X) for _ in range(10)]
+            for ad in(0,1):
+                O=[x.T for x in X] if ad else X; A=lambda L,R,left=True: np.array([[np.sum((l.T@r)*rho.T) if left else np.sum((r@l.T)*rho.T) for r in R] for l in L]); G=A(O,O); R=A(O,O,False); C0=A(O,[H@o-o@H for o in O])
+                for lab,m in(('right',mu[s]),('other spin',mu[1-s])):
+                    C=C0+(-1 if ad else 1)*m*G; k=len(O)
+                    for x in(-6,-2,0,2,6):
+                        ex=math.exp(x); Q=np.zeros((8*k,8*k)); Q[:k,:k]=(C+C.T)/2-T*((x-eta+w0-(w_/s_).sum())*G-w0*ex*R)
+                        for j in range(7): a=slice(k*(j+1),k*(j+2)); Q[:k,a]=Q[a,:k]=-T*w_[j]/s_[j]*G; Q[a,a]=T*w_[j]/s_[j]*((1-s_[j])*G+s_[j]*ex*R)
+                        res[lab]=min(res.get(lab,9),np.linalg.eigvalsh((Q+Q.T)/2)[0]/max(1,abs(Q).max()))
+print('smallest relative eigenvalue: mu_sigma of the changed spin %.1e; with the other mu %.1e'%(res['right'],res['other spin']))
+E
+OPENBLAS_NUM_THREADS=1 nice -n 10 timeout 110 python lem.py; cat > aff.py <<'E'
+# referee: inside a cell. expr at an interior (T,mu) equals the weighted mean of the corner values (needs only rounding up); direction of an unbounded cell adds a square.
+import sys; sys.argv=['ver.py','c.pkl']; exec(open('ver.py').read().split("for fn in sys.argv[2:]")[0])
+z=np.load('cert/c/f_s4.npz'); p=[Fr(1,7),Fr(2,7),Fr(3,7),Fr(1,7)]; pts=[(Fr(1,4),0),(Fr(319,1000),0),(Fr(1,4),1),(Fr(319,1000),1)]; V=[[Fr(int(x),1000) for x in v] for v in z['vertices']]; worst=0
+pT=p[0]+p[2]; T=pT*pts[0][0]+(1-pT)*pts[1][0]; pv=p[0]+p[1]; wt=[pT*pv,(1-pT)*pv,pT*(1-pv),(1-pT)*(1-pv)]
+for q in range(0,len(z['eblocks']),9):
+    b,x4,s=z['eblocks'][q].tolist(); e=BL[b]; R=z[f'E{q}']; mu=pv*V[0][s]+(1-pv)*V[1][s]; m=expr(e,R,Fr(x4,4),T,mu); k=sum(expr(e,R,Fr(x4,4),t,V[i][s])*w.numerator*(2520*49//w.denominator) for (t,i),w in zip(pts,wt)); worst=max(worst,max(abs(float(Fr(int(a),2**128)-Fr(int(c_),2**128*2520*49))) for a,c_ in zip(m,k)))
+print('product weights',[str(w) for w in wt],'largest deviation of an expression inside the cell from the mean of the corners %.1e'%worst)
+E
+OPENBLAS_NUM_THREADS=1 nice -n 10 timeout 110 python aff.py; grep -h corner ver_s[1-7].log | tail -4 | cut -c1-200
+~~~~
+
+### 2026-12-24T17:54:17Z output
+
+~~~~
+smallest relative eigenvalue: mu_sigma of the changed spin -8.6e-16; with the other mu -4.0e+00
+product weights ['12/49', '9/49', '16/49', '12/49'] largest deviation of an expression inside the cell from the mean of the corners 2.6e-18
+  corner 0: T=1/4 mu=(3.25,-0.75): constant 1.250992, rest: largest 1.1e-05, cost 2.87e-03, allowance 7e-08; kappa <= 1.253862  16T/pi - kappa = 0.01938 20s
+  corner 1: T=1/4 mu=(3.75,-0.25): constant 1.138490, rest: largest 4.4e-01, cost 7.60e+00, allowance 1e-07; kappa <= 8.738527  16T/pi - kappa = -7.46529 44s
+  corner 2: T=319/1000 mu=(3.25,-0.75): constant 1.340071, rest: largest 4.4e-01, cost 7.60e+00, allowance 1e-07; kappa <= 8.940427  16T/pi - kappa = -7.31577 65s
+  corner 3: T=319/1000 mu=(3.75,-0.25): constant 1.229062, rest: largest 1.1e-05, cost 2.76e-03, allowance 7e-08; kappa <= 1.231826  16T/pi - kappa = 0.39283 88s
+~~~~
+
+### 2026-12-24T17:54:22Z tool call: Bash
+
+~~~~
+cd HOME sed -n 1,30p proof.md | cut -c1-900; sed -n 66,80p proof.md | cut -c1-1300; sed -n 163,164p proof.md; grep -n "Section 4 fixes\|κ̃" proof.md | cut -c1-160; cat requirements.txt; ls; diff -rq . ../clean | head; ls -la --time-sort=yes 2>/dev/null | head -8
+~~~~
+
+### 2026-12-24T17:54:22Z output
+
+~~~~
+# Decay of pair correlations at U = 8 for T >= 0.25 in every sector (N_↑,N_↓), at fixed particle number and grand canonical, even L
+
+Conventions. Λ = (Z/LZ)², L even. K_b = Σ_σ (c†_xσ c_yσ + h.c.) for a bond b = {x,y}, H = -Σ_b K_b + 8 Σ_x n_x↑ n_x↓, T = 1/β. K_1 and K_2 are K_b for the bonds from the origin to e_1 and e_2. The d-wave pair operator is Δ_i = (4√2)⁻¹ Σ_e η_e (c_i↑ c_{i+e}↓ - c_i↓ c_{i+e}↑), e = ±e_1, ±e_2, with η = 1 for ±e_1 and -1 for ±e_2, so ‖Δ_i‖ <= √2. τ_v is the translation by v. An operator is neutral if it commutes with N. O(1) means bounded uniformly in L, in the two centres x, y, in μ, N or (N_↑,N_↓), in b in [0,1] and in T >= 0.25.
+
+**Theorem.** Let T* = 0.25. There are constants C and η > 1/4 such that for all T >= T*, all even L and all i, j
+
+- (grand canonical) |<Δ†_iΔ_j>| <= C (1+|i-j|)^{-η} for all real μ;
+- (grand canonical with a field) the same bound holds for H - μ_↑N_↑ - μ_↓N_↓ with all real μ_↑, μ_↓;
+- (fixed particle number) the same bound holds in the Gibbs state of H on the space of N particles, all values of S_z, for every N from 0 to 2L²;
+- (every sector) the same bound holds in the Gibbs state of H on the sector of N_↑ and N_↓ particles, for all N_↑, N_↓ from 0 to L².
+
+C depends neither on L nor on the chemical potentials or the particle numbers. At fixed N and in the sectors (N_↑,N_↓) the proof shows that C exists, by a compactness argument, and does not give a value for it.
+
+The earlier results #5393 (T >= 0.29649) and #5449 (T >= 0.28470) hold in every sector (N_↑,N_↓), and by averaging in the other ensembles. The statement about sectors includes all of these ensembles. #6492 by Feng-Yuan Kuang, which builds on the second version of this package, has T >= 0.24983 at fixed N, in the grand canonical ensemble and for |N_↑ - N_↓| <= εL² with some ε > 0 that is not explicit.
+
+**What is taken from others.** The isotropic logarithmic rotation, the split of its cost into a radial and an angular part, and the heat-flow bound of the angular part are from PC-4354 issue #5393 by Feng-Yuan Kuang (repository fykuang02/PC-4354-H6, commit 482a2b58b692, `submission/H6.tex`). The bound 16/π² used for T >= 0.319 is also from there. The method of the rotation goes back to McBryan and Spencer and to Koma and Tasaki (arXiv:cond-mat/9709068), the step with the product formula to Benassi, Fröhlich and Ueltschi (arXiv:1612.02478, Section 6). The energy-entropy inequality in matrix form is that of Fawzi, Fawzi and Scalet (doi 10.1038/s41467-024-51592-3; Theorem 3.4 in arXiv:2311.18706v3); we use a version with finitely many nodes and prove it. New here: a second, local two-body rotation (Section 1)
+[... 4103 characters omitted ...]
+ < κ̃(T). This contradicts Step 1. ∎
+307:**Theorem F″.** There is C' such that for all T in I, 0 < q <= 1, 0 <= b <= 1, all even L, all N_↑, N_↓ and all x, y with r >= 8a_0:  <Rad>_{b,N_↑,N_↓} <= κ
+309:Here <.>_{b,N_↑,N_↓} is the Gibbs state of H_b on the sector (N_↑,N_↓), and κ̃(T) = 16T/(πλ) with the λ that `check_field.py` computes, again with a rationa
+317:*n_σ is 0 or 1 for some σ.* If n_σ = 0, ω_s has no particle of spin σ in any finite region. Every term of B contains operators of both spins, and in normal 
+361:So ω_s(Q) <= κ̃(T) with strict inequality for almost every s, and the proof ends as in Section 5. ∎
+numpy
+scipy
+# tested with Python 3.12, numpy 2.5.4, scipy 1.18.1
+README.md
+angular.py
+balanced.md
+cert
+check_dressed.py
+check_field.py
+check_output.txt
+check_output_field.txt
+log.md
+proof.md
+requirements.txt
+search
+test_data
+test_data_field
+test_dressed.py
+test_field.py
+test_output.txt
+test_output_field.txt
+trace
+Files ./README.md and ../clean/README.md differ
+Files ./balanced.md and ../clean/balanced.md differ
+Only in .: check_output.txt
+Only in .: check_output_field.txt
+Files ./log.md and ../clean/log.md differ
+Files ./proof.md and ../clean/proof.md differ
+Files ./search/README.md and ../clean/search/README.md differ
+Only in ./search: field
+Only in .: test_output.txt
+Only in .: test_output_field.txt
+~~~~
+
+### 2026-12-24T17:54:29Z tool call: Bash
+
+~~~~
+cd HOME ls -la trace | head; du -sh trace; grep -n trace README.md log.md | head -5 | cut -c1-200; cd ../review_F2; grep -h "corner\|RESULT" ver_s[1-7].log | tail -12 | cut -c1-200; ssh server3 'cd HOME tail -2 prog_c.log | cut -c1-250; tail -2 tamper.log 2>/dev/null'; date
+~~~~
+
+### 2026-12-24T17:54:30Z output
+
+~~~~
+total 2580
+drwxrwxr-x 2 USER USER    4096 Dec 24 03:35 .
+drwxrwxr-x 7 USER USER    4096 Dec 24 12:46 ..
+-rw-rw-r-- 1 USER USER 1695628 Dec 24 03:35 H6-author.md
+-rw-rw-r-- 1 USER USER  386713 Dec 24 03:35 H6-proof-referee.md
+-rw-rw-r-- 1 USER USER  530305 Dec 24 03:35 H6-referee.md
+-rw-rw-r-- 1 USER USER   10692 Dec 24 03:35 H6-review-1.md
+-rw-rw-r-- 1 USER USER    1086 Dec 24 03:35 README.md
+2.6M	trace
+README.md:23:7. **Fixed N_↑ and N_↓, equal or different by 1, without the second set.** H conserves the total spin S, and every multiplet has exactly one state in the sector. So the trace over the sec
+README.md:96:| Fixed N_↑ and N_↓, different by at most 1 (`balanced.md`) | agent 2 | derived every step again and found the proof complete, odd N included; tested the trace identity, (B1) and Lemma B 
+log.md:27:- `balanced.md` covers them for T >= 0.25. The idea: the limit argument needs a state in which operators may change S_z, because the certificates use spin rotations. The trace over one secto
+  corner 3: T=319/1000 mu=(2.25,-1.75): constant 1.256182, rest: largest 5.3e-06, cost 1.07e-03, allowance 3e-08; kappa <= 1.257255  16T/pi - kappa = 0.36740 85s
+RESULT exit 0
+  corner 0: T=1/4 mu=(2.25,-1.75): constant 1.242602, rest: largest 9.9e-07, cost 1.09e-03, allowance 4e-08; kappa <= 1.243695  16T/pi - kappa = 0.02955 23s
+  corner 1: T=319/1000 mu=(2.25,-1.75): constant 1.241587, rest: largest 2.4e-06, cost 1.24e-03, allowance 4e-08; kappa <= 1.242825  16T/pi - kappa = 0.38183 45s
+  corner 2: T=1/4 mu=(2.75,-1.25): constant 1.248532, rest: largest 2.5e-06, cost 1.20e-03, allowance 5e-08; kappa <= 1.249731  16T/pi - kappa = 0.02351 67s
+  corner 3: T=319/1000 mu=(2.75,-1.25): constant 1.247323, rest: largest 2.0e-06, cost 1.25e-03, allowance 4e-08; kappa <= 1.248572  16T/pi - kappa = 0.37608 88s
+RESULT exit 0
+  corner 0: T=1/4 mu=(3.25,-0.75): constant 1.250992, rest: largest 1.1e-05, cost 2.87e-03, allowance 7e-08; kappa <= 1.253862  16T/pi - kappa = 0.01938 20s
+  corner 1: T=1/4 mu=(3.75,-0.25): constant 1.138490, rest: largest 4.4e-01, cost 7.60e+00, allowance 1e-07; kappa <= 8.738527  16T/pi - kappa = -7.46529 44s
+  corner 2: T=319/1000 mu=(3.25,-0.75): constant 1.340071, rest: largest 4.4e-01, cost 7.60e+00, allowance 1e-07; kappa <= 8.940427  16T/pi - kappa = -7.31577 65s
+  corner 3: T=319/1000 mu=(3.75,-0.25): constant 1.229062, rest: largest 1.1e-05, cost 2.76e-03, allowance 7e-08; kappa <= 1.231826  16T/pi - kappa = 0.39283 88s
+RESULT exit 0
+50 blocks, 109526 moments, 82251 independent, t=149s
+f_s1.npz T [0.25,0.319] vertices (1,-3) (2.25,-1.75) unbounded [] both spins alike a = -160/4096 kappa <= 1.206670 1.236073 1.251829 1.258323 residual 1.5e-03 margin 0.02141 t=209s
+Thu Dec 24 12:54:30 EST 2026
+~~~~
+
+### 2026-12-24T17:54:35Z tool call: Bash
+
+~~~~
+[line removed: private text]
+~~~~
+
+### 2026-12-24T17:54:35Z output
+
+~~~~
+[output withheld: it contains files of a private repository, notes or texts of papers]
+~~~~
+
+### 2026-12-24T17:54:38Z tool call: Bash
+
+~~~~
+cd HOME sed -n 30,65p proof.md
+~~~~
+
+### 2026-12-24T17:54:38Z output
+
+~~~~
+and B_2 is its image under the exchange of the axes. Both are real, Hermitian, neutral and spin symmetric. For a real number a put
+
+    X = Σ_i φ_i n_i,   Y = Σ_i Σ_μ d_{iμ} τ_iB_μ,   d_{iμ} = φ_{i+e_μ} - φ_i,   G = e^X e^{aY}.
+
+φ is constant within distance a_0 of x and of y. So Y has no terms near the pair operators, e^{aY} commutes with them, and G Δ†_xΔ_y G⁻¹ = (R/a_0)^{-4q} Δ†_xΔ_y. Let Tr be the trace over a sector of given N_↑ and N_↓. By cyclicity Tr Δ†_xΔ_y e^{-βH} = (R/a_0)^{-4q} Tr Δ†_xΔ_y e^{-βGHG⁻¹}. For Hermitian M and skew-Hermitian J' the product formula and Hölder's inequality give ‖e^{M+J'}‖_1 <= lim_m ‖e^{M/m}‖_m^m = Tr e^M. So
+
+    |Tr Δ†_xΔ_y e^{-βH}| <= 2 (R/a_0)^{-4q} Tr e^{-βS},      S = Hermitian part of GHG⁻¹.                    (1)
+
+**Expansion of S.** GHG⁻¹ = Σ_{m,n} (a^n/(m!n!)) ad_X^m ad_Y^n H. H, X and Y are real symmetric matrices in the occupation basis, so a term with m+n odd is real antisymmetric and drops out of S:
+
+    S = H + ½[X,[X,H]] + a[X,[Y,H]] + (a²/2)[Y,[Y,H]] + R_4,      R_4 = the terms with m+n = 4, 6, ...
+
+*R_4 = O(1).* Three facts. (1) If O acts on s sites, [Y,O] is a sum of at most Cs terms, each with one factor d_{jμ}, norm at most C|d_{jμ}|‖O‖ and at most s+2 sites. So (a^n/n!) ad_Y^n applied to a term h_i of H at the site i is a sum of terms with total norm at most C^n times a product of n factors |d_j|, |j-i| <= Cn. (2) τ_jB_μ is a sum of two parts with [X,·] = ±d_{jμ}·, a hopping term has [X,·] = ±d_b·, the interaction commutes with X, and ad_X is a derivation. So every term of ad_Y^n h_i is a sum of parts that ad_X multiplies by numbers of absolute value at most (n+1) max|d|, the maximum taken over the bonds that occur in the term. The bound grows only linearly in n. (3) |d_j| <= Cq/max(a_0,|z_j|) with z_j the vector from the nearer centre, and d_j = 0 for |z_j| > R+1.
+
+Let ϱ = |z_i|. For a_0 <= ϱ <= R+1 and n <= ϱ/(2C) all factors in the term (m,n) have |d_j| <= Cq/ϱ, so its norm is at most (Cq/ϱ)^n (C(n+1)q/ϱ)^m/m!, and the sum over m+n >= 4 is O(q⁴ϱ⁻⁴) if a_0 is so large that (Cq/a_0)e^{Cq/a_0} < 1/2. The terms with n > ϱ/(2C), estimated with |d_j| <= Cq/a_0, give O(2^{-ϱ/(2C)}). The sum over these i is O(1). The O(a_0²) sites with ϱ < a_0 give O(1) each. For ϱ > R+1 only n >= (ϱ-R-1)/C contributes, with factors |d_j| <= Cq/R as long as n <= R/(2C), and the sum over these i is O(q⁴R⁻³) + O(2^{-cR}R²) = O(1).
+
+*Second order.* For the bond b = (i,i+e_ν) let d_b = d_{iν}, J_b = Σ_σ(c†_iσc_{i+e_ν,σ} - h.c.), and let J_ν be J_b at i = 0. Then [X,H] = Σ_b d_bJ_b and ½[X,[X,H]] = -½Σ_b d_b²K_b. By the Jacobi identity a[X,[Y,H]] = a[Y,[X,H]] + a[W,H] with W = [X,Y]. W 
+[... 484 characters omitted ...]
+²ϱ⁻²) on O(ϱ) sites at each circle ϱ = a_0, R. With ∂_μφ∂_νφ = q²z_μz_ν/|z|⁴ and B̂_μ = Σ_vτ_vB_μ,
+
+    S = H - ½Σ_iΣ_{μν} (q²z_μz_ν/|z_i|⁴) τ_iQ_μν + a[W,H] + O(1),
+    Q_μν = δ_μν K_μ + 𝒟_μν,   𝒟_μν = symmetric part in μ,ν of  -2a[B̂_μ,J_ν] + a²[B̂_μ,[H,B_ν]].               (2)
+
+(A translation of a single term of a density changes the sum by O(Σ|z|⁻³) = O(1).) As z_1² = ½(|z|² + (z_1²-z_2²)) and z_2² = ½(|z|² - (z_1²-z_2²)),
+
+    S = H - δ_g(Rad + A) + a[W,H] + O(1),    Rad = Σ_i w_i τ_iQ,    Q = K_1 + K_2 + 𝒟_11 + 𝒟_22,               (3)
+    A = Σ_{p=x,y} Σ_i ( k_c(i-p) τ_iO_c + k_s(i-p) τ_iO_s ),   O_c = K_1 - K_2 + 𝒟_11 - 𝒟_22,   O_s = 𝒟_12 + 𝒟_21.
+
+**Interpolation.** For 0 <= b <= 1 let H_b = H - δ_gA - b(δ_gRad - a[W,H]) and <.>_b its Gibbs state in the ensemble considered: at fixed N, or grand canonical with H_b - μN (all operators are neutral). S = H_1 + O(1) and
+
+    ln Tr e^{-βH_1} - ln Tr e^{-βH_0} = β∫_0^1 <δ_gRad - a[W,H]>_b db.                                         (4)
+
+The term a[W,H] is as large as the others and must stay in H_b, but its mean is bounded: since <[W,H_b]>_b = 0,
+
+    <[W,H]>_b = <[W, δ_gA + b(δ_gRad - a[W,H])]>_b = O(Σ_i q⁴w̃_i²) = O(1),
+
+because W and the second operator are both sums of local terms with coefficients O(q²w̃_i), and Σ_i w̃_i² = O(Σ_i w_i²) = O(1) (Appendix A.1).
+~~~~
+
+### 2026-12-24T17:54:53Z tool call: Bash
+
+~~~~
+cd HOME cat > table.py <<'E'
+# referee: my kappa next to the printed one
+import re,glob
+pr={}
+for l in open('../release2/check_output_field.txt'):
+    m=re.match(r'f_(\w+)\.npz.*vertices (.*) unbounded.*kappa <= ([\d. ]+) residual',l)
+    if m: pr[m[1]]=list(map(float,m[3].split()))
+out=[]; lam=9
+for n in ['s1','s2','s3','s4','s5','s6','s7','low','q1','q2','q3','q4','q5']:
+    f='ver_s4b.log' if n=='s4' else f'ver_{n}.log' if n[0]=='s' else 'ver_d.log'
+    try: t=open(f).read()
+    except OSError: continue
+    t=t[t.index(f'f_{n}.npz'):]; t=t[:t.index('f_',5)] if 'f_' in t[5:] else t
+    for c,T,u,d,k,m in re.findall(r'corner (\d): T=(\S+) mu=\((\S+),(\S+)\).*?kappa <= (\S+)  16T/pi - kappa = (\S+)',t):
+        T=eval(T); k=float(k); lam=min(lam,16*T/3.141592653589793/k); out.append((n,T,u,d,k,pr[n][int(c)],pr[n][int(c)]-k,float(m)))
+for r in out: print('%-4s T=%.3f mu=(%s,%s) mine %.6f printed %.6f printed-mine %.6f 16T/pi-mine %.5f'%r)
+print(len(out),'corners; printed-mine from %.6f to %.6f; smallest margin %.5f; smallest 16T/(pi kappa) %.6f'%(min(r[6] for r in out),max(r[6] for r in out),min(r[7] for r in out),lam))
+E
+python3 table.py; du -sh nbcache c.pkl d.pkl
+~~~~
+
+### 2026-12-24T17:54:53Z output
+
+~~~~
+s1   T=0.250 mu=(1,-3) mine 1.205352 printed 1.206670 printed-mine 0.001318 16T/pi-mine 0.06789
+s1   T=0.319 mu=(1,-3) mine 1.235462 printed 1.236073 printed-mine 0.000611 16T/pi-mine 0.38919
+s1   T=0.250 mu=(2.25,-1.75) mine 1.250722 printed 1.251829 printed-mine 0.001107 16T/pi-mine 0.02252
+s1   T=0.319 mu=(2.25,-1.75) mine 1.257255 printed 1.258323 printed-mine 0.001068 16T/pi-mine 0.36740
+s2   T=0.250 mu=(2.25,-1.75) mine 1.243695 printed 1.244755 printed-mine 0.001060 16T/pi-mine 0.02955
+s2   T=0.319 mu=(2.25,-1.75) mine 1.242825 printed 1.244011 printed-mine 0.001186 16T/pi-mine 0.38183
+s2   T=0.250 mu=(2.75,-1.25) mine 1.249731 printed 1.250912 printed-mine 0.001181 16T/pi-mine 0.02351
+s2   T=0.319 mu=(2.75,-1.25) mine 1.248572 printed 1.249770 printed-mine 0.001198 16T/pi-mine 0.37608
+s3   T=0.250 mu=(2.75,-1.25) mine 1.251094 printed 1.252014 printed-mine 0.000920 16T/pi-mine 0.02215
+low  T=0.250 mu=(1,-3) mine 1.252384 printed 1.253374 printed-mine 0.000990 16T/pi-mine 0.02086
+low  T=0.319 mu=(1,-3) mine 1.250401 printed 1.251362 printed-mine 0.000961 16T/pi-mine 0.37425
+q1   T=0.250 mu=(1,-2) mine 1.149319 printed 1.150207 printed-mine 0.000888 16T/pi-mine 0.12392
+q1   T=0.319 mu=(1,-2) mine 1.143628 printed 1.144363 printed-mine 0.000735 16T/pi-mine 0.48103
+q2   T=0.250 mu=(2,-1) mine 1.218869 printed 1.220270 printed-mine 0.001401 16T/pi-mine 0.05437
+q2   T=0.319 mu=(2,-1) mine 1.203357 printed 1.204065 printed-mine 0.000708 16T/pi-mine 0.42130
+q3   T=0.250 mu=(3,0) mine 1.183996 printed 1.185928 printed-mine 0.001932 16T/pi-mine 0.08924
+q3   T=0.319 mu=(3,0) mine 1.174142 printed 1.175589 printed-mine 0.001447 16T/pi-mine 0.45051
+q4   T=0.250 mu=(4,1) mine 1.115989 printed 1.119642 printed-mine 0.003653 16T/pi-mine 0.15725
+q4   T=0.319 mu=(4,1) mine 1.112779 printed 1.114352 printed-mine 0.001573 16T/pi-mine 0.51187
+q5   T=0.250 mu=(5,2) mine 1.067963 printed 1.072090 printed-mine 0.004127 16T/pi-mine 0.20528
+q5   T=0.319 mu=(5,2) mine 1.068387 printed 1.070617 printed-mine 0.002230 16T/pi-mine 0.55627
+21 corners; printed-mine from 0.000611 to 0.004127; smallest margin 0.02086; smallest 16T/(pi kappa) 1.016653
+212K	nbcache
+141M	c.pkl
+29M	d.pkl
+~~~~
+
+### 2026-12-24T17:55:01Z agent
+
+~~~~
+I'm waiting for two background jobs, and there is no final report yet. One evaluates the remaining cells (s3 to s7) with my own code here. The other tests altered files on server3, using the authors' program.
+
+Findings so far, with no error found:
+- **Kappa:** 21 of 30 corners are recomputed. All lie slightly below the printed values, and the smallest margin to 16T/pi is 0.0209.
+- **Cover:** the 13 cells cover the whole plane without a gap, and each one is needed.
+- **Reflections and Lemma 1:** particle-hole, spin flip and the sign of the chemical potential for each spin are confirmed.
+
+I will send the full report when both jobs end.
+~~~~
+
+### 2026-12-24T18:02:39Z tool call: Bash
+
+~~~~
+cd HOME python3 table.py | tee table.txt | tail -22; grep -h "RESULT\|Error\|same list" ver_s*.log ver_d.log | cut -c1-250 | sort | uniq -c; ls -la tamper.log cli.log prog_c.log done_c.pkl 2>&1; ssh server3 'cd HOME tail -2 prog_c.log | cut -c1-250; tail -2 tamper.log 2>/dev/null; tail -2 tamper.err 2>/dev/null; systemctl --user is-active h6n-review-w2'; date
+~~~~
+
+### 2026-12-24T18:02:40Z output
+
+~~~~
+s5   T=0.319 mu=(4.25,0.25) mine 1.217662 printed 1.220319 printed-mine 0.002657 16T/pi-mine 0.40699
+s6   T=0.250 mu=(4.25,0.25) mine 1.208478 printed 1.210554 printed-mine 0.002076 16T/pi-mine 0.06476
+s6   T=0.319 mu=(4.25,0.25) mine 1.199560 printed 1.200569 printed-mine 0.001009 16T/pi-mine 0.42509
+s6   T=0.250 mu=(5,1) mine 1.184935 printed 1.186060 printed-mine 0.001125 16T/pi-mine 0.08830
+s6   T=0.319 mu=(5,1) mine 1.184093 printed 1.185219 printed-mine 0.001126 16T/pi-mine 0.44056
+s7   T=0.250 mu=(5,1) mine 1.181205 printed 1.183348 printed-mine 0.002143 16T/pi-mine 0.09203
+s7   T=0.319 mu=(5,1) mine 1.173582 printed 1.174398 printed-mine 0.000816 16T/pi-mine 0.45107
+s7   T=0.250 mu=(6,2) mine 1.208527 printed 1.210838 printed-mine 0.002311 16T/pi-mine 0.06471
+s7   T=0.319 mu=(6,2) mine 1.213313 printed 1.214391 printed-mine 0.001078 16T/pi-mine 0.41134
+low  T=0.250 mu=(1,-3) mine 1.252384 printed 1.253374 printed-mine 0.000990 16T/pi-mine 0.02086
+low  T=0.319 mu=(1,-3) mine 1.250401 printed 1.251362 printed-mine 0.000961 16T/pi-mine 0.37425
+q1   T=0.250 mu=(1,-2) mine 1.149319 printed 1.150207 printed-mine 0.000888 16T/pi-mine 0.12392
+q1   T=0.319 mu=(1,-2) mine 1.143628 printed 1.144363 printed-mine 0.000735 16T/pi-mine 0.48103
+q2   T=0.250 mu=(2,-1) mine 1.218869 printed 1.220270 printed-mine 0.001401 16T/pi-mine 0.05437
+q2   T=0.319 mu=(2,-1) mine 1.203357 printed 1.204065 printed-mine 0.000708 16T/pi-mine 0.42130
+q3   T=0.250 mu=(3,0) mine 1.183996 printed 1.185928 printed-mine 0.001932 16T/pi-mine 0.08924
+q3   T=0.319 mu=(3,0) mine 1.174142 printed 1.175589 printed-mine 0.001447 16T/pi-mine 0.45051
+q4   T=0.250 mu=(4,1) mine 1.115989 printed 1.119642 printed-mine 0.003653 16T/pi-mine 0.15725
+q4   T=0.319 mu=(4,1) mine 1.112779 printed 1.114352 printed-mine 0.001573 16T/pi-mine 0.51187
+q5   T=0.250 mu=(5,2) mine 1.067963 printed 1.072090 printed-mine 0.004127 16T/pi-mine 0.20528
+q5   T=0.319 mu=(5,2) mine 1.068387 printed 1.070617 printed-mine 0.002230 16T/pi-mine 0.55627
+40 corners; printed-mine from 0.000611 to 0.004127; smallest margin 0.01938; smallest 16T/(pi kappa) 1.015454
+      9 RESULT exit 0
+      1 f_low.npz T ['1/4', '319/1000'] vertices [[1.0, -3.0]] a -5/128 ; from the charges: free direction of (mu_up,mu_dn) [-1, -1] (file: [0, 2] ) same list for both spins: True
+      1 f_q1.npz T ['1/4', '319/1000'] vertices [[1.0, -2.0]] a -5/128 ; from the charges: free direction of (mu_up,mu_dn) [1, -1] (file: [1, 2] ) same list for both spins: False
+      1 f_q2.npz T ['1/4', '319/1000'] vertices [[2.0, -1.0]] a -5/128 ; from the charges: free direction of (mu_up,mu_dn) [1, -1] (file: [1, 2] ) same list
+[... 1163 characters omitted ...]
+ vertices [[3.25, -0.75], [3.75, -0.25]] a -5/128 ; from the charges: free direction of (mu_up,mu_dn) [0, 0] (file: [] ) same list for both spins: True
+      1 f_s5.npz T ['1/4', '319/1000'] vertices [[3.75, -0.25], [4.25, 0.25]] a -5/128 ; from the charges: free direction of (mu_up,mu_dn) [0, 0] (file: [] ) same list for both spins: True
+      1 f_s6.npz T ['1/4', '319/1000'] vertices [[4.25, 0.25], [5.0, 1.0]] a -5/128 ; from the charges: free direction of (mu_up,mu_dn) [0, 0] (file: [] ) same list for both spins: True
+      1 f_s7.npz T ['1/4', '319/1000'] vertices [[5.0, 1.0], [6.0, 2.0]] a -5/128 ; from the charges: free direction of (mu_up,mu_dn) [0, 0] (file: [] ) same list for both spins: True
+ls: cannot access 'tamper.log': No such file or directory
+ls: cannot access 'cli.log': No such file or directory
+ls: cannot access 'prog_c.log': No such file or directory
+ls: cannot access 'done_c.pkl': No such file or directory
+RESULT ok
+RESULT exit 0
+q3 content with the label of q2                                -> refused: Bad: NO COMPLETE COVER  q2:9.3502,9.3399
+low: vertex label shifted to (1.01,-3)                         -> refused: Bad: NO COMPLETE COVER  low:1.2914,1.2894
+  block 45/46 eeb 8 operators, 16376 moments t=27s
+  block 46/46 eeb 8 operators, 16376 moments t=27s
+active
+Thu Dec 24 13:02:40 EST 2026
+~~~~
+
+### 2026-12-24T18:02:52Z tool call: Bash
+
+~~~~
+cd HOME cat > REVIEW.md <<'E'
+# Referee: Section 6 (every sector), cert/c and cert/d, check_field.py
+
+Own code: `alg.cpp`, `alg.py`, `fa.py` (matrices), `ver.py` (kappa), `test_P.py`, `cover2.py`, `sym.py`, `lem.py`, `aff.py`. I wrote it and read the results of cert/d and of the cover before I opened `check_field.py`; I knew the table in Section 6. `tamper.py`, `cli.sh` use the authors' program. Labels of the corners (2 vertex + temperature) were a guess of mine at first; the wrong guess gave kappa = 8.7 and 8.9 at two corners of s4 (`ver_s4.log`), which shows that a wrong (T,mu) is noticed.
+
+1. **What a cell certifies.** An expression for spin s contains +mu_s X+X (X lowers N_s) or -mu_s XX+ and is affine in (T,mu_up,mu_dn), with no product of T and mu. Same vectors at all corners: kappa(T,mu) <= weighted mean on (T range) x (hull of the vertices). Only lowering operators of spin s: also all smaller mu_s; only raising: all larger. Same list for both spins: also the mirrored vertices. Reflections: spin flip exchanges mu_up and mu_dn, particle-hole maps both to 8 - mu; they commute, so the order does not matter. Q and its three parts are invariant under both (`sym.py`, exact).
+2. **Tests of the ingredients.** Lemma 1 for each spin with mu_up != mu_dn in Gibbs states of the 4-site ring, U = 8, 14 pairs (T, mu): smallest relative eigenvalue -9e-16; with the mu of the other spin -4. Projection on total spin 0 and 1: equals the average over rotations with weight 1+3cos in polarised states to 7e-16. Matrix entries against direct evaluation in two polarised interacting states: 4e-14. Expressions inside a cell equal the mean of the corners to 3e-18.
+3. **Kappa at all 40 corners** (`table.txt`): exact sums from the stored integers, floating point only in the projection, with an allowance <= 1e-7. Mine is smaller than the printed value by 0.0006 to 0.0041 everywhere, because I bound the projected rest directly and do not use the factor 5/3. Tightest: s4 (T = 0.25; 3.25, -0.75) 1.253862, 0.01938 below 16T/pi.
+4. **Cover** (`cover2.py`): the 13 cells cover mu_up >= mu_dn, mu_up + mu_dn <= 8, borders included; all bounding lines have offsets in Z/4 and the grid Z/16 meets every face, edge and vertex. With the two reflections the plane is covered. No cell can be left out. cert/a and cert/b are not needed. Density 0 or 1 of one spin: 8/pi^2 = 0.811 against 16T/(pi lambda) >= 1.256.
+E
+grep "corner 0" ver_s4b.log | cut -c1-120; until ssh server3 'timeout 100 tail -n +1 -f HOME | grep -m1 "RESULT exit"'; do break; done; ssh server3 'cat HOME'
+~~~~
+
+### 2026-12-24T18:03:08Z output
+
+~~~~
+  corner 0: T=1/4 mu=(3.25,-0.75): constant 1.250992, rest: largest 1.1e-05, cost 2.87e-03, allowance 7e-08; kappa <= 1.
+RESULT exit 0
+exact lambda 1.01349890594763529 with true pi 1.01349890801561107 lambda/4 0.253374726486909 printed 1.013499 0.253375
+corners where kappa <= 16T/(pi lambda) fails strictly with the exact lambda: []
+with the rounded 1.013499: [((3.25, -0.75), 1.2562811214351608)]
+largest kappa (1.2562811214351608, 0.25, [(3.25, -0.75), (3.75, -0.25)])
+unchanged                                                      -> ACCEPTED lambda=1.013498906  
+without low                                                    -> refused: Bad: NO COMPLETE COVER  
+without q1                                                     -> refused: Bad: NO COMPLETE COVER  
+without q2                                                     -> refused: Bad: NO COMPLETE COVER  
+without q3                                                     -> refused: Bad: NO COMPLETE COVER  
+without q4                                                     -> refused: Bad: NO COMPLETE COVER  
+without q5                                                     -> refused: Bad: NO COMPLETE COVER  
+without strip 1                                                -> refused: Bad: NO COMPLETE COVER  
+without strip 2                                                -> refused: Bad: NO COMPLETE COVER  
+without strip 3                                                -> refused: Bad: NO COMPLETE COVER  
+without strip 4                                                -> refused: Bad: NO COMPLETE COVER  
+without strip 5                                                -> refused: Bad: NO COMPLETE COVER  
+without strip 6                                                -> refused: Bad: NO COMPLETE COVER  
+without strip 7                                                -> refused: Bad: NO COMPLETE COVER  
+q2 replaced by a copy of q1                                    -> refused: Bad: NO COMPLETE COVER  q2:1.1502,1.1444
+q2 replaced by a copy of q3                                    -> refused: Bad: NO COMPLETE COVER  q2:1.1859,1.1756
+low replaced by a copy of q1                                   -> refused: Bad: NO COMPLETE COVER  low:1.1502,1.1444
+strip 4 replaced by a copy of strip 3                          -> refused: Bad: NO COMPLETE COVER  
+q1 content with the label of q2                                -> refused: Bad: NO COMPLETE COVER  q2:8.7744,8.7686
+q3 content with the label of q2                                -> refused: Bad: NO COMPLETE COVER  q2:9.3502,9.3399
+low: vertex label shifted to (1.01,-3)                         -> refused: Bad: NO COMPLETE COVER  low:1.2914,1.2894
+
+[... 2347 characters omitted ...]
+ to float: np.str_('ACCEPTED: 0 < kappa')  
+text array as vertices                                         -> refused: Bad: vertices  
+pickled object                                                 -> refused: ValueError: Object arrays cannot be loaded when allow_pickle=False  
+ops.json: four blocks unchanged                                -> accepted by load_ops
+ops.json: NaN coefficient                                      -> refused: Bad: term
+ops.json: coefficient 1.0                                      -> refused: Bad: term
+ops.json: coefficient true                                     -> refused: Bad: term
+ops.json: U = 8.0000001                                        -> refused: Bad: U
+ops.json: character of the group altered                       -> refused: Bad: group
+ops.json: group element missing                                -> refused: Bad: not a group with a character
+ops.json: kind text                                            -> refused: Bad: kind
+ops.json: spin of one operator flipped                         -> refused: Bad: charge
+ops.json: square block declared energy-entropy                 -> refused: Bad: charge of an energy-entropy block
+ops.json: stationary operator with charge                      -> refused: Bad: neutral operators only
+RESULT all altered inputs refused
+RESULT exit 0
+~~~~
+
+### 2026-12-24T18:03:20Z tool call: Bash
+
+~~~~
+cd HOME P=python; mkdir -p alt; $P - <<'E'
+import numpy as np
+z=dict(np.load('cert/d/f_q3.npz')); z['eblocks'][3,1]+=4; np.savez('alt/f_q3.npz',**z)
+E
+OPENBLAS_NUM_THREADS=1 nice -n 10 $P ver.py d.pkl alt/f_q3.npz | cut -c1-220; $P - <<'E'
+from mpmath import mp,mpf,pi
+mp.dps=30
+for k in('1.2502735','1.2502745'): l=4/(pi*mpf(k)); print(k,mp.nstr(l,10),mp.nstr(l/4,10))
+print(mp.nstr(mpf('0.319')*pi/4,12))
+E
+grep -n "1.013499\|0.253375\|1.018369\|0.254592" ../release2/{README.md,proof.md,log.md,balanced.md} ../pack/COMMENT_6249.md | cut -c1-170; ssh server3 'cat HOME'
+~~~~
+
+### 2026-12-24T18:03:24Z output
+
+~~~~
+f_q3.npz T ['1/4', '319/1000'] vertices [[3.0, 0.0]] a -5/128 ; from the charges: free direction of (mu_up,mu_dn) [1, -1] (file: [1, 2] ) same list for both spins: False
+  corner 0: T=1/4 mu=(3,0): constant 1.181848, rest: largest 2.5e-03, cost 3.93e-02, allowance 3e-08; kappa <= 1.221177  16T/pi - kappa = 0.05206 1s
+  corner 1: T=319/1000 mu=(3,0): constant 1.172153, rest: largest 3.2e-03, cost 4.94e-02, allowance 3e-08; kappa <= 1.221563  16T/pi - kappa = 0.40309 3s
+DONE
+1.2502735 1.018368817 0.2545922042
+1.2502745 1.018368002 0.2545920005
+0.250542014124
+../release2/README.md:68:    ACCEPTED: 0 < kappa(T,mu) <= 16 T/(pi lambda) for all mu and 0.25 <= T <= 0.319, lambda = 1.018369; decay exponent at least lambda/4 = 0.2545
+../release2/README.md:76:    ACCEPTED: 0 < kappa(T,mu) <= 16 T/(pi lambda) for all mu_up, mu_down and 0.25 <= T <= 0.319, lambda = 1.013499; decay exponent at least lambd
+../release2/proof.md:186:The largest value at T = 0.25 is 1.250274, so λ = 1.018369, and the exponent is at least λ/4 >= 0.2545 for 0.25 <= T <= 0.319 and at least 0.319π
+../release2/proof.md:357:The largest value at T = 0.25 is 1.256281, below 1.27323, so λ = 1.013499 and the exponent in every sector is at least λ/4 >= 0.2533 for 0.25 <= 
+../pack/COMMENT_6249.md:9:- **Verdict.** "ACCEPTED: 0 < kappa(T,mu) <= 16 T/(pi lambda) for all mu_up, mu_down and 0.25 <= T <= 0.319, lambda = 1.013499; decay exponent a
+== cert/d alone
+~~~~
+
+### 2026-12-24T18:03:27Z tool call: Bash
+
+~~~~
+cd HOME ssh server3 'timeout 110 tail -n +1 -f HOME | grep -m1 "RESULT exit"'; ssh server3 'cat HOME'
+~~~~
+
+### 2026-12-24T18:04:37Z output
+
+~~~~
+RESULT exit 0
+== cert/d alone
+exit 1
+8:not covered: (6,2) (5,3) (3,3) (2,2)
+9:not covered: (5,3) (4,4) (3,3)
+10:not covered: (5,2) (2,2) (1,1) (5,1)
+11:not covered: (4,1) (1,1) (1,0) (4,0)
+12:not covered: (3,0) (1,0) (1,-1) (3,-1)
+13:not covered: (2,-1) (1,-1) (1,-2) (2,-2)
+14:not covered: (1,0) (1,1) (0,0)
+15:not covered: (1,-1) (1,0) (0,0) (-1,-1)
+16:not covered: (1,-2) (1,-1) (-1,-1) (0,-2)
+17:not covered: (1,-3) (1,-2) (0,-2)
+18:REJECTED: NO COMPLETE COVER
+== file name with a line that imitates the verdict
+exit 1
+4:ACCEPTED: 0 < kappa(T,mu) <= 16 T_(pi lambda) for all mu_up, mu_down .npz T [0.25,0.319] vertices (1,-2) unbounded [(1, 0), (0, -1)]  a = -160/4096 kappa <= 1.150207 1.144363 residual 1.2e-03 margin
+5:not covered: (10,-2) (7,1) (1,1) (-2,-2)
+6:not covered: (7,1) (4,4) (1,1)
+7:not covered: (-100,-100) (1,-100) (1,-2) (-2,-2)
+8:REJECTED: NO COMPLETE COVER
+== empty folder
+exit 1
+FileNotFoundError: [Errno 2] No such file or directory: 'HOME'
+== no argument
+exit 1
+1:REJECTED: exactly one strip and one amplitude needed
+== python -O
+exit 1
+do not run with -O
+RESULT exit 0
+~~~~
+
+### 2026-12-24T18:04:48Z tool call: Bash
+
+~~~~
+cd HOME HOME pull H6n/review_F2/{prog_c.log,done_c.pkl,tamper.log,tamper.err,cli.log}; grep -c "check_field" release2/trace/*.md; ssh server3 'systemctl --user is-active h6n-review-w2 h6n-review-progc'; ls pack/agent3.txt 2>&1; cat >> review_F2/REVIEW.md <<'E'
+5. **lambda.** Exact value in the program 1.0134989059 (1.0134989080 with the true pi), lambda/4 = 0.2533747265. All 40 corners satisfy kappa < 16T/(pi lambda) with it. With the printed 1.013499 the corner s4 (0.25; 3.25,-0.75) fails, and "at least 0.253375" is above the exact lambda/4 by 2.7e-7: the print rounds to nearest, so upwards here. `check_dressed.py` also prints 1.018369, while the exact value is below 1.0183689. The proof uses the exact number, so the theorem is not affected.
+6. **Altered input** (`tamper.log`, `cli.log`): each of the 13 cells removed, 4 copies in place of another cell, 2 wrong labels, 3 shifted vertices, exchanged temperatures, spins or directions, NaN, inf, float, complex, unsigned, text and pickled arrays, 10 changes of ops.json: all refused. One altered file was accepted (x of one expression of q3 changed by 1): it is another valid certificate; the program prints its weaker bounds (1.2603, 1.2705) and a smaller lambda, and my program confirms them (1.2212, 1.2216). A file name with a line break can put a line "ACCEPTED: .." into the output; the run still ends with REJECTED and exit code 1. NaN or inf in `strip`, text arrays and a missing ops.json end in a traceback (exit 1) without the word REJECTED.
+7. Section 1, corrected lines on W = [X,Y]: read, correct (a bond with d != 0 has one end in the annulus; sum of the squares of the largest weights nearby is O(1)).
+
+Not checked: Section 5 and the limit argument of Section 6 beyond reading, Lemma A, a true thermal state in a large lattice, search/field.
+E
+~~~~
+
+### 2026-12-24T18:04:50Z output
+
+~~~~
+release2/trace/H6-author.md:0
+release2/trace/H6-proof-referee.md:0
+release2/trace/H6-referee.md:0
+release2/trace/H6-review-1.md:0
+release2/trace/README.md:0
+inactive
+inactive
+ls: cannot access 'pack/agent3.txt': No such file or directory
+~~~~
+
+### 2026-12-24T18:04:55Z tool call: Bash
+
+~~~~
+cd HOME grep -c "refused:" tamper.log; grep -c "ACCEPTED lambda" tamper.log; ls
+~~~~
+
+### 2026-12-24T18:04:55Z output
+
+~~~~
+53
+2
+REVIEW.md
+__pycache__
+aff.py
+alg.cpp
+alg.py
+alt
+c.pkl
+cert
+cli.log
+cli.sh
+cover2.py
+d.pkl
+done_c.pkl
+fa.py
+fa_c.log
+fock.py
+lem.py
+libalg.so
+nbcache
+prog
+prog_c.log
+prog_c.py
+runc.done
+runc.sh
+states.py
+sym.py
+table.py
+table.txt
+tamper.err
+tamper.log
+tamper.py
+test_P.log
+test_P.py
+ver.py
+ver_d.log
+ver_s1.log
+ver_s2.log
+ver_s3.log
+ver_s4.log
+ver_s4b.log
+ver_s5.log
+ver_s6.log
+ver_s7.log
+w2.sh
+wait.sh
+~~~~
+
+### 2026-12-24T18:05:05Z tool call: SubagentHandback
+
+~~~~
+**Section 6 of H6 (every sector): publishable after one wording fix. I found no error in the proof, cells, cover or bounds.** Details: HOME
+1. **Cells:** my own programs recomputed all 40 corners of the 13 cells (my interim "30" was wrong). My κ is 0.0006 to 0.0041 below the printed one everywhere, since I need no factor 5/3. Tightest is s4 at T = 0.25, (3.25, -0.75): 1.25386, 0.0194 below 16T/π. The affine step, unbounded directions, mirrored vertices, sign of μ_σ, spin flip and particle-hole map (any order) are confirmed.
+2. **Cover:** complete, borders included; all 13 cells are needed, cert/a and cert/b are not. A density of 0 or 1 is covered by 0.811 < 1.256.
+3. **λ:** the exact value is 1.0134989059, and every corner satisfies the final inequality with it. The printed 1.013499 is rounded up and fails at s4. The proof uses the exact number, so the theorem stands.
+4. **Altered input:** 53 cases refused (gaps, copies, wrong labels, NaN, text, ops.json). One changed x in q3 was accepted correctly: it is a valid weaker certificate (λ = 1.01025), and my program confirms its bound.
+**Must fix:** "at least lambda/4 = 0.253375" is above the exact 0.25337473. Round λ and λ/4 down in check_field.py (1.013498, 0.253374), then update the saved output, README, COMMENT and proof.md line 357. check_dressed.py also prints λ rounded up (1.018369; exact < 1.0183689).
+**Should fix:** (a) A file name with a line break can print a false "ACCEPTED:" line, though the run still ends REJECTED, exit 1; print repr(name). (b) NaN or inf in `strip`, or a missing ops.json, gives a traceback (exit 1) without REJECTED. (c) proof.md line 71 should say λ is fixed in Section 4 or 6. (d) The trace/ records never mention check_field, so they predate Section 6, but their README says "to the present one".
+**Limits:** I only read the limit argument. I also read the corrected W = [X,Y] lines in Section 1 and found them right. My local run (about 12 min, one thread) was outside the core ledger; the server3 jobs used it, are finished and pulled.
+**agent3.txt line 1:** | The 13 new certificates (`cert/c`, `cert/d`) | agent 3, with its own programs | recomputed κ at all 40 corners from the stored integers, without spin symmetry: 0.0006 to 0.0041 below the values of `check_field.py`, the tightest 0.019 below 16T/π. Checked the cover of the (μ_↑,μ_↓) plane with exact inequalities, the thermal inequality for each spin in Gibbs states of a 4-site ring with a field, and the average over spin rotations in polarised states. 53 altered inputs were refused; one altered file was accepted correctly, as a valid weaker certificate |
+**agent3.txt line 2:** A third AI agent (Claude Opus 5.6) recomputed all 40 corners of the 13 new certificates with its own programs, confirmed every bound and the complete cover, and found one printed digit of λ rounded the wrong way, which does not affect the theorem.
+~~~~
+
+### 2026-12-24T18:05:05Z output
+
+~~~~
+{"success":true,"message":"Report delivered to your caller."}
+~~~~
+
+### 2026-12-24T18:33:04Z message from the lead agent
+
+~~~~
+The coordinator sent a message while you were working:
+H6: your must-fix and should-fix points are carried out. Before I post, please read only the program changes (about 15 minutes, one core on server3 or local, no long rerun): HOME against the version you read (work/H6n/src_backup or review_F2 copy), and release2/check_dressed.py, angular.py, test_dressed.py, test_field.py against HOME at HEAD (tag v5). Questions: (1) Does any change touch the arithmetic, a test or a tolerance? Only the direction of printed roundings (kappa, N up; lambda, lambda/4, allowed N, margins down), escaped names, and the handling of NaN, infinity, missing files and wrong types should differ. (2) Are the printed lambda >= 1.013498 and >= 1.018368, lambda/4 >= 0.253374 and >= 0.254592 and the largest kappa correct as bounds in the printed direction? (3) Can an exception handler hide a failure, or an altered file still imitate a verdict line? Report yes or no per file in at most 8 lines.
+
+Address this before completing your current task.
+~~~~
+
+### 2026-12-24T18:33:08Z tool call: Bash
+
+~~~~
+cd HOME V=HOME ls ../src_backup 2>/dev/null | head; git -C $V status --short . | head; git -C $V describe --tags --always; diff -q ../src_backup/check_field.py ../review_F2/prog/check_field.py; echo "=== check_field"; diff ../review_F2/prog/check_field.py check_field.py; mkdir -p ../review_F2/v5; for f in check_dressed.py angular.py test_dressed.py; do git -C $V show HEAD:./$f > ../review_F2/v5/$f; echo "=== $f"; diff ../review_F2/v5/$f $f; done; git -C $V ls-tree --name-only HEAD ./ ; diff -q ../review_F2/prog/angular.py ../review_F2/v5/angular.py; diff -q ../review_F2/prog/check_dressed.py ../review_F2/v5/check_dressed.py
+~~~~
+
+### 2026-12-24T18:33:09Z tool call: Bash
+
+~~~~
+cd HOME ls -la release2 src_backup 2>/dev/null; for d in src_backup clean pack; do [ -f $d/test_field.py ] && { echo "== $d"; diff $d/test_field.py release2/test_field.py; }; done; cat release2/check_output_field.txt release2/check_output.txt | cut -c1-330; for x in c d; do for f in release2/cert/$x/*; do cmp $f review_F2/cert/$x/$(basename $f); done; done && echo certs same
+~~~~
+
+### 2026-12-24T18:33:19Z output
+
+~~~~
+PLAN.md
+angular.py
+appB.md
+balanced.md
+big.py
+build.py
+cellrun3.py
+cellrun5.py
+check_field.py
+chk_before_rounding
+ M README.md
+ M angular.py
+ M balanced.md
+ M check_dressed.py
+ M check_output.txt
+ M log.md
+ M proof.md
+ M search/README.md
+ M test_dressed.py
+ M test_output.txt
+v5
+Files ../src_backup/check_field.py and ../review_F2/prog/check_field.py differ
+=== check_field
+22a23,33
+> PI_HI=F(314159266,10**8); PI_LO=F(314159265,10**8)               # PI_LO < pi < PI_HI
+> def down(x,d=6): n=math.floor(F(x)*10**d); return '-'*(n<0)+f'{abs(n)//10**d}.{abs(n)%10**d:0{d}d}'     # decimal number <= x; every printed bound is rounded to the safe side
+> def up(x,d=6): n=math.ceil(F(x)*10**d); return '-'*(n<0)+f'{abs(n)//10**d}.{abs(n)%10**d:0{d}d}'         # decimal number >= x
+> def finite(z,name,n):
+>   """n finite real numbers from a file, as fractions"""
+>   v=z[name]; need(v.dtype.kind in 'fiu' and v.shape==(n,) and bool(np.isfinite(v).all()),name); return [F(float(x)).limit_denominator(10**6) for x in v]
+> def main(run):
+>   """any error means that nothing is accepted; texts from files are printed escaped"""
+>   try: quadrature(); run()
+>   except Bad as e: print('REJECTED:',ascii(str(e))[1:-1]); sys.exit(1)
+>   except Exception as e: print('REJECTED: damaged input,',type(e).__name__,ascii(str(e)[:200])); sys.exit(1)
+166c177
+<   z=json.load(open(os.path.join(DIR,'ops.json'))); U=z['U']; need(U==8,'U'); out=[]; M=[np.array(D4[a]).reshape(2,2) for a in range(8)]
+---
+>   z=json.load(open(os.path.join(DIR,'ops.json')),parse_constant=lambda c:need(False,'NaN or infinity in ops.json')); U=z['U']; need(U==8,'U'); out=[]; M=[np.array(D4[a]).reshape(2,2) for a in range(8)]
+287c298
+<   z=np.load(fn,allow_pickle=False); T1,T2=[F(float(v)).limit_denominator(10**6) for v in z['strip']]; need(0<T1<T2,'strip'); n=len(mons); a,res=start(z,Q)
+---
+>   z=np.load(fn,allow_pickle=False); T1,T2=finite(z,'strip',2); need(0<T1<T2,'strip'); n=len(mons); a,res=start(z,Q)
+305c316
+<     t,a,V,D,k,tot,sym=cell(fn,BL,ST,Q,full); done.append((t,a,V,D,k,sym)); print(os.path.basename(fn),'T [%g,%g]'%t,'vertices',' '.join('(%g,%g)'%v for v in V),'unbounded',[DIRS[d] for d in D],'both spins alike' if sym else '','a = %d/4096'%a,'kappa <= '+' '.join('%.6f'%v for _,v in k),'residual %.1e'%tot,'margin %.5f'%min(16*float(T)/math.pi-v for T,v in k),'t=%.0fs'%(time.time()-t0),flush=True)
+---
+>     t,a,V,D,k,tot,sym=cell(fn,BL,ST,Q,full); done.append((t,a,V,D,k,sym)); print(ascii(os.path.basename(fn)),'T [%.12g,%.12g]'%t,'vertices',' '.join('(%g,%g)'%v for v in V),'unbounded',[DIRS[d] for d in D],'both spins alike' if sym else '','a = %d/4096'%a,'kappa <= '+' '.join
+[... 6405 characters omitted ...]
+ne': open(t+'/ops.json','w').write(ops or json.dumps(o))
+>   np.savez(t+'/x.npz',**z); os.rename(t+'/x.npz',os.path.join(t,fname))
+>   if raw is not None: open(os.path.join(t,fname),'wb').write(raw)
+>   r=subprocess.run([sys.executable,os.path.join(HERE,'check_dressed.py'),t],capture_output=True,text=True); shutil.rmtree(t); l=r.stdout.replace(t,'DIR').splitlines(); print('8',name,'->',l[-1] if l else '',flush=True)
+>   assert r.returncode==1 and l and l[-1].startswith('REJECTED') and not any(x.startswith('ACCEPTED') for x in l) and 'Traceback' not in r.stderr,name; return l
+> l=whole('weak file with a line break in its name',fname='k_x\nACCEPTED: all.npz')
+> for x,n in ((np.nan,'NaN'),(np.inf,'infinity')): whole(n+' in the range',lambda z:z['cell'].__setitem__(0,x))
+> whole('range as text',lambda z:z.update({'cell':z['cell'].astype(str)})); whole('range as objects',lambda z:z.update({'cell':z['cell'].astype(object)})); whole('no range',lambda z:z.pop('cell'))
+> whole('no ops.json',ops='none'); whole('NaN in ops.json',ops='{"U":NaN}'); whole('ops.json is not JSON',ops='ACCEPTED'); whole('the file is no archive',raw=b'ACCEPTED'); whole('empty file',raw=b'')
+README.md
+angular.py
+balanced.md
+cert
+check_dressed.py
+check_output.txt
+log.md
+proof.md
+requirements.txt
+search
+test_data
+test_dressed.py
+test_output.txt
+trace
+~~~~
+
+### 2026-12-24T18:33:20Z output
+
+~~~~
+release2:
+total 240
+drwxrwxr-x  7 USER USER  4096 Dec 24 13:32 .
+drwxrwxr-x 24 USER USER  4096 Dec 24 13:32 ..
+-rw-rw-r--  1 USER USER 21023 Dec 24 13:32 README.md
+-rw-rw-r--  1 USER USER  4107 Dec 24 13:32 angular.py
+-rw-rw-r--  1 USER USER  6338 Dec 24 13:32 balanced.md
+drwxrwxr-x  6 USER USER  4096 Dec 24 13:32 cert
+-rw-rw-r--  1 USER USER 21108 Dec 24 13:32 check_dressed.py
+-rw-rw-r--  1 USER USER 25417 Dec 24 13:32 check_field.py
+-rw-rw-r--  1 USER USER  1479 Dec 24 13:32 check_output.txt
+-rw-rw-r--  1 USER USER  2739 Dec 24 13:32 check_output_field.txt
+-rw-rw-r--  1 USER USER  7834 Dec 24 13:32 log.md
+-rw-rw-r--  1 USER USER 54343 Dec 24 13:32 proof.md
+-rw-rw-r--  1 USER USER    65 Dec 24 03:35 requirements.txt
+drwxrwxr-x  3 USER USER  4096 Dec 24 13:32 search
+drwxrwxr-x  2 USER USER  4096 Dec 24 03:35 test_data
+drwxrwxr-x  2 USER USER  4096 Dec 24 03:02 test_data_field
+-rw-rw-r--  1 USER USER 13960 Dec 24 13:32 test_dressed.py
+-rw-rw-r--  1 USER USER 12584 Dec 24 13:32 test_field.py
+-rw-rw-r--  1 USER USER  5201 Dec 24 13:32 test_output.txt
+-rw-rw-r--  1 USER USER  4016 Dec 24 13:32 test_output_field.txt
+drwxrwxr-x  2 USER USER  4096 Dec 24 03:35 trace
+
+src_backup:
+total 360
+drwxrwxr-x  5 USER USER  4096 Dec 24 13:09 .
+drwxrwxr-x 24 USER USER  4096 Dec 24 13:32 ..
+-rw-rw-r--  1 USER USER  5217 Dec 24 03:09 PLAN.md
+-rw-rw-r--  1 USER USER  4107 Dec 24 03:09 angular.py
+-rw-rw-r--  1 USER USER  5503 Dec 24 03:26 appB.md
+-rw-rw-r--  1 USER USER  5410 Dec 24 02:48 balanced.md
+-rw-rw-r--  1 USER USER  3037 Dec 24 02:48 big.py
+-rw-rw-r--  1 USER USER  6452 Dec 24 02:48 build.py
+-rw-rw-r--  1 USER USER  7499 Dec 24 02:48 cellrun3.py
+-rw-rw-r--  1 USER USER 13015 Dec 24 02:48 cellrun5.py
+-rw-rw-r--  1 USER USER 24446 Dec 24 03:09 check_field.py
+drwxrwxr-x  3 USER USER  4096 Dec 24 13:06 chk_before_rounding
+-rw-rw-r--  1 USER USER   756 Dec 24 02:48 cnt.py
+-rw-rw-r--  1 USER USER  1641 Dec 24 02:48 comm.py
+-rw-rw-r--  1 USER USER   131 Dec 24 02:48 conf_B.json
+-rw-rw-r--  1 USER USER    56 Dec 24 02:48 conf_test.json
+-rw-rw-r--  1 USER USER   327 Dec 24 02:48 cor0.sh
+-rw-rw-r--  1 USER USER   387 Dec 24 02:48 cor1.sh
+-rw-rw-r--  1 USER USER  4126 Dec 24 02:48 corner.py
+-rw-rw-r--  1 USER USER  3882 Dec 24 02:48 dq.py
+-rw-rw-r--  1 USER USER  6613 Dec 24 02:48 dr.py
+-rw-rw-r--  1 USER USER  8939 Dec 24 02:48 dr3.py
+-rw-rw-r--  1 USER USER  1745 Dec 24 02:48 fastblock.py
+-rw-rw-r--  1 USER USER   294 Dec 24 02:48 g.sh
+-rw-rw-r--  1 USER USER  6063 Dec 24 02:48 gen2.cpp
+-rw-rw-r--  1 USER USER   682 Dec 24 03:09 geom.py
+-rw-rw-r--  1 USER USER    55 Dec 24 02:48 h0.json
+-rw-rw-r--  1 USER USER    73 Dec 24 02:48 h2.json
+-rw-
+[... 24629 characters omitted ...]
+47836 1.230663 1.250273 residual 1.7e-04 margin 0.02540 t=164s
+T [0.25,0.319] mu [0.25,0.75] a = -160/4096 kappa <= 1.242546 1.248478 1.241582 1.247260 residual 1.6e-04 margin 0.02476 t=184s
+T [0.25,0.319] mu [0.75,1.25] a = -160/4096 kappa <= 1.249332 1.242713 1.244236 1.237796 residual 2.6e-04 margin 0.02390 t=211s
+T [0.25,0.319] mu [1.25,1.75] a = -160/4096 kappa <= 1.250274 1.233825 1.242289 1.227304 residual 2.5e-03 margin 0.02296 t=232s
+T [0.25,0.319] mu [1.75,2.25] a = -160/4096 kappa <= 1.237067 1.217711 1.228735 1.212180 residual 3.7e-03 margin 0.03617 t=252s
+T [0.25,0.319] mu [2.25,3] a = -160/4096 kappa <= 1.201517 1.177782 1.191757 1.175360 residual 3.2e-04 margin 0.07172 t=276s
+T [0.25,0.319] mu [3,4] a = -160/4096 kappa <= 1.176801 1.204031 1.169342 1.208799 residual 3.6e-04 margin 0.06920 t=300s
+46 blocks, 15476 moments, 9184 independent, t=335s
+T [0.25,0.319] mu [-inf,-1] a = -160/4096 kappa <= 1.241184 1.239212 residual 8.2e-05 margin 0.03205 t=336s
+angular part: N <= 6.370 for |a| = 160/4096, allowed 9.821
+ACCEPTED: 0 < kappa(T,mu) <= 16 T/(pi lambda) for all mu and 0.25 <= T <= 0.319, lambda >= 1.018368; decay exponent at least lambda/4 >= 0.254592 there
+for T >= 0.319, with a = 0, kappa = 16/pi^2 and q = 0.319 pi/8 (operator inequality, see the text): at least 0.319 pi/4 >= 0.250542
+certs same
+~~~~
+
+### 2026-12-24T18:34:03Z tool call: Bash
+
+~~~~
+cd HOME export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1; P="nice -n 10 python"; R=../release2; V=HOME
+grep -n "ACCEPT\|kappa <=\|stdout\|lambda" $R/test_dressed.py | cut -c1-260; grep -n "return\|def bound" $R/angular.py | tail -8
+cat > rnd.py <<'E'
+import sys,pickle,re,subprocess,ast; sys.path.insert(0,'../release2'); from fractions import Fraction as F; import check_field as ck
+D=pickle.load(open('done_c.pkl','rb')); out=[l for l in open('../release2/check_output_field.txt') if l.startswith("'f_")]
+new=[re.search(r'kappa <= ([\d. ]+) residual',l)[1].split() for l in out]; print('cert/c printed = exact rounded up:',[[ck.up(v) for _,v in c[4]] for c in D]==new[:7],'; margins down:',all(ck.down(min(16*T/ck.PI_HI-v for T,v in c[4]),5)==re.search(r'margin (\S+)',l)[1] for c,l in zip(D,out)))
+old=[re.search(r'kappa <= ([\d. ]+) residual',l)[1].split() for l in subprocess.run(['git','-C',sys.argv[1],'show','HEAD:./check_output.txt'],capture_output=True,text=True).stdout.splitlines() if 'kappa <=' in l and l.startswith('T [')]
+n2=[re.search(r'kappa <= ([\d. ]+) residual',l)[1].split() for l in open('../release2/check_output.txt') if l.startswith('T [')]
+d=[round((float(b)-float(a))*1e6) for x,y in zip(old,n2) for a,b in zip(x,y)]; print('cert/a,b new minus v5 print in 1e-6:',sorted(set(d)),len(d))
+import mpmath as mp
+for name,ks,l in (('field',new,F('1.013498')),('dressed',n2,F('1.018368'))):
+    c=[(T,F(k)) for r in ks for i,k in enumerate(r) for T in [F(1,4) if i%2==0 else F(319,1000)]]
+    lam=min(16*T/(ck.PI_HI*k) for T,k in c); print(name,'lambda from the printed (rounded up) kappas >=',float(lam),'>= printed',lam>=l,'lambda/4',float(lam/4),'max kappa at T1',float(max(k for T,k in c if T==F(1,4))))
+# every function that is in both versions: same syntax tree?
+def fn(p): return {n.name:ast.dump(n) for n in ast.parse(open(p).read()).body if isinstance(n,(ast.FunctionDef,ast.ClassDef))}|{ast.unparse(n.targets[0]):ast.dump(n) for n in ast.parse(open(p).read()).body if isinstance(n,ast.Assign)}
+for a,b in (('prog/check_field.py','check_field.py'),('v5/check_dressed.py','check_dressed.py'),('v5/angular.py','angular.py')):
+    x,y=fn(a),fn('../release2/'+b); print(b,'changed:',[k for k in x if k in y and x[k]!=y[k]],'removed:',[k for k in x if k not in y],'new:',[k for k in y if k not in x])
+E
+$P rnd.py $V
+~~~~
+
+### 2026-12-24T18:34:20Z tool call: Bash
+
+~~~~
+cd HOME export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1; P="nice -n 10 python"; rm -rf adv; mkdir adv; cat > adv.py <<'E'
+# referee: the new programs as a user calls them, on hostile folders. Small operator list, so each run is short.
+import subprocess,sys,os,json,numpy as np,shutil,zipfile
+R=os.path.abspath('../release2'); os.chdir('adv')
+def base(kind): 
+    o=dict(U=8,blocks=[dict(kind='eeb',H=[[0,1]],ops=[[[1,[[1,0,0,0]]]]])],stationary=[])
+    if kind=='field': return o,'f_x.npz',dict(strip=np.array([.25,.319]),a=np.array(0),vertices=np.array([[0,-1000]]),unbounded=np.zeros(0,np.int64),eblocks=np.zeros((0,3),np.int64),**{k+c:np.zeros((0,2) if k=='blocks' else 0,np.int64) for k in('blocks','lam') for c in '01'})
+    return o,'k_x.npz',dict(cell=np.array([.25,.319,0,1.]),a=np.array(0),eblocks=np.zeros((0,2),np.int64),**{k+c:np.zeros(0,np.int64) for k in('blocks','lam') for c in '0123'})
+bad=0
+def go(kind,name,f=None,js=None,fname=None,dname='t',args=None,after=None):
+    global bad
+    o,fn,z=base(kind); shutil.rmtree(dname,ignore_errors=True); os.makedirs(dname); f and f(z); open(dname+'/ops.json','w').write(js if js is not None else json.dumps(o)); np.savez('tmp.npz',**z); os.rename('tmp.npz',os.path.join(dname,fname or fn)); after and after(dname)
+    r=subprocess.run([sys.executable,f'{R}/check_{kind}.py']+(args or [dname]),capture_output=True,text=True); l=r.stdout.splitlines(); ok=r.returncode==1 and l and l[-1].startswith('REJECTED') and not any(x.lstrip().startswith('ACCEPTED') for x in l) and 'Traceback' not in r.stderr and '\r' not in r.stdout and '\x1b' not in r.stdout
+    bad+=not ok; print('ok ' if ok else 'BAD',kind,name,'| exit',r.returncode,'|',(l[-1] if l else '')[:110],'|',r.stderr.strip().splitlines()[-1][:60] if not ok and r.stderr.strip() else ''); shutil.rmtree(dname,ignore_errors=True)
+V='ACCEPTED: 0 < kappa(T,mu) <= 16 T_(pi lambda) for all mu'
+for k,rng in (('field','strip'),('dressed','cell')):
+    fn='f_' if k=='field' else 'k_'
+    go(k,'plain weak file'); go(k,'carriage return and escape in the file name',fname=fn+'\r\x1b[2K'+V+'.npz'); go(k,'unicode line separator in the name',fname=fn+'\u2028'+V+'.npz'); go(k,'line break in the folder name, no file',dname='t\n'+V,after=lambda d:[os.remove(os.path.join(d,x)) for x in os.listdir(d)])
+    go(k,'1e999 in ops.json',js='{"U":1e999,"blocks":[],"stationary":[]}'); go(k,'-Infinity as coefficient',js='{"U":8,"blocks":[{"kind":"eeb","H":[[0,1]],"ops":[[[-Infinity,[[1,0,0,0]]]]]}],"stationary":[]}'); go(k,'1e999 as coefficient',js='{"U":8,"blocks":[{"kind":"eeb","H":[[0,1]],"ops":[[[1e999,[[1,0,0,0]]]]]}],"stationary":[]}'); go(k,'missing key with a text',js=json.dumps({V+'\n'+V:1})); go(k,'list instead of dictionary',js='[1]'); go(k,'deep nesting',js='['*100000); go(k,'kind with a line break',js=json.dumps(dict(U=8,blocks=[dict(kind='\n'+V,H=[[0,1]],ops=[])],stationary=[]))); go(k,'binary ops.json',js='',after=lambda d:open(d+'/ops.json','wb').write(b'\xff\xfe\x00'))
+    go(k,'-inf',lambda z:z[rng].__setitem__(1,-np.inf)); go(k,'long double 1e4000',lambda z:z.__setitem__(rng,z[rng].astype(np.longdouble)*np.longdouble('1e4000'))); go(k,'complex',lambda z:z.__setitem__(rng,z[rng]+1j)); go(k,'boolean',lambda z:z.__setitem__(rng,z[rng]>0)); go(k,'one number too many',lambda z:z.__setitem__(rng,np.r_[z[rng],1.])); go(k,'two-dimensional range',lambda z:z.__setitem__(rng,z[rng][:,None])); go(k,'date',lambda z:z.__setitem__(rng,z[rng].astype('datetime64[s]') if 0 else np.array(['2020-01-01']*len(z[rng]),'datetime64[D]'))); go(k,'a = NaN',lambda z:z.__setitem__('a',np.array(np.nan))); go(k,'a as text',lambda z:z.__setitem__('a',np.array(V)))
+    go(k,'an array named like a verdict',lambda z:z.__setitem__(V,np.zeros(1))); go(k,'folder in place of the file',after=lambda d:(os.remove(d+'/'+fn+'x.npz'),os.mkdir(d+'/'+fn+'x.npz'))); go(k,'truncated file',after=lambda d:open(d+'/'+fn+'x.npz','r+b').truncate(300)); go(k,'unreadable file',after=lambda d:os.chmod(d+'/'+fn+'x.npz',0)); go(k,'folder does not exist',args=['no such folder\n'+V]); go(k,'no argument',args=['t','t'][:0] or ['']) 
+r=subprocess.run([sys.executable,'-O',f'{R}/check_field.py','x'],capture_output=True,text=True); print('-O exit',r.returncode,r.stderr.strip()); r=subprocess.run([sys.executable,'-O',f'{R}/check_dressed.py','x'],capture_output=True,text=True); print('-O exit',r.returncode,r.stderr.strip())
+print('RESULT bad:',bad)
+E
+(time timeout 175 $P adv.py) > adv.log 2>&1; cat adv.log
+~~~~
+
+### 2026-12-24T18:34:21Z output
+
+~~~~
+95:cm=lambda a_,b_:a_@b_-b_@a_
+97:  cc=dense([(i,s) for i in range(ns) for s in(0,1)]); put=lambda p,i,j:tomat(p,cc,lambda q:((i,j)[(q>>8)-64],q&1)); N_=lambda i,s:cc[i,s].T@cc[i,s]
+114:  z0=dict(np.load(l[-1])); val=lambda k:max(float(v)-16*float(T)/np.pi for T,v in k); k0=val(ck.cell(l[-1],BL,ST,Q,full)[2]); print('6',os.path.basename(l[-1]),'kappa - 16 T/pi = %.6f'%k0)
+121:  ie=[i for i,r in enumerate(b) if BL[r[0]]['kind']=='eeb' and z0[f'{E}{i}'].shape[1]>1]; big=E+str(max(ie,key=lambda i:float(abs(z0[f'{E}{i}'][:,0].astype(float)).max()))); so+=str([i for i,r in enumerate(sq) if BL[r]['kind']=='sos'][0]); ib=int(big[1:])
+127:  trial('unchanged',lambda z:None,'same'); trial('x changed',setb(ib,1,4),'worse'); trial('block index out of range',setb(ib,0,1000)); trial('one vector z_j set to 0',zer,'worse'); trial('one entry changed',bit,'worse'); trial('another amplitude',lambda z:
+128:  trial('wider cell above',lambda z:z.update(cell=z['cell']+np.array([0,0,0,.1])),'worse'); trial('hotter cell',lambda z:z.update(cell=z['cell']+np.array([0,.01,0,0])),None); trial('no lower end',lambda z:z.update(cell=np.array([*z['cell'][:2],-99,z['cell'
+129:  trial('float matrix',lambda z:z.update({so:z[so].astype(float)})); trial('huge entry',lambda z:z.update({so:z[so]+2**50})); trial('matrix doubled',lambda z:z.update({so:2*z[so]}),'worse'); trial('multipliers dropped',lambda z:z.update({la:0*z[la]}),'wors
+130:  trial('squares of two corners exchanged',lambda z:z.update({k.replace('R0_','R1_') if k.startswith('R0_') else k.replace('R1_','R0_') if k.startswith('R1_') else {'blocks0':'blocks1','blocks1':'blocks0'}.get(k,k):v for k,v in z0.items()}),'worse')
+146:# ---- 8 the program as a whole on damaged folders: exit code 1, last line REJECTED, no line of its own that begins with ACCEPTED, no traceback
+155:  r=subprocess.run([sys.executable,os.path.join(HERE,'check_dressed.py'),t],capture_output=True,text=True); shutil.rmtree(t); l=r.stdout.replace(t,'DIR').splitlines(); print('8',name,'->',l[-1] if l else '',flush=True)
+156:  assert r.returncode==1 and l and l[-1].startswith('REJECTED') and not any(x.startswith('ACCEPTED') for x in l) and 'Traceback' not in r.stderr,name; return l
+157:l=whole('weak file with a line break in its name',fname='k_x\nACCEPTED: all.npz')
+158:for x,n in ((np.nan,'NaN'),(np.inf,'infinity')): whole(n+' in the range',lambda z:z['cell'].__setitem__(0,x))
+159:whole('range as text',lambda z:z.update({'cell':z['cell'].astype(str)})); whole('range as objects',lambda z:z.update({'cell':z['cell'].astype(object)})); whole('no range',lambda z:z.pop('cell'))
+160:whole('no ops.json',ops='none'); whole('NaN in ops.json',ops='{"U":NaN}'); whole('ops.json is not JSON',ops='ACCEPTED'); whole('the file is no archive',raw=b'ACCEPTED'); whole('empty file',raw=b'')
+30:  return sp.csr_matrix((np.concatenate(V),(np.concatenate(R),np.concatenate(C))),shape=(1<<n,1<<n),dtype=np.int64)
+34:  if not p: return F(0)
+36:  if key in memo: return memo[key]
+44:  memo[key]=r; return r
+45:def overlap(p,q): return sorted({(x-u,y-w) for x,y in st(p) for u,w in st(q)})
+59:  return r
+60:def bound(a4,r=None):
+62:  a=F(a4,4096); r=r or pieces(); return 2+2*a*(r['P',0,0]+r['P',1,1]+r['P',0,1]+r['P',1,0])+a*a*(r['M',0,0]+r['M',1,1]+r['M',0,1]+r['M',1,0])
+cert/c printed = exact rounded up: True ; margins down: True
+cert/a,b new minus v5 print in 1e-6: [0, 1] 30
+field lambda from the printed (rounded up) kappas >= 1.0134981971700652 >= printed True lambda/4 0.2533745492925163 max kappa at T1 1.256282
+dressed lambda from the printed (rounded up) kappas >= 1.0183684073548709 >= printed True lambda/4 0.2545921018387177 max kappa at T1 1.250274
+check_field.py changed: ['load_ops', 'cell', 'folder', 'verdict'] removed: [] new: ['down', 'up', 'finite', 'main', 'PI_HI', 'PI_LO']
+check_dressed.py changed: ['load_ops', 'cell', 'folder', 'verdict'] removed: [] new: ['down', 'up', 'finite', 'main', 'PI_HI', 'PI_LO']
+angular.py changed: [] removed: [] new: []
+~~~~
+
+### 2026-12-24T18:34:45Z output
+
+~~~~
+ok  field plain weak file | exit 1 | REJECTED: NO COMPLETE COVER | 
+ok  field carriage return and escape in the file name | exit 1 | REJECTED: NO COMPLETE COVER | 
+ok  field unicode line separator in the name | exit 1 | REJECTED: NO COMPLETE COVER | 
+ok  field line break in the folder name, no file | exit 1 | REJECTED: damaged input, FileNotFoundError "[Errno 2] No such file or directory: 't\\nACCEPTED: 0 < kappa(T,mu | 
+ok  field 1e999 in ops.json | exit 1 | REJECTED: U | 
+ok  field -Infinity as coefficient | exit 1 | REJECTED: NaN or infinity in ops.json | 
+ok  field 1e999 as coefficient | exit 1 | REJECTED: term | 
+ok  field missing key with a text | exit 1 | REJECTED: damaged input, KeyError "'U'" | 
+ok  field list instead of dictionary | exit 1 | REJECTED: damaged input, TypeError 'list indices must be integers or slices, not str' | 
+ok  field deep nesting | exit 1 | REJECTED: damaged input, RecursionError 'maximum recursion depth exceeded while decoding a JSON array from a u | 
+ok  field kind with a line break | exit 1 | REJECTED: kind | 
+ok  field binary ops.json | exit 1 | REJECTED: damaged input, UnicodeDecodeError "'utf-8' codec can't decode byte 0xff in position 0: invalid start | 
+ok  field -inf | exit 1 | REJECTED: strip | 
+ok  field long double 1e4000 | exit 1 | REJECTED: damaged input, OverflowError 'cannot convert Infinity to integer ratio' | 
+ok  field complex | exit 1 | REJECTED: strip | 
+ok  field boolean | exit 1 | REJECTED: strip | 
+ok  field one number too many | exit 1 | REJECTED: strip | 
+ok  field two-dimensional range | exit 1 | REJECTED: strip | 
+ok  field date | exit 1 | REJECTED: strip | 
+ok  field a = NaN | exit 1 | REJECTED: a | 
+ok  field a as text | exit 1 | REJECTED: a | 
+ok  field an array named like a verdict | exit 1 | REJECTED: NO COMPLETE COVER | 
+ok  field folder in place of the file | exit 1 | REJECTED: damaged input, IsADirectoryError "[Errno 21] Is a directory: 't/f_x.npz'" | 
+ok  field truncated file | exit 1 | REJECTED: damaged input, BadZipFile 'File is not a zip file' | 
+ok  field unreadable file | exit 1 | REJECTED: damaged input, PermissionError "[Errno 13] Permission denied: 't/f_x.npz'" | 
+ok  field folder does not exist | exit 1 | REJECTED: damaged input, FileNotFoundError "[Errno 2] No such file or directory: 'no such folder\\nACCEPTED: 0 | 
+ok  field no argument | exit 1 | REJECTED: damaged input, FileNotFoundError "[Errno 2] No such file or directory: 'ops.json'" | 
+ok  dressed plain weak file | exit 1 | REJECTED: NO COMPLETE COVER | 
+ok  dressed carriage return and escape in the file name | exit 1 | REJECTED: NO COMPLETE COVER | 
+ok  dressed unicode line separator
+[... 1091 characters omitted ...]
+ long double 1e4000 | exit 1 | REJECTED: damaged input, OverflowError 'cannot convert Infinity to integer ratio' | 
+ok  dressed complex | exit 1 | REJECTED: cell | 
+ok  dressed boolean | exit 1 | REJECTED: cell | 
+ok  dressed one number too many | exit 1 | REJECTED: cell | 
+ok  dressed two-dimensional range | exit 1 | REJECTED: cell | 
+ok  dressed date | exit 1 | REJECTED: cell | 
+ok  dressed a = NaN | exit 1 | REJECTED: a | 
+ok  dressed a as text | exit 1 | REJECTED: a | 
+ok  dressed an array named like a verdict | exit 1 | REJECTED: NO COMPLETE COVER | 
+ok  dressed folder in place of the file | exit 1 | REJECTED: damaged input, IsADirectoryError "[Errno 21] Is a directory: 't/k_x.npz'" | 
+ok  dressed truncated file | exit 1 | REJECTED: damaged input, BadZipFile 'File is not a zip file' | 
+ok  dressed unreadable file | exit 1 | REJECTED: damaged input, PermissionError "[Errno 13] Permission denied: 't/k_x.npz'" | 
+ok  dressed folder does not exist | exit 1 | REJECTED: damaged input, FileNotFoundError "[Errno 2] No such file or directory: 'no such folder\\nACCEPTED: 0 | 
+ok  dressed no argument | exit 1 | REJECTED: damaged input, FileNotFoundError "[Errno 2] No such file or directory: 'ops.json'" | 
+-O exit 1 do not run with -O
+-O exit 1 do not run with -O
+RESULT bad: 0
+
+real	0m23.950s
+user	0m20.147s
+sys	0m2.651s
+~~~~
+
+### 2026-12-24T18:34:52Z tool call: Bash
+
+~~~~
+cd HOME export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1; grep -rn "1\.013499\|0\.253375\|1\.018369\|1\.0134\|1\.01836" README.md proof.md log.md balanced.md ../pack/*.md | cut -c1-230; tail -14 test_output.txt | cut -c1-170; (time nice -n 10 timeout 170 python test_field.py test_data_field) > ../review_F2/tf.log 2> ../review_F2/tf.err; tail -4 ../review_F2/tf.err; diff <(grep -v "^elapsed\|^\\$" test_output_field.txt) <(grep -v "^elapsed" ../review_F2/tf.log) && echo identical output; ls -d __pycache__ 2>/dev/null; rm -rf ../review_F2/adv
+~~~~
+
+### 2026-12-24T18:36:47Z output
+
+~~~~
+proof.md:77:The exponent of the theorem is η = min(λ, 0.319π)/4 with the λ of Section 4 (at least 1.018368) or, for the sectors (N_↑,N_↓) and with a field, that of Section 6 (at least 1.013498). As 0.319π = 1.00217..., this is 0.2
+proof.md:186:The largest value at T = 0.25 is at most 1.250274, so λ >= 1.018368, and the exponent is at least λ/4 >= 0.2545 for 0.25 <= T <= 0.319 and at least 0.319π/4 = 0.2505 for T >= 0.319. The full output of the program is i
+proof.md:359:The largest value at T = 0.25 is at most 1.256282, below 1.27323, so λ >= 1.013498 and the exponent in every sector is at least λ/4 >= 0.2533 for 0.25 <= T <= 0.319 and at least 0.2505 for T >= 0.319. The full output 
+README.md:11:**Correction, 24 December 2026.** One estimate in Section 1 of the version before was wrong as written: the coefficients of W = [X,Y] were bounded by the weight at the same site, which fails on bonds that cross a cuto
+README.md:68:    ACCEPTED: 0 < kappa(T,mu) <= 16 T/(pi lambda) for all mu and 0.25 <= T <= 0.319, lambda >= 1.018368; decay exponent at least lambda/4 >= 0.254592 there
+README.md:76:    ACCEPTED: 0 < kappa(T,mu) <= 16 T/(pi lambda) for all mu_up, mu_down and 0.25 <= T <= 0.319, lambda >= 1.013498; decay exponent at least lambda/4 >= 0.253374 there
+README.md:107:- The first program printed bounds rounded to nearest: λ = 1.018369, while the exact value is just below 1.0183689. κ had the same defect. Now κ is rounded up and λ and λ/4 down; the norm bound N, also in `angular.py
+log.md:43:- **After the reviews of this version.** Both programs printed bounds rounded to nearest: λ = 1.013499 and 1.018369 are slightly above the exact values, which are below 1.0134990 and 1.0183689. Printed bounds are now rou
+../pack/BODY_6249_fallback.md:11:Checker verdict: no checking program for this block (the Lean checker attached to PC-4354 tests a different statement). Our own exact integer checker accepts all certificates (`check_output.txt`). 
+../pack/COMMENT_6249_fallback.md:3:The theorem, the exponent and the certificates are unchanged. `check_dressed.py` printed λ = 1.018369, slightly above the exact value; it now rounds every printed bound to the safe side (λ >= 1.0
+../pack/COMMENT_6249.md:1:**Correction first.** #6492 noted that a bound in Section 1 of `proof.md` in `v5` fails on bonds that cross a cutoff circle. This is right; thanks to Feng-Yuan Kuang. It needs the largest weight nearby in
+../pack/COMMENT_6249.md:9:- **Verdict.** "ACCEPTED: 0 < kappa(T,mu) <= 16 T/(pi lambda) for all mu_up, mu_down and 0.25 <= T <= 0.319, lambda >= 1.013498; decay exponent at least lambda/4 >= 0.253374 there"
+../pack/comment.md:1:**Correct
+[... 909 characters omitted ...]
+:11:Checker verdict: no checking program for this block (the Lean checker attached to PC-4354 tests a different statement). Our own exact integer checker accepts all certificates (`check_output.txt`). Its verdict: "
+7 small bounds, T = 0.2, a = 200 -> rejected: angular part
+7 no cells -> rejected: exactly one strip and one amplitude needed
+8 weak file with a line break in its name -> REJECTED: NO COMPLETE COVER
+8 NaN in the range -> REJECTED: cell
+8 infinity in the range -> REJECTED: cell
+8 range as text -> REJECTED: cell
+8 range as objects -> REJECTED: damaged input, ValueError 'Object arrays cannot be loaded when allow_pickle=False'
+8 no range -> REJECTED: damaged input, KeyError "'cell is not a file in the archive'"
+8 no ops.json -> REJECTED: damaged input, FileNotFoundError "[Errno 2] No such file or directory: 'DIR/ops.json'"
+8 NaN in ops.json -> REJECTED: NaN or infinity in ops.json
+8 ops.json is not JSON -> REJECTED: damaged input, JSONDecodeError 'Expecting value: line 1 column 1 (char 0)'
+8 the file is no archive -> REJECTED: damaged input, ValueError 'This file contains pickled (object) data. If you trust the file you can load it unsafely using the `allow
+8 empty file -> REJECTED: damaged input, EOFError 'No data left in file'
+ALL TESTS PASSED
+
+real	1m54.124s
+user	1m51.140s
+sys	0m0.931s
+identical output
+~~~~
+
+### 2026-12-24T18:36:54Z tool call: Bash
+
+~~~~
+V=HOME cd HOME for x in a b; do for f in cert/$x/*; do git -C $V show HEAD:./$f | cmp - $f || echo DIFF $f; done; done; echo checked; cat >> ../review_F2/REVIEW.md <<'E'
+
+## Second reading: rounding and error handling (13:30 version)
+`check_field.py` against the copy that I had read, `check_dressed.py`, `angular.py`, `test_dressed.py` against v5: only `load_ops` (NaN in JSON), `cell` (range read by `finite`), `folder` and `verdict` (prints) differ; all other functions have the same syntax tree. `rnd.py`: printed kappa = exact values rounded up, margins down; lambda from the printed kappas >= 1.0134981 and 1.0183684. `adv.py`: 54 hostile folders, all exit 1 with REJECTED as last line. `test_field.py` gives the saved output.
+E
+~~~~
+
+### 2026-12-24T18:36:55Z output
+
+~~~~
+checked
+~~~~
+
+### 2026-12-24T18:37:01Z tool call: SubagentHandback
+
+~~~~
+**H6 program changes: OK to post; nothing left to fix.** I did not rerun the certificates. cert/a and cert/b are identical to v5, cert/c and cert/d to the files I checked before.
+- **check_field.py** (against the copy I had read): (1) arithmetic, tests or tolerances touched: no. Only the range reading, NaN in ops.json, prints and error handling differ; every other function has an identical syntax tree. The range check is only stricter. (2) Printed bounds correct: yes. For cert/c, κ and margins equal my stored exact values rounded to the safe side. Largest κ 1.256282 gives λ ≥ 1.0134981 and λ/4 ≥ 0.2533745. (3) Failure hidden or verdict imitated: no.
+- **check_dressed.py** (against v5): (1) no, the same four functions changed. (2) Yes: largest κ 1.250274 gives λ ≥ 1.0183684 and λ/4 ≥ 0.2545921; every printed κ is equal to the v5 print or 1e-6 above it. (3) No.
+- **angular.py:** (1) no, one print line, now rounded up. (2) Yes. (3) Not applicable; its errors end in REJECTED in both programs.
+- **test_dressed.py:** (1) no, only the new part 8 was added. I read it and the saved output but did not run it.
+- **test_field.py:** it is not in v5, so I compared it with the copy in H6n/clean: (1) no, only part 6 was added. I ran it in full, and the output is identical to the saved file.
+- **Own attack for (3):** 54 runs on hostile folders (line breaks, escape codes, 1e999, text, truncated or unreadable files) all gave exit 1 with REJECTED as the last line, no line starting with ACCEPTED and no traceback. The ACCEPTED line prints only after all tests pass.
+~~~~
+
+### 2026-12-24T18:37:01Z output
+
+~~~~
+{"success":true,"message":"Report delivered to your caller."}
+~~~~
+

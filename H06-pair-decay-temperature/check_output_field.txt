@@ -1,0 +1,20 @@
+$ python check_field.py cert/c cert/d
+50 blocks, 109526 moments, 82251 independent, t=149s
+'f_s1.npz' T [0.25,0.319] vertices (1,-3) (2.25,-1.75) unbounded [] both spins alike a = -160/4096 kappa <= 1.206670 1.236073 1.251830 1.258324 residual 1.5e-03 margin 0.02141 t=217s
+'f_s2.npz' T [0.25,0.319] vertices (2.25,-1.75) (2.75,-1.25) unbounded [] both spins alike a = -160/4096 kappa <= 1.244756 1.244012 1.250913 1.249770 residual 1.5e-03 margin 0.02232 t=283s
+'f_s3.npz' T [0.25,0.319] vertices (2.75,-1.25) (3.25,-0.75) unbounded [] both spins alike a = -160/4096 kappa <= 1.252015 1.247153 1.245707 1.241347 residual 1.4e-03 margin 0.02122 t=362s
+'f_s4.npz' T [0.25,0.319] vertices (3.25,-0.75) (3.75,-0.25) unbounded [] both spins alike a = -160/4096 kappa <= 1.256282 1.247959 1.239400 1.233728 residual 3.2e-03 margin 0.01695 t=427s
+'f_s5.npz' T [0.25,0.319] vertices (3.75,-0.25) (4.25,0.25) unbounded [] both spins alike a = -160/4096 kappa <= 1.243412 1.236094 1.224684 1.220319 residual 4.1e-03 margin 0.02982 t=485s
+'f_s6.npz' T [0.25,0.319] vertices (4.25,0.25) (5,1) unbounded [] both spins alike a = -160/4096 kappa <= 1.210554 1.200569 1.186060 1.185219 residual 2.5e-03 margin 0.06268 t=551s
+'f_s7.npz' T [0.25,0.319] vertices (5,1) (6,2) unbounded [] both spins alike a = -160/4096 kappa <= 1.183349 1.174398 1.210838 1.214392 residual 3.0e-03 margin 0.06240 t=617s
+46 blocks, 30827 moments, 23602 independent, t=651s
+'f_low.npz' T [0.25,0.319] vertices (1,-3) unbounded [(-1, 0), (0, -1)] both spins alike a = -160/4096 kappa <= 1.253374 1.251362 residual 1.2e-03 margin 0.01986 t=653s
+'f_q1.npz' T [0.25,0.319] vertices (1,-2) unbounded [(1, 0), (0, -1)]  a = -160/4096 kappa <= 1.150207 1.144364 residual 1.2e-03 margin 0.12303 t=655s
+'f_q2.npz' T [0.25,0.319] vertices (2,-1) unbounded [(1, 0), (0, -1)]  a = -160/4096 kappa <= 1.220271 1.204066 residual 1.8e-03 margin 0.05296 t=657s
+'f_q3.npz' T [0.25,0.319] vertices (3,0) unbounded [(1, 0), (0, -1)]  a = -160/4096 kappa <= 1.185929 1.175590 residual 2.5e-03 margin 0.08731 t=660s
+'f_q4.npz' T [0.25,0.319] vertices (4,1) unbounded [(1, 0), (0, -1)]  a = -160/4096 kappa <= 1.119643 1.114352 residual 4.3e-03 margin 0.15359 t=662s
+'f_q5.npz' T [0.25,0.319] vertices (5,2) unbounded [(1, 0), (0, -1)]  a = -160/4096 kappa <= 1.072090 1.070617 residual 4.7e-03 margin 0.20114 t=664s
+angular part: N <= 6.370 for |a| = 160/4096, allowed 9.916
+ACCEPTED: 0 < kappa(T,mu) <= 16 T/(pi lambda) for all mu_up, mu_down and 0.25 <= T <= 0.319, lambda >= 1.013498; decay exponent at least lambda/4 >= 0.253374 there
+for T >= 0.319, with a = 0, kappa = 16/pi^2 and q = 0.319 pi/8 (operator inequality, see the text): at least 0.319 pi/4 >= 0.250542
+elapsed 11.1 min, 0.95 GB

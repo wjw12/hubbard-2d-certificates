@@ -1,3 +1,4 @@
+$ python angular.py
 ('M', 0, 0) 212.384273
 ('M', 0, 1) 195.473432
 ('M', 1, 0) 195.473432
@@ -6,13 +7,15 @@
 ('P', 0, 1) 8.000004
 ('P', 1, 0) 8.000004
 ('P', 1, 1) 12.000003
-|a| <= 100/4096: N(O_c)+N(O_s) <= 4.4393
-|a| <= 150/4096: N(O_c)+N(O_s) <= 6.0236
-|a| <= 170/4096: N(O_c)+N(O_s) <= 6.7254
+|a| <= 100/4096: N(O_c)+N(O_s) <= 4.4394
+|a| <= 150/4096: N(O_c)+N(O_s) <= 6.0237
+|a| <= 170/4096: N(O_c)+N(O_s) <= 6.7255
 |a| <= 200/4096: N(O_c)+N(O_s) <= 7.8511
-46 blocks, 15476 moments, 9184 independent, t=32s
-T [0.25,0.319] mu [-inf,-1] a = -160/4096 kappa <= 1.241184 1.239211 residual 8.2e-05 margin 0.03206 t=36s
+$ python check_dressed.py cert/b
+46 blocks, 15476 moments, 9184 independent, t=35s
+T [0.25,0.319] mu [-inf,-1] a = -160/4096 kappa <= 1.241184 1.239212 residual 8.2e-05 margin 0.03205 t=36s
 REJECTED: NO COMPLETE COVER
+$ python test_dressed.py test_data
 1 products and commutators, largest error 0
 2 symmetry orbits, largest error 2.1e-17; spin relations 5.4e-17; mean |<m>| 0.002, max 1.000
 3 smallest value of 180 energy-entropy expressions / <B+B> in free thermal states 2.09e-02; at T = 20 with the best z_j 1.05e-03 T
@@ -35,14 +38,14 @@ REJECTED: NO COMPLETE COVER
 6 huge entry -> rejected (Bad: R1_0)
 6 matrix doubled -> kappa - 16 T/pi = 349.961880
 6 multipliers dropped -> kappa - 16 T/pi = 45.497463
-6 NaN cell -> rejected (ValueError: cannot convert NaN to integer ratio)
+6 NaN cell -> rejected (Bad: cell)
 6 squares of two corners exchanged -> kappa - 16 T/pi = 10.822477
-7 complete -> angular part: N <= 6.370 for |a| = 160/4096, allowed 9.584
-ACCEPTED: 0 < kappa(T,mu) <= 16 T/(pi lambda) for all mu and 0.25 <= T <= 0.319, lambda = 1.030928; decay exponent at least lambda/4 = 0.257732 there
-for T >= 0.319, with a = 0, kappa = 16/pi^2 and q = 0.319 pi/8 (operator inequality, see the text): at least 0.319 pi/4 = 0.250542
-7 order of the files -> angular part: N <= 6.370 for |a| = 160/4096, allowed 9.584
-ACCEPTED: 0 < kappa(T,mu) <= 16 T/(pi lambda) for all mu and 0.25 <= T <= 0.319, lambda = 1.030928; decay exponent at least lambda/4 = 0.257732 there
-for T >= 0.319, with a = 0, kappa = 16/pi^2 and q = 0.319 pi/8 (operator inequality, see the text): at least 0.319 pi/4 = 0.250542
+7 complete -> angular part: N <= 6.370 for |a| = 160/4096, allowed 9.583
+ACCEPTED: 0 < kappa(T,mu) <= 16 T/(pi lambda) for all mu and 0.25 <= T <= 0.319, lambda >= 1.030927; decay exponent at least lambda/4 >= 0.257731 there
+for T >= 0.319, with a = 0, kappa = 16/pi^2 and q = 0.319 pi/8 (operator inequality, see the text): at least 0.319 pi/4 >= 0.250542
+7 order of the files -> angular part: N <= 6.370 for |a| = 160/4096, allowed 9.583
+ACCEPTED: 0 < kappa(T,mu) <= 16 T/(pi lambda) for all mu and 0.25 <= T <= 0.319, lambda >= 1.030927; decay exponent at least lambda/4 >= 0.257731 there
+for T >= 0.319, with a = 0, kappa = 16/pi^2 and q = 0.319 pi/8 (operator inequality, see the text): at least 0.319 pi/4 >= 0.250542
 7 gap in mu -> rejected: NO COMPLETE COVER
 7 ends at 3.9 -> rejected: NO COMPLETE COVER
 7 starts at -98 -> rejected: NO COMPLETE COVER
@@ -58,12 +61,23 @@ rejected: NO COMPLETE COVER
 7 one open cell -> not closed: mu [1,4]
 rejected: NO COMPLETE COVER
 7 open cell covered by others -> not closed: mu [0,2]
-angular part: N <= 6.370 for |a| = 160/4096, allowed 9.584
-ACCEPTED: 0 < kappa(T,mu) <= 16 T/(pi lambda) for all mu and 0.25 <= T <= 0.319, lambda = 1.030928; decay exponent at least lambda/4 = 0.257732 there
-for T >= 0.319, with a = 0, kappa = 16/pi^2 and q = 0.319 pi/8 (operator inequality, see the text): at least 0.319 pi/4 = 0.250542
-7 small bounds, T = 0.25, a = 200 -> angular part: N <= 7.851 for |a| = 200/4096, allowed 8.418
-ACCEPTED: 0 < kappa(T,mu) <= 16 T/(pi lambda) for all mu and 0.25 <= T <= 0.319, lambda = 1.100000; decay exponent at least lambda/4 = 0.275000 there
-for T >= 0.319, with a = 0, kappa = 16/pi^2 and q = 0.319 pi/8 (operator inequality, see the text): at least 0.319 pi/4 = 0.250542
+angular part: N <= 6.370 for |a| = 160/4096, allowed 9.583
+ACCEPTED: 0 < kappa(T,mu) <= 16 T/(pi lambda) for all mu and 0.25 <= T <= 0.319, lambda >= 1.030927; decay exponent at least lambda/4 >= 0.257731 there
+for T >= 0.319, with a = 0, kappa = 16/pi^2 and q = 0.319 pi/8 (operator inequality, see the text): at least 0.319 pi/4 >= 0.250542
+7 small bounds, T = 0.25, a = 200 -> angular part: N <= 7.852 for |a| = 200/4096, allowed 8.418
+ACCEPTED: 0 < kappa(T,mu) <= 16 T/(pi lambda) for all mu and 0.25 <= T <= 0.319, lambda >= 1.100000; decay exponent at least lambda/4 >= 0.275000 there
+for T >= 0.319, with a = 0, kappa = 16/pi^2 and q = 0.319 pi/8 (operator inequality, see the text): at least 0.319 pi/4 >= 0.250542
 7 small bounds, T = 0.2, a = 200 -> rejected: angular part
 7 no cells -> rejected: exactly one strip and one amplitude needed
+8 weak file with a line break in its name -> REJECTED: NO COMPLETE COVER
+8 NaN in the range -> REJECTED: cell
+8 infinity in the range -> REJECTED: cell
+8 range as text -> REJECTED: cell
+8 range as objects -> REJECTED: damaged input, ValueError 'Object arrays cannot be loaded when allow_pickle=False'
+8 no range -> REJECTED: damaged input, KeyError "'cell is not a file in the archive'"
+8 no ops.json -> REJECTED: damaged input, FileNotFoundError "[Errno 2] No such file or directory: 'DIR/ops.json'"
+8 NaN in ops.json -> REJECTED: NaN or infinity in ops.json
+8 ops.json is not JSON -> REJECTED: damaged input, JSONDecodeError 'Expecting value: line 1 column 1 (char 0)'
+8 the file is no archive -> REJECTED: damaged input, ValueError 'This file contains pickled (object) data. If you trust the file you can load it unsafely using the `allow_pickle=` keyword argument or `pickle.load()`.'
+8 empty file -> REJECTED: damaged input, EOFError 'No data left in file'
 ALL TESTS PASSED
