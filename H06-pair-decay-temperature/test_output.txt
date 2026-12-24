@@ -1,0 +1,69 @@
+('M', 0, 0) 212.384273
+('M', 0, 1) 195.473432
+('M', 1, 0) 195.473432
+('M', 1, 1) 212.384273
+('P', 0, 0) 12.000003
+('P', 0, 1) 8.000004
+('P', 1, 0) 8.000004
+('P', 1, 1) 12.000003
+|a| <= 100/4096: N(O_c)+N(O_s) <= 4.4393
+|a| <= 150/4096: N(O_c)+N(O_s) <= 6.0236
+|a| <= 170/4096: N(O_c)+N(O_s) <= 6.7254
+|a| <= 200/4096: N(O_c)+N(O_s) <= 7.8511
+46 blocks, 15476 moments, 9184 independent, t=32s
+T [0.25,0.319] mu [-inf,-1] a = -160/4096 kappa <= 1.241184 1.239211 residual 8.2e-05 margin 0.03206 t=36s
+REJECTED: NO COMPLETE COVER
+1 products and commutators, largest error 0
+2 symmetry orbits, largest error 2.1e-17; spin relations 5.4e-17; mean |<m>| 0.002, max 1.000
+3 smallest value of 180 energy-entropy expressions / <B+B> in free thermal states 2.09e-02; at T = 20 with the best z_j 1.05e-03 T
+4 ring of 4 |S - H - formula|/eps^2 at eps = .04, .02: 4.74e+00 1.17e+00
+4 open 2x2 |S - H - formula|/eps^2 at eps = .04, .02: 4.24e+00 1.05e+00
+5 norm bounds hold; largest ratio norm/bound 1.000; total bound at 200/4096: 7.8511
+6 k_0.25_0.275_1_2.npz kappa - 16 T/pi = 0.050294
+6 unchanged -> kappa - 16 T/pi = 0.050294
+6 x changed -> kappa - 16 T/pi = 1.041497
+6 block index out of range -> rejected (Bad: block)
+6 one vector z_j set to 0 -> kappa - 16 T/pi = 0.319867
+6 one entry changed -> kappa - 16 T/pi = 0.738890
+6 another amplitude -> kappa - 16 T/pi = 4.009643
+6 amplitude outside the range -> rejected (Bad: a)
+6 amplitude as a float -> rejected (Bad: a)
+6 wider cell above -> kappa - 16 T/pi = 0.555012
+6 hotter cell -> kappa - 16 T/pi = 0.106643
+6 no lower end -> rejected (Bad: block)
+6 float matrix -> rejected (Bad: R1_0)
+6 huge entry -> rejected (Bad: R1_0)
+6 matrix doubled -> kappa - 16 T/pi = 349.961880
+6 multipliers dropped -> kappa - 16 T/pi = 45.497463
+6 NaN cell -> rejected (ValueError: cannot convert NaN to integer ratio)
+6 squares of two corners exchanged -> kappa - 16 T/pi = 10.822477
+7 complete -> angular part: N <= 6.370 for |a| = 160/4096, allowed 9.584
+ACCEPTED: 0 < kappa(T,mu) <= 16 T/(pi lambda) for all mu and 0.25 <= T <= 0.319, lambda = 1.030928; decay exponent at least lambda/4 = 0.257732 there
+for T >= 0.319, with a = 0, kappa = 16/pi^2 and q = 0.319 pi/8 (operator inequality, see the text): at least 0.319 pi/4 = 0.250542
+7 order of the files -> angular part: N <= 6.370 for |a| = 160/4096, allowed 9.584
+ACCEPTED: 0 < kappa(T,mu) <= 16 T/(pi lambda) for all mu and 0.25 <= T <= 0.319, lambda = 1.030928; decay exponent at least lambda/4 = 0.257732 there
+for T >= 0.319, with a = 0, kappa = 16/pi^2 and q = 0.319 pi/8 (operator inequality, see the text): at least 0.319 pi/4 = 0.250542
+7 gap in mu -> rejected: NO COMPLETE COVER
+7 ends at 3.9 -> rejected: NO COMPLETE COVER
+7 starts at -98 -> rejected: NO COMPLETE COVER
+7 two strips -> rejected: exactly one strip and one amplitude needed
+7 strip ends at 0.3 -> rejected: NO COMPLETE COVER
+7 one cell with another amplitude -> rejected: exactly one strip and one amplitude needed
+7 bound 0 in one cell -> not closed: mu [1,4]
+rejected: NO COMPLETE COVER
+7 negative bound -> not closed: mu [1,4]
+rejected: NO COMPLETE COVER
+7 bound at the threshold -> not closed: mu [1,4]
+rejected: NO COMPLETE COVER
+7 one open cell -> not closed: mu [1,4]
+rejected: NO COMPLETE COVER
+7 open cell covered by others -> not closed: mu [0,2]
+angular part: N <= 6.370 for |a| = 160/4096, allowed 9.584
+ACCEPTED: 0 < kappa(T,mu) <= 16 T/(pi lambda) for all mu and 0.25 <= T <= 0.319, lambda = 1.030928; decay exponent at least lambda/4 = 0.257732 there
+for T >= 0.319, with a = 0, kappa = 16/pi^2 and q = 0.319 pi/8 (operator inequality, see the text): at least 0.319 pi/4 = 0.250542
+7 small bounds, T = 0.25, a = 200 -> angular part: N <= 7.851 for |a| = 200/4096, allowed 8.418
+ACCEPTED: 0 < kappa(T,mu) <= 16 T/(pi lambda) for all mu and 0.25 <= T <= 0.319, lambda = 1.100000; decay exponent at least lambda/4 = 0.275000 there
+for T >= 0.319, with a = 0, kappa = 16/pi^2 and q = 0.319 pi/8 (operator inequality, see the text): at least 0.319 pi/4 = 0.250542
+7 small bounds, T = 0.2, a = 200 -> rejected: angular part
+7 no cells -> rejected: exactly one strip and one amplitude needed
+ALL TESTS PASSED

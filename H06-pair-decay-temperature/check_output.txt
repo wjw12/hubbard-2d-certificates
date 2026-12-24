@@ -1,0 +1,14 @@
+$ python check_dressed.py cert/a cert/b
+50 blocks, 54892 moments, 31411 independent, t=158s
+T [0.25,0.319] mu [-1,0.25] a = -160/4096 kappa <= 1.200893 1.247835 1.230663 1.250272 residual 1.7e-04 margin 0.02540 t=186s
+T [0.25,0.319] mu [0.25,0.75] a = -160/4096 kappa <= 1.242546 1.248477 1.241582 1.247260 residual 1.6e-04 margin 0.02476 t=213s
+T [0.25,0.319] mu [0.75,1.25] a = -160/4096 kappa <= 1.249331 1.242713 1.244236 1.237795 residual 2.6e-04 margin 0.02391 t=253s
+T [0.25,0.319] mu [1.25,1.75] a = -160/4096 kappa <= 1.250274 1.233824 1.242288 1.227304 residual 2.5e-03 margin 0.02297 t=288s
+T [0.25,0.319] mu [1.75,2.25] a = -160/4096 kappa <= 1.237067 1.217710 1.228734 1.212179 residual 3.7e-03 margin 0.03617 t=326s
+T [0.25,0.319] mu [2.25,3] a = -160/4096 kappa <= 1.201516 1.177782 1.191757 1.175360 residual 3.2e-04 margin 0.07172 t=364s
+T [0.25,0.319] mu [3,4] a = -160/4096 kappa <= 1.176800 1.204031 1.169341 1.208799 residual 3.6e-04 margin 0.06921 t=406s
+46 blocks, 15476 moments, 9184 independent, t=440s
+T [0.25,0.319] mu [-inf,-1] a = -160/4096 kappa <= 1.241184 1.239211 residual 8.2e-05 margin 0.03206 t=441s
+angular part: N <= 6.370 for |a| = 160/4096, allowed 9.822
+ACCEPTED: 0 < kappa(T,mu) <= 16 T/(pi lambda) for all mu and 0.25 <= T <= 0.319, lambda = 1.018369; decay exponent at least lambda/4 = 0.254592 there
+for T >= 0.319, with a = 0, kappa = 16/pi^2 and q = 0.319 pi/8 (operator inequality, see the text): at least 0.319 pi/4 = 0.250542
