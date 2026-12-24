@@ -20,9 +20,9 @@ u=2.0**-53; SAFE=1.001; t0=time.time()
 gam=lambda k:(k+2)*u/(1-(k+2)*u)
 fro=lambda M:float(np.sqrt((M*M).sum()))*(1+1e-9)
 U=8
-def fail(m): print('REJECTED:',m); sys.exit(1)
+def fail(m): print('REJECTED:',ascii(str(m))[1:-1]); sys.exit(1)      # one line: text from the file cannot imitate a verdict
 if not __debug__: fail('do not run with -O: assertions are part of the check')
-def malformed(t,v,tb): print(f'REJECTED: malformed file or failed assertion ({t.__name__}: {str(v)[:100]})')
+def malformed(t,v,tb): print(f'REJECTED: malformed file or failed assertion ({t.__name__}: {ascii(str(v)[:100])})')
 sys.excepthook=malformed                              # any exception, also a NaN met by Fraction, ends the program with exit code 1
 # ---- input: integer arrays of fixed type and shape only
 z=np.load(sys.argv[1],allow_pickle=False)

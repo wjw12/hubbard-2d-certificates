@@ -36,7 +36,8 @@ def require(ok, what):
 
 N, u = 16, 2.0 ** -53
 gam = lambda k: k * u / (1 - k * u)                 # standard rounding constant
-say = lambda *a: print(*a, flush=True)
+def say(*a):  # text from an input file cannot start a new line or move the cursor
+    print(*("".join(c if " " <= c <= "~" else f"\\x{ord(c):02x}" for c in str(x)) for x in a), flush=True)
 
 
 # ------------------------------------------------------------------ one spin species on the 4-cube = 4x4 torus

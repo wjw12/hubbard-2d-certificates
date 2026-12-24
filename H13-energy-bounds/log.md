@@ -61,3 +61,59 @@ Floating-point values unless marked "certified". Energies per site, U = 8, densi
 
 ## Other densities
 - Open 16x4 strips with 64, 60, 52, 48, 32 electrons, each started from two 8x4 states (200 multiplets) and optimised at 200 and 400 multiplets; 2 to 12 minutes each on another machine. Certified values with and without rotations are in `bounds_density.json`. They are good, not best, values: at density 7/8 the same procedure gives −0.67758 before rounding, against −0.68666 for the 32x4 strip with 600 multiplets.
+
+# 24 December 2026: strips with antiferromagnetic order (`strips/`)
+
+Values without "certified" are floating-point estimates. All reviews were made by a separate AI agent.
+
+## Before the Foundation's proof
+- Infinite strips without order, SU(2) multiplets, plaquette gates: certified −0.704082 (width 4, 400 multiplets), −0.711717 (width 5, 500), −0.721646 (width 5, 1680; file of several hundred MB). Width 6 with 2000 multiplets: strip energy −0.708833, short of the limit −0.709 that we had fixed for going on; stopped. None of these files is included.
+- A larger exact certificate of the lower bound gives −0.845086. It is weaker than the Foundation's −0.813065 and is not included.
+
+## The new state
+- Strips from the Foundation's Lean proof (−0.7213446); plaquette gates, optimisation in turn and the fixed-point argument from arXiv:2611.03241. Optimisation of infinite strips, cell of 4 columns with 14 electrons, conserved N_up and N_down, two-site gates and plaquette gates.
+- Field on the edge rows h = 0.1, 0.3, 0.5 at 300 states: two-site gates −0.718405, −0.721600, −0.721141; plaquette gates −0.721441, −0.723726, −0.723220. The last state is `w4_m300.npz`, certified −0.723205.
+- Strip in the field of its neighbours, computed from the gates: −0.724014 after one round, −0.724057 after two, both at 300 states.
+- Other patterns at 200 states: a sign change that starts after the first row moves back to the middle and gives the same energy within 0.0001. No sign change and no exchange: −0.703427.
+- More states, then new gates. The field at 800 states comes from the gates after the first round at 300 states, the field at 1200 to 2000 from the gates at 800. Of these files only the last one is included.
+
+| states | strip alone | two-site gates | plaquette gates | certified | sweeps, time |
+|---|---|---|---|---|---|
+| 300 | −0.674023 | −0.721694 | −0.724057 | | |
+| 800 | −0.681532 | −0.726853 | −0.729311 | −0.729293 | 4 at 500, 6 at 800; 16 min, 2 cores |
+| 1200 | −0.683405 | −0.727831 | −0.730363 | −0.730343 | 3; 12 min, 4 cores |
+| 1600 | −0.684238 | −0.728327 | −0.730871 | −0.730849 | 2; 21 min, 4 cores |
+| 2000 | −0.684739 | −0.728617 | −0.731167 | **−0.731144** (`w4_m2000.npz`) | 3; 32 min, 4 cores |
+
+- The gain from 1600 to 2000 states is 0.0003. The limit of many states is not reached.
+- Density 1 (16 electrons per cell, no change of sign, no exchange), 300 states: −0.517674, −0.517736, −0.517730 after 0, 1, 2 rounds in the field of the neighbours; certified −0.517714 (`w4_n1_m300.npz`).
+- Strips of width 6 (cell of 8 columns, 42 electrons, change of sign after the third row), 300 states, field h = 0.3 on the edge rows: −0.717703 with plaquette gates. Width 4 gives −0.723726 with the same number of states in the same field, so width 6 is 0.006 behind there. A comparison at 800 states was planned; it was stopped for lack of time and is not decided.
+
+## Errors of this day
+- **Order of the basis in the self-consistent runs.** TeNPy, the library for the matrix product states, sorts the basis of a site by charge and permutes dense operators that are added to it. Our operators were already in the sorted order, so the strip felt a wrong field, and the energies came out worse than without it. Found because the energy of the field did not agree with the value from the density matrices of the edges; after the correction they agree to 1e-12. The wrong runs were deleted. No certificate came from them.
+- **Fixed point in single precision.** The density matrix at the end of a strip was stored in single precision; the error bound of the fixed point was needlessly large. Now double precision.
+- **Text in the output of the first version of this folder.** The seven checking programs (`lower/check_lower.py`, `lower/check_sos.py`, `upper/check_upper.py`, `check_upper_seam.py`, `check_upper_gates4.py`, `check_upper_exact.py`, `check_upper_exact_par.py`) printed error messages with text from the certificate unchanged. A line break in this text could therefore produce a line "ACCEPTED: ..." in the output of a rejected file. This was possible in all seven: through an entry in the two lower-bound programs, through the type string of an array in all but `check_lower.py`, which reads no arrays. The exit code was 1 and the first line said REJECTED, so whoever tests the exit code was not misled. No bound changes.
+- **The first correction of this was not enough.** It removed line breaks but let control characters of a terminal through; with them a terminal shows a clean ACCEPTED line. Found by the reviewing agent. Now everything outside printable ASCII is written as an escape sequence. New test: `test_messages.py`, 34 cases; the old programs fail in all of them.
+- **NaN in `upper/check_upper_gates4.py`.** The test of the orthogonality of the gates took a maximum that drops a NaN. With three matrix kernels of the library, forged gates whose entries grow to about 1e160 in the five Newton steps passed this test. *Could the first version have accepted a wrong certificate in this way? No:*
+  1. The gate a is tested to be finite before. The norm f = |a| is computed from squares, which are not negative, so f is a number or infinite, but not a NaN. Hence a NaN in the test comes from an element of aᵀa.
+  2. An element of aᵀa with finite a is a NaN only if a partial sum of its products overflows. On the diagonal all products are positive, which gives infinity and no NaN. For columns i ≠ j the products have total size Σ_k |a_ki a_kj| ≤ ½ Σ_k (a_ki² + a_kj²) ≤ ½ |a|². An overflow therefore needs |a|² of almost twice the largest double number or more, and then the computed f is infinite.
+  3. The error bound of the first group of terms contains f² with a positive factor and is added in every column, so the total error is infinite or a NaN and stays so.
+  4. The last test before the verdict requires finite numbers: REJECTED, exit code 1. Four forged files ended there.
+
+  So no wrong certificate could be accepted, and −0.708408785 stands. The protection was an accident of the error formula, not the test meant for it. Each gate is now tested on its own.
+- **Drafts of `check_strips.py`.** The reviewing agent made an early version accept a forged gate with entries of 1e160, for the same reason. Repaired before any number was published: every maximum keeps a NaN, entries of a gate are limited to 1.01, all final numbers must be finite.
+- **A test that tested nothing.** One case of `strips/test_altered.py` set a label to the value that it already had; the program rightly accepted the unchanged file. Corrected.
+- **Credit.** Drafts of the texts gave plaquette gates and the optimisation in the field of the neighbours as our own additions. Both are in arXiv:2611.03241, and so are the fixed-point argument and the rounding analysis in double precision. Found by the reviewing agent; the texts now say so. The same drafts called the SU(2) version of our program an independent program and gave a wrong old bound at density 1 (−0.480223122, from an exact certificate in another folder; this folder had −0.480266022).
+- **A test program that could not fail.** In the test of altered files for the larger lower-bound certificate (−0.845086, not in this folder) the statement that counts the unexpected cases stood behind a comment sign, so the program always ended with "all as expected". Found by the reviewing agent. The results printed case by case were right, and the corrected program gives no unexpected case. After this the four test programs that judge verdicts (`test_reject.py`, `test_messages.py`, `strips/test_altered.py` and the corrected one) were run against false checkers that accept everything: all four fail with exit code 1, as they should.
+- The checking program of the same larger certificate ended with an error message of Python instead of REJECTED for some broken headers (exit code 1 in both cases). Corrected.
+- The programs of `upper/` and `lower/` were run again after the corrections; `check_output.txt` has the output of the corrected versions.
+
+## Review of this day
+All by one separate AI agent with its own programs.
+
+| Object | What was done | Result |
+|---|---|---|
+| `strips/check_strips.py`, `strips/proof.md` | proof read; own contraction of `w4_m300.npz` and of the certificates with 800, 1200 and 2000 states; exchange of the spins on an exact 12-site state; forged files | accepted after the corrections above; own values −0.729310617228 (800 states), −0.730362611196 (1200) and −0.731167071441 (2000) |
+| the same at density 1 (`strips/check_strips_density.py`) | own contraction of `w4_n1_m300.npz`; small states at densities 8/16, 14/16 and 16/16, rejection of 6/16 and 17/16; the constant for the density error for general density, max(1.63/ν, 9.63/(2 − ν)) ≤ 9.63, is the reviewer's derivation | accepted; own value −0.517730220497 |
+| the seven programs of the first version | forged text in entries and type strings, read line by line and as a terminal shows it | two rounds of corrections, then no finding; the argument on the NaN was reached independently and tested with forged files |
+| test programs | read and run | the test that could not fail |

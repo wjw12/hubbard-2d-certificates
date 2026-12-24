@@ -29,9 +29,9 @@ import json,time,hashlib,io,math,zipfile,random,multiprocessing,numpy as np
 from concurrent.futures import ProcessPoolExecutor
 from fractions import Fraction as F
 t0=time.time(); U=8
-def fail(m): print('REJECTED:',m); sys.exit(1)
+def fail(m): print('REJECTED:',ascii(str(m))[1:-1]); sys.exit(1)      # one line: text from the file cannot imitate a verdict
 if not __debug__: fail('do not run with -O: assertions are part of the check')
-def malformed(t,v,tb): print(f'REJECTED: malformed file or failed assertion ({t.__name__}: {str(v)[:100]})')
+def malformed(t,v,tb): print(f'REJECTED: malformed file or failed assertion ({t.__name__}: {ascii(str(v)[:100])})')
 sys.excepthook=malformed
 arg=sys.argv[1:]; mode=arg[3] if len(arg)>3 else ''; num={'all':(5,6),'combine':(5,),'verify':(7,)}
 if mode not in num or len(arg) not in num[mode]: fail('usage: check_upper_exact_par.py state.npz p q all m [residues.npz] | combine residues.npz | verify residues.npz m WHICH')

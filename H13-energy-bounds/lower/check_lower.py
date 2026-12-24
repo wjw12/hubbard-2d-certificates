@@ -21,9 +21,9 @@ import sys,re,json,itertools,time
 from fractions import Fraction as F
 import numpy as np, scipy.sparse as sp, scipy.linalg as sl
 Q=1<<20
-def fail(msg): print('REJECTED:',msg); sys.exit(1)
+def fail(msg): print('REJECTED:',ascii(str(msg))[1:-1]); sys.exit(1)      # one line: text from the file cannot imitate a verdict
 if not __debug__: fail('do not run with -O: assertions are part of the check')
-def malformed(t,v,tb): print(f'REJECTED: malformed file or failed assertion ({t.__name__}: {str(v)[:100]})')
+def malformed(t,v,tb): print(f'REJECTED: malformed file or failed assertion ({t.__name__}: {ascii(str(v)[:100])})')
 sys.excepthook=malformed                                              # any exception ends the program with exit code 1
 def integer(x,lo,hi,what):
   if type(x) is not int or not lo<=x<=hi: fail(f'{what} must be an integer in [{lo}, {hi}], got {str(x)[:40]}')

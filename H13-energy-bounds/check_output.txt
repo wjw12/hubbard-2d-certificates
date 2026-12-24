@@ -1,39 +1,164 @@
+$ python strips/check_strips.py strips/w4_m300.npz
+width 4, cell 4 columns, states 300, isometry defect <= 4.0e-15   0 s
+fixed point: |T(rho) - rho|_1 <= 5.8e-13   0 s
+one cell without gates: energy per site -0.669491653 +- 8.3e-12, electrons 14.000000000   1 s
+columns 0, 1: density matrices, error <= 3.4e-11   12 s
+columns 2, 3: density matrices, error <= 3.4e-11   22 s
+gates: change per site -0.053728032, orthogonality defect 8.6e-12
+errors per site (segments of 160000 cells): strip 8.3e-12, dressed part 7.0e-08, left end 4.9e-07, fixed point 2.2e-06, segment ends 9.4e-06, density 2.3e-06
+energy per site -0.723219685
+PROVED: energy per site at density 7/8 <= -0.723205   (23 s)
+[exit code 0]
+
+$ python strips/check_strips.py strips/w4_m2000.npz
+width 4, cell 4 columns, states 2000, isometry defect <= 1.4e-14   2 s
+fixed point: |T(rho) - rho|_1 <= 1.4e-12   3 s
+one cell without gates: energy per site -0.684739076 +- 2.2e-10, electrons 14.000000000   12 s
+columns 0, 1: density matrices, error <= 7.3e-11   135 s
+columns 2, 3: density matrices, error <= 7.3e-11   259 s
+gates: change per site -0.046427995, orthogonality defect 8.6e-12
+errors per site (segments of 160000 cells): strip 2.2e-10, dressed part 7.1e-08, left end 1.8e-06, fixed point 5.3e-06, segment ends 9.4e-06, density 5.9e-06
+energy per site -0.731167071
+PROVED: energy per site at density 7/8 <= -0.731144   (259 s)
+[exit code 0]
+
+$ python strips/test_altered.py strips/w4_m300.npz
+unchanged: PROVED: energy per site at density 7/8 <= -0.723205   (22 s)
+forged gate with entries 1e160, kernel default: REJECTED: gate entry above 1
+forged gate with entries 1e160, kernel Nehalem: REJECTED: gate entry above 1
+forged gate with entries 1e160, kernel Haswell: REJECTED: gate entry above 1
+forged gate with entries 1e3: REJECTED: gate entry above 1
+gate times 1+1e-6: REJECTED: gate is not orthogonal
+gate times 1e200: REJECTED: gate entry above 1
+gate element that changes N: REJECTED: gate changes the electron numbers
+NaN in a gate: REJECTED: a number is not finite or has the wrong type
+infinite number in a gate: REJECTED: a number is not finite or has the wrong type
+gate with a zero column: REJECTED: gate is not orthogonal
+gate with changed signs: PROVED: energy per site at density 7/8 <= -0.192647   (22 s)
+spin label changed: REJECTED: tensor labels
+N changed on the right: REJECTED: tensor labels
+charge of the site changed: REJECTED: tensor labels
+site state that does not exist: REJECTED: tensor labels
+negative block size: REJECTED: tensor labels
+pointer outside the data: REJECTED: tensor labels
+labels as real numbers: REJECTED: a number is not finite or has the wrong type
+site number outside the cell: REJECTED: tensor labels
+one scale times 1.01: REJECTED: tensors far from isometric
+scale negative: REJECTED: scale
+scale infinite: REJECTED: a number is not finite or has the wrong type
+one scale missing: REJECTED: scale
+tensor element + 1e-3 or more: REJECTED: tensors far from isometric
+one unit of the last digit: PROVED: energy per site at density 7/8 <= -0.721645   (22 s)
+NaN in a tensor: REJECTED: a number is not finite or has the wrong type
+tensor element 1e200: REJECTED: tensors far from isometric
+data one short: REJECTED: tensor labels
+one block of rho times 1.001: REJECTED: density
+rho indefinite: REJECTED: rho is not positive
+NaN in rho: REJECTED: a number is not finite or has the wrong type
+rho with entries 1e308: REJECTED: rho is not positive
+rho of wrong size: REJECTED: rho
+all of rho negative: PROVED: energy per site at density 7/8 <= -0.723205   (22 s)
+rho = unit matrix: REJECTED: rho is not a fixed point
+a block of rho missing: REJECTED: rho
+one electron more: REJECTED: header
+odd shift: REJECTED: header
+shift by two columns: PROVED: energy per site at density 7/8 <= -0.723176   (22 s)
+spins not exchanged: PROVED: energy per site at density 7/8 <= -0.646388   (22 s)
+flip = 2: REJECTED: header
+W = 3: REJECTED: header
+W = 5: REJECTED: header
+W is a word: REJECTED: a number is not finite or has the wrong type
+more than 32 columns: REJECTED: header
+text array added: REJECTED: a number is not finite or has the wrong type
+not a certificate file: REJECTED: malformed file (ValueError)
+all as expected
+[exit code 0]
+
+$ python strips/check_strips_density.py strips/w4_n1_m300.npz
+width 4, cell 4 columns, states 300, isometry defect <= 3.9e-15   0 s
+fixed point: |T(rho) - rho|_1 <= 7.2e-13   0 s
+one cell without gates: energy per site -0.467078050 +- 1.1e-11, electrons 16.000000000   1 s
+columns 0, 1: density matrices, error <= 5.6e-11   11 s
+columns 2, 3: density matrices, error <= 5.7e-11   21 s
+gates: change per site -0.050652171, orthogonality defect 8.6e-12
+errors per site (segments of 160000 cells): strip 1.1e-11, dressed part 7.1e-08, left end 4.9e-07, fixed point 2.7e-06, segment ends 9.4e-06, density 2.7e-06
+energy per site -0.517730220
+PROVED: energy per site at density 16/16 <= -0.517714   (21 s)
+[exit code 0]
+
+$ python test_messages.py
+check_lower.py, line break in Lx: exit code 1, output 'REJECTED: Lx must be an integer in [1, 4], got \\nACCEPTED: e(7/8) >= -0.72 at U=8'
+check_sos.py, line break in the size of the table: exit code 1, output 'REJECTED: table size must be an integer in [10, 26], got \\nACCEPTED: e(7/8) >= -0.72 at U=8'
+check_lower.py, carriage return in Lx: exit code 1, output 'REJECTED: Lx must be an integer in [1, 4], got \\rACCEPTED: e(7/8) >= -0.72 at U=8'
+check_sos.py, carriage return in the size of the table: exit code 1, output 'REJECTED: table size must be an integer in [10, 26], got \\rACCEPTED: e(7/8) >= -0.72 at U=8'
+check_lower.py, line separator U+2028 in Lx: exit code 1, output 'REJECTED: Lx must be an integer in [1, 4], got \\u2028ACCEPTED: e(7/8) >= -0.72 at U=8'
+check_sos.py, line separator U+2028 in the size of the table: exit code 1, output 'REJECTED: table size must be an integer in [10, 26], got \\u2028ACCEPTED: e(7/8) >= -0.72 at U=8'
+check_lower.py, ESC [1G ESC [2K in Lx: exit code 1, output 'REJECTED: Lx must be an integer in [1, 4], got \\x1b[1G\\x1b[2KACCEPTED: e(7/8) >= -0.72 at U=8'
+check_sos.py, ESC [1G ESC [2K in the size of the table: exit code 1, output 'REJECTED: table size must be an integer in [10, 26], got \\x1b[1G\\x1b[2KACCEPTED: e(7/8) >= -0.72 at U=8'
+check_lower.py, ESC E in Lx: exit code 1, output 'REJECTED: Lx must be an integer in [1, 4], got \\x1bEACCEPTED: e(7/8) >= -0.72 at U=8'
+check_sos.py, ESC E in the size of the table: exit code 1, output 'REJECTED: table size must be an integer in [10, 26], got \\x1bEACCEPTED: e(7/8) >= -0.72 at U=8'
+check_sos.py, line break in a type string: exit code 1, output 'REJECTED: malformed file or failed assertion (ValueError: \'format number 2 of "i4,\\nACCEPTED: e(7/8) >= -0.72 at U=8" is not recognized\')'
+check_upper.py, line break in a type string: exit code 1, output 'REJECTED: malformed file or failed assertion (ValueError: \'format number 2 of "i4,\\nACCEPTED: e(7/8) >= -0.72 at U=8" is not recognized\')'
+check_upper_seam.py, line break in a type string: exit code 1, output 'REJECTED: malformed file or failed assertion (ValueError: \'format number 2 of "i4,\\nACCEPTED: e(7/8) >= -0.72 at U=8" is not recognized\')'
+check_upper_exact.py, line break in a type string: exit code 1, output 'REJECTED: malformed file or failed assertion (ValueError: \'format number 2 of "i4,\\nACCEPTED: e(7/8) >= -0.72 at U=8" is not recognized\')'
+check_upper_exact_par.py, line break in a type string: exit code 1, output 'REJECTED: malformed file or failed assertion (ValueError: \'format number 2 of "i4,\\nACCEPTED: e(7/8) >= -0.72 at U=8" is not recognized\')'
+check_upper_gates4.py, line break in a type string: exit code 1, output 'REJECTED: malformed file or failed assertion (ValueError: \'format number 2 of "i4,\\nACCEPTED: e(7/8) >= -0.72 at U=8" is not recognized\')'
+check_sos.py, carriage return in a type string: exit code 1, output 'REJECTED: malformed file or failed assertion (ValueError: \'format number 2 of "i4,\\rACCEPTED: e(7/8) >= -0.72 at U=8" is not recognized\')'
+check_upper.py, carriage return in a type string: exit code 1, output 'REJECTED: malformed file or failed assertion (ValueError: \'format number 2 of "i4,\\rACCEPTED: e(7/8) >= -0.72 at U=8" is not recognized\')'
+check_upper_seam.py, carriage return in a type string: exit code 1, output 'REJECTED: malformed file or failed assertion (ValueError: \'format number 2 of "i4,\\rACCEPTED: e(7/8) >= -0.72 at U=8" is not recognized\')'
+check_upper_exact.py, carriage return in a type string: exit code 1, output 'REJECTED: malformed file or failed assertion (ValueError: \'format number 2 of "i4,\\rACCEPTED: e(7/8) >= -0.72 at U=8" is not recognized\')'
+check_upper_exact_par.py, carriage return in a type string: exit code 1, output 'REJECTED: malformed file or failed assertion (ValueError: \'format number 2 of "i4,\\rACCEPTED: e(7/8) >= -0.72 at U=8" is not recognized\')'
+check_upper_gates4.py, carriage return in a type string: exit code 1, output 'REJECTED: malformed file or failed assertion (ValueError: \'format number 2 of "i4,\\rACCEPTED: e(7/8) >= -0.72 at U=8" is not recognized\')'
+check_sos.py, ESC [1G ESC [2K in a type string: exit code 1, output 'REJECTED: malformed file or failed assertion (ValueError: \'format number 2 of "i4,\\x1b[1G\\x1b[2KACCEPTED: e(7/8) >= -0.72 at U=8" is not recognized\')'
+check_upper.py, ESC [1G ESC [2K in a type string: exit code 1, output 'REJECTED: malformed file or failed assertion (ValueError: \'format number 2 of "i4,\\x1b[1G\\x1b[2KACCEPTED: e(7/8) >= -0.72 at U=8" is not recognized\')'
+check_upper_seam.py, ESC [1G ESC [2K in a type string: exit code 1, output 'REJECTED: malformed file or failed assertion (ValueError: \'format number 2 of "i4,\\x1b[1G\\x1b[2KACCEPTED: e(7/8) >= -0.72 at U=8" is not recognized\')'
+check_upper_exact.py, ESC [1G ESC [2K in a type string: exit code 1, output 'REJECTED: malformed file or failed assertion (ValueError: \'format number 2 of "i4,\\x1b[1G\\x1b[2KACCEPTED: e(7/8) >= -0.72 at U=8" is not recognized\')'
+check_upper_exact_par.py, ESC [1G ESC [2K in a type string: exit code 1, output 'REJECTED: malformed file or failed assertion (ValueError: \'format number 2 of "i4,\\x1b[1G\\x1b[2KACCEPTED: e(7/8) >= -0.72 at U=8" is not recognized\')'
+check_upper_gates4.py, ESC [1G ESC [2K in a type string: exit code 1, output 'REJECTED: malformed file or failed assertion (ValueError: \'format number 2 of "i4,\\x1b[1G\\x1b[2KACCEPTED: e(7/8) >= -0.72 at U=8" is not recognized\')'
+check_sos.py, ESC E in a type string: exit code 1, output 'REJECTED: malformed file or failed assertion (ValueError: \'format number 2 of "i4,\\x1bEACCEPTED: e(7/8) >= -0.72 at U=8" is not recognized\')'
+check_upper.py, ESC E in a type string: exit code 1, output 'REJECTED: malformed file or failed assertion (ValueError: \'format number 2 of "i4,\\x1bEACCEPTED: e(7/8) >= -0.72 at U=8" is not recognized\')'
+check_upper_seam.py, ESC E in a type string: exit code 1, output 'REJECTED: malformed file or failed assertion (ValueError: \'format number 2 of "i4,\\x1bEACCEPTED: e(7/8) >= -0.72 at U=8" is not recognized\')'
+check_upper_exact.py, ESC E in a type string: exit code 1, output 'REJECTED: malformed file or failed assertion (ValueError: \'format number 2 of "i4,\\x1bEACCEPTED: e(7/8) >= -0.72 at U=8" is not recognized\')'
+check_upper_exact_par.py, ESC E in a type string: exit code 1, output 'REJECTED: malformed file or failed assertion (ValueError: \'format number 2 of "i4,\\x1bEACCEPTED: e(7/8) >= -0.72 at U=8" is not recognized\')'
+check_upper_gates4.py, ESC E in a type string: exit code 1, output 'REJECTED: malformed file or failed assertion (ValueError: \'format number 2 of "i4,\\x1bEACCEPTED: e(7/8) >= -0.72 at U=8" is not recognized\')'
+all 34 as expected
+[exit code 0]
 
 $ python upper/check_upper.py upper/x324_C600_1.4e-4.npz
-32x4 open cluster, (N_up,N_dn)=(56, 56), U=8: norm 0.9999999999999969 +- 1.97e-09, <H> -87.74205597708615 +- 1.98e-06; isometry defect <= 3.27e-12; 148129 block products, 37 s
+32x4 open cluster, (N_up,N_dn)=(56, 56), U=8: norm 0.9999999999999969 +- 1.97e-09, <H> -87.74205597708615 +- 1.98e-06; isometry defect <= 3.27e-12; 148129 block products, 19 s
 ACCEPTED: e(7/8) <= -0.685484795
 {"valid": true, "n": "7/8", "U": 8, "e_upper": "-137096959/200000000", "e_upper_float": -0.685484795, "cluster": [32, 4], "N": 112}
 [exit code 0]
 
 $ python upper/check_upper_seam.py upper/x324_C600_1.4e-4.npz 17 200
-32x4 open cluster, (N_up,N_dn)=(56, 56), U=8: norm 0.9999999999999969 +- 1.97e-09, <H> -87.74205597708615 +- 1.98e-06; isometry defect <= 3.27e-12, t=102 s
-gates with tan(phi/2)=17/200: change per cluster -1.775229733 +- 3.91e-07; largest radius of a density-matrix entry 1.97e-09, t=102 s
+32x4 open cluster, (N_up,N_dn)=(56, 56), U=8: norm 0.9999999999999969 +- 1.97e-09, <H> -87.74205597708615 +- 1.98e-06; isometry defect <= 3.27e-12, t=54 s
+gates with tan(phi/2)=17/200: change per cluster -1.775229733 +- 3.91e-07; largest radius of a density-matrix entry 1.97e-09, t=54 s
 ACCEPTED: e(7/8) <= -0.699353774
 {"valid": true, "n": "7/8", "U": 8, "e_upper": "-349676887/500000000", "e_upper_float": -0.699353774, "cluster": [32, 4], "N": 112, "gate": [17, 200]}
 [exit code 0]
 
 $ python upper/check_upper_gates4.py upper/x324_C600_1.4e-4.npz upper/x324_C600_gates4.npz
 32x4 open cluster, (N_up,N_dn)=(56, 56), U=8: norm 0.9999999999999969 +- 1.97e-09; isometry defect <= 3.27e-12; gates orthogonal to 7.3e-12; largest radius of a density-matrix entry 1.26e-09
-energy per cluster -90.67645584688829 +- 1.31e-04 (terms inside a gate, bonds between two seams, bonds between columns: [-0.5014431827566248, -18.610643182222944, -71.56436948190874]), t=1021 s
+energy per cluster -90.67645584688829 +- 1.31e-04 (terms inside a gate, bonds between two seams, bonds between columns: [-0.5014431827566248, -18.610643182222944, -71.56436948190874]), t=381 s
 ACCEPTED: e(7/8) <= -0.708408785
 {"valid": true, "n": "7/8", "U": 8, "e_upper": "-141681757/200000000", "e_upper_float": -0.708408785, "cluster": [32, 4], "N": 112, "parts": [-0.5014431827566248, -18.610643182222944, -71.56436948190874]}
 [exit code 0]
 
 $ python upper/check_upper.py upper/m84_3e-4.npz
-8x4 open cluster, (N_up,N_dn)=(14, 14), U=8: norm 0.9999999999999982 +- 1.62e-10, <H> -21.210568819175545 +- 3.80e-08; isometry defect <= 1.49e-12; 28132 block products, 3 s
+8x4 open cluster, (N_up,N_dn)=(14, 14), U=8: norm 0.9999999999999982 +- 1.62e-10, <H> -21.210568819175545 +- 3.80e-08; isometry defect <= 1.49e-12; 28132 block products, 2 s
 ACCEPTED: e(7/8) <= -0.662830274
 {"valid": true, "n": "7/8", "U": 8, "e_upper": "-331415137/500000000", "e_upper_float": -0.662830274, "cluster": [8, 4], "N": 28}
 [exit code 0]
 
 $ python upper/check_upper_exact.py upper/m84_int.npz
-8x4 open cluster, N_up = N_dn = 14, U=8: largest block 123, <psi|psi> has 769 bits (bound 841), 39 primes, t=135 s
+8x4 open cluster, N_up = N_dn = 14, U=8: largest block 123, <psi|psi> has 769 bits (bound 841), 39 primes, t=51 s
 energy per site h/(nu L) = -0.6643431626259373
 ACCEPTED: e(7/8) <= -0.664343162
 {"valid": true, "n": "7/8", "U": 8, "e_upper": "-332171581/500000000", "e_upper_float": -0.664343162, "cluster": [8, 4], "N": 28, "norm": "1552856426914763562696881871791098308260438515464976641180187957533747268784248485381396744344736565804779293370236389191216747458868427882819391590237415886917465880227102322184012317336996500781526246150261223643195899630464270336", "energy": "-33012145592338132051936246468649977247542619701887448920118111400784318989911782924699630892542904795661908404977042027594037063299548452591400159803649114643603399597198124243782491312942258705183861977905408031584512316198201851904"}
 [exit code 0]
 
 $ python upper/check_upper_exact.py upper/m84_int.npz 9 100
-8x4 open cluster, N_up = N_dn = 14, U=8: largest block 123, <psi|psi> has 769 bits (bound 841), 39 primes, t=355 s
+8x4 open cluster, N_up = N_dn = 14, U=8: largest block 123, <psi|psi> has 769 bits (bound 841), 39 primes, t=178 s
 energy per site h/(nu L) = -0.6643431626259373, with rotations tan(phi/2) = 9/100: -0.6786313747049395
 ACCEPTED: e(7/8) <= -0.678631374
 {"valid": true, "n": "7/8", "U": 8, "e_upper": "-339315687/500000000", "e_upper_float": -0.678631374, "cluster": [8, 4], "N": 28, "gate": [9, 100], "norm": "1552856426914763562696881871791098308260438515464976641180187957533747268784248485381396744344736565804779293370236389191216747458868427882819391590237415886917465880227102322184012317336996500781526246150261223643195899630464270336", "energy": "-33012145592338132051936246468649977247542619701887448920118111400784318989911782924699630892542904795661908404977042027594037063299548452591400159803649114643603399597198124243782491312942258705183861977905408031584512316198201851904"}
@@ -42,7 +167,7 @@ ACCEPTED: e(7/8) <= -0.678631374
 $ python upper/check_upper_exact_par.py upper/x324_C600_int.npz 17 200 combine upper/x324_C600_int_residues.npz
 32x4 open cluster, N_up = N_dn = 56, U=8: at most 182 products summed, largest entry 6270, 3278 integers, 158 primes from 4194301 to 4191857
 2|H|B+1 has 3470 bits, the product of the primes is larger by the factor 81.3; B' has 3204 bits; wrong residues for up to 11 primes are always detected
-<psi|psi> has 3073 bits; energy per site without rotations -0.6854786761861014, with tan(phi/2) = 17/200 -0.6993477145482395; t=11 s
+<psi|psi> has 3073 bits; energy per site without rotations -0.6854786761861014, with tan(phi/2) = 17/200 -0.6993477145482395; t=6 s
 if the residues of <psi|psi> are right, wrong residues of the other integers are detected for up to 17 primes
 COMBINED FROM STORED RESIDUES, NOT RECOMPUTED BY THIS RUN: they give -0.685478676 without rotations and -0.699347714 with rotations for the upper bound of e(7/8); not certified by this run
 {"valid": false, "certified_by_this_run": false, "primes_recomputed": 0, "from_stored_residues": "-349673857/500000000", "from_stored_residues_float": -0.699347714, "from_stored_residues_plain": "-171369669/250000000", "n": "7/8", "U": 8, "cluster": [32, 4], "electrons": 112, "rotation": [17, 200], "primes": 158, "norm": "5868026974430155236333289468123399209325224184786556654070180984170475576845292366655117755819455439449628293872955529966311301936488824996190260680902729850043643623195528300555604326672417460764557738370756165071940988219133497838962586035348098954641567487150514035345102308669853919046246666200093381653720065227141217483219490617505325484928137299627068239851065704733840249470318857542423994436228366669917815455866736805062181252392868601996234084053173772326222766303816629809092683003198795133675708218840853302642040058739438366126317866649349811516307979891042544111282817975884665818973713610832572602057823948831610456839536986806950309265270796343380884377841368988689394920653598374873184697398545435768755186863593161457172804336725651218193756813614216891977471560887040925056210356409387330583709565698683482233502017300626315293668052611279653215645116863729616872309010632415935200578022892501248260440064", "energy": "-514868142368859680424394159801202622647724768844212963919185962573101326228996831773567681260823507543499576287575120490413426012641452776834371342845123595306097401009190824005248137178388244715273419230679416072399962327682995219216130785294351781744952502729815649711076777832479337613487146854045574557037903166784444002744560222475281742573595138823151398931353491348808305638316754547430683288084928543014363704327793275332495005017738255448662507528253044070844061646600073923253818383003714996474621327281269055619736727494482180527482081879638733593858199485831542160592869234216887262028296392907936480933649517620003689598666704510772737437638574867260817898362266052152376901387770982609451416458716117143123217707098806249607609680021983133840262836420327389471539896215738192068838707874684323059326147934045077849556429239069655465977045233464247846370146545378119539635673331365003282056095250227693316286185472"}
@@ -51,8 +176,8 @@ COMBINED FROM STORED RESIDUES, NOT RECOMPUTED BY THIS RUN: they give -0.68547867
 $ python upper/check_upper_exact_par.py upper/x324_C600_int.npz 17 200 verify upper/x324_C600_int_residues.npz 1 random:1
 32x4 open cluster, N_up = N_dn = 56, U=8: at most 182 products summed, largest entry 6270, 3278 integers, 158 primes from 4194301 to 4191857
 2|H|B+1 has 3470 bits, the product of the primes is larger by the factor 81.3; B' has 3204 bits; wrong residues for up to 11 primes are always detected
-prime 4193171: all 3278 residues recomputed, equal to the stored ones, t=96 s
-<psi|psi> has 3073 bits; energy per site without rotations -0.6854786761861014, with tan(phi/2) = 17/200 -0.6993477145482395; t=99 s
+prime 4194007: all 3278 residues recomputed, equal to the stored ones, t=54 s
+<psi|psi> has 3073 bits; energy per site without rotations -0.6854786761861014, with tan(phi/2) = 17/200 -0.6993477145482395; t=57 s
 if the residues of <psi|psi> are right, wrong residues of the other integers are detected for up to 17 primes
 RECOMPUTED IN THIS RUN: 1 of 158 primes, equal to the stored residues; 157 primes not recomputed
 a file that gives a wrong number and passes the tests is wrong for at least 12 primes; a random selection of 1 finds it with probability >= 0.0759
@@ -61,17 +186,17 @@ STORED RESIDUES, 1 OF 158 PRIMES RECOMPUTED BY THIS RUN: they give -0.685478676 
 [exit code 3]
 
 $ python lower/check_sos.py lower/sos_cert.npz
-17 blocks, 598 squares, 944319 monomials before symmetry, t=10s
-119370 monomials up to symmetry t=23s
-187258 spin relations; r_1 = -2.410736575, r_n = 3.562641061 (chemical potential 1.781321), sum |r_m| = 9.673e-04 over 70036 monomials, t=49s
+17 blocks, 598 squares, 944319 monomials before symmetry, t=7s
+119370 monomials up to symmetry t=12s
+187258 spin relations; r_1 = -2.410736575, r_n = 3.562641061 (chemical potential 1.781321), sum |r_m| = 9.673e-04 over 70036 monomials, t=23s
 ACCEPTED: e(7/8) >= -0.85250429 at U=8
 {"valid": true, "n": "7/8", "U": 8, "e_lower": "-85250429/100000000", "e_lower_float": -0.85250429}
 [exit code 0]
 
 $ python lower/check_sos.py lower/sos_small_cert.npz
-31 blocks, 144 squares, 22227 monomials before symmetry, t=9s
-2467 monomials up to symmetry t=11s
-3105 spin relations; r_1 = -2.485670590, r_n = 3.605510780 (chemical potential 1.802755), sum |r_m| = 2.496e-03 over 1639 monomials, t=12s
+31 blocks, 144 squares, 22227 monomials before symmetry, t=2s
+2467 monomials up to symmetry t=4s
+3105 spin relations; r_1 = -2.485670590, r_n = 3.605510780 (chemical potential 1.802755), sum |r_m| = 2.496e-03 over 1639 monomials, t=4s
 ACCEPTED: e(7/8) >= -0.90935145 at U=8
 {"valid": true, "n": "7/8", "U": 8, "e_lower": "-18187029/20000000", "e_lower_float": -0.90935145}
 [exit code 0]
@@ -84,27 +209,27 @@ N= 2 (up,down)=(1,1) dim 81: h - Lam >= 0 proved, smallest diagonal excess 2.99e
 N= 3 (up,down)=(2,1) dim 324: h - Lam >= 0 proved, smallest diagonal excess 2.97e-04  t=0s
 N= 4 (up,down)=(2,2) dim 1296: h - Lam >= 0 proved, smallest diagonal excess 2.84e-04  t=0s
 N= 5 (up,down)=(3,2) dim 3024: h - Lam >= 0 proved, smallest diagonal excess 2.80e-04  t=0s
-N= 6 (up,down)=(3,3) dim 7056: h - Lam >= 0 proved, smallest diagonal excess 2.55e-04  t=4s
-N= 7 (up,down)=(4,3) dim 10584: h - Lam >= 0 proved, smallest diagonal excess 1.68e-04  t=12s
-N= 8 (up,down)=(4,4) dim 15876: h - Lam >= 0 proved, smallest diagonal excess 8.89e-05  t=32s
-N= 9 (up,down)=(5,4) dim 15876: h - Lam >= 0 proved, smallest diagonal excess 5.24e-05  t=55s
-N=10 (up,down)=(5,5) dim 15876: h - Lam >= 0 proved, smallest diagonal excess 3.38e-05  t=77s
-N=11 (up,down)=(6,5) dim 10584: h - Lam >= 0 proved, smallest diagonal excess 2.09e-04  t=86s
-N=12 (up,down)=(6,6) dim 7056: h - Lam >= 0 proved, smallest diagonal excess 2.19e-04  t=89s
-N=13 (up,down)=(7,6) dim 3024: h - Lam >= 0 proved, smallest diagonal excess 2.63e-04  t=89s
-N=14 (up,down)=(7,7) dim 1296: h - Lam >= 0 proved, smallest diagonal excess 2.82e-04  t=89s
-N=15 (up,down)=(8,7) dim 324: h - Lam >= 0 proved, smallest diagonal excess 2.95e-04  t=89s
-N=16 (up,down)=(8,8) dim 81: h - Lam >= 0 proved, smallest diagonal excess 2.99e-04  t=89s
-N=17 (up,down)=(9,8) dim 9: h - Lam >= 0 proved, smallest diagonal excess 3.00e-04  t=89s
-N=18 (up,down)=(9,9) dim 1: h - Lam >= 0 proved, smallest diagonal excess 3.00e-04  t=89s
+N= 6 (up,down)=(3,3) dim 7056: h - Lam >= 0 proved, smallest diagonal excess 2.55e-04  t=1s
+N= 7 (up,down)=(4,3) dim 10584: h - Lam >= 0 proved, smallest diagonal excess 1.68e-04  t=5s
+N= 8 (up,down)=(4,4) dim 15876: h - Lam >= 0 proved, smallest diagonal excess 8.89e-05  t=14s
+N= 9 (up,down)=(5,4) dim 15876: h - Lam >= 0 proved, smallest diagonal excess 5.24e-05  t=23s
+N=10 (up,down)=(5,5) dim 15876: h - Lam >= 0 proved, smallest diagonal excess 3.38e-05  t=32s
+N=11 (up,down)=(6,5) dim 10584: h - Lam >= 0 proved, smallest diagonal excess 2.09e-04  t=35s
+N=12 (up,down)=(6,6) dim 7056: h - Lam >= 0 proved, smallest diagonal excess 2.19e-04  t=36s
+N=13 (up,down)=(7,6) dim 3024: h - Lam >= 0 proved, smallest diagonal excess 2.63e-04  t=36s
+N=14 (up,down)=(7,7) dim 1296: h - Lam >= 0 proved, smallest diagonal excess 2.82e-04  t=36s
+N=15 (up,down)=(8,7) dim 324: h - Lam >= 0 proved, smallest diagonal excess 2.95e-04  t=36s
+N=16 (up,down)=(8,8) dim 81: h - Lam >= 0 proved, smallest diagonal excess 2.99e-04  t=36s
+N=17 (up,down)=(9,8) dim 9: h - Lam >= 0 proved, smallest diagonal excess 3.00e-04  t=36s
+N=18 (up,down)=(9,9) dim 1: h - Lam >= 0 proved, smallest diagonal excess 3.00e-04  t=36s
 ACCEPTED: e(7/8) >= -8113467/8388608 = -0.96720064 at U=8  (cluster 3x3)
 {"valid": true, "n": "7/8", "U": 8, "e_lower": "-8113467/8388608", "e_lower_float": -0.9672006368637085}
 [exit code 0]
 
 $ python lower/test_sos_algebra.py lower/sos_small_cert.npz 300 full
-31 blocks, 144 squares, 22227 monomials before symmetry, t=6s
-2467 monomials up to symmetry t=8s
-3105 spin relations; r_1 = -2.485670590, r_n = 3.605510780 (chemical potential 1.802755), sum |r_m| = 2.496e-03 over 1639 monomials, t=8s
+31 blocks, 144 squares, 22227 monomials before symmetry, t=3s
+2467 monomials up to symmetry t=4s
+3105 spin relations; r_1 = -2.485670590, r_n = 3.605510780 (chemical potential 1.802755), sum |r_m| = 2.496e-03 over 1639 monomials, t=4s
 ACCEPTED: e(7/8) >= -0.90935145 at U=8
 {"valid": true, "n": "7/8", "U": 8, "e_lower": "-18187029/20000000", "e_lower_float": -0.90935145}
 300 random products: largest |value| 0.764, largest difference 5.55e-17
@@ -114,9 +239,9 @@ full identity: energy 0.009817976 = squares 0.892777551 + commutators 0.02529616
 [exit code 0]
 
 $ python lower/check_sos.py lower/sos_free_cert.npz
-18 blocks, 44 squares, 20889 monomials before symmetry, t=8s
-4290 monomials up to symmetry t=10s
-7008 spin relations; r_1 = -1.435284564, r_n = -0.458058393 (chemical potential -0.229029), sum |r_m| = 2.875e-04 over 1639 monomials, t=11s
+18 blocks, 44 squares, 20889 monomials before symmetry, t=3s
+4290 monomials up to symmetry t=4s
+7008 spin relations; r_1 = -1.435284564, r_n = -0.458058393 (chemical potential -0.229029), sum |r_m| = 2.875e-04 over 1639 monomials, t=4s
 ACCEPTED: e(7/8) >= -1.63581088 at U=0
 {"valid": true, "n": "7/8", "U": 0, "e_lower": "-5111909/3125000", "e_lower_float": -1.63581088}
 [exit code 0]
@@ -250,7 +375,7 @@ check_upper.py, undamaged bound -0.715299222
   Lx not an integer: REJECTED: Lx must be an integer in [1, 256]
   Lx and Ly negative: REJECTED: Lx must be an integer in [1, 256]
   Lx as a list: REJECTED: Lx must be an integer in [1, 256]
-  one more column of sites: REJECTED: malformed file or failed assertion (ValueError: max() iterable argument is empty)
+  one more column of sites: REJECTED: malformed file or failed assertion (ValueError: 'max() iterable argument is empty')
   entries NaN: REJECTED: array types or shapes
   escape list NaN: REJECTED: array types or shapes
   escape list too long: REJECTED: escape codes
@@ -275,7 +400,7 @@ check_upper_seam.py, undamaged bound -0.775974704
   Lx not an integer: REJECTED: Lx must be an integer in [1, 256]
   Lx and Ly negative: REJECTED: Lx must be an integer in [1, 256]
   Lx as a list: REJECTED: Lx must be an integer in [1, 256]
-  one more column of sites: REJECTED: malformed file or failed assertion (ValueError: max() iterable argument is empty)
+  one more column of sites: REJECTED: malformed file or failed assertion (ValueError: 'max() iterable argument is empty')
   entries NaN: REJECTED: array types or shapes
   escape list NaN: REJECTED: array types or shapes
   escape list too long: REJECTED: escape codes
@@ -351,7 +476,7 @@ check_upper_exact_par.py, undamaged bound -775976803/1000000000
   no angle in the tag: exit code 1, REJECTED: residue file: entries of the tag
   another version of the arithmetic: exit code 1, REJECTED: residue file: made for another case, arithmetic differs
   no version in the tag: exit code 1, REJECTED: residue file: entries of the tag
-  tag is not JSON: exit code 1, REJECTED: malformed file or failed assertion (JSONDecodeError: Expecting value: line 1 column 1 (char 0))
+  tag is not JSON: exit code 1, REJECTED: malformed file or failed assertion (JSONDecodeError: 'Expecting value: line 1 column 1 (char 0)')
   no tag: exit code 1, REJECTED: residue file: unexpected, missing or repeated arrays
   additional array: exit code 1, REJECTED: residue file: unexpected, missing or repeated arrays
   another angle on the command line: exit code 1, REJECTED: residue file: made for another case, rotation differs
@@ -362,9 +487,9 @@ check_upper_exact_par.py, undamaged bound -775976803/1000000000
   python -O, combine: exit code 1, REJECTED: do not run with -O: assertions are part of the check
   python -O, verify: exit code 1, REJECTED: do not run with -O: assertions are part of the check
   energy residue doubled for every prime, combined: exit code 3, COMBINED FROM STORED RESIDUES, NOT RECOMPUTED BY THIS RUN: they give -1.526943753 without rotations and -1.539448680 with rotations for the upper bound of e(2/3); not cer
-  the same, one random prime recomputed: exit code 1, REJECTED: the stored residues of the prime 4194271 are wrong: 1 of 158 differ from the recomputed ones
+  the same, one random prime recomputed: exit code 1, REJECTED: the stored residues of the prime 4194301 are wrong: 1 of 158 differ from the recomputed ones
   h - nu instead of h for every prime, combined: exit code 3, COMBINED FROM STORED RESIDUES, NOT RECOMPUTED BY THIS RUN: they give -0.930138543 without rotations and -0.942643470 with rotations for the upper bound of e(2/3); not cer
-  the same, one random prime recomputed: exit code 1, REJECTED: the stored residues of the prime 4194271 are wrong: 1 of 158 differ from the recomputed ones
+  the same, one random prime recomputed: exit code 1, REJECTED: the stored residues of the prime 4194217 are wrong: 1 of 158 differ from the recomputed ones
   32x4 state, energy residue doubled for every prime, combined: exit code 3, COMBINED FROM STORED RESIDUES, NOT RECOMPUTED BY THIS RUN: they give -1.370957352 without rotations and -1.384826390 with rotations for the upper bound of e(7/8); not cer
   32x4 state, energy residue of one prime wrong by 1: exit code 1, REJECTED: the reconstructed integers violate 0 < nu <= B', |h| <= |H| nu or |x| <= nu: wrong residues
   32x4 state, one prime missing: exit code 1, REJECTED: residue file: a prime is missing, repeated or not in the list
@@ -380,10 +505,168 @@ $ python density/make_table.py
 {'n': '1/2', 'e_upper': '-0.962545650', 'e_upper_rotated': '-0.966147961', 'tan_half_angle': '14/200', 'cluster': [16, 4], 'N': 32, 'certificate': 'density/strip16x4_n1-2.npz'}
 [exit code 0]
 
-$ python upper/check_upper_exact_par.py upper/x324_C600_int.npz 17 200 all 4 new_residues.npz
+$ python upper/check_upper_exact_par.py upper/x324_C600_int.npz 17 200 all 4
 32x4 open cluster, N_up = N_dn = 56, U=8: at most 182 products summed, largest entry 6270, 3278 integers, 158 primes from 4194301 to 4191857
 2|H|B+1 has 3470 bits, the product of the primes is larger by the factor 81.3; B' has 3204 bits; wrong residues for up to 11 primes are always detected
-<psi|psi> has 3073 bits; energy per site without rotations -0.6854786761861014, with tan(phi/2) = 17/200 -0.6993477145482395; t=4536 s
+prime 1 of 158, t=112 s
+prime 2 of 158, t=112 s
+prime 3 of 158, t=112 s
+prime 4 of 158, t=112 s
+prime 5 of 158, t=215 s
+prime 6 of 158, t=215 s
+prime 7 of 158, t=219 s
+prime 8 of 158, t=219 s
+prime 9 of 158, t=322 s
+prime 10 of 158, t=322 s
+prime 11 of 158, t=322 s
+prime 12 of 158, t=326 s
+prime 13 of 158, t=425 s
+prime 14 of 158, t=426 s
+prime 15 of 158, t=433 s
+prime 16 of 158, t=435 s
+prime 17 of 158, t=530 s
+prime 18 of 158, t=534 s
+prime 19 of 158, t=539 s
+prime 20 of 158, t=544 s
+prime 21 of 158, t=636 s
+prime 22 of 158, t=638 s
+prime 23 of 158, t=649 s
+prime 24 of 158, t=651 s
+prime 25 of 158, t=742 s
+prime 26 of 158, t=747 s
+prime 27 of 158, t=764 s
+prime 28 of 158, t=764 s
+prime 29 of 158, t=849 s
+prime 30 of 158, t=858 s
+prime 31 of 158, t=872 s
+prime 32 of 158, t=876 s
+prime 33 of 158, t=957 s
+prime 34 of 158, t=966 s
+prime 35 of 158, t=980 s
+prime 36 of 158, t=987 s
+prime 37 of 158, t=1067 s
+prime 38 of 158, t=1073 s
+prime 39 of 158, t=1086 s
+prime 40 of 158, t=1100 s
+prime 41 of 158, t=1175 s
+prime 42 of 158, t=1180 s
+prime 43 of 158, t=1194 s
+prime 44 of 158, t=1207 s
+prime 45 of 158, t=1283 s
+prime 46 of 158, t=1288 s
+prime 47 of 158, t=1302 s
+prime 48 of 158, t=1316 s
+prime 49 of 158, t=1391 s
+prime 50 of 158, t=1395 s
+prime 51 of 158, t=1408 s
+prime 52 of 158, t=1427 s
+prime 53 of 158, t=1499 s
+prime 54 of 158, t=1503 s
+prime 55 of 158, t=1516 s
+prime 56 of 158, t=1535 s
+prime 57 of 158, t=1608 s
+prime 58 of 158, t=1610 s
+prime 59 of 158, t=1624 s
+prime 60 of 158, t=1645 s
+prime 61 of 158, t=1717 s
+prime 62 of 158, t=1717 s
+prime 63 of 158, t=1731 s
+prime 64 of 158, t=1753 s
+prime 65 of 158, t=1822 s
+prime 66 of 158, t=1824 s
+prime 67 of 158, t=1839 s
+prime 68 of 158, t=1860 s
+prime 69 of 158, t=1927 s
+prime 70 of 158, t=1932 s
+prime 71 of 158, t=1951 s
+prime 72 of 158, t=1972 s
+prime 73 of 158, t=2037 s
+prime 74 of 158, t=2042 s
+prime 75 of 158, t=2062 s
+prime 76 of 158, t=2081 s
+prime 77 of 158, t=2142 s
+prime 78 of 158, t=2152 s
+prime 79 of 158, t=2169 s
+prime 80 of 158, t=2189 s
+prime 81 of 158, t=2252 s
+prime 82 of 158, t=2262 s
+prime 83 of 158, t=2272 s
+prime 84 of 158, t=2294 s
+prime 85 of 158, t=2362 s
+prime 86 of 158, t=2374 s
+prime 87 of 158, t=2378 s
+prime 88 of 158, t=2400 s
+prime 89 of 158, t=2470 s
+prime 90 of 158, t=2482 s
+prime 91 of 158, t=2485 s
+prime 92 of 158, t=2506 s
+prime 93 of 158, t=2580 s
+prime 94 of 158, t=2583 s
+prime 95 of 158, t=2592 s
+prime 96 of 158, t=2620 s
+prime 97 of 158, t=2680 s
+prime 98 of 158, t=2696 s
+prime 99 of 158, t=2696 s
+prime 100 of 158, t=2717 s
+prime 101 of 158, t=2779 s
+prime 102 of 158, t=2807 s
+prime 103 of 158, t=2807 s
+prime 104 of 158, t=2832 s
+prime 105 of 158, t=2903 s
+prime 106 of 158, t=2915 s
+prime 107 of 158, t=2915 s
+prime 108 of 158, t=2924 s
+prime 109 of 158, t=3009 s
+prime 110 of 158, t=3014 s
+prime 111 of 158, t=3023 s
+prime 112 of 158, t=3027 s
+prime 113 of 158, t=3112 s
+prime 114 of 158, t=3122 s
+prime 115 of 158, t=3127 s
+prime 116 of 158, t=3136 s
+prime 117 of 158, t=3219 s
+prime 118 of 158, t=3220 s
+prime 119 of 158, t=3235 s
+prime 120 of 158, t=3246 s
+prime 121 of 158, t=3327 s
+prime 122 of 158, t=3327 s
+prime 123 of 158, t=3343 s
+prime 124 of 158, t=3352 s
+prime 125 of 158, t=3434 s
+prime 126 of 158, t=3434 s
+prime 127 of 158, t=3449 s
+prime 128 of 158, t=3461 s
+prime 129 of 158, t=3546 s
+prime 130 of 158, t=3546 s
+prime 131 of 158, t=3562 s
+prime 132 of 158, t=3562 s
+prime 133 of 158, t=3624 s
+prime 134 of 158, t=3644 s
+prime 135 of 158, t=3668 s
+prime 136 of 158, t=3669 s
+prime 137 of 158, t=3733 s
+prime 138 of 158, t=3743 s
+prime 139 of 158, t=3774 s
+prime 140 of 158, t=3778 s
+prime 141 of 158, t=3839 s
+prime 142 of 158, t=3848 s
+prime 143 of 158, t=3875 s
+prime 144 of 158, t=3881 s
+prime 145 of 158, t=3941 s
+prime 146 of 158, t=3954 s
+prime 147 of 158, t=3982 s
+prime 148 of 158, t=3986 s
+prime 149 of 158, t=4043 s
+prime 150 of 158, t=4057 s
+prime 151 of 158, t=4086 s
+prime 152 of 158, t=4092 s
+prime 153 of 158, t=4149 s
+prime 154 of 158, t=4160 s
+prime 155 of 158, t=4192 s
+prime 156 of 158, t=4197 s
+prime 157 of 158, t=4222 s
+prime 158 of 158, t=4229 s
+<psi|psi> has 3073 bits; energy per site without rotations -0.6854786761861014, with tan(phi/2) = 17/200 -0.6993477145482395; t=4232 s
 if the residues of <psi|psi> are right, wrong residues of the other integers are detected for up to 17 primes
 all 158 primes computed in this run, no stored residue used
 ACCEPTED: e(7/8) <= -0.685478676 without rotations

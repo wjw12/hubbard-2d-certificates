@@ -69,7 +69,7 @@ Here ρ are the one- and two-site density matrices of ψ.
 - The coefficients of items 1–3 are matrices with integer entries over a common denominator. The program computes them with integers of arbitrary size, checks u^Tu = 1 and T³ = −T exactly, rounds D to multiples of 2⁻⁴⁸ and evaluates the bilinear form exactly. The radii ε of the entries of D contribute at most Σ|W|(|ρ|ε' + |ρ'|ε + εε').
 - With φ = 0 the result agrees with `check_upper.py`.
 
-`proof_gates4.md` extends Theorem 1b to general orthogonal gates on four sites, two on each side of a cut, for L_y = 4. This gives the best upper bound here.
+`proof_gates4.md` extends Theorem 1b to general orthogonal gates on four sites, two on each side of a cut, for L_y = 4. This gave the best upper bound of the first version; the present one is proved in `strips/proof.md`.
 
 ### 2.2 An upper bound in exact arithmetic
 

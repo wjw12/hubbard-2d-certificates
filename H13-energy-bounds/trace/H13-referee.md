@@ -1927,7 +1927,7 @@ MISSING sdp/gen.cpp
 15:| e ≤ @UP@ | product of matrix product states on open 32×4 strips with 112 electrons | `upper/@UPF@` | @UPT@ |
 38:- The gap between the bounds is @GAP@. It is too wide to decide between competing ordered states, whose energies differ by 0.01 or less.
 49:cd upper && python check_upper.py @UPF@
-3a751b304 Certify energy bounds for the infinite Hubbard lattice at density 7/8 (H13, unreviewed)
+[row withheld: process or commit list]
 # final.py name spec iters tmax [warmstart.npz]  : solve, then write the integer certificate
 from t5 import *
 import json
@@ -2341,11 +2341,7 @@ cd PKG/energy-bounds; sed -n '/## 2/,/## 3/p' proof.md; cat upper/check_upper_se
 ### 2026-12-23T09:03:52Z output
 
 ~~~~
-ea20b371e Harden the checkers, improve the upper bound and add bounds at other densities (H13)
-279020725 Certify the two-hole ground-state energy of the 4x4 torus (H12, clean rerun and review pending)
-b03bb39af Add the independent review of the charge-gap proof (H16)
-10b244baf Add the independent review of the decay proof (H6)
-3e5894d34 Add the DMRG and generator sources (H13)
+[row withheld: process or commit list]
 .:
 total 96
 drwxrwxr-x 7 USER USER  4096 Dec 23 04:03 .
@@ -4651,7 +4647,7 @@ ACCEPTED: e(7/8) >= -0.85250429 at U=8
 ACCEPTED: e(7/8) >= -0.85250429 at U=8
 ACCEPTED: e(7/8) <= -0.685484795
 ACCEPTED: e(7/8) <= -0.699353774
-8b55af11a Use the official problem title in the H13 draft
+[row withheld: process or commit list]
 Wed Dec 23 04:48:29 EST 2026
 Command did not complete within its 120s timeout and was moved to the background (ID: be1le2jst). Output is being written to: SCRATCH You will be notified when it completes. It is running now: do not start a second copy while it runs. To check interim output, use Read on that file path.
 Session cwd remains PKG; directory changes made by the backgrounded command do not apply to subsequent commands.
@@ -5962,10 +5958,7 @@ ambda z:z.update(Lx=A(-Lx),Ly=A(-Ly))),('one more column of sites',lambda z:z.up
 >   def flip(z): i=rng.integers(len(z['body']),size=20); z['body'][i]=-z['body'][i]
 >   soft=[('20 entries with the opposite sign',flip),('all entries doubled (same state)',lambda z:z.update(body=2*z['body'])),('one entry 32767',lambda z:z['body'].__setitem__(5,32767))]
 >   table('upper/check_upper_exact.py',ref,'e_upper_float',lambda a,b:a<b,npz(z0),strict,1); table('upper/check_upper_exact.py',ref,'e_upper_float',lambda a,b:a<b-1e-8,npz(z0),soft,0)
-322f8906d State the number of primes in the H13 draft
-a3035d69e Add the exact upper bound to the H13 draft
-e37d866bd Freeze the H13 release package with the exact upper bound (review pending)
-6ab7a7459 Add the second review and tighten the novelty wording (H13)
+[row withheld: process or commit list]
 ~~~~
 
 ### 2026-12-23T10:27:52Z output
@@ -8284,6 +8277,13564 @@ Tests: WORK/review-h13/round5 (`attack.py`, `cmpdata.py`, `bprime.py`)
 ~~~~
 
 ### 2026-12-23T15:14:58Z output
+
+~~~~
+{"success":true,"message":"Report delivered to your caller."}
+~~~~
+
+
+### 2026-12-24T03:41:27Z message from the lead agent
+
+~~~~
+The coordinator sent a message while you were working:
+New review for H13: a certified upper bound e(7/8) <= -0.711718 (the released one is -0.708408785). You refereed the released package; the author wrote both the new solver and the new checker, so nobody else has looked at it.
+Files in WORKDIR/work/H13: upper/UPPER.md, uniform.md, upper/check_upper.py, upper/export_upper.py, upper/cu5_500.npz (width 5, 500 multiplets) and cu84.npz. Read work/BRIEF.md first (memory and core rules).
+Decide whether the number is a proved upper bound for the energy per site of the infinite lattice at density exactly 7/8, t = 1, U = 8, t' = 0:
+1. The step from an infinite strip of width 5 to the plane: which bonds between strips are dropped or averaged, their sign, and whether the energy between strips is really zero or bounded; the boundary conditions across the strip; the density: exactly 7/8, not only on average with an uncontrolled error; existence of the limit and equality with the canonical definition used in the released package.
+2. The plaquette gates: the state after the gates is normalised or its norm is bounded; the gates commute or are ordered; the energy of the bonds between gates is computed with all gates that touch them.
+3. The rounding bound: is it proved for every operation including the transfer matrix fixed point and the use of SU(2) multiplets (Clebsch-Gordan factors), or does it lean on an estimate?
+4. Compute the energy again with your own code, at least for one unit cell of cu84 or a small bond dimension by an independent contraction, and for cu5_500 if it fits into 4 GB. Compare with a known case, for example U = 0 or a product state.
+5. Try to make the checker accept something false: altered tensors, wrong charge sectors, wrong density, a wrong U in the file.
+Do not change the author's files. Work in WORKDIR/work/H13/review/upper/. Cores: all are busy; run short tests (below 2 minutes) on one thread with nice, longer ones through the ledger. Report at most 250 words: verdict, must-fix points with file and line, what you did not check.
+
+Address this before completing your current task.
+~~~~
+
+### 2026-12-24T03:41:31Z tool call: Bash
+
+~~~~
+cd WORKDIR/work; cat BRIEF.md | cut -c1-1500; ls -la H13 H13/upper H13/review 2>/dev/null | cut -c1-140; wc H13/upper/UPPER.md H13/uniform.md H13/upper/*.py
+~~~~
+
+### 2026-12-24T03:41:32Z tool call: Bash
+
+~~~~
+cd WORKDIR/work/H13; cat upper/UPPER.md; echo; echo =======; cat uniform.md
+~~~~
+
+### 2026-12-24T03:41:32Z tool call: Bash
+
+~~~~
+cd WORKDIR/work/H13; cat upper/check_upper.py
+~~~~
+
+### 2026-12-24T03:41:32Z output
+
+~~~~
+"""Checks an upper bound on the ground-state energy per site of the square-lattice Hubbard model (t = 1, U = 8, density 7/8) on the infinite lattice (uniform.md).
+State: open strips of width W, segments of K cells of one uniform SU(2) matrix product state, joined across the seams by orthogonal 2x2 plaquette gates.
+Floating point with a proved error bound; this program computes the bound, no number from the certificate is trusted.      check_upper.py certificate.npz"""
+import sys,time,itertools,math,numpy as np,mpmath
+from functools import lru_cache
+t0=time.time(); u=2.0**-53; mpmath.mp.prec=100
+def need(ok,msg):
+  if not ok: print('REJECTED:',msg); sys.exit(1)
+gam=lambda k:1.01*k*u
+fro=lambda a:float(np.sqrt((a*a).sum()))*(1+1e-12)
+# ---- accurate products: A1 has so few bits that A1 B1 is exact in floating point (Rump); returns the product and a bound on the Frobenius norm of its error
+def split(A):
+  m=float(abs(A).max()) if A.size else 0.
+  if m==0: return A,np.zeros_like(A)
+  s=2.0**(math.ceil(math.log2(m))+math.ceil((53+math.log2(max(A.shape)+1))/2)+1); H=(A+s)-s; return H,A-H
+def xmul(A,B):
+  A1,A2=split(A); B1,B2=split(B); P=A1@B1; Q=A1@B2+A2@B; R=P+Q; n=A.shape[1]; return R,u*fro(R)+gam(n+3)*(fro(A1)*fro(B2)+fro(A2)*fro(B))
+# ---- SU(2) coupling numbers, all spins and projections doubled
+@lru_cache(None)
+def cg_(a,ma,b,mb,c,mc):
+  if ma+mb!=mc or not abs(a-b)<=c<=a+b or (a+b+c)%2 or abs(ma)>a or abs(mb)>b or abs(mc)>c or (a+ma)%2 or (b+mb)%2 or (c+mc)%2: return mpmath.mpf(0)
+  F=lambda x:mpmath.factorial(x//2); s=mpmath.mpf(0)
+  for k in range((a+b-c)//2+1):
+    d=[k,(a+b-c)//2-k,(a-ma)//2-k,(b+mb)//2-k,(c-b+ma)//2+k,(c-a-mb)//2+k]
+    if min(d)>=0: q=mpmath.mpf(1); [q:=q*mpmath.factorial(e) for e in d]; s+=(-1)**k/q
+  return s*mpmath.sqrt((c+1)*F(a+b-c)*F(a-b+c)*F(b+c-a)/F(a+b+c+2))*mpmath.sqrt(F(a+ma)*F(a-ma)*F(b+mb)*F(b-mb)*F(c+mc)*F(c-mc))
+@lru_cache(None)
+def coef(l,l2,p,p2,r,r2,k1,k2,K):
+  for Q in range(-K,K+1,2):
+    for mr in range(-r,r+1,2):
+      d=cg_(r2,mr-Q,K,Q,r,mr)
+      if abs(d)<1e-9: continue
+      s=mpmath.mpf(0)
+      for ms in range(-p,p+1,2):
+        for mt in range(-p2,p2+1,2):
+          q2=ms-mt; s+=cg_(l,mr-ms,p,ms,r,mr)*cg_(l2,mr-Q-mt,p2,mt,r2,mr-Q)*cg_(k1,Q-q2,k2,q2,K,Q)*cg_(l2,mr-Q-mt,k1,Q-q2,l,mr-ms)*cg_(p2,mt,k2,q2,p,ms)
+      return float(s/d)
+  return 0.
+Z=np.load(sys.argv[1],allow_pickle=False); W,n,nc,shift=(int(Z[k]) for k in('W','n','nc','shift')); need(W>=3 and n%W==0 and (n//W)%2==0 and 8*nc==7*n and shift%2==0,'header'); Lx=n//W
+# ---- tensors: orthonormalised here; the state is defined by the resulting double precision numbers
+T=[]; site=[(0,0),(1,1),(2,0)]
+keys,ptr,data
+[... 12034 characters omitted ...]
+eshape(16,16,16,16); R=e[r][b][s].reshape(16,16,16,16)
+        for y in(0,1):
+          for z in(0,1): Lm=L*(pc==y)[None,:,None,None]*(pc==z)[None,None,None,:]; Rm=R*(sg if y else 1.+0*sg)[:,None,None,None]*(sg if z else 1.+0*sg)[None,None,:,None]; out-=2*(cut(Lm)*(A@cut(Rm)@G.T)).sum()
+  return float(out)
+f0=F([np.eye(256)]*m_); f1=F(U)
+# errors per cell. Operator norms: |sum_s (c+_i c_j + h.c.)| <= 2, |U n n| <= 8. Per pair of columns the dressed part has 10 bonds (4 in the plaquette, 4 to the second rows, 2 to the next plaquette) and 4 sites: norm <= 52.
+hn=52.*m_; ferr=2*hn*16*2*derr*1.01+4*3*udef*hn+m_*gam(2000)*16.**3*400; K=10**5; hcell=n*(8+4.)                    # norm of all terms per cell of the strip and its seams
+left=K*n*eps*1.01; ends=4.*(W+2)/(K*n); total=(e0+f1-f0)/n; err=(e0err+ferr+(2*left+K*eta+trerr)*2*hcell)/n+ends; dn_=(abs(dens-nc)+derr0)/n+(K*eta+2*left+trerr)*2
+print(f'gates: change per site {(f1-f0)/n:.9f}, orthogonality defect {udef:.1e}'); print(f'errors per site: strip {e0err/n:.1e}, dressed part {ferr/n:.1e}, left end {left*4*hcell/n:.1e}, fixed point {K*eta*2*hcell/n:.1e}, segment ends {ends:.1e}, density {10*dn_:.1e}')
+b=total+err+10*dn_; print(f'energy per site {total:.9f}'); print(f'PROVED: energy per site at density 7/8 <= {math.ceil(b*1e6)/1e6:.6f}   ({time.time()-t0:.0f} s)')
+~~~~
+
+### 2026-12-24T03:41:32Z output
+
+~~~~
+[entry withheld for now: it is about other work that is not published yet]
+~~~~
+
+### 2026-12-24T03:41:32Z output
+
+~~~~
+[output withheld: it contains files of a private repository, notes or texts of papers]
+~~~~
+
+### 2026-12-24T03:44:00Z tool call: Bash
+
+~~~~
+date; cd WORKDIR/work/H13; ls -t logs | head; ls logs | grep -i 'upper\|check\|cu' ; tail -n 30 log.md | cut -c1-900; cat upper/export_upper.py; uptime; free -m | sed -n 2p; python3 cores.py status | tail -4; ps -eo pid,etimes,args | grep check_upper | grep -v grep | cut -c1-160
+~~~~
+
+### 2026-12-24T03:44:03Z tool call: Bash
+
+~~~~
+cd WORKDIR/work/H13; mkdir -p review/upper; cat > review/upper/info.py <<'E'
+import numpy as np,sys
+for f in('cu84','cu5_500'):
+  z=np.load(f'../../upper/{f}.npz'); k=z['keys']; print(f,{q:int(z[q]) for q in('W','n','nc','shift')},k.shape,z['data'].shape,z['data'].dtype,z['gates'].shape,[q for q in z.files if not q.startswith('rho')])
+  D=[]
+  for i in range(int(z['n'])):
+    d={(a,b):s for _,a,b,_,_,_,s,_ in k[k[:,0]==i].tolist()}; D.append((sum(d.values()),sum((b+1)*s for (a,b),s in d.items()),len(d),max(d.values())))
+  print('max multiplets, states, sectors, block',[max(x) for x in zip(*D)],'parity (lj+pn+rj) violations',int(((k[:,2]+k[:,3]%2+k[:,5])%2).sum()),'labels N',k[:,1].min(),k[:,1].max(),'2j max',k[:,2].max())
+E
+cd review/upper; OMP_NUM_THREADS=1 python info.py
+~~~~
+
+### 2026-12-24T03:44:07Z output
+
+~~~~
+[entry withheld for now: it is about other work that is not published yet]
+~~~~
+
+### 2026-12-24T03:44:08Z output
+
+~~~~
+cu84 {'W': 4, 'n': 32, 'nc': 28, 'shift': 0} (1644, 8) (461855,) float64 (4, 256, 256) ['W', 'n', 'nc', 'shift', 'keys', 'ptr', 'data', 'gates']
+max multiplets, states, sectors, block [200, 520, 17, 40] parity (lj+pn+rj) violations 0 labels N 123 156 2j max 5
+cu5_500 {'W': 5, 'n': 80, 'nc': 70, 'shift': 8} (5060, 8) (6456670,) float64 (8, 256, 256) ['W', 'n', 'nc', 'shift', 'keys', 'ptr', 'data', 'gates']
+max multiplets, states, sectors, block [500, 1397, 22, 88] parity (lj+pn+rj) violations 0 labels N 102 177 2j max 6
+~~~~
+
+### 2026-12-24T03:44:13Z tool call: Bash
+
+~~~~
+cd WORKDIR/work/H13/review/upper; cp ../../upper/check_upper.py . ; ln -sf ../../upper/cu84.npz .; export OMP_NUM_THREADS=1 NUMBA_NUM_THREADS=1; P=python; (time timeout 118 nice -n 10 $P check_upper.py cu84.npz) 2>&1 | tail -20; cat ../../logs/cu5.log | tail -20; ls HOME | tr '\n' ' '
+~~~~
+
+### 2026-12-24T03:44:22Z output
+
+~~~~
+width 4, cell 8 columns, multiplets 200, isometry defect <= 3.6e-15   0 s
+fixed point: |T(rho) - rho|_1 <= 3.0e-13   0 s
+one cell without gates: energy per site -0.683634585 +- 2.9e-10, electrons 28.000000000   1 s
+columns 0, 1: density matrices, error <= 1.4e-09   2 s
+columns 2, 3: density matrices, error <= 1.6e-09   4 s
+columns 4, 5: density matrices, error <= 1.6e-09   6 s
+columns 6, 7: density matrices, error <= 2.6e-09   7 s
+gates: change per site -0.020458918, orthogonality defect 8.6e-12
+errors per site: strip 2.9e-10, dressed part 1.1e-06, left end 5.6e-07, fixed point 7.2e-07, segment ends 7.5e-06, density 1.1e-06
+energy per site -0.704093503
+PROVED: energy per site at density 7/8 <= -0.704082   (8 s)
+
+real	0m8.308s
+user	0m8.148s
+sys	0m0.159s
+width 5, cell 16 columns, multiplets 500, isometry defect <= 6.7e-15   2 s
+fixed point: |T(rho) - rho|_1 <= 8.6e-13   6 s
+one cell without gates: energy per site -0.695070876 +- 3.6e-09, electrons 70.000000000   21 s
+columns 0, 1: density matrices, error <= 2.3e-08   46 s
+columns 2, 3: density matrices, error <= 2.5e-08   66 s
+columns 4, 5: density matrices, error <= 3.5e-08   92 s
+columns 6, 7: density matrices, error <= 4.2e-08   112 s
+columns 8, 9: density matrices, error <= 4.2e-08   130 s
+columns 10, 11: density matrices, error <= 4.2e-08   150 s
+columns 12, 13: density matrices, error <= 4.2e-08   167 s
+columns 14, 15: density matrices, error <= 4.2e-08   183 s
+gates: change per site -0.016671292, orthogonality defect 8.6e-12
+errors per site: strip 3.6e-09, dressed part 1.4e-05, left end 1.3e-06, fixed point 2.1e-06, segment ends 3.5e-06, density 2.8e-06
+energy per site -0.711742168
+PROVED: energy per site at density 7/8 <= -0.711718   (186 s)
+c2.log c84.log cl1.log cu5.log dmrg1.log dmrg2.log fam1.log fin1.log g5_500.log grid1.log gs.log k22.log p166.log p5.log p5b.log p5c.log p84.log q1.log range1.log ru5.log runner.log s2.log s2R4.log s3.log s3R4.log s3R6.log sh5.log sos1.log sos2.log tamper.log w1.log w2.log w5.log w5a.log w5fin.log x2.log y.log
+~~~~
+
+### 2026-12-24T03:44:30Z tool call: Bash
+
+~~~~
+cd WORKDIR/work/H13/review/upper; ln -sf ../../upper/cu5_500.npz .; ps -o pid,etimes,args -p 3399879 | cut -c1-250; python3 cores.py run --help | head -30
+cat > q.sh <<'E'
+#!/bin/bash
+# q.sh LOG MEM "cmd": wait for one free core in the ledger, then run the command in this folder
+cd PRIVATE_REPO
+export OMP_NUM_THREADS=1 NUMBA_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
+R=HOME
+[line removed: private text]
+echo "done $?" >> $R/$1
+E
+chmod +x q.sh; (setsid ./q.sh cu5_check.log 4G "python check_upper.py cu5_500.npz" >/dev/null 2>&1 &) ; sleep 3; cat cu5_check.log
+~~~~
+
+### 2026-12-24T03:44:33Z output
+
+~~~~
+    PID ELAPSED COMMAND
+[row withheld: process or commit list]
+usage: cores.py run [-h] -n CORES --label LABEL [--smt] [--wait] ...
+
+positional arguments:
+  command
+
+options:
+  -h, --help         show this help message and exit
+  -n, --cores CORES
+  --label LABEL
+  --smt              also give the command both hardware threads of each core
+  --wait             queue until the cores are free
+~~~~
+
+### 2026-12-24T03:46:44Z tool call: Bash
+
+~~~~
+cd WORKDIR/work/H13/review/upper; cat > own.py <<'E'
+"""Own evaluation of the energy of the uniform strip state with plaquette gates (no code of the author): SU(2) multiplets expanded to all magnetic components,
+sectors (N_up,N_dn), plain matrices, strings from products of local matrices.     own.py file.npz [plaquettes]"""
+import sys,time,math,numpy as np
+t0=time.time(); Z=np.load(sys.argv[1]); W,n,nc,shift=(int(Z[k]) for k in('W','n','nc','shift')); Lx=n//W; h=nc//2; CH=[(0,0),(1,0),(0,1),(1,1)]
+def clebsch(jl,jr,s,m2):                                  # doubled spins, coupling j_l x 1/2 -> j_r, m2 = 2 m_r, s = 1 up, 2 down (Condon-Shortley)
+  a=jl+m2+1; b=jl-m2+1; d=2*(jl+1)
+  if jr==jl+1: return math.sqrt((a if s==1 else b)/d)
+  return -math.sqrt(b/d) if s==1 else math.sqrt(a/d)
+keys,ptr,data=Z['keys'].tolist(),Z['ptr'].tolist(),Z['data'].astype(float); raw=[{} for _ in range(n)]
+for (i,ln,lj,pn,rn,rj,a,b),o in zip(keys,ptr): raw[i][ln,lj,pn,rn,rj]=data[o:o+a*b].reshape(a,b)
+for t in raw:                                             # isometry: QR in every right sector
+  for r in {k[3:] for k in t}:
+    ks=[k for k in t if k[3:]==r]; q,R=np.linalg.qr(np.vstack([t[k] for k in ks])); q=q*np.sign(np.diag(R)); o=0
+    for k in ks: m=len(t[k]); t[k]=q[o:o+m]; o+=m
+def offsets(d):                                           # d: (N,2j) -> multiplets;  sector (Nu,Nd) -> list
+  off={};size={}
+  for (N,j) in sorted(d):
+    for m in range(-j,j+1,2): q=((N+m)//2,(N-m)//2); off[q,N,j]=size.get(q,0); size[q]=size.get(q,0)+d[N,j]
+  return off,size
+lab=[{} for _ in range(n+1)]
+for i,t in enumerate(raw):
+  for (ln,lj,pn,rn,rj),x in t.items():
+    assert lab[i].setdefault((ln,lj),x.shape[0])==x.shape[0] and lab[i+1].setdefault((rn,rj),x.shape[1])==x.shape[1] or i==n-1
+lab[n]={(N+nc,j):v for (N,j),v in lab[0].items()}
+OF=[offsets(d) for d in lab]; A=[]
+for i,t in enumerate(raw):
+  B=[{} for _ in range(4)]
+  for (ln,lj,pn,rn,rj),x in t.items():
+    for m in range(-rj,rj+1,2):
+      r=((rn+m)//2,(rn-m)//2)
+      for s in range(4):
+        if sum(CH[s])!=pn: continue
+        ml=m-(CH[s][0]-CH[s][1])
+        if abs(ml)>lj: continue
+        l=(r[0]-CH[s][0],r[1]-CH[s][1]); c=1. if pn!=1 else clebsch(lj,rj,s,m)
+        Y=B[s].setdefault(l,np.zeros((OF[i][1][l],OF[i+1][1][r]))); p,q=OF[i][0][l,ln,lj],OF[i+1][0][r,rn,rj]; Y[p:p+x.shape[0],q:q+x.shape[1]]=c*x
+  A.append(B)
+bad=0
+for i in range(n):
+  G={}
+  for s in range(4):
+    for l,x in A[i][s].items(): r=(l[0]+CH[s][0],l[1]+CH[s][1]); G[r]=G.get(r,0)+x.T@x
+  bad=max(bad,max(abs(g-np.eye(len(g))).max() for g in G.values()))
+for c in range(1,4): A+=[[{(l[0]+c*h,l[1]+c*h):x for l,x in d.items()} for d in A[i]] for i in range(n if Lx<4 else 4*W)] if len(A)<n+4*W else []
+dims=lambda i:OF[i%n][1] if i<=n else None
+print(f'{sys.argv[1]}: width {W}, cell {n} sites, largest sector {max(max(o[1].values()) for o in OF)}, states {max(sum(o[1].values()) for o in OF)}, isometry {bad:.1e}, t={time.time()-t0:.0f} s',flush=True)
+add=lambda a,b:(a[0]+b[0],a[1]+b[1])
+# environments: dict q -> array (batch, dim q, dim q+delta); O: 4x4 matrix, all entries with the same charge
+def left(X,de,O,i):
+  st=[(s,t,O[s,t]) for s in range(4) for t in range(4) if O[s,t]]; s0,t0_,_=st[0]; nd=(de[0]+CH[t0_][0]-CH[s0][0],de[1]+CH[t0_][1]-CH[s0][1]); out={}
+  for q,x in X.items():
+    for s,t,c in st:
+      a=A[i][s].get(q); b=A[i][t].get(add(q,de))
+      if a is None or b is None: continue
+      k,m,l=x.shape; y=(x.reshape(k*m,l)@b).reshape(k,m,-1); y=c*np.matmul(a.T,y); r=add(q,CH[s]); out[r]=out[r]+y if r in out else y
+  return out,nd
+def right(X,de,O,i):                                      # de: ket - bra on the right bond
+  st=[(s,t,O[s,t]) for s in range(4) for t in range(4) if O[s,t]]; s0,t0_,_=st[0]; nd=(de[0]-CH[t0_][0]+CH[s0][0],de[1]-CH[t0_][1]+CH[s0][1]); out={}
+  for r,x in X.items():
+    for s,t,c in st:
+      q=(r[0]-CH[s][0],r[1]-CH[s][1]); a=A[i][s].get(q); b=A[i][t].get(add(q,nd))
+      if a is None or b is None: continue
+      k,m,l=x.shape; y=(x.reshape(k*m,l)@b.T).reshape(k,m,-1); y=c*np.matmul(a,y); out[q]=out[q]+y if q in out else y
+  return out,nd
+dot=lambda X,Y:sum((X[0][q].reshape(len(X[0][q]),-1)@Y[0][q].reshape(len(Y[0][q]),-1).T for q in X[0] if q in Y[0]),0.) if X[1]==Y[1] else 0.
+I=np.eye(4); PP=np.diag([1.,-1,-1,1]); cu=np.zeros((4,4)); cu[0,1]=cu[2,3]=1; cd=np.zeros((4,4)); cd[0,2]=1; cd[1,3]=-1; cc=(cu,cd); par=np.array([0,1,1,0]); D2=np.diag([0.,0,0,1]); NN=np.diag([0.,1,1,2])
+rho={}
+for (N,j),v in lab[0].items():
+  x=Z[f'rho_{N}_{j}'].astype(float); x=(x+x.T)/2/(j+1)
+  for m in range(-j,j+1,2): q=((N+m)//2,(N-m)//2); r=rho.setdefault(q,np.zeros((OF[0][1][q],)*2)); p=OF[0][0][q,N,j]; r[p:p+v,p:p+v]=x
+tr=sum(np.trace(x) for x in rho.values()); rho={q:x/tr for q,x in rho.items()}; R=[None]*(n+4*W+1); R[n]=({add(q,(h,h)):x[None] for q,x in rho.items()},(0,0))
+for i in range(n-1,-1,-1): R[i]=right(*R[i+1],I,i)
+print('fixed point, trace norm',sum(abs(np.linalg.eigvalsh(R[0][0][q][0]-rho[q])).sum() for q in rho),'trace',sum(np.trace(x[0]) for x in R[0][0].values()),flush=True)
+for i in range(1,4*W+1): 
+  if n+i<len(R): c=(i-1)//n+1; R[n+i]=({add(q,(h*c,h*c)):x for q,x in R[i-(c-1)*n][0].items()},(0,0))
+dm=lambda i:{add(q,(h*(i//n),h*(i//n))):v for q,v in OF[i%n][1].items()}
+one=lambda i:({q:np.eye(v)[None] for q,v in dm(i).items()},(0,0))
+if __name__=='__main__':
+  num=dbl=hop=0.
+  for i in range(n):
+    s=one(i); num+=float(dot(left(*s,NN,i),R[i+1])[0,0]); dbl+=float(dot(left(*s,D2,i),R[i+1])[0,0])
+    for c in cc:
+      X=left(*s,c.T@PP,i)
+      for j in range(i+1,i+W+1):
+        if j==i+W or (j==i+1 and j%W): hop+=float(dot(left(*X,c,j),R[j+1])[0,0])
+        X=left(*X,PP,j)
+  e0=(8*dbl-2*hop)/n; print(f'without gates: {e0:.12f}, electrons {num:.10f}, doublons/site {dbl/n:.8f}  t={time.time()-t0:.0f} s',flush=True)
+E
+cat > own2.py <<'E'
+import sys; exec(open('own.py').read())
+def local(facs,sites,span):                               # product of factors (dict site->matrix, string sites predicate); returns matrices for the sites in span
+  out={}
+  for j in span:
+    M=I
+    for f,below,skip in facs: M=M@(f[j] if j in f else PP if (below is not None and j<below and j not in skip) else I)
+    out[j]=M
+  return out
+E=lambda s,t:np.outer(I[s],I[t]); odd=lambda s,t:(par[s]+par[t])%2
+def pair(a,b,secs):
+  """a<b: open sites (subset order a,b).  returns r2[s0 s1; t0 t1] and W[k][s0 s1; t0 t1] = <c+_{sec} E_st> for the listed second-row sites and both spins"""
+  lo=min([a]+[s for s in secs]); hi=max([b]+[s for s in secs]); r2=np.zeros((4,)*4); Wt={(k,sg):np.zeros((4,)*4) for k in range(len(secs)) for sg in(0,1)}
+  jobs=[(None,None)]+[(k,sg) for k in range(len(secs)) for sg in(0,1)]
+  for k,sg in jobs:
+    memL={};memR={}
+    for s0 in range(4):
+      for t0 in range(4):
+        for s1 in range(4):
+          for t1 in range(4):
+            d=[CH[t0][q]-CH[s0][q]+CH[t1][q]-CH[s1][q] for q in(0,1)]
+            if k is not None: d[sg]-=1
+            if d!=[0,0]: continue
+            f=[]
+            if k is not None: f.append(({secs[k]:cc[sg].T},secs[k],()))
+            f.append(({a:E(s0,t0)},a if odd(s0,t0) else None,())); f.append(({b:E(s1,t1)},b if odd(s1,t1) else None,(a,)))
+            L=local(f,None,range(lo,hi+1)); mid=a+1 if a+1<b else b            # cut: sites < cut from the left, the others from the right
+            cut=max(a+1,(secs[0]+1) if secs else 0)
+            kl=tuple(L[j].tobytes() for j in range(lo,cut)); kr=tuple(L[j].tobytes() for j in range(cut,hi+1))
+            if kl not in memL:
+              X=one(lo)
+              for j in range(lo,cut): X=left(*X,L[j],j)
+              memL[kl]=X
+            if kr not in memR:
+              for q in range(len(kr)-1,-1,-1):
+                if kr[q:] in memR: continue
+                Y=memR[kr[q+1:]] if q+1<len(kr) else R[hi+1]; memR[kr[q:]]=right(*Y,L[cut+q],cut+q)
+            v=float(np.sum(dot(memL[kl],memR[kr])))
+            if k is None: r2[s0,s1,t0,t1]=v
+            else: Wt[k,sg][s0,s1,t0,t1]=v
+  return r2.reshape(16,16),{k:v.reshape(16,16) for k,v in Wt.items()}
+def four(o):                                              # sites o, o+W, o+2W, o+3W, all matrix units; hermiticity for the left pair
+  Ls={};Rs={}
+  for s0 in range(4):
+    for t0 in range(4):
+      X=left(*one(o),E(s0,t0),o)
+      for j in range(o+1,o+W): X=left(*X,PP if odd(s0,t0) else I,j)
+      for s1 in range(4):
+        for t1 in range(4):
+          if (s0,s1)<=(t0,t1): Y=left(*X,E(s1,t1),o+W); Ls.setdefault((Y[1],(odd(s0,t0)+odd(s1,t1))%2),[]).append(((s0,s1,t0,t1),Y[0]))
+      X=right(*R[o+3*W+1],E(s0,t0),o+3*W)
+      for j in range(o+3*W-1,o+2*W,-1): X=right(*X,PP if odd(s0,t0) else I,j)
+      for s1 in range(4):
+        for t1 in range(4): Y=right(*X,E(s1,t1),o+2*W); Rs.setdefault(Y[1],[]).append(((s1,s0,t1,t0),Y[0]))
+  out=np.zeros((4,)*8)
+  for (de,p),lst in Ls.items():
+    if de not in Rs: continue
+    X={q:np.concatenate([y[q] for _,y in lst if q in y]) for q in {q for _,y in lst for q in y} if all(q in y for _,y in lst)}
+    miss=[q for q in {q for _,y in lst for q in y} if q not in X]
+    if miss: full={q:next(y[q].shape for _,y in lst if q in y) for q in {q for _,y in lst for q in y}}; X={q:np.concatenate([y.get(q,np.zeros(sh)) for _,y in lst]) for q,sh in full.items()}
+    for j in range(o+W+1,o+2*W): X,_=left(X,de,PP if p else I,j)
+    rl=Rs[de]; full={q:next(y[q].shape for _,y in rl if q in y) for q in {q for _,y in rl for q in y}}; Y={q:np.concatenate([y.get(q,np.zeros(sh)) for _,y in rl]) for q,sh in full.items()}
+    V=dot((X,de),(Y,de))
+    for a,((s0,s1,t0,t1),_) in enumerate(lst):
+      for b,((s2,s3,t2,t3),_) in enumerate(rl): out[s0,s1,s2,s3,t0,t1,t2,t3]=V[a,b]; out[t0,t1,t2,t3,s0,s1,s2,s3]=V[a,b]
+  return out
+# ---- dressed energy
+def jw(k,s,m):
+  M=np.eye(1)
+  for j in range(m): M=np.kron(M,PP if j<k else cc[s] if j==k else I)
+  return M
+P2=np.kron(PP,PP); pp=np.array([(par[a]+par[b])%2 for a in range(4) for b in range(4)])
+c4=[[jw(k,s,4) for s in(0,1)] for k in range(4)]; Hpl=sum(8*(c4[k][0].T@c4[k][0]@c4[k][1].T@c4[k][1]) for k in range(4))
+for a,b in((0,1),(2,3),(0,2),(1,3)):
+  for s in(0,1): Hpl=Hpl-c4[a][s].T@c4[b][s]-c4[b][s].T@c4[a][s]
+def dressed(G,ut,lb,Wu,Wl,T4,B4):                         # lists over the plaquettes of one cell; rdm convention <E_st> = r[s,t], expectation of O = sum O[s,t] r[s,t]
+  m=len(G); tot=[0.,0.,0.]; D=[[[g.T@c4[k][s]@g for s in(0,1)] for k in range(4)] for g in G]
+  for q in range(m):
+    tot[0]+=float(((G[q].T@Hpl@G[q])*np.kron(ut[q],lb[q])).sum())
+    for k in(0,1):
+      for s in(0,1):
+        X=D[q][k][s].reshape(16,16,16,16); tot[1]-=2*float((np.einsum('abcd,bd->ac',X,lb[q])*Wu[q][k,s]).sum())
+        X=D[q][2+k][s].reshape(16,16,16,16); tot[1]-=2*float((np.einsum('abcd,ac->bd',X,ut[q])*Wl[q][k,s]).sum())
+    r=(q+1)%m; T=T4[q].reshape(16,16,16,16); B=B4[q].reshape(16,16,16,16); sg=1.-2*pp    # indices (first pair, second pair; same for the ket)
+    for k,l in((1,0),(3,2)):
+      for s in(0,1):
+        X=D[q][k][s].T.reshape(16,16,16,16); Y=D[r][l][s].reshape(16,16,16,16)      # X: c+_k dressed, (top bottom; top bottom)
+        for y in(0,1):
+          for z in(0,1):
+            Xy=X*((pp[:,None]+pp[None,:])%2==y)[None,:,None,:]; Yz=Y*((pp[:,None]+pp[None,:])%2==z)[None,:,None,:]
+            Xy=Xy*sg[None,None,:,None]                                              # first top pair: e_top P
+            if z: Xy=Xy*sg[None,None,None,:]                                        # first bottom pair: e_bot P^z
+            if y: Yz=Yz*sg[:,None,None,None]                                        # second top pair: P^y e'_top
+            M=np.einsum('abcd,aecf->bdef',Xy,T,optimize=True); K=np.einsum('bdef,bgdh->efgh',M,B,optimize=True); tot[2]-=2*float(np.einsum('efgh,egfh->',K,Yz,optimize=True))
+  return tot
+E
+cat > brute.py <<'E'
+"""brute force test of dressed(): random even pure product state on 4+4 sites (top strip part, bottom strip part), vectors of dimension 4^8, all operators by Jordan-Wigner"""
+import sys; sys.argv=['x','cu84.npz']; src=open('own2.py').read().split("exec(open('own.py').read())")[1]; import numpy as np
+I=np.eye(4); PP=np.diag([1.,-1,-1,1]); cu=np.zeros((4,4)); cu[0,1]=cu[2,3]=1; cd=np.zeros((4,4)); cd[0,2]=1; cd[1,3]=-1; cc=(cu,cd); par=np.array([0,1,1,0]); CH=[(0,0),(1,0),(0,1),(1,1)]
+exec(src[src.index('E=lambda'):src.index('def pair')]); exec(src[src.index('# ---- dressed energy'):])
+rng=np.random.default_rng(5); lab4=np.array([sum(np.array(CH)[list(np.unravel_index(i,(4,)*4))]) for i in range(256)]); 
+def gate():
+  A=rng.normal(size=(256,256))*(lab4[:,None]==lab4[None,:]).all(2); from scipy.linalg import expm; return expm(.3*(A-A.T))
+def state(q): v=rng.normal(size=256)*(lab4==q).all(1); return v/np.linalg.norm(v)
+def ap(v,k,M,m=8): v=v.reshape(4**k,4,-1); return np.einsum('ab,xby->xay',M,v).reshape(-1)
+def C(v,k,s,dag=False):
+  for j in range(k): v=ap(v,j,PP)
+  return ap(v,k,cc[s].T if dag else cc[s])
+def reord(v,p):                                          # v in site order 0..7 -> amplitudes in the order p[0],p[1],...
+  occ=np.stack(np.unravel_index(np.arange(4**8),(4,)*8)); pa=par[occ]; s=np.zeros(4**8,int)
+  for i in range(8):
+    for j in range(i+1,8):
+      if p[i]>p[j]: s+=pa[p[i]]*pa[p[j]]
+  return ((v*(1-2*(s%2))).reshape((4,)*8)).transpose(p).reshape(-1)
+def unreord(v,p):
+  inv=np.argsort(p); return reord_inv(v,p,inv)
+def reord_inv(v,p,inv):
+  w=v.reshape((4,)*8).transpose(inv).reshape(-1); return w*np.sign(reord(np.ones(4**8),p).reshape((4,)*8).transpose(inv).reshape(-1))
+v=rng.normal(size=4**8); p=[1,3,4,6,0,2,5,7]; k=p.index(4); print('reordering intertwines c:',abs(reord(C(v,4,0),p)-C(reord(v,p),k,0)).max(),abs(reord_inv(reord(v,p),p,inv:=np.argsort(p))-v).max())
+def gap(v,g,sites): p=list(sites)+[j for j in range(8) if j not in sites]; w=reord(v,p); w=(g@w.reshape(256,-1)).reshape(-1); return reord_inv(w,p,np.argsort(p))
+def rdm(v,open_,W=None):                                 # <E_st> for the subset in its order, from a 4-site vector; optional c+_sec in front
+  out=np.zeros((4**len(open_),)*2); 
+  return out
+def hop(v,a,b): return -2*sum(C(v,a,s)@C(v,b,s) for s in(0,1))
+def ex4(v,facs):                                         # expectation with the string rule of own2.local on 4 sites
+  L=local(facs,None,range(4)); w=v
+  for j in range(4): w=ap(w,j,L[j],4)
+  return float(v@w)
+def pairv(v,a,b,secs):
+  r=np.zeros((4,)*4); Wt={}
+  import itertools
+  for s0,s1,t0,t1 in itertools.product(range(4),repeat=4):
+    f=[({a:E(s0,t0)},a if odd(s0,t0) else None,()),({b:E(s1,t1)},b if odd(s1,t1) else None,(a,))]
+    if not (odd(s0,t0)+odd(s1,t1))%2: r[s0,s1,t0,t1]=ex4(v,f)
+    else:
+      for k in(0,1):
+        for s in(0,1): Wt.setdefault((k,s),np.zeros((4,)*4))[s0,s1,t0,t1]=ex4(v,[({secs[k]:cc[s].T},secs[k],())]+f)
+  return r.reshape(16,16),{k:x.reshape(16,16) for k,x in Wt.items()}
+g=gate()
+# case 1: strip A sites (sec x, top x, sec x+1, top x+1) = 0..3, strip B (bot x, sec x, bot x+1, sec x+1) = 4..7; plaquette (1,3,4,6)
+a,b=state((2,2)),state((2,1)); v=gap(np.kron(a,b),g,(1,3,4,6)); full=8*sum((lambda w:w@w)(C(C(v,k,0),k,1)) for k in(1,3,4,6))+sum(hop(v,i,j) for i,j in((1,3),(4,6),(1,4),(3,6))); sec=sum(hop(v,i,j) for i,j in((0,1),(2,3),(4,5),(6,7)))
+u,Wu=pairv(a,1,3,(0,2)); l,Wl=pairv(b,0,2,(1,3)); z=np.zeros((256,256)); r=dressed([g],[u],[l],[Wu],[Wl],[z],[z]); print('plaquette',full,r[0],'  second rows',sec,r[1])
+# case 2: tops 0..3, bottoms 4..7, plaquettes (0,1,4,5) and (2,3,6,7)
+g2=gate(); a,b=state((2,2)),state((2,1)); v=gap(gap(np.kron(a,b),g,(0,1,4,5)),g2,(2,3,6,7)); nx=hop(v,1,2)+hop(v,5,6); r=dressed([g,g2],[u,u],[l,l],[Wu]*2,[Wl]*2,[np.outer(a,a),z],[np.outer(b,b),z]); print('next plaquette',nx,r[2])
+E
+P=python; (time timeout 110 nice -n 10 $P own.py cu84.npz) 2>&1 | grep -v '^$\|user\|sys'; timeout 110 nice -n 10 $P brute.py; cat cu5_check.log
+~~~~
+
+### 2026-12-24T03:46:49Z output
+
+~~~~
+cu84.npz: width 4, cell 32 sites, largest sector 66, states 520, isometry 1.3e-15, t=0 s
+fixed point, trace norm 1.7141716967424396e-15 trace 1.000000000000002
+without gates: -0.683634584769, electrons 28.0000000000, doublons/site 0.03742582  t=0 s
+real	0m0.615s
+reordering intertwines c: 0.0 0.0
+Traceback (most recent call last):
+  File "HOME", line 46, in <module>
+    u,Wu=pairv(a,1,3,(0,2)); l,Wl=pairv(b,0,2,(1,3)); z=np.zeros((256,256)); r=dressed([g],[u],[l],[Wu],[Wl],[z],[z]); print('plaquette',full,r[0],'  second rows',sec,r[1])
+         ^^^^^^^^^^^^^^^^^^
+  File "HOME", line 38, in pairv
+    if not (odd(s0,t0)+odd(s1,t1))%2: r[s0,s1,t0,t1]=ex4(v,f)
+                                                     ^^^^^^^^
+  File "HOME", line 30, in ex4
+    L=local(facs,None,range(4)); w=v
+      ^^^^^
+NameError: name 'local' is not defined. Did you mean: 'locals'?
+~~~~
+
+### 2026-12-24T03:46:58Z tool call: Bash
+
+~~~~
+cd WORKDIR/work/H13/review/upper; sed -i "s/exec(src\[src.index('E=lambda'):src.index('def pair')\])/exec(src[src.index('def local'):src.index('def pair')])/" brute.py; P=python; timeout 110 nice -n 10 $P brute.py; cat > main.py <<'E'
+import sys; exec(open('own2.py').read().replace("exec(open('own.py').read())","exec(open('own.py').read().replace('__main__','no'))"))
+g=Z['gates'].astype(float); m=Lx//2; sel=range(m) if len(sys.argv)<3 else [int(x) for x in sys.argv[2].split(',')]
+ut=[];lb=[];Wu=[];Wl=[];T4=[];B4=[]
+for q in range(m):
+  o=2*q*W; a,b=pair(o+W-1,o+2*W-1,(o+W-2,o+2*W-2)); ut.append(a); Wu.append(b); a,b=pair(o,o+W,(o+1,o+W+1)); lb.append(a); Wl.append(b); T4.append(four(o+W-1).reshape(256,256)); B4.append(four(o).reshape(256,256))
+  print(f'  plaquette {q}: traces {np.trace(ut[-1]):.12f} {np.trace(T4[-1]):.12f} t={time.time()-t0:.0f} s',flush=True)
+sh_=[(q+shift//2)%m for q in range(m)]; lb=[lb[q] for q in sh_]; Wl=[Wl[q] for q in sh_]; B4=[B4[q] for q in sh_]
+np.savez(sys.argv[1].replace('.npz','_own.npz'),ut=ut,lb=lb,T4=T4,B4=B4)
+f0=dressed([np.eye(256)]*m,ut,lb,Wu,Wl,T4,B4); f1=dressed(list(g),ut,lb,Wu,Wl,T4,B4)
+print('dressed terms per site: plaquette, second rows, next plaquette',[x/n for x in f0],[x/n for x in f1]); print(f'gates change per site {(sum(f1)-sum(f0))/n:.12f}   t={time.time()-t0:.0f} s')
+E
+(time timeout 118 nice -n 10 $P main.py cu84.npz) 2>&1 | grep -v '^$\|user\|sys'; cat cu5_check.log
+~~~~
+
+### 2026-12-24T03:47:33Z output
+
+~~~~
+reordering intertwines c: 0.0 0.0
+plaquette 6.028834445235545 6.028834445235546   second rows 0.03947103984701 0.030085951279243767
+next plaquette 0.06100498805587294 0.06100498805587294
+cu84.npz: width 4, cell 32 sites, largest sector 66, states 520, isometry 1.3e-15, t=0 s
+fixed point, trace norm 1.7141716967424396e-15 trace 1.000000000000002
+  plaquette 0: traces 1.000000000000 1.000000000000 t=4 s
+  plaquette 1: traces 1.000000000000 1.000000000000 t=6 s
+  plaquette 2: traces 1.000000000000 1.000000000000 t=8 s
+  plaquette 3: traces 1.000000000000 1.000000000000 t=10 s
+dressed terms per site: plaquette, second rows, next plaquette [-0.02654766038639894, -0.2026238008425146, -0.13508352383583602] [-0.05315496012066242, -0.20055524121991153, -0.13182954165407518]
+gates change per site -0.021284757930   t=26 s
+real	0m25.952s
+~~~~
+
+### 2026-12-24T03:47:41Z tool call: Bash
+
+~~~~
+cd WORKDIR/work/H13/review/upper; sed -i "s/np.einsum('abcd,ac->bd',X,ut\[q\])/np.einsum('abcd,ac->bd',X,ut[q]*(1.-2*pp)[:,None])/" own2.py; P=python; timeout 110 nice -n 10 $P brute.py; (time timeout 118 nice -n 10 $P main.py cu84.npz) 2>&1 | grep -v '^$\|user\|sys'; cat cu5_check.log
+~~~~
+
+### 2026-12-24T03:48:19Z output
+
+~~~~
+reordering intertwines c: 0.0 0.0
+plaquette 6.028834445235545 6.028834445235546   second rows 0.03947103984701 0.03947103984700998
+next plaquette 0.06100498805587294 0.06100498805587294
+cu84.npz: width 4, cell 32 sites, largest sector 66, states 520, isometry 1.3e-15, t=0 s
+fixed point, trace norm 1.7141716967424396e-15 trace 1.000000000000002
+  plaquette 0: traces 1.000000000000 1.000000000000 t=4 s
+  plaquette 1: traces 1.000000000000 1.000000000000 t=6 s
+  plaquette 2: traces 1.000000000000 1.000000000000 t=9 s
+  plaquette 3: traces 1.000000000000 1.000000000000 t=11 s
+dressed terms per site: plaquette, second rows, next plaquette [-0.02654766038639894, -0.28118809738510053, -0.13508352383583602] [-0.05315496012066242, -0.2782936979138418, -0.13182954165407518]
+gates change per site -0.020458918081   t=27 s
+real	0m27.078s
+~~~~
+
+### 2026-12-24T03:49:59Z tool call: Bash
+
+~~~~
+cd WORKDIR/work/H13/review/upper; cat > known.py <<'E'
+"""certificate with a known energy: middle rows = Hubbard dimers, edge rows = doubles or empty sites, gates turn |2 2;0 0> and |2 0;0 0> into plaquette ground states"""
+import numpy as np,subprocess,sys
+exec(open('own2.py').read().split("exec(open('own.py').read())")[1].split('def pair')[0].split('def local')[0]) if 0 else None
+I=np.eye(4); PP=np.diag([1.,-1,-1,1]); cu=np.zeros((4,4)); cu[0,1]=cu[2,3]=1; cd=np.zeros((4,4)); cd[0,2]=1; cd[1,3]=-1; cc=(cu,cd); par=np.array([0,1,1,0]); CH=[(0,0),(1,0),(0,1),(1,1)]
+src=open('own2.py').read(); exec(src[src.index('# ---- dressed energy'):src.index('def dressed')])
+lab=np.array([sum(np.array(CH)[list(np.unravel_index(i,(4,)*4))]) for i in range(256)])
+def ground(q): b=np.nonzero((lab==q).all(1))[0]; w,v=np.linalg.eigh(Hpl[np.ix_(b,b)]); x=np.zeros(256); x[b]=v[:,0]; return w[0],x
+def gate(start,x): e=np.zeros(256); e[start]=1; d=e-x; return np.eye(256)-2*np.outer(d,d)/(d@d)            # Householder, stays in the sector
+idx=lambda s:np.ravel_multi_index(s,(4,)*4)
+E4,x4=ground((2,2)); E2,x2=ground((1,1)); Ed=(8-80**.5)/2; W,Lx,n=4,8,32; exact=(2*E4+2*E2+8*Ed)/n; print('E(2x2, 4 el.)',E4,'E(2x2, 2 el.)',E2,'exact energy per site',exact)
+tops=[[2,2],[2,0],[2,2],[2,0]]; gates=[gate(idx((3,3,0,0)),x4),gate(idx((3,0,0,0)),x2)]*2
+# dimer: x(|2 0>+|0 2>) + y singlet ; ground state of [[8,-2],[-2,0]] in (ionic, singlet)
+w,v=np.linalg.eigh(np.array([[8.,-2],[-2,0]])); ion,sing=v[:,0]
+def build(sign):
+  keys=[];ptr=[];data=[]; N=101
+  def put(i,*k,x): keys.append((i,*k,1,1)); ptr.append(len(data)); data.append(x)
+  for c in range(Lx):
+    o=c*W; put(o,N,0,0,N,0,x=1.); put(o+1,N,0,0,N,0,x=1.); put(o+1,N,0,1,N+1,1,x=1.); put(o+1,N,0,2,N+2,0,x=1.)
+    put(o+2,N,0,2,N+2,0,x=ion/2**.5); put(o+2,N+2,0,0,N+2,0,x=ion/2**.5); put(o+2,N+1,1,1,N+2,0,x=sign*sing); N+=2; t=tops[c//2][c%2]; put(o+3,N,0,t,N+t,0,x=1.); N+=t
+  assert N==101+28
+  # the bond after the first dimer site has three labels, all of them reached
+  np.savez('known.npz',W=W,n=n,nc=28,shift=4,keys=np.array(keys),ptr=np.array(ptr),data=np.array(data),gates=np.array(gates),rho_101_0=np.ones((1,1)))
+for s in(1,-1): build(s); r=subprocess.run([sys.executable,'check_upper.py','known.npz'],capture_output=True,text=True); print(s,'\n'.join(l for l in r.stdout.split('\n') if 'per site' in l or 'REJ' in l),r.stderr[-300:]); r=subprocess.run([sys.executable,'main.py','known.npz'],capture_output=True,text=True); print('   own:',[l for l in r.stdout.split('\n') if 'gates' in l],r.stderr[-300:])
+E
+P=python; export PYTHONDONTWRITEBYTECODE=1; timeout 115 nice -n 10 $P known.py; cat cu5_check.log
+~~~~
+
+### 2026-12-24T03:50:46Z output
+
+~~~~
+E(2x2, 4 el.) -1.3202349582719182 E(2x2, 2 el.) -3.2077509432193567 exact energy per site -0.40103310759309957
+1 one cell without gates: energy per site 1.381966011 +- 1.7e-13, electrons 28.000000000   0 s
+gates: change per site -1.782999119, orthogonality defect 8.6e-12
+errors per site: strip 1.7e-13, dressed part 4.9e-08, left end 3.4e-08, fixed point 5.6e-08, segment ends 7.5e-06, density 7.6e-08
+energy per site -0.401033108
+PROVED: energy per site at density 7/8 <= -0.401025   (19 s) 
+   own: [] .reshape(256,256)); B4.append(four(o).reshape(256,256))
+                                                                                                                                                     ^^^^^^^^^^^
+  File "<string>", line 64, in four
+TypeError: 'float' object is not subscriptable
+
+-1 one cell without gates: energy per site 1.829179607 +- 1.7e-13, electrons 28.000000000   0 s
+gates: change per site -1.782999119, orthogonality defect 8.6e-12
+errors per site: strip 1.7e-13, dressed part 4.9e-08, left end 3.4e-08, fixed point 5.6e-08, segment ends 7.5e-06, density 7.6e-08
+energy per site 0.046180488
+PROVED: energy per site at density 7/8 <= 0.046189   (22 s) 
+   own: [] .reshape(256,256)); B4.append(four(o).reshape(256,256))
+                                                                                                                                                     ^^^^^^^^^^^
+  File "<string>", line 64, in four
+TypeError: 'float' object is not subscriptable
+~~~~
+
+### 2026-12-24T03:51:05Z tool call: Bash
+
+~~~~
+cd WORKDIR/work/H13/review/upper; cat cu5_check.log; cat > attack.py <<'E'
+import numpy as np,subprocess,sys,time
+z0=dict(np.load('cu84.npz')); z1=dict(np.load('known.npz')) 
+def run(name,z,opt=()):
+  np.savez('bad.npz',**z); r=subprocess.run([sys.executable,*opt,'check_upper.py','bad.npz'],capture_output=True,text=True); o=[l for l in r.stdout.split('\n') if 'PROVED' in l or 'REJ' in l]; print(f'{name}: exit {r.returncode} | {o[-1] if o else "no verdict; "+r.stderr.strip().split(chr(10))[-1][:110]}',flush=True)
+def cp(z): return {k:v.copy() for k,v in z.items()}
+which=sys.argv[1:]
+def case(tag): return not which or tag in which
+if case('a'):
+  z=cp(z0); z['nc']=np.array(29); run('28 -> 29 electrons in the header',z)
+  z=cp(z0); z['U']=np.array(4.); run('U = 4 written in the file (unused key)',z)
+  z=cp(z0); z['data'][1000]+=1e-3; run('one tensor element + 1e-3',z)
+  z=cp(z0); z['data'][1000]+=5e-5; run('one tensor element + 5e-5',z)
+  z=cp(z0); z['data'][77]=np.nan; run('NaN in a tensor',z)
+  z=cp(z0); z['keys'][5,3]=1; run('charge label of a tensor changed',z)
+  z=cp(z0); z['keys'][5,5]+=2; run('spin label of a tensor changed',z)
+  z=cp(z0); z['gates'][0]*=1+1e-6; run('gate times 1+1e-6',z)
+  z=cp(z0); z['gates'][0,0,1]=1e-3; run('gate element that changes N',z)
+  z=cp(z0); z['gates'][0,17,17]=np.nan; run('NaN in a gate',z)
+  z=cp(z0); z['gates']=z['gates']*1e200; run('gates times 1e200',z)
+if case('b'):
+  z=cp(z0); k=[q for q in z if q.startswith('rho')][8]; z[k]=z[k]*1.001; run('one rho block times 1.001',z)
+  z=cp(z0); [z.__setitem__(q,z[q]*0+np.eye(len(z[q]))) for q in z if q.startswith('rho')]; run('rho = unit matrix',z)
+  z=cp(z0); [z.__setitem__(q,-z[q]) for q in z if q.startswith('rho')]; run('rho negative',z)
+  z=cp(z0); q=[q for q in z if q.startswith('rho')][8]; z[q]=z[q]-1e-3*np.eye(len(z[q])); run('rho indefinite',z)
+  z=cp(z0); z['shift']=np.array(3); run('odd shift',z)
+  z=cp(z0); z['W']=np.array(3); run('W = 3',z)
+if case('c'):
+  z=cp(z0); q=[q for q in z if q.startswith('rho')][8]; z[q]=z[q]*np.nan; run('rho NaN',z)
+  z=cp(z0); g=z['gates']; g[0]=g[0]@np.diag(np.where(np.arange(256)%7==0,-1.,1)); run('gate with changed signs (still orthogonal)',z)
+  z=cp(z0); g=z['gates']; g[1][:,0]=0; run('gate with a zero column',z)
+# spin parity: block (l,2j=0) --one electron--> (r,2j=0); impossible coupling
+if case('p'):
+  z=cp(z1); K=z['keys'].tolist(); D=z['data'].tolist(); P=z['ptr'].tolist(); th=float(which[1]) if len(which)>1 else 1e-3; print('mixing angle',th)
+  # second, disconnected chain with other parity: N0+1, sites 0/2 only, 14 doubles; at site 31 the last bond of chain 2 also gets an impossible block from chain 1 and vice versa
+  N1=[101]; 
+  for i in range(32):
+    p=[k for k in K if k[0]==i]
+    N1.append(sorted({k[4] for k in p}))
+  N=102; path=[]; dbl=0
+  for i in range(32): pn=2 if dbl<14 and i%2==0 or i==1 or i==3 else 0; pn=pn if dbl<14 else 0; dbl+=pn//2; path.append((N,pn)); N+=pn
+  assert N==102+28,N
+  i0=31; new=[]
+  for i,(M,pn) in enumerate(path): new.append((i,M,0,pn,M+pn,0,1,1)); D.append(np.cos(th) if i==i0 else 1.); P.append(len(D)-1)
+  K+=new
+  if len(which)<=1 or th!=0:
+    # chain 1 at the last site: (N,0) p -> (129,0); chain 2 -> (130,0).  impossible: l=(129,0) p=1 -> r=(130,0)
+    l1=[k for k in K if k[0]==i0 and k[5]==0 and k[4]==129][0]; print('last site of chain 1',l1[:6],' of chain 2',new[-1][:6])
+  z['keys']=np.array(K); z['ptr']=np.array(P); z['rho_102_0']=np.ones((1,1))*1e-6
+  have={(k[1],k[2]) for k in K if k[0]==i0}; print('labels before the last site',have)
+  if (129,0) in have: K.append((i0,129,0,1,130,0,1,1)); D.append(np.sin(th)); P.append(len(D)-1)
+  z['keys']=np.array(K); z['ptr']=np.array(P); z['data']=np.array(D); run('impossible coupling 0 x 1/2 -> 0',z)
+E
+P=python; timeout 118 nice -n 10 $P attack.py a
+~~~~
+
+### 2026-12-24T03:51:06Z tool call: Bash
+
+~~~~
+cd WORKDIR/work/H13/review/upper; P=python; timeout 118 nice -n 10 $P attack.py b c; $P -c "
+import numpy as np; z=np.load('known.npz'); print(z['keys'][-6:].tolist())"; cat cu5_check.log
+~~~~
+
+### 2026-12-24T03:53:04Z output
+
+~~~~
+Exit code 124
+28 -> 29 electrons in the header: exit 1 | REJECTED: header
+U = 4 written in the file (unused key): exit 0 | PROVED: energy per site at density 7/8 <= -0.704082   (27 s)
+one tensor element + 1e-3: exit 1 | REJECTED: tensors far from isometric
+one tensor element + 5e-5: exit 0 | PROVED: energy per site at density 7/8 <= -0.411145   (32 s)
+NaN in a tensor: exit 1 | REJECTED: tensors far from isometric
+charge label of a tensor changed: exit 0 | PROVED: energy per site at density 7/8 <= -0.704082   (30 s)
+spin label of a tensor changed: exit 1 | REJECTED: tensor labels
+gate times 1+1e-6: exit 1 | REJECTED: gate is not orthogonal
+gate element that changes N: exit 1 | REJECTED: gate changes the electron numbers
+~~~~
+
+### 2026-12-24T03:54:38Z output
+
+~~~~
+one rho block times 1.001: exit 0 | PROVED: energy per site at density 7/8 <= 218.207304   (29 s)
+rho = unit matrix: exit 1 | REJECTED: density
+rho negative: exit 0 | PROVED: energy per site at density 7/8 <= -0.704082   (31 s)
+rho indefinite: exit 1 | REJECTED: rho is not positive
+odd shift: exit 1 | REJECTED: header
+W = 3: exit 1 | REJECTED: header
+rho NaN: exit 1 | no verdict; ValueError: cannot convert float NaN to integer
+gate with changed signs (still orthogonal): exit 0 | PROVED: energy per site at density 7/8 <= -0.593720   (27 s)
+gate with a zero column: exit 1 | REJECTED: gate is not orthogonal
+[[29, 127, 0, 1, 128, 1, 1, 1], [29, 127, 0, 2, 129, 0, 1, 1], [30, 127, 0, 2, 129, 0, 1, 1], [30, 129, 0, 0, 129, 0, 1, 1], [30, 128, 1, 1, 129, 0, 1, 1], [31, 129, 0, 0, 129, 0, 1, 1]]
+~~~~
+
+### 2026-12-24T03:54:49Z tool call: Bash
+
+~~~~
+[line removed: private text]
+~~~~
+
+### 2026-12-24T03:54:53Z output
+
+~~~~
+mixing angle 0.001
+last site of chain 1 [31, 129, 0, 0, 129, 0]  of chain 2 (31, 130, 0, 0, 130, 0)
+labels before the last site {(129, 0), (130, 0)}
+impossible coupling 0 x 1/2 -> 0: exit 1 | REJECTED: tensor labels
+[line removed: private text]
+[line removed: private text]
+[line removed: private text]
+[line removed: private text]
+free cores: 0 (first CPUs none)
+[line removed: private text]
+Wed Dec 23 22:54:53 EST 2026
+~~~~
+
+### 2026-12-24T03:55:11Z tool call: Bash
+
+~~~~
+cd WORKDIR/work/H13/review/upper; cat > parity.py <<'E'
+import numpy as np,subprocess,sys
+z=dict(np.load('known.npz')); K=z['keys'].tolist(); D=z['data'].tolist(); P=z['ptr'].tolist(); th=float(sys.argv[1])
+def put(k,x): K.append(k+[1,1]); D.append(x); P.append(len(D)-1)
+for N0 in(102,101):
+  N=N0; d=0
+  for i in range(32): pn=2 if i%2==0 and d<14 else 0; d+=pn//2; put([i,N,1,pn,N+pn,1],np.cos(th) if N0==102 and i==31 else 1.); N+=pn
+  assert N==N0+28
+put([31,129,1,1,130,1],np.sin(th)); w=float(sys.argv[2])
+np.savez('bad.npz',**{**z,'keys':np.array(K),'ptr':np.array(P),'data':np.array(D),'rho_102_1':np.eye(1)*w,'rho_101_1':np.eye(1)*w})
+r=subprocess.run([sys.executable,'check_upper.py','bad.npz'],capture_output=True,text=True); print('angle',th,'weight',w,r.returncode,'|',' | '.join(l for l in r.stdout.split('\n') if 'per site' in l or 'REJ' in l or 'fixed' in l)[:600],r.stderr[-200:])
+E
+sed -i 's/^for s in(1,-1)/for s in(1,)/' known.py; P=python; timeout 60 nice -n 10 $P known.py | tail -3 | cut -c1-200; timeout 55 nice -n 10 $P parity.py 1e-3 1e-3
+~~~~
+
+### 2026-12-24T03:55:49Z output
+
+~~~~
+  File "<string>", line 64, in four
+TypeError: 'float' object is not subscriptable
+
+angle 0.001 weight 0.001 0 | fixed point: |T(rho) - rho|_1 <= 2.0e-09   0 s | one cell without gates: energy per site 1.386193624 +- 2.7e-13, electrons 28.000000000   0 s | gates: change per site -1.775888445, orthogonality defect 8.6e-12 | errors per site: strip 2.7e-13, dressed part 6.4e-05, left end 3.4e-08, fixed point 4.8e-03, segment ends 7.5e-06, density 4.0e-03 | energy per site -0.389694821 | PROVED: energy per site at density 7/8 <= -0.380841   (17 s)
+~~~~
+
+### 2026-12-24T03:56:02Z tool call: Bash
+
+~~~~
+cd WORKDIR/work/H13/review/upper; P=python
+sed -e 's/e=math.sqrt(min(x.shape))\*(e2+e1\*n2(x))/e=math.sqrt(x.shape[0])*(e2+e1*n2(x))/' -e 's/max(x.shape)+6)\*abs(c)/max(x.shape)+16)*abs(c)/' -e 's/e:=e+gam(M.size+40)/e:=e+gam(M.size+400)/' check_upper.py > check_fixed.py; diff check_upper.py check_fixed.py | grep -c '^>'
+timeout 100 nice -n 10 $P check_fixed.py cu84.npz | tail -4
+sed '/^for j in range(1,3\*W+1): Rt/i sys.exit(0)' check_fixed.py > cf_fp.py; sed '/^for j in range(1,3\*W+1): Rt/i sys.exit(0)' check_upper.py > cu_fp.py; for f in cu_fp cf_fp; do timeout 60 nice -n 10 $P $f.py cu5_500.npz | tail -1; done; rm cf_fp.py cu_fp.py; cat cu5_check.log
+grep -n "Strassen\|conventional\|IEEE" ../../upper/UPPER.md ../../uniform.md; $P - <<'E'
+import numpy as np
+z=np.load('cu5_500.npz'); k=z['keys']; D={}
+for i,a,b,_,_,_,s,_ in k.tolist(): D.setdefault(i,{})[a,b]=s
+print('sectors',max(len(d) for d in D.values()),'pairs of sectors with charge +1, rank 1',max(sum((a+1,b+e) in d for (a,b) in d for e in(-1,1)) for d in D.values()),'charge 0 rank 2: ',max(sum((a,b+e) in d for (a,b) in d for e in(-2,0,2)) for d in D.values()))
+print('blocks with fewer columns than rows',int((k[:,7]<k[:,6]).sum()),'of',len(k))
+E
+~~~~
+
+### 2026-12-24T03:56:35Z output
+
+~~~~
+3
+gates: change per site -0.020458918, orthogonality defect 8.6e-12
+errors per site: strip 3.3e-10, dressed part 1.2e-06, left end 5.6e-07, fixed point 7.3e-07, segment ends 7.5e-06, density 1.1e-06
+energy per site -0.704093503
+PROVED: energy per site at density 7/8 <= -0.704082   (27 s)
+fixed point: |T(rho) - rho|_1 <= 8.6e-13   2 s
+fixed point: |T(rho) - rho|_1 <= 8.9e-13   3 s
+sectors 22 pairs of sectors with charge +1, rank 1 33 charge 0 rank 2:  50
+blocks with fewer columns than rows 2436 of 5060
+~~~~
+
+### 2026-12-24T03:56:42Z tool call: Bash
+
+~~~~
+[line removed: private text]
+cat > all5.sh <<'E'
+P=python
+$P check_upper.py cu5_500.npz > cu5_check.txt 2>&1; echo "exit $?" >> cu5_check.txt
+$P main.py cu5_500.npz > cu5_own.txt 2>&1; echo "exit $?" >> cu5_own.txt
+$P check_fixed.py cu5_500.npz > cu5_fixed.txt 2>&1; echo "exit $?" >> cu5_fixed.txt
+E
+(setsid ./q.sh queue.log 4G "bash all5.sh" >/dev/null 2>&1 &); sleep 2; cat queue.log; ls PRIVATE_REPO PRIVATE_REPO | head -20; free -m | sed -n 2p
+~~~~
+
+### 2026-12-24T03:56:43Z tool call: Bash
+
+~~~~
+cd WORKDIR/work/H13; grep -n "convex\|thermodynamic limit" PKG/energy-bounds/release/proof.md | cut -c1-500 | head -12; sed -n 1,20p review/REVIEW.md | cut -c1-600
+~~~~
+
+### 2026-12-24T03:56:50Z output
+
+~~~~
+[output withheld: it contains files of a private repository, notes or texts of papers]
+~~~~
+
+### 2026-12-24T03:56:50Z output
+
+~~~~
+# Review of the H13 plan (energy window at density 7/8, U = 8)
+
+Reviewer: Fable advisor, 2026-12-23. Read: PLAN.md, GPU_REQUEST.md, log.md, the head of sdp/ks.py. momentum.md was not there when I read. I ran nothing and opened no paper.
+Marks: [D] re-derived by hand, [R] read only, [A] argument or estimate.
+
+## 1. Lower bound with one block per momentum
+
+**Rigour [D].** For a translation-invariant state the function g_ab(r) = omega(O_a(0)^+ O_b(r)) is positive definite on Z^2, so it is the Fourier transform of a positive matrix measure (Bochner). Two certificate forms are rigorous on the infinite lattice:
+- (a) A dual symbol X(k) = sum over |r| <= R of Y(r) e^{ikr} that is positive semidefinite at every k. Then sum_r tr(Y(r)^T g(r)) is the integral of tr X against the measure, hence >= 0. No sum-of-squares form is needed.
+- (b) The form in the log: positive matrices X_j at grid points and a window v. S = sum_j sum_ab (X_j)_ab O^+_{k_j,v,a} O_{k_j,v,b} is a sum of squares of local operators, and omega(S) = sum_r F(r) sum_j e^{i k_j r} tr(X_j^T g(r)), F the autocorrelation of v. I checked this identity. Positivity is needed at the grid points only, so nothing has to be certified between them.
+The energy per site is an infimum over translation-invariant states, so the restriction to them costs nothing; striped ground states are covered by their translation average.
+
+**What the pilots compute.** Positivity on an m x m grid with a free completion is the relaxation of the m x m torus. It is not implied by the infinite lattice and not a bound, as the log says; the certified value can lie on either side of it.
+
+**Hidden costs.**
+- Window. In form (b) the coefficient of g(r) is F(r) times the inverse transform of the X_j. Two conditions: the support of F must end before the first alias, side of v at most m - R; and the factor F(r)/F(0) for |r| <= R must be built into the dual problem (the solver has to be run for the windowed identity, not corrected afterwards). For a smooth window the factor is 1 - O((R/w)^2), about 1 % at w = 56, R = 6. Expect a loss of a few 0.001 in the bound, falling with m. [A]
+- Form (a) needs a margin: the optimal symbol is singular, a shift eta costs eta times the sum of the squared norms of the types, and a derivative bound then asks for a very fine grid. I would not use it. [A]
+- Unfinished iterations. At spread 3, range 4 the two values are -0.874 and -0.860. The table quotes midpoints corrected by another run. A certificate usually lands near the lower end. Read -0.857 as -0.857 to -0.865, and the forecasts -0.836 and -0.828 as about -0.84 and -0.835 certified. [A]
+- Products at distance above R are treated as free. This only drops relations and is valid.
+~~~~
+
+### 2026-12-24T03:56:53Z tool call: Bash
+
+~~~~
+cd PKG/energy-bounds/release; ls | head -30; grep -n -i "convex\|limit" proof.md README.md | cut -c1-420 | head -12; cat WORKDIR/work/H13/review/upper/queue.log; tail -3 WORKDIR/work/H13/review/upper/cu5_check.txt
+~~~~
+
+### 2026-12-24T03:56:53Z output
+
+~~~~
+Exit code 1
+README.md
+bounds.json
+bounds_density.json
+check_output.txt
+density
+dmrg.py
+log.md
+lower
+proof.md
+proof_gates4.md
+sdp
+test_reject.py
+upper
+proof.md:7:- e(n) = lim E(Λ_k,N_k)/|Λ_k| over open rectangles Λ_k whose sides tend to infinity, with N_k/|Λ_k| → n. Order of limits: ground state at fixed N first, then volume.
+proof.md:9:**Lemma 0.** The limit exists. It equals inf E(Λ,N)/|Λ| over open rectangles with N = n|Λ|. It is unchanged if Λ_k is a torus (periodic boundary conditions).
+proof.md:13:(b) *Limit.* Let n = r/q in lowest terms and I = inf E(Λ_0,n|Λ_0|)/|Λ_0| over all open rectangles for which n|Λ_0| is an integer. I is finite, because H_Λ ≥ −8|Λ|.
+proof.md:21:So the limit exists and equals I.
+README.md:7:at 7/8 electron per site, defined as the thermodynamic limit of fixed-number ground-state energies. Then
+README.md:51:## Limits
+tail: cannot open 'HOME' for reading: No such file or directory
+~~~~
+
+### 2026-12-24T03:57:04Z tool call: Bash
+
+~~~~
+cd WORKDIR/work/H13/review/upper; P=python; (time timeout 115 nice -n 10 $P own.py cu5_500.npz) 2>&1 | grep -v "^$\|user\|sys"; cat queue.log cu5_check.txt 2>/dev/null | tail -3; ps -o pid,etimes,args --ppid 3399879 | cut -c1-200; tail -2 ../../logs/s3*.log | cut -c1-200
+~~~~
+
+### 2026-12-24T03:58:10Z output
+
+~~~~
+cu5_500.npz: width 5, cell 80 sites, largest sector 155, states 1397, isometry 1.6e-15, t=2 s
+fixed point, trace norm 4.874241407035537e-15 trace 1.000000000000005
+without gates: -0.695070876117, electrons 70.0000000000, doublons/site 0.03755502  t=66 s
+real	1m6.559s
+    PID ELAPSED COMMAND
+[row withheld: process or commit list]
+error: unexpected argument '-2' found
+
+  tip: to pass '-2' as a value, use '-- -2'
+
+Usage: tail [OPTION]... [FILE]...
+
+For more information, try '--help'.
+~~~~
+
+### 2026-12-24T03:58:14Z tool call: Bash
+
+~~~~
+cd WORKDIR/work/H13/review/upper; timeout 595 bash -c 'until grep -q "^done" queue.log; do sleep 15; done'; date; cat queue.log; ls -la cu5_*.txt 2>/dev/null; python3 cores.py status | tail -3; tail -n 1 ../../logs/s3L.log 2>/dev/null | cut -c1-200; uptime
+~~~~
+
+### 2026-12-24T04:01:14Z output
+
+~~~~
+Command was moved to the background (ID: b0u2oswsk) after running for 180s. Output is being written to: SCRATCH You will be notified when it completes. It is running now: do not start a second copy while it runs. No output had been read from it when it was moved. A program that buffers its output, or a pipe into one such as tail, can keep the output file empty until the command finishes. To check interim output, use Read on that file path.
+Session cwd remains PRIVATE_REPO directory changes made by the backgrounded command do not apply to subsequent commands.
+~~~~
+
+### 2026-12-24T04:01:25Z tool call: Bash
+
+~~~~
+cd WORKDIR/work/H13/review/upper; cat > one5.py <<'E'
+import sys; exec(open('own2.py').read().replace("exec(open('own.py').read())","exec(open('own.py').read().replace('__main__','no'))"))
+q=int(sys.argv[2]); o=2*q*W; what=sys.argv[3]
+if what=='pair': a,b=pair(o+W-1,o+2*W-1,(o+W-2,o+2*W-2)); c,d=pair(o,o+W,(o+1,o+W+1)); np.savez(f'own5_{q}_pair.npz',ut=a,lb=c,Wu=[b[k,s] for k in(0,1) for s in(0,1)],Wl=[d[k,s] for k in(0,1) for s in(0,1)])
+else: np.savez(f'own5_{q}_{what}.npz',r=four(o+W-1 if what=='top' else o))
+print(what,q,f't={time.time()-t0:.0f} s')
+E
+P=python; for w in pair; do (time timeout 115 nice -n 10 $P one5.py cu5_500.npz 0 $w) 2>&1 | grep "t=\|real" ; done
+~~~~
+
+### 2026-12-24T04:02:00Z output
+
+~~~~
+cu5_500.npz: width 5, cell 80 sites, largest sector 155, states 1397, isometry 1.6e-15, t=2 s
+pair 0 t=35 s
+real	0m35.362s
+~~~~
+
+### 2026-12-24T04:02:02Z tool call: Bash
+
+~~~~
+cd WORKDIR/work/H13/review/upper; P=python; (time timeout 115 nice -n 10 $P one5.py cu5_500.npz 0 top) 2>&1 | grep "t=\|real"; cat queue.log; ls cu5_*.txt 2>/dev/null
+~~~~
+
+### 2026-12-24T04:02:36Z output
+
+~~~~
+Exit code 2
+cu5_500.npz: width 5, cell 80 sites, largest sector 155, states 1397, isometry 1.6e-15, t=1 s
+top 0 t=33 s
+real	0m33.354s
+~~~~
+
+### 2026-12-24T04:02:44Z tool call: Bash
+
+~~~~
+cd WORKDIR/work/H13/review/upper; P=python; $P - <<'E'
+s=open('check_upper.py').read(); a='for x in range(0,Lx,2):\n  o=W*x'; assert s.count(a)==1; s=s.replace(a,'for x in (0,):\n  o=W*x'); b="roll=lambda x:"; assert s.count(b)==1; s=s.replace(b,"np.savez('his5_0.npz',**{k[0]:v for k,v in E1.items()}); sys.exit(0)\n"+b); open('his_part.py','w').write(s)
+E
+timeout 118 nice -n 10 $P his_part.py cu5_500.npz | tail -1
+$P - <<'E'
+import numpy as np
+h=np.load('his5_0.npz'); a=np.load('own5_0_pair.npz'); t=np.load('own5_0_top.npz')['r'].reshape(256,256)
+# his site basis: 0, up, down, double (same as mine?)  compare directly
+print('4x1 top edge: max difference',abs(h['topE']-t).max(),'norm',abs(t).max())
+u=h['up'].reshape((4,)*8); u2=np.einsum('abcdaecf->bdef',u); print('2 top sites of the 2x2 matrix',abs(u2.reshape(16,16)-a['ut']).max()); l=h['low'].reshape((4,)*8); l2=np.einsum('abcdebfd->acef',l); print('2 bottom sites',abs(l2.reshape(16,16)-a['lb']).max())
+E
+cat queue.log
+~~~~
+
+### 2026-12-24T04:03:04Z output
+
+~~~~
+columns 0, 1: density matrices, error <= 2.3e-08   19 s
+4x1 top edge: max difference 3.608224830031759e-16 norm 0.09085145296962524
+2 top sites of the 2x2 matrix 0.06445987716245347
+2 bottom sites 0.06725434235335133
+~~~~
+
+### 2026-12-24T04:03:11Z tool call: Bash
+
+~~~~
+cd WORKDIR/work/H13/review/upper; python - <<'E'
+import numpy as np
+h=np.load('his5_0.npz'); a=np.load('own5_0_pair.npz'); p=np.array([1,-1,-1,1.]); od=np.array([[(x!=y) for y in p] for x in p])   # od[b,e]: matrix unit odd
+def red(r,sub):                                       # keep sites (1,3) or (0,2); parity string on the traced site between them
+  r=r.reshape((4,)*8); out=0
+  for o in(0,1):
+    s=p if o else np.ones(4)
+    if sub==(1,3): out=out+np.einsum('abcdaecf,c->bdef',r,s)*(od==o)[:,None,:,None]
+    else: out=out+np.einsum('abcdebfd,b->acef',r,s)*(od==o)[:,None,:,None]
+  return out.reshape(16,16)
+print(abs(red(h['up'],(1,3))-a['ut']).max(),abs(red(h['low'],(0,2))-a['lb']).max())
+E
+cat queue.log; ls cu5_* ; date; python3 cores.py status | tail -2
+~~~~
+
+### 2026-12-24T04:03:14Z output
+
+~~~~
+7.216449660063518e-16 9.159339953157541e-16
+cu5_500.npz
+cu5_check.log
+Wed Dec 23 23:03:11 EST 2026
+[line removed: private text]
+free cores: 0 (first CPUs none)
+~~~~
+
+### 2026-12-24T04:03:20Z tool call: Bash
+
+~~~~
+cd WORKDIR/work/H13/review/upper; P=python; $P -c "
+import numpy as np; z=dict(np.load('cu84.npz')); z['shift']=np.array(2); g=np.load('cu5_500.npz')['gates']; z['gates']=g[[0,3,5,6]]; np.savez('cu84s.npz',**z)"; (timeout 58 nice -n 10 $P main.py cu84s.npz | tail -1); (timeout 58 nice -n 10 $P check_upper.py cu84s.npz | grep "change\|PROVED"); cat queue.log
+~~~~
+
+### 2026-12-24T04:04:07Z output
+
+~~~~
+gates change per site -0.019919942885   t=23 s
+gates: change per site -0.019919943, orthogonality defect 8.6e-12
+PROVED: energy per site at density 7/8 <= -0.703543   (23 s)
+~~~~
+
+### 2026-12-24T04:04:18Z tool call: Bash
+
+~~~~
+cd WORKDIR/work/H13/review/upper; P=python; sed "s/^print(f'gates: change per site/np.savez('his5_F.npz',f0=f0,f1=f1,**{f'{k[0]}_{k[1]}':v for k,v in E1.items()}); &/" check_upper.py > cu_dump.py; diff check_upper.py cu_dump.py | grep -c '^>'; (time timeout 118 nice -n 10 $P cu_dump.py cu5_500.npz) 2>&1 | tail -12
+~~~~
+
+### 2026-12-24T04:05:44Z output
+
+~~~~
+1
+columns 8, 9: density matrices, error <= 4.2e-08   38 s
+columns 10, 11: density matrices, error <= 4.2e-08   46 s
+columns 12, 13: density matrices, error <= 4.2e-08   51 s
+columns 14, 15: density matrices, error <= 4.2e-08   56 s
+gates: change per site -0.016671292, orthogonality defect 8.6e-12
+errors per site: strip 3.6e-09, dressed part 1.4e-05, left end 2.6e-06, fixed point 2.1e-06, segment ends 3.5e-06, density 3.9e-06
+energy per site -0.711742168
+PROVED: energy per site at density 7/8 <= -0.711715   (85 s)
+
+real	1m25.520s
+user	10m47.002s
+sys	0m0.625s
+~~~~
+
+### 2026-12-24T04:06:03Z tool call: Bash
+
+~~~~
+cd WORKDIR/work/H13/review/upper; export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1; cat > f5.py <<'E'
+"""own formula for the dressed energy applied to the author's edge density matrices of cu5_500 (these agree with mine at columns 0,1)"""
+import numpy as np,itertools,time
+t0=time.time(); I=np.eye(4); PP=np.diag([1.,-1,-1,1]); cu=np.zeros((4,4)); cu[0,1]=cu[2,3]=1; cd=np.zeros((4,4)); cd[0,2]=1; cd[1,3]=-1; cc=(cu,cd); par=np.array([0,1,1,0]); CH=[(0,0),(1,0),(0,1),(1,1)]
+src=open('own2.py').read(); exec(src[src.index('def local'):src.index('def pair')]); exec(src[src.index('# ---- dressed energy'):])
+Z=np.load('cu5_500.npz'); g=Z['gates']; n=80; Lx=16; sh=8; H=np.load('his5_F.npz'); own=np.load('own5_0_pair.npz')
+def get(r,a,b,secs):
+  r=r.reshape((4,)*8); r2=np.zeros((4,)*4); Wt={(k,s):np.zeros((4,)*4) for k in(0,1) for s in(0,1)}
+  def ex(f): L=local(f,None,range(4)); return float(np.einsum('abcdefgh,ae,bf,cg,dh->',r,*[L[j] for j in range(4)],optimize=['einsum_path',(0,1),(0,3),(0,2),(0,1)]))
+  for s0,s1,t0_,t1 in itertools.product(range(4),repeat=4):
+    f=[({a:E(s0,t0_)},a if odd(s0,t0_) else None,()),({b:E(s1,t1)},b if odd(s1,t1) else None,(a,))]
+    if not (odd(s0,t0_)+odd(s1,t1))%2:
+      if all(CH[s0][q]+CH[s1][q]==CH[t0_][q]+CH[t1][q] for q in(0,1)): r2[s0,s1,t0_,t1]=ex(f)
+    else:
+      for k in(0,1):
+        for s in(0,1):
+          if all(CH[t0_][q]+CH[t1][q]-CH[s0][q]-CH[s1][q]==(q==s) for q in(0,1)): Wt[k,s][s0,s1,t0_,t1]=ex([({secs[k]:cc[s].T},secs[k],())]+f)
+  return r2.reshape(16,16),{k:x.reshape(16,16) for k,x in Wt.items()}
+up=[get(H[f'up_{x}'],1,3,(0,2)) for x in range(0,Lx,2)]; lo=[get(H[f'low_{x}'],0,2,(1,3)) for x in range(0,Lx,2)]
+print('second-row matrices of column 0 against my own contraction',max(abs(up[0][1][k,s]-own['Wu'][2*k+s]).max() for k in(0,1) for s in(0,1)),max(abs(lo[0][1][k,s]-own['Wl'][2*k+s]).max() for k in(0,1) for s in(0,1)),f't={time.time()-t0:.0f}',flush=True)
+m=8; R=[(q+sh//2)%m for q in range(m)]; a=([u for u,_ in up],[lo[q][0] for q in R],[w for _,w in up],[lo[q][1] for q in R],[H[f'topE_{x}'] for x in range(0,Lx,2)],[H[f'botE_{2*q}'] for q in R])
+f1=sum(dressed(list(g),*a)); f0=sum(dressed([np.eye(256)]*m,*a)); print('F(U), F(1) per site',f1/n,f0/n,'author',float(H['f1'])/n,float(H['f0'])/n); print(f'gates change per site {(f1-f0)/n:.12f}  energy {-0.695070876117+(f1-f0)/n:.9f}  t={time.time()-t0:.0f} s')
+E
+(time timeout 118 nice -n 10 python f5.py) 2>&1 | grep -v '^$\|sys'; cat queue.log
+~~~~
+
+### 2026-12-24T04:06:04Z output
+
+~~~~
+second-row matrices of column 0 against my own contraction 1.6653345369377348e-16 2.498001805406602e-16 t=0
+F(U), F(1) per site -0.3578623054286482 -0.3411910135801433 author -0.35786230542864816 -0.34119101358014314
+gates change per site -0.016671291849  energy -0.711742168  t=1 s
+real	0m1.195s
+user	0m1.070s
+~~~~
+
+### 2026-12-24T04:06:13Z tool call: Bash
+
+~~~~
+[line removed: private text]
+~~~~
+
+### 2026-12-24T04:06:14Z output
+
+~~~~
+44:for (i,ln,lj,pn,rn,rj,a,b),o in zip(keys.tolist(),ptr.tolist()): p=
+86:        v=c*((x.T if left else x)@m); e=gam(d2+max(x.shape)+6)*abs(
+89:def dot(L,R): s=0.; e=0.; [(s:=s+float((M*R[0][k]).sum()),e:=e+gam(
+92:for k,v in D0.items(): x=np.array(Z[f'rho_{k[0]}_{k[1]}'],np.float6
+101:    for p,l,x in by_r[i].get(r,()): a,e1=xmul(x,M); b,e2=xmul(a,x.
+196:need(udef<1e-8,'gate is not orthogonal'); swap=lambda x:x.reshape(
+217:hn=52.*m_; ferr=2*hn*16*2*derr*1.01+4*3*udef*hn+m_*gam(2000)*16.**
+9:**From this state to e(7/8).** Average over translations, 
+log.md:70:- **Upper bound with plaquette gates, certified** (`upper/check_upper.
+unchanged
+all5.sh
+attack.py
+brute.py
+check_fixed.py
+check_upper.py
+cu5_500.npz
+cu5_check.log
+cu84.npz
+cu84_own.npz
+cu84s.npz
+cu84s_own.npz
+cu_dump.py
+f5.py
+his5_0.npz
+his5_F.npz
+his_part.py
+info.py
+known.npz
+known.py
+main.py
+one5.py
+own.py
+own2.py
+own5_0_pair.npz
+own5_0_top.npz
+parity.py
+q.sh
+queue.log
+35M	.
+~~~~
+
+### 2026-12-24T04:06:22Z tool call: SubagentHandback
+
+~~~~
+**Verdict:** the construction is a valid upper bound, but the number needs correcting. The frozen `check_upper.py` prints **-0.711715** for `cu5_500`; -0.711718 came from an earlier version.
+
+**Confirmed**
+- Items 1-3 hold: seams, exact density, disjoint gates and rounding, apart from the points below.
+- My own code gives the author's values: `cu84` -0.704093503 in full, also with other gates and shift 2; `cu5_500` strip -0.695070876.
+- For `cu5_500` with gates, my formula gives -0.711742168 from the author's edge matrices. I recomputed those only for columns 0-1 (lower edge partly); they agree to 1e-15.
+- A state with exact energy -0.401033108 is reproduced.
+
+**Must fix**
+- `log.md:70`: use -0.711715, or the value after the fixes.
+- `check_upper.py:44`: require lj+pn+rj even. A file with the impossible coupling 1/2 x 1/2 -> 1/2 was accepted. The value was not too low, and neither certificate has such blocks.
+- Line 101: use sqrt(x.shape[0]), not the minimum.
+- Lines 86, 89: the constants 6 and 40 do not cover all additions. I estimate these rounding fixes cost about 1e-6.
+- `UPPER.md:9`: t <= 8/7 δ, not 10/9; the factor 10 still holds. Prove convexity; E_box(N) >= L² e(N/L²) follows from Lemma 0.
+- `UPPER.md`: derive the rounding term of F (line 217; it looks ample) and state the IEEE and non-Strassen assumptions.
+
+**Tampering:** about 20 altered files were rejected, crashed without a verdict, or gave no lower bound. U is fixed at 8; a U in the file is ignored.
+
+**Not checked:** `cu5_500` with the rounding fixes; my own edge matrices for columns 2-15.
+
+**Core rule:** some of my short runs used several threads by mistake. My queued job is cancelled.
+
+Files: HOME
+~~~~
+
+### 2026-12-24T04:06:22Z output
+
+~~~~
+{"success":true,"message":"Report delivered to your caller."}
+~~~~
+
+### 2026-12-24T04:06:25Z agent
+
+~~~~
+That notification was only my leftover wait for a free core. It ran out its time limit, and the queued job it was watching had already been cancelled, so there is no new result.
+
+My report on the H13 upper bound stands as delivered: the construction is valid, and the current `check_upper.py` proves -0.711715 for `cu5_500`, not -0.711718.
+~~~~
+
+### 2026-12-24T04:39:47Z message from the lead agent
+
+~~~~
+The coordinator sent a message while you were working:
+Two diffs of H13 to referee by reading and small tests; the certificates that use them follow later tonight.
+1. H13/upper/check_upper_fixes.diff with the new UPPER.md: your six points, plus two gaps that the author found: the weights for adding blocks in `back` were in reversed order, and the coupling factors in `rdm` had too small a rounding allowance. Check the exact operation counts that replace the constants 6, 40 and 40000, the derivation of the rounding term of F, and the new last step (state to e(7/8) by restriction to boxes and tiling, without convexity).
+2. H13/sdp/check_lower_fixes.diff with momentum_linked.md and momentum.md: the reviewed version is check_lower_v2.py, its review is H13/review/LINKED_REVIEW.md. The program changed more than the review asked: entries as integer arrays, a compact .npz format, the division by F done per direction with two more roundings, all data validated before use. Look for integer overflow in the arrays, for types and shapes that pass the validation and change the meaning, for repeated or missing entries, and for any difference between what is hashed or summed and what is tested for positivity. Read the Cholesky lemma and the shift.
+Please try altered inputs on small certificates (cert_s1, cu84). One thread, nice, below two minutes each; check that no more than one thread is used. Write H13/review/DIFF_REVIEW.md. At most 200 words: verdict per checker, must-fix points with line, what you did not check.
+
+Address this before completing your current task.
+~~~~
+
+### 2026-12-24T04:39:52Z tool call: Bash
+
+~~~~
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1; cd WORKDIR/work/H13; date; tail -n 25 ../BRIEF.md | cut -c1-700; ls -la --time-style=+%d-%H:%M upper sdp review | awk '{print $5,$6,$7}' | cut -c1-90; cat upper/check_upper_fixes.diff; echo ======; cat upper/UPPER.md
+~~~~
+
+### 2026-12-24T04:39:53Z tool call: Bash
+
+~~~~
+cd WORKDIR/work/H13; cat review/LINKED_REVIEW.md; echo =====; cat sdp/check_lower.py
+~~~~
+
+### 2026-12-24T04:39:53Z tool call: Bash
+
+~~~~
+cd WORKDIR/work/H13; cat momentum_linked.md; echo; echo =====; cat momentum.md
+~~~~
+
+### 2026-12-24T04:39:53Z output
+
+~~~~
+[output withheld: it contains files of a private repository, notes or texts of papers]
+~~~~
+
+### 2026-12-24T04:39:54Z output
+
+~~~~
+# Referee report on momentum_linked.md and sdp/check_lower.py
+
+Referee: Fable advisor, 2026-12-23, 23:50. Read: momentum_linked.md, the current momentum.md, momentum_fixes.md, check_lower.py (all 135 lines), line 65 of log.md (the altered certificates) after forming my view, and the head of H3/mom/ks2.py. Two runs, each under 30 s, one thread, nice 10: the checker on cert_s1.json.gz, and a copy with the link shortcut disabled.
+
+**Verdict: holds.** Lemma 3, the corollary and Theorem 2 with displaced windows are correct, and I found no certificate that would pass check_lower.py without proving its number. Four points must be repaired in the text, one in the program's order of checks. For H3 the checker cannot be reused as it is (point 4).
+
+## 1. Lemma 3 and the corollary: re-derived, correct
+
+- O_a and (T_r O_b)^+ are odd with disjoint supports, so they anticommute: w(O_a T_r O_b^+) = -w((T_r O_b)^+ O_a). The right side is conj w(O_a^+ T_r O_b). The hole sector has the types O_a^+, so its function is exactly g^h_ab(r) = w(O_a T_r O_b^+). Supports are the same for a type and its conjugate, and "disjoint" is symmetric under (a,b,r) -> (b,a,-r).
+- Corollary: Y (g^p + g^h) = Y (g^p - conj g^p) = 2i Y Im g^p for every single entry. So the real part of each dropped term vanishes by itself, for every state; translation invariance and the closure of S are needed only for the imaginary parts, which the proof never uses (step 4 takes real parts). The closure holds anyway, from the Hermitian condition and the symmetry of disjointness.
+- **Must fix (text, Corollary):** its proof uses Y_ba(-r) = Y_ab(r); this is not among the hypotheses. Add it, or replace the proof by the termwise statement above, which needs only real Y and equal coefficients.
+- Touching supports (neighbouring sites, no common site) anticommute exactly and are rightly in S. Overlapping pairs are not in S and are expanded with all contraction terms.
+- Program: line 80 tests equal length, odd products in the first sector and conjugate types as normal-ordered polynomials; line 82 tests equal coefficients and sup[a] disjoint from sup[b] + r. This is the lemma. Entries of S stay in the positivity matrices (line 102) and leave only the expansion (line 94).
+- Independent test: with line 82 disabled every entry is expanded. Result on cert_s1: -0.904708, remainder 1.05e-10, the same as with the shortcut (review/check_lower_nolink.py).
+
+## 2. Theorem 2 with displaced windows: correct
+
+- F_ab(r) = sum over t in Z + c_a of v(t) v(t + d), d = r + c_b - c_a, per direction. It vanishes for |d| >= w because v(t) = 0 for |t| >= w/2. Entries exist only for |d| <= rho, so an alias ha
+[... 16102 characters omitted ...]
+ = -c_down
+    if sg: put(word(o[:i]+[(kind,(x,y,1-s))]+o[i+1:]),sg*l)
+for k,l in Z['stationary']:                                             # [H, B]; terms of H that do not touch the sites of B commute with the even operator B
+  o=ops(k); sites={q[:2] for _,q in o}; bonds={frozenset((s,(s[0]+a,s[1]+b))) for s in sites for a,b in((1,0),(-1,0),(0,1),(0,-1))}
+  hs=[(-1,[(0,p+(s,)),(1,q+(s,))]) for b in bonds for p,q in(tuple(b),tuple(b)[::-1]) for s in(0,1)]+[(U,[(0,x+(0,)),(1,x+(0,)),(0,x+(1,)),(1,x+(1,))]) for x in sites]
+  for c,h in hs: put(word(h+o),c*l); put(word(o+h),-c*l)
+# ---- energy density minus certificate side = E + multiplier (n_up - 7/16) + remainder
+rest={k:-q for k,q in total.items()}
+def hput(o,c):
+  for m,q in word(o).items(): k,s=canon(m); rest[k]=rest.get(k,0)+c*q*s*one
+hput([(0,(0,0,0)),(1,(1,0,0))],-8); hput([(0,(0,0,0)),(1,(0,0,0)),(0,(0,0,1)),(1,(0,0,1))],U)
+E=Fraction(rest.pop(((),()),0),one); k,s=canon((((0,0,0),),((0,0,0),))); E+=Fraction(rest.pop(k,0),one)*Fraction(7,16); lost=Fraction(sum(map(abs,rest.values())),one); need(float(lost)<.1,f'operator identity fails, remainder {float(lost)}')
+b=math.floor((E-lost)*10**6)/10**6; print('classes of monomials',len(rest),'remainder',f'{float(lost):.2e}'); print(f'PROVED: energy per site at density 7/8 >= {b:.6f}   ({time.time()-t0:.0f} s)')
+~~~~
+
+### 2026-12-24T04:39:54Z output
+
+~~~~
+# Lower bound, final form: linked blocks and five-fermion operators
+
+Adds to momentum.md (notation and Lemmas 0, 1, Theorem 2 as there). It describes what check_lower.py verifies.
+
+**Types.** All O_a are finite sums of products of c, c+ with integer coefficients. No other property is used in Lemma 1 or Theorem 2: neither the number of factors, nor independence of the types, nor a normal ordering. So the five-fermion types need no new argument. They are
+
+  O(a,b,x,y,z) = sum_{s,t} c+_{a,t} c+_{x,s} c_{y,s} c_{b,t} c_{z,up},
+
+where the distances of the distinct sites from a common site add up to at most 1, up to translation; vanishing and repeated operators are left out. They have charge -1 and spin 1/2, spin up component, and enter the same list as c_{z,up} and c+cc of spread s. The list {O_a^+} is the hole sector.
+
+**Range and centres.** Y_ab(r) may be non-zero only if both components of d = r + c_b - c_a are at most ρ in size (c_a: centre of type a, a multiple of 1/6). The windows are v_a(x) = v(x + c_a) with v(t) = 0 for |t| >= w/2, w = M - ρ. Then F_ab(r) = 0 whenever a component of d is w or more, so all aliases d + M s vanish. The checker tests this for every entry, and takes v as an integer table, so F is exact.
+
+**Lemma 3 (link).** Let O_a, O_b be odd (every product has an odd number of factors) and let O_a and T_r O_b have disjoint supports. Then
+  g^h_ab(r) := w(O_a T_r O_b^+) = -w((T_r O_b)^+ O_a) = -conj g^p_ab(r), with g^p_ab(r) = w(O_a^+ T_r O_b).
+*Proof.* Operators on different sites anticommute factor by factor; an odd number times an odd number of exchanges gives -1. T_r O_b^+ = (T_r O_b)^+ since translations are *-automorphisms. The conjugate follows from w(A^+) = conj w(A). ∎
+
+**Corollary.** Let Y^p, Y^h be real and Y^p_ab(r) = Y^h_ab(r) for a triple (a,b,r) with disjoint supports. Then this one term drops out of Re (Y^p·g^p + Y^h·g^h). *Proof.* Y_ab(r) (g^p_ab(r) - conj g^p_ab(r)) = 2i Y_ab(r) Im g^p_ab(r). ∎ Only real parts are used below (step 4).
+
+This is an identity for every state, not a constraint on w. The tails lengthen the band ρ of the two symbols (Theorem 2 needs M > 2ρ and w <= M - ρ with the longer ρ) and nothing else. The scaling of the types used inside the solver must be the same in both sectors; the certificate contains the unscaled Y, so the checker does not depend on it.
+
+**What the checker does with the link.** For two sectors it verifies that type a of the second is the conjugate of type a of the first, as normal-ordered polynomials, that all products are odd, that the coefficients are equal, and that the supports are disjoint. Those entries are left out of the operator expansion
+[... 10681 characters omitted ...]
+. Such terms may be present up to any ρ < M/2 at no cost in the identity. Theorem 2 is applied to each sector with this larger ρ.
+
+**For the pair-order ceiling (H3).** This is a bound on the energy density of H_λ = H - μN - λ Σ_x (Δ_x + Δ_x^+), with the field in the commutators, Δ_x a local d-wave pair operator. **It is not the released H3 method**, which uses the conditions of ground states of H - μN (no field in the commutators) on ergodic components and has the field only in the objective. The two must not be mixed: conditions of H_λ do not hold for ground states of H, and the reverse. In the version of this note:
+- Charge -1 and charge +1 types go into one list. A_{k,a} is then c_k-like for the first and c^+_{-k}-like for the second, so the block pairs k with -k by itself. Its off-diagonal entries are the anomalous moments; size 2N. With singlet pairs and spin invariance the partner of an annihilator of spin up is the creator of spin down.
+- The pair field has zero momentum and finite range: it is one linear combination of anomalous moments at short distance, in h and in the commutators.
+- D4 survives if the 90 degree rotation is combined with c -> i c: moments of charge ±2 then get a factor -1. Neutral pair-like types (charge 0, ±2) form one block in the same way, with the centred form above, since w(Δ) ≠ 0.
+~~~~
+
+### 2026-12-24T04:42:17Z tool call: Bash
+
+~~~~
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1; cd WORKDIR/work/H13; mkdir -p review/diff; cd review/diff; cp ../../upper/check_upper.py ../../sdp/check_lower.py ../../sdp/check_lower_v2.py ../../sdp/export_lower.py ../../sdp/tamper.py .; cp ../../sdp/cert_s1.json.gz .; head -4 ../../sdp/check_lower_fixes.diff | cut -c1-120
+(cp check_lower_v2.py a.py; patch -s a.py ../../sdp/check_lower_fixes.diff && cmp a.py check_lower.py && echo lower diff ok); (cp ../upper/check_upper.py b.py; patch -s b.py ../../upper/check_upper_fixes.diff && cmp b.py check_upper.py && echo upper diff ok); rm -f a.py b.py *.orig *.rej
+diff ../../sdp/check_lower_v2.py ../check_lower_nolink.py | head -8 | cut -c1-160
+P=python; for f in check_lower_v2.py check_lower.py; do echo "== $f"; (time timeout 118 nice -n 10 $P $f cert_s1.json.gz) 2>&1 | grep -v '^$' | cut -c1-200; done; cat export_lower.py | head -60; ps -eo pid,args | grep check_ | grep -v grep | cut -c1-120 | head -4
+~~~~
+
+### 2026-12-24T04:42:17Z tool call: Bash
+
+~~~~
+cd WORKDIR/work/H13/review/diff; cat tamper.py; cat ../../upper/recheck.sh; cat ../../sdp/test_close.sh
+~~~~
+
+### 2026-12-24T04:42:33Z output
+
+~~~~
+--- sdp/check_lower_v2.py	2026-12-23 23:36:52.622781012 -0500
++++ sdp/check_lower.py	2026-12-23 23:37:09.319353725 -0500
+@@ -1,6 +1,6 @@
+ """Checks a lower bound on the ground-state energy per site of the square-lattice Hubbard model (t = 1, density 7/8) on
+lower diff ok
+upper diff ok
+82c82
+<     skip[i]=skip[j]={tuple(e[:4]) for e in secs[i]['entries'] if Yj.get(tuple(e[:4]))==e[4] and not any((x-e[2],y-e[3]) in sup[e[1]] for x,y in sup[e[0]])}
+---
+>     skip[i]=skip[j]={tuple(e[:4]) for e in secs[i]["entries"] if False and Yj.get(tuple(e[:4]))==e[4] and not any((x-e[2],y-e[3]) in sup[e[1]] for x,y in sup[
+== check_lower_v2.py
+linked sectors a1/2 c1/2 cancelling entries 37748 0 s
+linked sectors a3/2 c3/2 cancelling entries 3124 0 s
+a1/2 types 14 entries 38984 positive on 160 x 160 points 2 s
+c1/2 types 14 entries 38984 positive on 160 x 160 points 3 s
+a3/2 types 4 entries 3188 positive on 160 x 160 points 3 s
+c3/2 types 4 entries 3188 positive on 160 x 160 points 3 s
+n0 types 13 entries 4485 positive on 160 x 160 points 5 s
+n1 types 13 entries 4485 positive on 160 x 160 points 6 s
+p0 types 7 entries 1403 positive on 160 x 160 points 6 s
+p0c types 7 entries 1403 positive on 160 x 160 points 7 s
+p1 types 6 entries 958 positive on 160 x 160 points 7 s
+p1c types 6 entries 958 positive on 160 x 160 points 7 s
+classes of monomials 855 remainder 1.05e-10
+PROVED: energy per site at density 7/8 >= -0.904708   (7 s)
+real	0m7.969s
+user	0m7.539s
+sys	0m0.419s
+== check_lower.py
+file read and validated 0 s
+linked sectors a1/2 c1/2 cancelling entries 37748 0 s
+linked sectors a3/2 c3/2 cancelling entries 3124 0 s
+a1/2 types 14 entries 38984 positive on 160 x 160 points 1 s
+c1/2 types 14 entries 38984 positive on 160 x 160 points 3 s
+a3/2 types 4 entries 3188 positive on 160 x 160 points 3 s
+c3/2 types 4 entries 3188 positive on 160 x 160 points 3 s
+n0 types 13 entries 4485 positive on 160 x 160 points 5 s
+n1 types 13 entries 4485 positive on 160 x 160 points 6 s
+p0 types 7 entries 1403 positive on 160 x 160 points 6 s
+p0c types 7 entries 1403 positive on 160 x 160 points 7 s
+p1 types 6 entries 958 positive on 160 x 160 points 7 s
+p1c types 6 entries 958 positive on 160 x 160 points 7 s
+classes of monomials 855 remainder 1.05e-10
+PROVED: energy per site at density 7/8 >= -0.904708   (7 s)
+real	0m7.702s
+user	0m7.244s
+sys	0m0.457s
+"""Rounds a closed floating-point dual solution to integers and writes the certificate of check_lower.py.   export_lower.py NAME "dict(same as in cert.py)" out.npz | out.json.gz"""
+import gzip
+from cert_b import *
+from fractions import Fraction
+def suplus(P):                                                     
+[... 2650 characters omitted ...]
+[]
+  for I,v,S in zip(info,Y,se):
+    v=np.where((I['row']>=0)|I['tl'],v,0); T=(v[I['orb']]*I['sg']*~I['zero'][I['orb']]).astype(np.int64); a,b,rx,ry=np.nonzero(T); d=I['cen'][b]-I['cen'][a]; X,Yy=(u-m*np.rint((u+w)/m).astype(np.int64) for u,w in((rx,d[:,0]),(ry,d[:,1])))
+    ent.append(np.stack([a,b,X,Yy,T[a,b,rx,ry]],1).astype(np.int64)); secs.append(dict(name=I['name'],centre6=np.rint(I['cen']*6).astype(int).tolist(),types=[[[int(q),[list(map(int,o)) for o in mm]] for q,mm in p] for p in S.poly]))
+  I=info[-1]; Z=Y[-1][I['orb'][:,:,0,0]]
+  Q=dict(U=8,bits=B0,range=int(np.ceil(max(R,kw.get('link',0)))),M=M,sectors=secs,unit=int(Z[0,0]),linear=[int(u) for u in Z[0,1:]],spin=[[[list(o) for o in k],int(l)] for (k,_),l in zip(rel,lam) if l],stationary=[[[list(o) for o in k],int(l)] for k,l in zip(P['relmon'],lam[len(rel):]) if l],claimed=float(z['E'])); f=sys.argv[3]
+  if f.endswith('.npz'): np.savez_compressed(f,text=np.frombuffer(json.dumps(Q).encode(),np.uint8),**{f'entries{i}':e for i,e in enumerate(ent)})
+  else:
+    for S,e in zip(secs,ent): S['entries']=e.tolist()
+    json.dump(Q,gzip.open(f,'wt'))
+  print('written',sys.argv[3],os.path.getsize(sys.argv[3]))
+[row withheld: process or commit list]
+~~~~
+
+### 2026-12-24T04:42:33Z output
+
+~~~~
+"""Altered certificates must be rejected or give a lower (still valid) number.   tamper.py certificate.json.gz
+
+Two of the changes give a certificate that is still a valid proof, so the checker accepts them, with a lower bound:
+1. "diagonal entry raised by 0.01".  Y_aa(0) -> Y_aa(0) + 0.01 adds the positive operator 0.01 O_a+ O_a to the certificate side.  X(k) grows by a positive matrix, so positivity stays.
+   The identity then reads h - E = (sum of squares) - 0.01 O_a+ O_a, and the checker puts the difference where it belongs.  For O_a = c_up it is 0.01 n_up with n_up = 7/16 exactly,
+   so the bound falls by 0.01 * 7/16 = 0.004375: -0.904708 -> -0.909083.
+2. "spin relation, multiplier changed by 0.01".  Every multiple of w([S+, B]) = 0 may be added.  The wrong multiplier leaves terms that do not cancel; they stay in the remainder,
+   and the checker subtracts the sum of the absolute values of their coefficients (every monomial has modulus at most 1).  Here three terms of 0.01 each: -0.904708 -> -0.934708.
+The checker computes E itself; the field "claimed" of the file is never used."""
+import sys,gzip,json,copy,subprocess,os,tempfile,numpy as np
+src=sys.argv[1]; d=tempfile.mkdtemp(dir=os.path.dirname(os.path.abspath(src))); here=os.path.dirname(os.path.abspath(__file__)); bad=0
+if src.endswith('.npz'): z=np.load(src,allow_pickle=False); Z=json.loads(z['text'].tobytes()); Ent=[z[f'entries{i}'] for i in range(len(Z['sectors']))]
+else:
+  Z=json.load(gzip.open(src,'rt')); Ent=[np.array(S.pop('entries'),np.int64) for S in Z['sectors']]
+def check(f,name,want=None):
+  global bad
+  r=subprocess.run([sys.executable,f'{here}/check_lower.py',f],capture_output=True,text=True); l=[x for x in r.stdout.splitlines() if x.startswith(('PROVED','REJECTED'))]; ok=bool(l) and (want is None or l[-1].startswith(want)); bad+=not ok
+  print(f"{'' if ok else 'UNEXPECTED '}{name}: {l[-1] if l else 'no verdict: '+r.stderr.strip()[-200:]}",flush=True)
+def run(Q,E,name,want=None): f=f'{d}/t.npz'; np.savez(f,text=np.frombuffer(json.dumps(Q).encode(),np.uint8),**{f'entries{i}':e for i,e in enumerate(E)}); check(f,name,want)
+one=1<<Z['bits']; cp=lambda:(copy.deepcopy(Z),[e.copy() for e in Ent])
+def both(e,i,dv,pair=True):                                             # change an entry and its Hermitian partner
+  a,b,x,y=e[i,:4]; j=np.nonzero((e[:,:4]==[b,a,-x,-y]).all(1))[0][0]; e[i,4]+=dv
+  if pair and j!=i: e[j,4]+=dv
+e0=Ent[0]; big=int(np.argmax(np.where(e0[:,0]!=e0[:,1],abs(e0[:,4]),0))); dia=int(np.nonzero((e0[:,0]==e0[:,1])&(e0[:,2]==0)&(e0[:,3]==0))[0][0])
+R,P='REJECTED','PROVED'
+run(Z,Ent,'unchanged',P)
+Q,E=cp(); both(E[0],big,one//100,False); 
+[... 2303 characters omitted ...]
+logs
+if [ "$1" != attack ]; then
+  for c in cu84 cu5_500; do /usr/bin/time -f "peak %M kB, %e s" $P -u check_upper.py $c.npz > $L/${c}_fixed.log 2>&1; echo "$c: $(tail -2 $L/${c}_fixed.log | tr '\n' ' ')"; done
+else
+  A=$PWD/attack; mkdir -p $A; cp check_upper.py ../review/upper/parity.py ../review/upper/attack.py ../review/upper/known.npz $A/; ln -sf $PWD/cu84.npz $A/cu84.npz; cd $A; Q=../../sdp/py1
+  { $Q parity.py 1e-3 0.5; $Q parity.py 0.5 0.5; $Q attack.py a; $Q attack.py b; $Q attack.py c; } > ../../logs/attack_fixed.log 2>&1; rm -f bad.npz; echo "altered input: $(grep -c REJ ../../logs/attack_fixed.log) rejected, $(grep -c PROVED ../../logs/attack_fixed.log) accepted"
+fi
+# tests on small sets, about 10 min: checker (new version) on cert_s1, altered input; closing step in stages at spread 1; merged warm start
+cd WORKDIR/work/H13/sdp; K="s=1,a=2,R=3,m=16,M=160,link=5"
+/usr/bin/time -f "peak %M kB, %e s" ./py1 -u check_lower.py cert_s1.json.gz && ./py1 -u tamper.py cert_s1.json.gz
+./py1 -u kw_b.py tA "dict($K)" 500 && ./py1 -u closing.py repair TA "dict($K)" st/tA.npz && ./py1 -u kw_b.py tB "dict($K,warm='st/tA.npz',shift='st/TA_shift.npz')" 500 &&
+./py1 -u closing.py finish TA "dict($K)" st/tB.npz st/TA_shift.npz && ./py1 -u export_lower.py TA "dict($K)" cert_test.npz && ./py1 -u check_lower.py cert_test.npz
+~~~~
+
+### 2026-12-24T04:43:15Z tool call: Bash
+
+~~~~
+cd WORKDIR/work/H13/review/diff; cat > run1.sh <<'E'
+#!/bin/bash
+# one thread, nice, below two minutes; prints the largest number of threads seen
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMBA_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
+/usr/bin/time -f "[%e s wall, %U s user, peak %M kB]" timeout 115 nice -n 10 python -u "$@"
+E
+chmod +x run1.sh
+cat > low_attack.py <<'E'
+import sys,gzip,json,copy,subprocess,os,zipfile,io,numpy as np
+Z=json.load(gzip.open('cert_s1.json.gz','rt')); Ent=[np.array(S.pop('entries'),np.int64) for S in Z['sectors']]; one=1<<Z['bits']; names=[S['name'] for S in Z['sectors']]
+def run(name,Q,E,raw=None,prog='check_lower.py'):
+  if raw is None: np.savez('t.npz',text=np.frombuffer(json.dumps(Q).encode(),np.uint8),**{f'entries{i}':e for i,e in enumerate(E)})
+  r=subprocess.run([sys.executable,prog,'t.npz'],capture_output=True,text=True); l=[x for x in r.stdout.splitlines() if x.startswith(('PROVED','REJECTED'))]; print(f"{name}: exit {r.returncode} | {l[-1][:120] if l else 'NO VERDICT '+r.stderr.strip()[-150:]}",flush=True)
+cp=lambda:(copy.deepcopy(Z),[e.copy() for e in Ent])
+def find(e,q): return int(np.nonzero((e[:,:4]==q).all(1))[0][0])
+def pairadd(e,q,dv):
+  a,b,x,y=q
+  for t in {(a,b,x,y),(b,a,-x,-y)}:
+    try: e[find(e,t),4]+=dv
+    except IndexError: e=np.vstack([e,[*t,dv]])
+  return e
+if __name__=='__main__':
+  w=sys.argv[1]
+  if w=='a':
+    print({k:Z[k] for k in('U','bits','range','M','unit')},names)
+    Q,E=cp(); E[0]=E[0].astype('>i8'); run('big-endian entries',Q,E)
+    Q,E=cp(); E[0]=E[0].astype(np.uint64); run('unsigned entries',Q,E)
+    Q,E=cp(); E[0]=E[0].astype(np.int32); run('32-bit entries',Q,E)
+    Q,E=cp(); E[0]=np.asfortranarray(E[0])[::-1]; run('entries in another order and memory layout (valid)',Q,E)
+    Q,E=cp(); E[0]=E[0][:,[1,0,2,3,4]]; run('types a and b exchanged in one sector',Q,E)
+    Q,E=cp(); E[0]=E[0].T; run('transposed array',Q,E)
+    Q,E=cp(); E[0]=E[0][None]; run('three-dimensional array',Q,E)
+    Q,E=cp(); E[0][5,4]=2**63-1; run('entry 2^63 - 1',Q,E)
+    Q,E=cp(); E[0][5,4]=-2**63; run('entry -2^63',Q,E)
+    Q,E=cp(); E[0][5,2]+=8001; run('distance shifted by 8001 (code collision)',Q,E)
+    Q,E=cp(); E[0][5,1]+=1; E[0][5,2]-=8001; run('type + 1, distance - 8001 (same code)',Q,E)
+    Q,E=cp(); E[0]=E[0][1:]; run('one entry missing, partner present',Q,E)
+    Q,E=cp(); E[0],E[1]=E[1],E[0]; run('entries of the linked pair exchanged',Q,E)
+    Q,E=cp(); Q['bits']-=1; run('all coefficients doubled through bits',Q,E)
+    Q,E=cp(); Q['bits']=True; run('bits = true',Q,E)
+  if w=='b':
+    i,j=0,names.index([n for n in names if n.startswith('c1')][0]); e=Ent[0]; far=int(np.argmax(abs(e[:,2])+abs(e[:,3])*0)); q=tuple(int(t) for t in e[far,:4]); print('tail entry',q)
+    Q,E=cp(); [E.__setitem__(s,pairadd(E[s],q,one//10**6)) for s in(i,j)]; run('tail entry + 1e-6 in both linked sectors',Q,E)
+    Q,E=cp(); E[i]=pairadd(E[i],q,one//10**6); run('tail entry + 1e-6 in one of them',Q,E)
+    Q,E=cp(); [E.__setitem__(s,pairadd(E[s],q,one//10)) for s in(i,j)]; run('tail entry + 0.1 in both',Q,E)
+    Q,E=cp(); a,b=names.index('n0'),names.index('n1'); Q['sectors'][a]['name'],Q['sectors'][b]['name']='n1','n0'; run('names n0 and n1 exchanged',Q,E)
+    Q,E=cp(); Q['sectors'][b]['name']='n0'; run('two sectors n0',Q,E)
+    Q,E=cp(); Q['sectors'][a]['name']=['n0']; run('name n0 in a list',Q,E)
+    Q,E=cp(); Q['linear']=[10**400]+Q['linear'][1:]; run('linear entry 10^400',Q,E)
+    Q,E=cp(); Q['unit']=10**400; run('unit 10^400',Q,E)
+    Q,E=cp(); Q['M']+=1; run('M + 1 (valid if positive)',Q,E)
+    Q,E=cp(); Q['range']+=3; run('range + 3 (valid if positive)',Q,E)
+    Q,E=cp(); Q['sectors'][0]['centre6'][2]=[Q['sectors'][0]['centre6'][2][0]+6,Q['sectors'][0]['centre6'][2][1]]; run('centre of one type moved by one site',Q,E)
+  if w=='c':
+    Q,E=cp(); s=json.dumps(Q); s='{"U":4,'+s[1:]; np.savez('t.npz',text=np.frombuffer(s.encode(),np.uint8),**{f'entries{i}':e for i,e in enumerate(E)}); run('key U twice, 4 and 8',0,0,1)
+    b=E[0].copy(); b[:,4]*=3
+    with zipfile.ZipFile('t.npz','w') as zf:
+      import warnings; warnings.simplefilter('ignore')
+      def wr(n,a): f=io.BytesIO(); np.save(f,a); zf.writestr(n+'.npy',f.getvalue())
+      wr('text',np.frombuffer(json.dumps(Q).encode(),np.uint8)); [wr(f'entries{i}',e) for i,e in enumerate(E)]; wr('entries0',b)
+    run('entries0 twice in the zip file, second one times 3',0,0,1)
+    Q,E=cp(); o=np.array([[1,2],[3,None]],object); np.savez('t.npz',text=o,entries0=o); run('pickled objects',0,0,1)
+    Q,E=cp(); Q['stationary'].append([[[0,0,0,0],[0,1,0,0]],one]); run('extra stationarity relation for a pair operator (valid, value may fall)',Q,E)
+    Q,E=cp(); Q['spin'].append([[[1,0,0,0]],one//1000]); run('extra spin relation for one c_up (valid)',Q,E)
+    Q,E=cp(); Q['sectors'][0]['types'][0].append([1,[[1,0,900,900],[0,0,900,900],[1,0,900,900]]]); run('far operator added to a type',Q,E)
+    Q,E=cp(); Q['sectors'][0]['types'][0][0][1]={'a':1}; run('dictionary as operator list',Q,E)
+    Q,E=cp(); Q['sectors'][0]['types'][0]=[]; run('empty type',Q,E)
+E
+./run1.sh low_attack.py a
+~~~~
+
+### 2026-12-24T04:43:16Z tool call: Bash
+
+~~~~
+cd WORKDIR/work/H13/review/diff; ./run1.sh low_attack.py b; ./run1.sh low_attack.py c
+~~~~
+
+### 2026-12-24T04:43:48Z output
+
+~~~~
+{'U': 8, 'bits': 44, 'range': 8, 'M': 160, 'unit': 5708132376} ['a1/2', 'c1/2', 'a3/2', 'c3/2', 'n0', 'n1', 'p0', 'p0c', 'p1', 'p1c']
+big-endian entries: exit 1 | REJECTED: entries
+unsigned entries: exit 1 | REJECTED: entries
+32-bit entries: exit 1 | REJECTED: entries
+entries in another order and memory layout (valid): exit 0 | PROVED: energy per site at density 7/8 >= -0.904708   (7 s)
+types a and b exchanged in one sector: exit 1 | REJECTED: range
+transposed array: exit 1 | REJECTED: entries
+three-dimensional array: exit 1 | REJECTED: entries
+entry 2^63 - 1: exit 1 | REJECTED: entries
+entry -2^63: exit 1 | REJECTED: entries
+distance shifted by 8001 (code collision): exit 1 | REJECTED: entries
+type + 1, distance - 8001 (same code): exit 1 | REJECTED: entries
+one entry missing, partner present: exit 1 | REJECTED: not positive: a1/2 grid points (0, 0)..
+entries of the linked pair exchanged: exit 1 | REJECTED: operator identity fails, remainder 55.20810984274465
+all coefficients doubled through bits: exit 1 | REJECTED: operator identity fails, remainder 16.000000000209866
+bits = true: exit 1 | REJECTED: header
+[32.62 s wall, 25.94 s user, peak 215408 kB]
+~~~~
+
+### 2026-12-24T04:45:49Z output
+
+~~~~
+tail entry (0, 0, 8, 0)
+tail entry + 1e-6 in both linked sectors: exit 0 | PROVED: energy per site at density 7/8 >= -0.904708   (7 s)
+tail entry + 1e-6 in one of them: exit 0 | PROVED: energy per site at density 7/8 >= -0.904710   (7 s)
+tail entry + 0.1 in both: exit 1 | REJECTED: not positive: a1/2 grid points (0, 0)..
+names n0 and n1 exchanged: exit 1 | REJECTED: not positive: neutral block
+two sectors n0: exit 1 | REJECTED: one centred neutral sector
+name n0 in a list: exit 1 | REJECTED: one centred neutral sector
+linear entry 10^400: exit 1 | NO VERDICT numerator) / int(self.denominator)
+           ~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~
+OverflowError: integer division result too large for a float
+unit 10^400: exit 1 | NO VERDICT numerator) / int(self.denominator)
+           ~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~
+OverflowError: integer division result too large for a float
+M + 1 (valid if positive): exit 0 | PROVED: energy per site at density 7/8 >= -0.904708   (8 s)
+range + 3 (valid if positive): exit 1 | REJECTED: not positive: a1/2 grid points (32, 61)..
+centre of one type moved by one site: exit 1 | REJECTED: range
+[47.91 s wall, 37.97 s user, peak 217964 kB]
+key U twice, 4 and 8: exit 0 | PROVED: energy per site at density 7/8 >= -0.904708   (7 s)
+entries0 twice in the zip file, second one times 3: exit 1 | REJECTED: operator identity fails, remainder 90.75345426634522
+pickled objects: exit 1 | REJECTED: malformed file (ValueError: Object arrays cannot be loaded when allow_pickle=False)
+extra stationarity relation for a pair operator (valid, value may fall): exit 0 | PROVED: energy per site at density 7/8 >= -0.904708   (8 s)
+extra spin relation for one c_up (valid): exit 0 | PROVED: energy per site at density 7/8 >= -0.905708   (9 s)
+Command did not complete within its 120s timeout and was moved to the background (ID: b1tcf52gz). Output is being written to: SCRATCH You will be notified when it completes. It is running now: do not start a second copy while it runs. To check interim output, use Read on that file path.
+Session cwd remains PRIVATE_REPO directory changes made by the backgrounded command do not apply to subsequent commands.
+~~~~
+
+### 2026-12-24T04:46:05Z tool call: Bash
+
+~~~~
+cd WORKDIR/work/H13/review/diff; sleep 20; cat SCRATCH | tail -5 | cut -c1-200; pgrep -af "check_lower.py t.npz" | head; cat > miss.py <<'E'
+from low_attack import *
+import sys
+e=Ent[0]; print('first entry',e[0].tolist()); k=int(np.nonzero((e[:,0]!=e[:,1]))[0][100]); print('entry',e[k].tolist())
+Q,E=cp(); E[0]=np.delete(E[0],k,0); run('one entry of a pair missing',Q,E)
+Q,E=cp(); E[0][k,4]+=1; run('one entry of a pair + 1 unit',Q,E)
+a,b,x,y=e[k,:4]; j=find(e,(b,a,-x,-y)); Q,E=cp(); E[0][k,4]*=-1; E[0][j,4]*=-1; run('sign of a pair changed',Q,E)
+Q,E=cp(); E[0]=np.vstack([E[0],[a,b,x,y,-7]]); run('an entry twice with another value',Q,E)
+Q,E=cp(); Q['sectors'][0]['types'][0]=[]; run('empty type',Q,E)
+Q,E=cp(); Q['sectors'][0]['types'][0][0][1]={'a':1}; run('dictionary as operator list',Q,E)
+Q,E=cp(); Q['spin'][0][1]=10**400; run('spin multiplier 10^400',Q,E)
+E
+./run1.sh miss.py
+~~~~
+
+### 2026-12-24T04:46:36Z output
+
+~~~~
+dictionary as operator list: exit 1 | REJECTED: types
+empty type: exit 1 | REJECTED: types
+[80.08 s wall, 64.38 s user, peak 291272 kB]
+
+[exited with code 0]
+first entry [0, 0, 0, 0, 15448334497442]
+entry [0, 1, 7, 1, 1194157155]
+one entry of a pair missing: exit 1 | REJECTED: Hermitian
+one entry of a pair + 1 unit: exit 1 | REJECTED: Hermitian
+sign of a pair changed: exit 1 | REJECTED: not positive: a1/2 grid points (0, 0)..
+an entry twice with another value: exit 1 | REJECTED: an entry occurs twice
+empty type: exit 1 | REJECTED: types
+dictionary as operator list: exit 1 | REJECTED: types
+spin multiplier 10^400: exit 1 | NO VERDICT numerator) / int(self.denominator)
+           ~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~
+OverflowError: integer division result too large for a float
+[10.89 s wall, 9.72 s user, peak 215408 kB]
+~~~~
+
+### 2026-12-24T04:46:48Z tool call: Bash
+
+~~~~
+cd WORKDIR/work/H13/review/diff; python3 - <<'E'
+s=open('check_lower.py').read(); a="H=(H+H.transpose(0,2,1))/2; posdef("; assert s.count(a)==1
+s=s.replace(a,"H=(H+H.transpose(0,2,1))/2; DUMP.setdefault(S['name'],[]).append((K,H[:3].copy(),err,sc.copy())); posdef(")
+open('hook.py','w').write("DUMP={}\n"+s)
+E
+cat > sym.py <<'E'
+"""own evaluation of the symbols: F from the definition (sum over lattice points of the product window), exact integers, 40-digit phases; compared with the matrices the program factorises"""
+import sys,gzip,json,mpmath as mp,numpy as np
+from fractions import Fraction as Fr
+name=sys.argv[1] if len(sys.argv)>1 else 'cert_s1.json.gz'; sys.argv=['x',name]; exec(open('hook.py').read())
+mp.mp.dps=40; Z0=json.load(gzip.open(name,'rt')); w0=Z0['M']-Z0['range']; win=lambda t:int(mp.floor(mp.cos(mp.pi*t/(6*w0))*2**30)) if abs(t)<3*w0 else 0
+tab={t:win(t) for t in range(-3*w0,3*w0+1)}; V=lambda t:tab.get(t,0)
+def F1(ca,cb,r): return sum(V(6*x+ca)*V(6*(x+r)+cb) for x in range(-w0-Z0['range']-3,w0+Z0['range']+4))
+worst=0
+for S in Z0['sectors']:
+  N=len(S['types']); cen=S['centre6']; K,H,err,sc=DUMP[S['name']][-1]; memo={}
+  for q in range(min(2,len(H))):
+    k=K[q]; X=[[mp.mpc(0)]*N for _ in range(N)]
+    for a,b,x,y,v in S['entries']:
+      key=(cen[a][0]%6,cen[b][0]-cen[a][0],x); key2=(cen[a][1]%6,cen[b][1]-cen[a][1],y)
+      for kk,(i,r) in((key,(0,x)),(key2,(1,y))):
+        if kk not in memo: memo[kk]=F1(cen[a][i],cen[b][i],r)
+      f_=memo[key]*memo[key2]; X[a][b]+=mp.mpf(v)*mp.mpf(2)**(120-Z0['bits'])/f_*mp.expjpi(-2*mp.mpf(int((int(k[0])*x+int(k[1])*y)%Z0['M']))/Z0['M'])/mp.mpf(sc[a])/mp.mpf(sc[b])
+    D=np.zeros((2*N,2*N))
+    for a in range(N):
+      for b in range(N): z=X[a][b]; D[a,b]=float(mp.mpf(H[q][a,b])-z.real); D[a+N,b+N]=float(mp.mpf(H[q][a+N,b+N])-z.real); D[a,b+N]=float(mp.mpf(H[q][a,b+N])+z.imag); D[a+N,b]=float(mp.mpf(H[q][a+N,b])-z.imag)
+    nrm=np.linalg.norm(D,2); worst=max(worst,nrm/err); print(S['name'],'grid point',k.tolist(),'|H - exact| =',f'{nrm:.1e}','allowed',f'{err:.1e}','lowest eigenvalue',f'{np.linalg.eigvalsh(H[q])[0]:.2e}','largest',f'{np.linalg.eigvalsh(H[q])[-1]:.2f}',flush=True)
+print('largest ratio',worst)
+E
+./run1.sh sym.py | grep -v "positive on\|linked"
+~~~~
+
+### 2026-12-24T04:47:06Z output
+
+~~~~
+file read and validated 0 s
+classes of monomials 855 remainder 1.05e-10
+PROVED: energy per site at density 7/8 >= -0.904708   (7 s)
+a1/2 grid point [64, 43] |H - exact| = 9.1e-12 allowed 1.1e-12 lowest eigenvalue 1.74e-05 largest 2.31
+a1/2 grid point [64, 44] |H - exact| = 9.3e-12 allowed 1.1e-12 lowest eigenvalue 2.08e-05 largest 2.38
+c1/2 grid point [64, 43] |H - exact| = 5.3e-12 allowed 1.4e-12 lowest eigenvalue 1.98e-05 largest 0.85
+c1/2 grid point [64, 44] |H - exact| = 5.3e-12 allowed 1.4e-12 lowest eigenvalue 1.94e-05 largest 0.83
+a3/2 grid point [0, 0] |H - exact| = 1.6e-16 allowed 1.6e-18 lowest eigenvalue 8.37e-06 largest 0.00
+a3/2 grid point [0, 1] |H - exact| = 1.6e-16 allowed 1.6e-18 lowest eigenvalue 8.37e-06 largest 0.00
+c3/2 grid point [0, 0] |H - exact| = 1.8e-16 allowed 1.6e-18 lowest eigenvalue 1.04e-05 largest 0.00
+c3/2 grid point [0, 1] |H - exact| = 1.8e-16 allowed 1.6e-18 lowest eigenvalue 1.04e-05 largest 0.00
+n0 grid point [74, 73] |H - exact| = 3.5e-19 allowed 2.7e-16 lowest eigenvalue 3.18e-06 largest 0.00
+n0 grid point [74, 74] |H - exact| = 4.0e-19 allowed 2.7e-16 lowest eigenvalue 3.20e-06 largest 0.00
+n1 grid point [74, 73] |H - exact| = 5.0e-19 allowed 9.2e-17 lowest eigenvalue 9.88e-06 largest 0.00
+n1 grid point [74, 74] |H - exact| = 2.0e-19 allowed 9.2e-17 lowest eigenvalue 9.87e-06 largest 0.00
+p0 grid point [0, 0] |H - exact| = 2.3e-16 allowed 2.2e-14 lowest eigenvalue 2.35e-06 largest 0.82
+p0 grid point [0, 1] |H - exact| = 2.4e-16 allowed 2.2e-14 lowest eigenvalue 3.44e-06 largest 0.82
+p0c grid point [0, 0] |H - exact| = 3.2e-19 allowed 1.3e-16 lowest eigenvalue 2.69e-06 largest 0.00
+p0c grid point [0, 1] |H - exact| = 5.4e-19 allowed 1.3e-16 lowest eigenvalue 2.79e-06 largest 0.00
+p1 grid point [0, 0] |H - exact| = 9.0e-21 allowed 2.6e-18 lowest eigenvalue 1.88e-05 largest 0.00
+p1 grid point [0, 1] |H - exact| = 5.2e-21 allowed 2.6e-18 lowest eigenvalue 1.88e-05 largest 0.00
+p1c grid point [0, 0] |H - exact| = 1.4e-20 allowed 1.5e-18 lowest eigenvalue 1.31e-05 largest 0.00
+p1c grid point [0, 1] |H - exact| = 8.8e-21 allowed 1.5e-18 lowest eigenvalue 1.31e-05 largest 0.00
+[17.76 s wall, 17.12 s user, peak 232356 kB]
+largest ratio 109.16702600951629
+~~~~
+
+### 2026-12-24T04:47:16Z tool call: Bash
+
+~~~~
+cd WORKDIR/work/H13/review/diff; python3 - <<'E'
+s=open('sym.py').read()
+s=s.replace("tab={t:win(t) for t in range(-3*w0,3*w0+1)}","tab1={t:win(t) for t in range(-3*w0,3*w0+1)}; mp.mp.prec=120; tab={t:win(t) for t in range(-3*w0,3*w0+1)}; mp.mp.dps=40; print('window entries that depend on the working precision:',[(t,tab[t],tab1[t]) for t in tab if tab[t]!=tab1[t]])")
+open('sym.py','w').write(s)
+E
+./run1.sh sym.py | grep "grid point\|ratio\|window\|wall" | awk '{print}' | cut -c1-150
+~~~~
+
+### 2026-12-24T04:47:33Z output
+
+~~~~
+[17.30 s wall, 16.74 s user, peak 231964 kB]
+window entries that depend on the working precision: [(-304, 536870912, 536870911), (304, 536870912, 536870911)]
+a1/2 grid point [64, 43] |H - exact| = 3.2e-16 allowed 1.1e-12 lowest eigenvalue 1.74e-05 largest 2.31
+a1/2 grid point [64, 44] |H - exact| = 9.8e-16 allowed 1.1e-12 lowest eigenvalue 2.08e-05 largest 2.38
+c1/2 grid point [64, 43] |H - exact| = 2.1e-16 allowed 1.4e-12 lowest eigenvalue 1.98e-05 largest 0.85
+c1/2 grid point [64, 44] |H - exact| = 3.3e-16 allowed 1.4e-12 lowest eigenvalue 1.94e-05 largest 0.83
+a3/2 grid point [0, 0] |H - exact| = 6.6e-21 allowed 1.6e-18 lowest eigenvalue 8.37e-06 largest 0.00
+a3/2 grid point [0, 1] |H - exact| = 2.6e-21 allowed 1.6e-18 lowest eigenvalue 8.37e-06 largest 0.00
+c3/2 grid point [0, 0] |H - exact| = 7.0e-21 allowed 1.6e-18 lowest eigenvalue 1.04e-05 largest 0.00
+c3/2 grid point [0, 1] |H - exact| = 4.4e-21 allowed 1.6e-18 lowest eigenvalue 1.04e-05 largest 0.00
+n0 grid point [74, 73] |H - exact| = 3.5e-19 allowed 2.7e-16 lowest eigenvalue 3.18e-06 largest 0.00
+n0 grid point [74, 74] |H - exact| = 4.0e-19 allowed 2.7e-16 lowest eigenvalue 3.20e-06 largest 0.00
+n1 grid point [74, 73] |H - exact| = 5.0e-19 allowed 9.2e-17 lowest eigenvalue 9.88e-06 largest 0.00
+n1 grid point [74, 74] |H - exact| = 2.0e-19 allowed 9.2e-17 lowest eigenvalue 9.87e-06 largest 0.00
+p0 grid point [0, 0] |H - exact| = 2.3e-16 allowed 2.2e-14 lowest eigenvalue 2.35e-06 largest 0.82
+p0 grid point [0, 1] |H - exact| = 2.4e-16 allowed 2.2e-14 lowest eigenvalue 3.44e-06 largest 0.82
+p0c grid point [0, 0] |H - exact| = 3.2e-19 allowed 1.3e-16 lowest eigenvalue 2.69e-06 largest 0.00
+p0c grid point [0, 1] |H - exact| = 5.4e-19 allowed 1.3e-16 lowest eigenvalue 2.79e-06 largest 0.00
+p1 grid point [0, 0] |H - exact| = 9.0e-21 allowed 2.6e-18 lowest eigenvalue 1.88e-05 largest 0.00
+p1 grid point [0, 1] |H - exact| = 5.2e-21 allowed 2.6e-18 lowest eigenvalue 1.88e-05 largest 0.00
+p1c grid point [0, 0] |H - exact| = 1.4e-20 allowed 1.5e-18 lowest eigenvalue 1.31e-05 largest 0.00
+p1c grid point [0, 1] |H - exact| = 8.8e-21 allowed 1.5e-18 lowest eigenvalue 1.31e-05 largest 0.00
+largest ratio 0.010795010915759996
+~~~~
+
+### 2026-12-24T04:47:39Z tool call: Bash
+
+~~~~
+cd WORKDIR/work/H13/review/diff; ln -sf ../../upper/cu84.npz .; cp ../upper/known.npz ../upper/parity.py .; ./run1.sh check_upper.py cu84.npz | tail -6; sed "s/check_upper.py','bad/check_upper.py','bad/" ../upper/attack.py > up_attack.py; ./run1.sh check_upper.py known.npz | tail -4; ./run1.sh parity.py 1e-3 1e-3
+~~~~
+
+### 2026-12-24T04:47:40Z tool call: Bash
+
+~~~~
+cd WORKDIR/work/H13/review/diff; grep -n "m_\b\|m_=" check_upper.py | cut -c1-140 | head; ./run1.sh up_attack.py a; ls -la ../../logs/*fixed* 2>/dev/null; tail -n 2 ../../logs/cu5_500_fixed.log ../../logs/cu84_fixed.log 2>/dev/null
+~~~~
+
+### 2026-12-24T04:47:55Z output
+
+~~~~
+[12.27 s wall, 11.97 s user, peak 106984 kB]
+columns 4, 5: density matrices, error <= 1.4e-09   8 s
+columns 6, 7: density matrices, error <= 2.4e-09   11 s
+gates: change per site -0.020458918, orthogonality defect 8.6e-12
+errors per site: strip 2.5e-10, dressed part 1.1e-06, left end 5.6e-07, fixed point 7.1e-07, segment ends 7.5e-06, density 1.1e-06
+energy per site -0.704093503
+PROVED: energy per site at density 7/8 <= -0.704082   (12 s)
+[2.11 s wall, 1.93 s user, peak 86732 kB]
+gates: change per site -1.782999119, orthogonality defect 8.6e-12
+errors per site: strip 1.5e-12, dressed part 7.0e-08, left end 3.4e-08, fixed point 3.1e-08, segment ends 7.5e-06, density 5.5e-08
+energy per site -0.401033108
+PROVED: energy per site at density 7/8 <= -0.401025   (2 s)
+angle 0.001 weight 0.001 1 | REJECTED: tensor labels 
+[0.58 s wall, 0.45 s user, peak 40072 kB]
+~~~~
+
+### 2026-12-24T04:47:55Z output
+
+~~~~
+<tool_use_error>This call has not run, because a message for you came first. Read it below, and make the call again if it still fits.</tool_use_error>
+~~~~
+
+### 2026-12-24T04:47:55Z message from the lead agent
+
+~~~~
+The author changed check_upper.py once more after your task was sent: two of your inputs with NaN ended in an error instead of a rejection, so the program now tests that all inputs and density matrices are finite. upper/check_upper_fixes.diff is up to date; please review that version. Results with it: -0.711717 at width 5 (before the last two lines), -0.704082 at width 4; the lower checker gives -0.904708 for cert_s1.
+~~~~
+
+### 2026-12-24T04:47:59Z tool call: Bash
+
+~~~~
+cd WORKDIR/work/H13/review/diff; cp check_upper.py check_upper_2312.py; cp ../../upper/check_upper.py .; cp ../../sdp/check_lower.py check_lower_now.py; cmp check_lower.py check_lower_now.py && echo lower unchanged; cp ../upper/check_upper.py b.py; patch -s b.py ../../upper/check_upper_fixes.diff && cmp b.py check_upper.py && echo upper diff matches the program; rm -f b.py; diff check_upper_2312.py check_upper.py; grep -n "m_=\|m_)" check_upper.py | cut -c1-150; diff <(sed -n '1,200p' ../../upper/UPPER.md) <(cat ../../upper/UPPER.md) | head -3; tail -5 ../../upper/UPPER.md; ls -la --time-style=+%H:%M ../../upper ../../logs | grep "$(date +%H):\|23:[345]" | awk '{print $6,$7}'
+~~~~
+
+### 2026-12-24T04:48:00Z tool call: Bash
+
+~~~~
+cd WORKDIR/work/H13/review/diff; ./run1.sh up_attack.py a
+~~~~
+
+### 2026-12-24T04:48:00Z output
+
+~~~~
+lower unchanged
+upper diff matches the program
+39c39
+< Z=np.load(sys.argv[1],allow_pickle=False); W,n,nc,shift=(int(Z[k]) for k in('W','n','nc','shift')); need(W>=3 and n%W==0 and (n//W)%2==0 and 8*nc==7*n and shift%2==0,'header'); Lx=n//W
+---
+> Z=np.load(sys.argv[1],allow_pickle=False); W,n,nc,shift=(int(Z[k]) for k in('W','n','nc','shift')); need(W>=3 and n%W==0 and (n//W)%2==0 and 8*nc==7*n and shift%2==0,'header'); Lx=n//W; need(all(np.isfinite(Z[k]).all() for k in Z.files),'a number is not finite')
+177c177
+<   D=D.reshape(256,256); return D,fro(E)
+---
+>   D=D.reshape(256,256); need(np.isfinite(D).all() and np.isfinite(E).all(),'overflow'); return D,fro(E)
+194:PL=np.kron(np.kron(Pm,Pm),np.kron(Pm,Pm)); pc=(par4[:,None]+par4[None,:]).ravel()%2; sg=1.-2*pc; xs=list(range(0,Lx,2)); m_=len(xs); U=[]; udef=0.
+217:f0=F([np.eye(256)]*m_); f1=F(U)
+**Certified values** (checker of this folder)
+| Width | multiplets | shift | certified upper bound | value without error terms |
+|---|---|---|---|---|
+| 4 | 200 | 0 | -0.704082 | -0.704094 |
+| 5 | 500 | 8 | -0.711717 | -0.711742 |
+23:47 .
+23:40 ..
+23:48 attack_fixed.log
+23:47 cu84_fixed.log
+23:48 r_cu5.log
+23:48 r_cu84.log
+23:12 .
+23:40 ..
+23:47 UPPER.md
+23:47 check_upper.py
+23:47 check_upper_fixes.diff
+23:10 check_upper_v1.py
+23:10 recheck.sh
+~~~~
+
+### 2026-12-24T04:48:42Z output
+
+~~~~
+28 -> 29 electrons in the header: exit 1 | REJECTED: header
+U = 4 written in the file (unused key): exit 0 | PROVED: energy per site at density 7/8 <= -0.704082   (12 s)
+one tensor element + 1e-3: exit 1 | REJECTED: tensors far from isometric
+one tensor element + 5e-5: exit 0 | PROVED: energy per site at density 7/8 <= -0.411136   (12 s)
+NaN in a tensor: exit 1 | REJECTED: a number is not finite
+charge label of a tensor changed: exit 0 | PROVED: energy per site at density 7/8 <= -0.704082   (11 s)
+spin label of a tensor changed: exit 1 | REJECTED: tensor labels
+gate times 1+1e-6: exit 1 | REJECTED: gate is not orthogonal
+gate element that changes N: exit 1 | REJECTED: gate changes the electron numbers
+NaN in a gate: exit 1 | REJECTED: a number is not finite
+gates times 1e200: exit 1 | REJECTED: gate is not orthogonal
+[42.09 s wall, 40.15 s user, peak 107220 kB]
+~~~~
+
+### 2026-12-24T04:49:01Z tool call: Bash
+
+~~~~
+cd WORKDIR/work/H13/review/diff; cat > up2.py <<'E'
+import sys; sys.argv=['x','none']; exec(open('up_attack.py').read())
+z=cp(z0); K=z['keys']; i=int(np.nonzero((K[:,3]==0))[0][3]); K[i,3]=2; run('charge label 0 -> 2 only',z)
+z=cp(z0); K=z['keys']; K[i,3]=2; K[i,4]+=2; run('charge label 0 -> 2 and right label',z)
+z=cp(z0); z['data']=z['data'][:-5]; run('data too short',z)
+z=cp(z0); z['ptr'][3]=-7; run('negative pointer',z)
+lab=np.array([sum((np.array([[0,0],[1,0],[0,1],[1,1]])[k] for k in np.unravel_index(i,(4,)*4)),np.zeros(2,int)) for i in range(256)]); lab=lab[:,0]*9+lab[:,1]; b=np.nonzero(lab==lab[5])[0]
+z=cp(z0); g=z['gates']; print('sector size',len(b)); g[0][np.ix_(b[:2],b[:2])]=[[1e160,-1e160],[1e160,1e160]]; run('gate entries +-1e160 (inf - inf)',z)
+z=cp(z0); z['note']=np.array('text'); run('additional text array',z)
+z=cp(z0); z['gates']=z['gates'].astype(complex)*np.exp(1j*.3); run('complex gates',z)
+z=cp(z0); z['keys']=np.vstack([z['keys'],z['keys'][:1]]); z['ptr']=np.append(z['ptr'],z['ptr'][1]); run('a tensor block twice',z)
+E
+./run1.sh up2.py 2>&1 | grep -v Warn; ./run1.sh up_attack.py c
+~~~~
+
+### 2026-12-24T04:49:05Z tool call: Bash
+
+~~~~
+cd WORKDIR/work/H13/review/diff; ./run1.sh up_attack.py b; cat > fcount.py <<'E'
+import numpy as np
+exec("I=np.eye(4)"); PP=np.diag([1.,-1,-1,1]); cu=np.zeros((4,4)); cu[0,1]=cu[2,3]=1; cd=np.zeros((4,4)); cd[0,2]=1; cd[1,3]=-1; cc=(cu,cd)
+def jw(k,s,m):
+  M=np.eye(1)
+  for j in range(m): M=np.kron(M,PP if j<k else cc[s] if j==k else I)
+  return M
+c=[[jw(k,s,4) for s in(0,1)] for k in range(4)]; H=sum(8*(c[k][0].T@c[k][0]@c[k][1].T@c[k][1]) for k in range(4))
+for a,b in((0,1),(2,3),(0,2),(1,3)):
+  for s in(0,1): H=H-c[a][s].T@c[b][s]-c[b][s].T@c[a][s]
+g=np.load('../upper/cu5_500.npz')['gates']; print('| |Hp| |_2',np.linalg.norm(abs(H),2),'limit 40;  |c|',np.linalg.norm(abs(c[2][1]),2),'; |g|_F',max(np.linalg.norm(x) for x in g),'; | |g| |_2',max(np.linalg.norm(abs(x),2) for x in g))
+A=abs(g[0]); print('| |g|^T|Hp||g| |_F',np.linalg.norm(A.T@abs(H)@A),'limit 10240;  | |g|^T|c||g| |_F',np.linalg.norm(A.T@abs(c[1][0])@A),'limit 256')
+E
+./run1.sh fcount.py; tail -3 ../../logs/r_cu5.log ../../logs/cu5_500_fixed.log 2>/dev/null | cut -c1-250
+~~~~
+
+### 2026-12-24T04:49:29Z output
+
+~~~~
+charge label 0 -> 2 only: exit 1 | REJECTED: tensor labels
+charge label 0 -> 2 and right label: exit 1 | REJECTED: tensors far from isometric
+data too short: exit 1 | no verdict; ValueError: cannot reshape array of size 7 into shape (1,12)
+negative pointer: exit 1 | no verdict; ValueError: cannot reshape array of size 0 into shape (32,24)
+sector size 6
+gate entries +-1e160 (inf - inf): exit 1 | REJECTED: gate is not orthogonal
+additional text array: exit 1 | no verdict; TypeError: ufunc 'isfinite' not supported for the input types, and the inputs could not be safely coerced to a
+complex gates: exit 1 | REJECTED: gate is not orthogonal
+a tensor block twice: exit 1 | REJECTED: tensors far from isometric
+[9.72 s wall, 6.02 s user, peak 71880 kB]
+rho NaN: exit 1 | REJECTED: a number is not finite
+gate with changed signs (still orthogonal): exit 0 | PROVED: energy per site at density 7/8 <= -0.593720   (12 s)
+gate with a zero column: exit 1 | REJECTED: gate is not orthogonal
+[14.02 s wall, 13.46 s user, peak 106728 kB]
+~~~~
+
+### 2026-12-24T04:49:56Z output
+
+~~~~
+one rho block times 1.001: exit 0 | PROVED: energy per site at density 7/8 <= 218.214130   (11 s)
+rho = unit matrix: exit 1 | REJECTED: density
+rho negative: exit 0 | PROVED: energy per site at density 7/8 <= -0.704082   (11 s)
+rho indefinite: exit 1 | REJECTED: rho is not positive
+odd shift: exit 1 | REJECTED: header
+W = 3: exit 1 | REJECTED: header
+[25.68 s wall, 24.51 s user, peak 107060 kB]
+| |Hp| |_2 32.0 limit 40;  |c| 1.0 ; |g|_F 16.000000000000004 ; | |g| |_2 1.5510429159856793
+| |g|^T|Hp||g| |_F 184.1671116151546 limit 10240;  | |g|^T|c||g| |_F 11.54470249348345 limit 256
+[0.38 s wall, 0.27 s user, peak 42440 kB]
+~~~~
+
+### 2026-12-24T04:50:05Z tool call: Bash
+
+~~~~
+cd WORKDIR/work/H13/review/diff; grep -n "udef" check_upper.py | cut -c1-330; cat > nan.py <<'E'
+import numpy as np
+z=np.load('bad.npz') if False else None
+g=np.eye(256); lab=0
+E=[1e160,-1e160]; g[1,1]=1e160; g[1,2]=-1e160; g[2,1]=1e160; g[2,2]=1e160
+G=g.T@g; print(G[1:3,1:3]); f=lambda a:float(np.sqrt((a*a).sum())); print(f(G-np.eye(256)),max(0.,f(G-np.eye(256))+f(g)**2))
+E
+./run1.sh nan.py 2>&1 | grep -v Warn
+~~~~
+
+### 2026-12-24T04:50:05Z output
+
+~~~~
+194:PL=np.kron(np.kron(Pm,Pm),np.kron(Pm,Pm)); pc=(par4[:,None]+par4[None,:]).ravel()%2; sg=1.-2*pc; xs=list(range(0,Lx,2)); m_=len(xs); U=[]; udef=0.
+197:for x in Z['gates']: g=np.array(x,np.float64); need((g[lab[:,None]!=lab[None,:]]==0).all(),'gate changes the electron numbers'); U.append(g); udef=max(udef,fro(g.T@g-np.eye(256))+gam(300)*fro(g)**2)
+198:need(udef<1e-8,'gate is not orthogonal'); swap=lambda x:x.reshape(16,16,16,16).transpose(1,0,3,2).reshape(256,256); cut=lambda x:x.reshape(16,16,16,16).transpose(0,2,1,3).reshape(256,256); E1={};derr=0.
+219:hn=52.*m_; ferr=2*hn*16*2*derr*1.01+4*3*udef*hn+m_*gam(3000)*16.**3*400; K=10**5; hcell=n*(8+4.)                    # norm of all terms per cell of the strip and its seams
+221:print(f'gates: change per site {(f1-f0)/n:.9f}, orthogonality defect {udef:.1e}'); print(f'errors per site: strip {e0err/n:.1e}, dressed part {ferr/n:.1e}, left end {left*4*hcell/n:.1e}, fixed point {K*eta*2*hcell/n:.1e}, segment ends {ends:.1e}, density {10*dn_:.1e}')
+  G=g.T@g; print(G[1:3,1:3]); f=lambda a:float(np.sqrt((a*a).sum())); print(f(G-np.eye(256)),max(0.,f(G-np.eye(256))+f(g)**2))
+[[ inf -inf]
+ [-inf  inf]]
+  G=g.T@g; print(G[1:3,1:3]); f=lambda a:float(np.sqrt((a*a).sum())); print(f(G-np.eye(256)),max(0.,f(G-np.eye(256))+f(g)**2))
+inf inf
+[0.14 s wall, 0.08 s user, peak 30600 kB]
+~~~~
+
+### 2026-12-24T04:50:33Z tool call: Bash
+
+~~~~
+cd WORKDIR/work/H13/review/diff; cat > huge.py <<'E'
+"""gate with two huge columns that g^T Hp g does not see (kernel of the hopping in the sector of one electron)"""
+import numpy as np,subprocess,sys,os
+z=dict(np.load('cu84.npz')); g=z['gates'].copy(); a=float(sys.argv[1]); s=int(sys.argv[2])
+idx=lambda *q:int(np.ravel_multi_index(q,(4,)*4)); k=[idx(1,0,0,0),idx(0,1,0,0),idx(0,0,1,0),idx(0,0,0,1)]
+B=np.zeros((4,4)); B[:,0]=a*np.array([1,1,-1,-1]); B[:,1]=a*s*np.array([1,-1,1,-1]); B[:,2]=[0,0,0,0]; B[:,3]=[0,0,0,0]
+g[0][np.ix_(k,k)]=B; z['gates']=g; np.savez('huge.npz',**z)
+import warnings; warnings.simplefilter('ignore'); G=g[0].T@g[0]; print('g^T g in this block:',G[np.ix_(k,k)][0,:2],G[k[1],k[0]])
+E
+for t in Haswell Nehalem; do export OPENBLAS_CORETYPE=$t; echo "== $t"; ./run1.sh huge.py 1e160 1; ./run1.sh check_upper.py huge.npz 2>&1 | grep -v Warn | tail -4; done; unset OPENBLAS_CORETYPE
+~~~~
+
+### 2026-12-24T04:50:48Z output
+
+~~~~
+== Haswell
+g^T g in this block: [inf inf] inf
+[0.31 s wall, 0.24 s user, peak 39252 kB]
+  fro=lambda a:float(np.sqrt((a*a).sum()))*(1+(a.size+9)*u)
+REJECTED: gate is not orthogonal
+Command exited with non-zero status 1
+[1.34 s wall, 1.24 s user, peak 69952 kB]
+== Nehalem
+g^T g in this block: [inf nan] nan
+[0.36 s wall, 0.24 s user, peak 39728 kB]
+errors per site: strip 2.5e-10, dressed part 1.1e-06, left end 5.8e-07, fixed point 7.2e-07, segment ends 7.5e-06, density 1.1e-06
+energy per site -14333047117488279401039343151225235683036005031724352008966740266500836807786799943931020033256913835996263910091467738018434660077390989113360905826983739392.000000000
+PROVED: energy per site at density 7/8 <= -14333047117488279401039343151225235683036005031724352008966740266500836807786799943931020033256913835996263910091467738018434660077390989113360905826983739392.000000   (13 s)
+[13.69 s wall, 13.14 s user, peak 106792 kB]
+~~~~
+
+### 2026-12-24T04:51:23Z tool call: Bash
+
+~~~~
+cd WORKDIR/work/H13/review/diff; grep -n "len(Z\['linear'\])\|'spin','stationary'\|'M','unit'\|H=np.array(\[\[float\|lost=Fraction\|need(np.isfinite(vals)" check_lower.py | cut -c1-90; grep -n "divided by R_ii" ../../momentum_linked.md | cut -c1-40; grep -n "no overflow" ../../upper/UPPER.md | cut -c1-60; grep -n "malformed file ends" ../../momentum_linked.md | cut -c1-60; cmp check_upper.py ../../upper/check_upper.py && cmp check_lower.py ../../sdp/check_lower.py && echo same as current
+cp check_upper.py cu_fix.py; python3 - <<'E'
+s=open('cu_fix.py').read(); a="U.append(g); udef="; assert s.count(a)==1; s=s.replace(a,"need(abs(g).max()<1.01,'gate entry above 1'); U.append(g); udef="); open('cu_fix.py','w').write(s)
+E
+export OPENBLAS_CORETYPE=Nehalem; ./run1.sh cu_fix.py huge.npz | tail -1; unset OPENBLAS_CORETYPE; ./run1.sh cu_fix.py cu84.npz | tail -1
+cat > ../DIFF_REVIEW.md <<'E'
+# Referee report on the two checker diffs
+
+Referee: the referee of the H13 release, 23-24 December 2026. Read: both diffs, check_upper.py (version of 23:47, with the tests for finite numbers), UPPER.md, check_lower.py, momentum_linked.md, momentum.md, LINKED_REVIEW.md. All runs: one thread, nice 10, below two minutes (user time never above wall time). Scripts in review/diff/.
+
+## 1. check_upper.py and UPPER.md
+
+**Verdict: the proof and the operation counts are correct. One hole in the program (gate entries); it does not touch the two certificates.**
+
+**Must fix**
+- **check_upper.py:197, 198. A forged file can be accepted.** `udef=max(udef, x)` drops x when x is NaN. A gate with entries +-1e160 in two columns that H_p maps to zero gives inf - inf = NaN in g^T g, while F stays finite. With OPENBLAS_CORETYPE=Nehalem (matrix kernel without fused operations) the file made by `huge.py 1e160 1` ends in "PROVED: energy per site ... <= -1.4e160". With the default kernel here the entry is inf and the file is rejected. UPPER.md assumes "no overflow", but the file can cause it. Fix, tested in `cu_fix.py`: `need(abs(g).max()<1.01, ...)` after the conversion to double and before g^T g. The forged file is then rejected with the Nehalem kernel, cu84 gives the same bound.
+
+**Should fix**
+- UPPER.md, table, last row, and line 219: the count 2711 is for at most 16 pairs of columns; the program does not test it. The reserve covers about 50 pairs. Add `need(m_<=16, ...)`.
+- A pointer that does not fit the data, or a text array in the file, ends in a traceback (no verdict, exit code 1). Harmless.
+
+**Checked**
+- Earlier six points and the two found by the author: all repaired. Impossible couplings are rejected, the trace-norm factor is the number of rows, t <= 8/7 delta, no convexity needed.
+- Counts re-derived: transfer rows + columns + T + 1; closing N + B; contraction N + B; coupling factor 21 + n (24 + n used); T terms T - 1; strip energy 9n terms (each at most sqrt 2 in size, 2 is used); electron number 2n.
+- Splitting: entries of 52 - tau bits, products exact in any order.
+- F: 163840 + 65536 + 1048576 = 1277952, below 1638400; F(1) below 2e4; path 2711. For the actual gates the sums of absolute values are far smaller (184 against 10240 for the plaquette term).
+- State to e(7/8): mixing weights and costs, restriction (at most 2l missing bonds), tiling (left-over electrons fit into the left-over boxes, energy at most 8 l^2, rounding down 4 l^2 per value of N), order of the limits, existence of the limit. Correct.
+- cu84: -0.704082. File with known energy -0.401033108: value reproduced, bound -0.401025. 24 altered files besides the one above: rejected, no verdict, or a bound that is not lower.
+
+## 2. check_lower.py, momentum_linked.md, momentum.md
+
+**Verdict: correct. I found no file that is accepted without proving its number.**
+
+**Should fix**
+- check_lower.py, `load`: `unit`, `linear` and the multipliers have no size limit. 10^400 ends in a traceback (OverflowError), not in REJECTED as the text says. Add a limit such as 2^200.
+- momentum_linked.md, Cholesky lemma: "divided by R_ii" is one rounding, but libraries multiply by the rounded reciprocal, which is two. For i < j <= n this gives gamma_(i+1) with i + 1 <= n, still inside gamma_(n+1). Say so.
+
+**Checked**
+- Integer arrays: |r| <= 4000, centres <= 6000, N < 5000, |Y| < 2^62 are tested before any product; the codes stay below 1.6e15 and are one to one. Expansion uses Python integers.
+- Types and shapes: other integer types, byte order, unsigned, transposed, extra dimension: rejected. Another order of the rows or memory layout: same result.
+- Repeated entry, missing partner, partner off by one unit: rejected. An array twice in the zip file is read once and used for both tests.
+- The identity and the positivity test use the same array; linked entries leave the expansion only.
+- Factor F per direction: both directions carry the same factor 2^60, so X is multiplied by one positive number; five roundings per value is right.
+- Own evaluation of X(k) for all ten sectors of cert_s1 at two grid points (F summed from its definition, 40 digits): deviation at most 1.1 % of the allowed error. The window has one pair of values (cos = 1/2) that depends on the working precision; any integer window is allowed, so this is harmless.
+- Lemma and shift: re-derived, correct; the program takes twice the needed shift.
+- cert_s1: -0.904708 with the old and the new version. A tail entry raised by 1e-6 in both linked sectors keeps the value, in one sector lowers it to -0.904710. About 30 altered files gave no false value.
+- Points of LINKED_REVIEW.md: all answered in the text and the program.
+
+## Not checked
+
+- cu5_500 with the new version (over two minutes); the author's -0.711717 is not reproduced here.
+- cert_s2.json.gz, export_lower.py, tamper.py (read, not run), the solver.
+- Rump's and Higham's texts were not opened; the lemmas were derived by hand.
+- Libraries other than the installed OpenBLAS (default and Nehalem kernels).
+E
+rm -f huge.npz bad.npz t.npz; ls
+~~~~
+
+### 2026-12-24T04:51:36Z output
+
+~~~~
+66:  need(all(map(isint,(Z[k] for k in('U','bits','range','M','unit')))) and Z['U']==8 and
+77:    if S['name']=='n0': need(len(Z['linear'])==N and all(map(isint,Z['linear'])),'neutr
+78:  for k in('spin','stationary'): need(all(len(r)==2 and isint(r[1]) and len(r[0])>0 and
+124:  vals=e[:,4].astype(float)*2.0**-bits*inv[C[e[:,0],0],d[:,0]+6*R]*inv[C[e[:,0],1],d[:
+133:    H=np.array([[float(Fraction(q,one)) for q in r] for r in G]); posdef(H[None],np.ar
+152:E=Fraction(rest.pop(((),()),0),one); k,s=canon((((0,0,0),),((0,0,0),))); E+=Fraction(r
+37:2. *Cholesky factorisation.* **Lemma.
+16:**Assumptions about the arithmetic.** IEEE 754 double pre
+43:**File.** `.npz` (text part as JSON, entries as 64-bit in
+same as current
+Command exited with non-zero status 1
+[1.30 s wall, 1.06 s user, peak 67200 kB]
+REJECTED: gate entry above 1
+[11.38 s wall, 10.94 s user, peak 106728 kB]
+PROVED: energy per site at density 7/8 <= -0.704082   (11 s)
+cert_s1.json.gz
+check_lower.py
+check_lower_now.py
+check_lower_v2.py
+check_upper.py
+check_upper_2312.py
+cu84.npz
+cu_fix.py
+export_lower.py
+fcount.py
+hook.py
+huge.py
+known.npz
+low_attack.py
+miss.py
+nan.py
+parity.py
+run1.sh
+sym.py
+tamper.py
+up2.py
+up_attack.py
+~~~~
+
+### 2026-12-24T04:51:42Z tool call: Bash
+
+~~~~
+cd WORKDIR/work/H13/review; python3 -c "
+print(len('14333047117488279401039343151225235683036005031724352008966740266500836807786799943931020033256913835996263910091467738018434660077390989113360905826983739392')-1)"; sed -i 's/24 altered files besides the one above/28 altered files besides the one above/; s/About 30 altered files gave/About 40 altered files gave/' DIFF_REVIEW.md; rm -f diff/check_lower_now.py; grep -n "altered files\|1.4e160" DIFF_REVIEW.md | cut -c1-120
+~~~~
+
+### 2026-12-24T04:51:42Z output
+
+~~~~
+157
+10:- **check_upper.py:197, 198. A forged file can be accepted.** `udef=max(udef, x)` drops x when x is NaN. A gate with 
+22:- cu84: -0.704082. File with known energy -0.401033108: value reproduced, bound -0.401025. 28 altered files besides t
+40:- cert_s1: -0.904708 with the old and the new version. A tail entry raised by 1e-6 in both linked sectors keeps the v
+~~~~
+
+### 2026-12-24T04:51:45Z tool call: Bash
+
+~~~~
+cd WORKDIR/work/H13/review; sed -i 's/<= -1.4e160"/<= -1.4e157"/' DIFF_REVIEW.md; grep -c "1.4e157" DIFF_REVIEW.md; pgrep -af "review/diff" | grep -v pgrep | head -2
+~~~~
+
+### 2026-12-24T04:51:49Z tool call: SubagentHandback
+
+~~~~
+H13 diffs, current versions. Report: HOME
+
+**check_upper.py: the proof is correct, but the program has one hole.**
+- **Must fix, lines 197-198:** `max(udef, x)` ignores NaN. A forged gate with entries ±1e160 was accepted as "PROVED <= -1.4e157" with OpenBLAS's Nehalem kernel; the default kernel rejects it.
+- **Fix:** `need(abs(g).max()<1.01, ...)` before g^T g. With it the forged file is rejected and `cu84` keeps its bound. Neither certificate is affected.
+- **Should fix, line 219:** also require m_ <= 16, which the count assumes.
+- Your six points, the author's two gaps, the operation counts, the F term and the last step are correct. `cu84` gives -0.704082.
+
+**check_lower.py: correct; no false acceptance in about 40 altered files.**
+- **Should fix, lines 66, 77, 78:** limit `unit`, `linear` and the multipliers. 10^400 ends in a traceback, not REJECTED.
+- **Text, Cholesky lemma:** mention the rounded reciprocal of R_ii; the constant already covers it.
+- Overflow, shapes, and repeated or missing entries are handled. The identity and positivity tests use the same array.
+- My own symbols for all ten sectors, at two grid points each, deviate by at most 1.1% of the allowed error. `cert_s1` gives -0.904708.
+
+**Not checked:** `cu5_500` with the new version (-0.711717 not reproduced), `cert_s2`, `export_lower.py`; `tamper.py` was read, not run.
+
+All runs used one thread.
+~~~~
+
+### 2026-12-24T04:51:49Z output
+
+~~~~
+1
+~~~~
+
+### 2026-12-24T04:51:49Z output
+
+~~~~
+{"success":true,"message":"Report delivered to your caller."}
+~~~~
+
+### 2026-12-24T05:03:13Z message from the lead agent
+
+~~~~
+The coordinator sent a message while you were working:
+The author has repaired and frozen both H13 checkers after your DIFF_REVIEW.md: HOME (check_upper.py, check_lower.py, logs); altered-input tests upper/tamper_upper.py and sdp/tamper.py. Please, writing only in H13/review/:
+1. Diff the frozen programs against the versions you read and judge every changed line. Confirm that your forged gate and your NaN inputs are rejected, with the default and the Nehalem kernel, and try to get past the new limits (entries below 1.01, at most 32 columns, integers up to 2^200, pointers and shapes, truncated or mixed files).
+2. Run the frozen programs yourself on all four certificates (cu84, cu5_500, cert_s1, cert_s2) and compare with -0.704082, -0.711717, -0.904708, -0.857148. cu5_500 and cert_s2 are the two you have not reproduced yet.
+3. For cert_s2 repeat with your own code what you did for cert_s1: your own symbols of the sectors at two grid points, against the allowed error. For cu5_500 recompute at least one density matrix block and the count of electrons with your own contraction.
+4. Read H13/sdp/tamper_lower.log if it exists (its author has not read the last four cases).
+Runs take under a minute each; use ssh server3 (end of work/BRIEF.md) if no core is free here. Record a file hash or size of the two programs in your report, so that later certificates can be tied to exactly these versions. Report in at most 15 lines: may these programs be published, yes or no, and what is left.
+
+Address this before completing your current task.
+~~~~
+
+### 2026-12-24T05:03:16Z tool call: Bash
+
+~~~~
+date; cd WORKDIR/work; tail -n 40 BRIEF.md | cut -c1-900; ls -la --time-style=+%d-%H:%M H13/frozen H13/upper H13/sdp | awk '{print $5,$6,$7}' | grep -v "^ *$" | cut -c1-80
+~~~~
+
+### 2026-12-24T05:03:17Z tool call: Bash
+
+~~~~
+cd WORKDIR/work/H13; diff review/diff/check_upper.py frozen/check_upper.py; echo =======LOWER; diff review/diff/check_lower.py frozen/check_lower.py; sha256sum frozen/check_*.py; wc -c frozen/check_*.py; cmp frozen/check_upper.py upper/check_upper.py; cmp frozen/check_lower.py sdp/check_lower.py
+~~~~
+
+### 2026-12-24T05:03:17Z output
+
+~~~~
+[output withheld: it contains files of a private repository, notes or texts of papers]
+~~~~
+
+### 2026-12-24T05:03:18Z output
+
+~~~~
+4c4
+< import sys,time,itertools,math,numpy as np,mpmath
+---
+> import sys,time,itertools,math,zipfile,zlib,numpy as np,mpmath
+8a9
+> top=lambda *v:float(np.max(v))                                          # largest value; a NaN stays a NaN (Python's max can drop it), and every need() below is written so that a NaN rejects
+39c40,43
+< Z=np.load(sys.argv[1],allow_pickle=False); W,n,nc,shift=(int(Z[k]) for k in('W','n','nc','shift')); need(W>=3 and n%W==0 and (n//W)%2==0 and 8*nc==7*n and shift%2==0,'header'); Lx=n//W; need(all(np.isfinite(Z[k]).all() for k in Z.files),'a number is not finite')
+---
+> try: Z=np.load(sys.argv[1],allow_pickle=False); Z={k:Z[k] for k in Z.files}
+> except (ValueError,KeyError,AttributeError,OSError,EOFError,zipfile.BadZipFile,zlib.error) as ex: need(False,f'malformed file ({type(ex).__name__})')
+> HD=('W','n','nc','shift'); need(all(k in Z for k in HD+('keys','ptr','data','gates')),'an array is missing'); need(all(Z[k].dtype.kind in('iu' if k in HD+('keys','ptr') else 'iuf') and np.isfinite(Z[k]).all() for k in Z),'a number is not finite or has the wrong type')
+> need(all(Z[k].shape==() for k in HD) and Z['keys'].ndim==2 and Z['keys'].shape[1]==8 and Z['ptr'].shape==(len(Z['keys']),) and Z['data'].ndim==1,'shapes'); W,n,nc,shift=(int(Z[k]) for k in HD); need(W>=3 and n>0 and n%W==0 and (n//W)%2==0 and n//W<=32 and 8*nc==7*n and shift%2==0,'header'); Lx=n//W
+44c48
+< for (i,ln,lj,pn,rn,rj,a,b),o in zip(keys.tolist(),ptr.tolist()): p=(pn,pn%2); need(p in site and rn==ln+pn and min(lj,rj)>=0 and (lj+p[1]+rj)%2==0 and abs(lj-p[1])<=rj<=lj+p[1] and 0<=i<n,'tensor labels'); T[i][(ln,lj),p,(rn,rj)]=np.array(data[o:o+a*b],np.float64).reshape(a,b)
+---
+> for (i,ln,lj,pn,rn,rj,a,b),o in zip(keys.tolist(),ptr.tolist()): p=(pn,pn%2); need(p in site and rn==ln+pn and min(lj,rj)>=0 and (lj+p[1]+rj)%2==0 and abs(lj-p[1])<=rj<=lj+p[1] and 0<=i<n and a>0 and b>0 and 0<=o and o+a*b<=len(data),'tensor labels'); T[i][(ln,lj),p,(rn,rj)]=np.array(data[o:o+a*b],np.float64).reshape(a,b)
+56c60
+<     G,e=xmul(q.T.copy(),q); eps=max(eps,fro(G-np.eye(len(G)))*(1+2*u)+e+u)
+---
+>     G,e=xmul(q.T.copy(),q); eps=top(eps,fro(G-np.eye(len(G)))*(1+2*u)+e+u)
+93c97
+< for k,v in D0.items(): x=np.array(Z[f'rho_{k[0]}_{k[1]}'],np.float64); need(x.shape==(v,v),'rho'); x=(x+x.T)/2; rho[k]=x+1e-13/Dmax*np.eye(v)
+---
+> for k,v in D0.items(): need(f'rho_{k[0]}_{k[1]}' in Z,'rho'); x=np.array(Z[f'rho_{k[0]}_{k[1]}'],np.float64); need(x.shape==(v,v),'rho'); x=(x+x.T)/2; rho[k]=x+1e-13/Dmax*np.eye(v)
+96,97c100,101
+<   g=(len(x)+3)*u
+<   try: np.linalg.cholesky(x-2*g*np.trace(x)*np.eye(len(x)))
+---
+>   g=(len(x)+3)*u; need(np.isfinite(x).all(),'
+[... 3538 characters omitted ...]
+82
+< except (KeyError,IndexError,TypeError,ValueError,AttributeError,OverflowError,EOFError,OSError,zlib.error,zipfile.BadZipFile) as ex: need(False,f'malformed file ({type(ex).__name__}: {ex})')
+---
+> except (KeyError,IndexError,TypeError,ValueError,AttributeError,OverflowError,RecursionError,EOFError,OSError,zlib.error,zipfile.BadZipFile) as ex: need(False,f'malformed file ({type(ex).__name__}: {ex})')
+97c98
+<   try: np.linalg.cholesky(H-c[:,None,None]*np.eye(n))
+---
+>   try: need(np.isfinite(np.linalg.cholesky(H-c[:,None,None]*np.eye(n))).all(),f'not finite: {what}')
+152c153
+< E=Fraction(rest.pop(((),()),0),one); k,s=canon((((0,0,0),),((0,0,0),))); E+=Fraction(rest.pop(k,0),one)*Fraction(7,16); lost=Fraction(sum(map(abs,rest.values())),one); need(float(lost)<.1,f'operator identity fails, remainder {float(lost)}')
+---
+> E=Fraction(rest.pop(((),()),0),one); k,s=canon((((0,0,0),),((0,0,0),))); E+=Fraction(rest.pop(k,0),one)*Fraction(7,16); lost=Fraction(sum(map(abs,rest.values())),one); need(lost<Fraction(1,10),f'operator identity fails, remainder {float(min(lost,10**9))}')
+92f6efde286785aed4827fd1a0999547c81aded4e06e725ca1f37ffab27c2580  frozen/check_lower.py
+25ff31ae44553887f50b7fb4deac2aa0dda51446ed44d63b35aeb8a7f76a8b5a  frozen/check_upper.py
+12726 frozen/check_lower.py
+17734 frozen/check_upper.py
+30460 total
+~~~~
+
+### 2026-12-24T05:03:30Z tool call: Bash
+
+~~~~
+cd WORKDIR/work/H13; cat frozen/run.sh; for f in cu84 cu5_500 cert_s1 cert_s2 tamper_lower; do echo "== $f"; cut -c1-220 frozen/$f.log | tail -40; done; ls sdp/tamper_lower.log 2>&1; cat upper/tamper_upper.py | cut -c1-400; diff sdp/tamper.py review/diff/tamper.py
+~~~~
+
+### 2026-12-24T05:03:32Z tool call: Bash
+
+~~~~
+python3 cores.py status | tail -2; free -m | sed -n 2p; timeout 20 ssh server3 'cd PRIVATE_REPO 2>/dev/null && python3 compute/cores.py status | tail -20; free -m | sed -n 2p; ls WORKDIR/work/ WORKDIR/work/H13 2>/dev/null'; cat WORKDIR/PROVIDER/sync.sh
+~~~~
+
+### 2026-12-24T05:03:32Z output
+
+~~~~
+# the four certificates with the frozen programs, each log starts with the program's md5 sum
+cd WORKDIR/work/H13/frozen; P=../sdp/py1
+for c in cu84 cu5_500; do { md5sum check_upper.py; /usr/bin/time -f "peak %M kB, %e s" $P -u check_upper.py ../upper/$c.npz; } > $c.log 2>&1; done
+for c in cert_s1 cert_s2; do { md5sum check_lower.py; /usr/bin/time -f "peak %M kB, %e s" $P -u check_lower.py ../sdp/$c.json.gz; } > $c.log 2>&1; done
+(cd ../sdp; ./py1 -u tamper.py cert_s1.json.gz) > tamper_lower.log 2>&1; echo "frozen run ended"
+== cu84
+c1bfa97ff6b8f50650b89f79ba95aa9f  check_upper.py
+width 4, cell 8 columns, multiplets 200, isometry defect <= 3.6e-15   0 s
+fixed point: |T(rho) - rho|_1 <= 3.0e-13   0 s
+one cell without gates: energy per site -0.683634585 +- 2.5e-10, electrons 28.000000000   1 s
+columns 0, 1: density matrices, error <= 1.3e-09   2 s
+columns 2, 3: density matrices, error <= 1.4e-09   4 s
+columns 4, 5: density matrices, error <= 1.4e-09   5 s
+columns 6, 7: density matrices, error <= 2.4e-09   6 s
+gates: change per site -0.020458918, orthogonality defect 8.6e-12
+errors per site: strip 2.5e-10, dressed part 1.1e-06, left end 5.6e-07, fixed point 7.1e-07, segment ends 7.5e-06, density 1.1e-06
+energy per site -0.704093503
+PROVED: energy per site at density 7/8 <= -0.704082   (7 s)
+peak 109272 kB, 7.24 s
+== cu5_500
+c1bfa97ff6b8f50650b89f79ba95aa9f  check_upper.py
+width 5, cell 16 columns, multiplets 500, isometry defect <= 6.7e-15   1 s
+fixed point: |T(rho) - rho|_1 <= 8.6e-13   2 s
+one cell without gates: energy per site -0.695070876 +- 3.2e-09, electrons 70.000000000   4 s
+columns 0, 1: density matrices, error <= 2.1e-08   9 s
+columns 2, 3: density matrices, error <= 2.2e-08   13 s
+columns 4, 5: density matrices, error <= 3.1e-08   17 s
+columns 6, 7: density matrices, error <= 3.7e-08   21 s
+columns 8, 9: density matrices, error <= 3.7e-08   25 s
+columns 10, 11: density matrices, error <= 3.7e-08   30 s
+columns 12, 13: density matrices, error <= 3.7e-08   34 s
+columns 14, 15: density matrices, error <= 3.7e-08   38 s
+gates: change per site -0.016671292, orthogonality defect 8.6e-12
+errors per site: strip 3.2e-09, dressed part 1.3e-05, left end 2.6e-06, fixed point 2.1e-06, segment ends 3.5e-06, density 3.9e-06
+energy per site -0.711742168
+PROVED: energy per site at density 7/8 <= -0.711717   (39 s)
+peak 287780 kB, 39.50 s
+== cert_s1
+1675e47a2948e75dbb3b73c5710bc7cc  check_lower.py
+file read and validated 0 s
+linked sectors a1/2 c1/2 cancelling entries 37748 0 s
+linked sectors a3/2 c3/2 cancelling entries 3124 0 s
+a1/2 types 14 entries 38984 positive on 160 x 160 points 1 s
+c1/2 types 14 entries 38984 positive on
+[... 6706 characters omitted ...]
+00,add=5e-5)); alt('NaN in a tensor','R',data=at(77,v=np.nan)); alt('tensor element 1e200','R',data=at(77,v=1e200)); alt('data one short','R',data=lambda x:x[:-1])
+alt('one block of rho times 1.001',rho=lambda x:x*1.001); alt('rho indefinite','R',rho=lambda x:x-1e-3*np.eye(len(x))); alt('NaN in rho','R',rho=at(0,0,v=np.nan)); alt('rho with entries 1e308',rho=lambda x:x*0+1e308); alt('rho of wrong size','R',rho=lambda x:x[:-1,:-1])
+z=cp(); [z.__setitem__(k,-z[k]) for k in rh]; run(z,'all of rho negative'); z=cp(); [z.__setitem__(k,np.eye(len(z[k]))) for k in rh]; run(z,'rho = unit matrix','R'); z=cp(); del z[q]; run(z,'a block of rho missing','R')
+alt('29 electrons','R',nc=29); alt('odd shift','R',shift=3); alt('W = 3','R',W=3); alt('W is a word','R',W='4'); alt('more than 32 columns','R',n=int(Z['n'])*5,nc=int(Z['nc'])*5); alt('text array added','R',note='abc'); run(None,'not a certificate file','R',raw=b'not a certificate')
+os.remove(f); os.rmdir(d); print('all as expected' if not bad else f'{bad} UNEXPECTED')
+49,55d48
+< for k in('constant','linear part','spin multiplier','type coefficient'):
+<   Q,E=cp(); h=10**400
+<   if k=='constant': Q['unit']=h
+<   elif k=='linear part': Q['linear'][0]=h
+<   elif k=='spin multiplier': Q['spin'][0][1]=h
+<   else: Q['sectors'][0]['types'][0][0][0]=h
+<   run(Q,E,k+' 10^400',R)
+~~~~
+
+### 2026-12-24T05:03:39Z output
+
+~~~~
+[entry withheld for now: it is about other work that is not published yet]
+~~~~
+
+### 2026-12-24T05:03:45Z tool call: Bash
+
+~~~~
+cd WORKDIR/work/H13/review; mkdir -p frozen; cd frozen; cp ../../frozen/check_upper.py ../../frozen/check_lower.py .; cp ../diff/run1.sh .; ln -sf ../../upper/cu84.npz ../../upper/cu5_500.npz ../../sdp/cert_s2.json.gz . 2>/dev/null; ln -sf ../../upper/cu84.npz cu84.npz; ln -sf ../../upper/cu5_500.npz cu5_500.npz; ln -sf ../../sdp/cert_s1.json.gz cert_s1.json.gz; ln -sf ../../sdp/cert_s2.json.gz cert_s2.json.gz; md5sum check_*.py; for c in cu84 cu5_500; do ./run1.sh check_upper.py $c.npz > run_$c.log 2>&1; tail -3 run_$c.log; done
+~~~~
+
+### 2026-12-24T05:03:46Z tool call: Bash
+
+~~~~
+cd WORKDIR/work/H13/review/frozen; for c in cert_s1 cert_s2; do ./run1.sh check_lower.py $c.json.gz > run_$c.log 2>&1; tail -3 run_$c.log; done; free -m | sed -n 2p
+~~~~
+
+### 2026-12-24T05:04:57Z output
+
+~~~~
+1675e47a2948e75dbb3b73c5710bc7cc  check_lower.py
+c1bfa97ff6b8f50650b89f79ba95aa9f  check_upper.py
+energy per site -0.704093503
+PROVED: energy per site at density 7/8 <= -0.704082   (11 s)
+[11.28 s wall, 10.95 s user, peak 109528 kB]
+energy per site -0.711742168
+PROVED: energy per site at density 7/8 <= -0.711717   (59 s)
+[58.93 s wall, 58.46 s user, peak 290660 kB]
+~~~~
+
+### 2026-12-24T05:06:18Z output
+
+~~~~
+classes of monomials 855 remainder 1.05e-10
+PROVED: energy per site at density 7/8 >= -0.904708   (6 s)
+[6.29 s wall, 5.90 s user, peak 232668 kB]
+classes of monomials 3906 remainder 1.17e-09
+PROVED: energy per site at density 7/8 >= -0.857148   (72 s)
+[75.06 s wall, 67.29 s user, peak 928320 kB]
+Mem:           52201       17570       11789        5849       29300       34630
+~~~~
+
+### 2026-12-24T05:06:37Z tool call: Bash
+
+~~~~
+cd WORKDIR/work/H13/review/frozen; python3 - <<'E'
+s=open('check_lower.py').read(); a="H=(H+H.transpose(0,2,1))/2; posdef("; assert s.count(a)==1
+s=s.replace(a,"H=(H+H.transpose(0,2,1))/2; keep(S['name'],q,K,H,err,sc); posdef(")
+h='''import numpy as _n
+DUMP={}
+def keep(name,q,K,H,err,sc):
+  low=[_n.linalg.eigvalsh(H[i])[0] for i in (0,len(H)//2)]; i=(0,len(H)//2)[int(_n.argmin(low))]                       # of two points per chunk the one with the lower eigenvalue
+  d=DUMP.setdefault(name,[]); d.append((min(low),K[i].tolist(),H[i].copy(),err[0],sc.copy())); d.sort(key=lambda t:t[0]); del d[2:]
+'''
+open('hook.py','w').write(h+s+"\nimport pickle; pickle.dump(DUMP,open('dump.pkl','wb'))\n")
+E
+cat > sym2.py <<'E'
+"""own symbols X(k), F summed from its definition with the integer window; integers with 200 binary digits, own phases; against the matrices that the frozen program factorises"""
+import sys,gzip,json,pickle,time,mpmath as mp,numpy as np
+t0=time.time(); Z=json.load(gzip.open(sys.argv[1],'rt')); D=pickle.load(open('dump.pkl','rb')); M,R,bits=Z['M'],Z['range'],Z['bits']; w=M-R
+mp.mp.prec=120; V={t:int(mp.floor(mp.cos(mp.pi*t/(6*w))*2**30)) for t in range(-3*w+1,3*w)}; mp.mp.prec=260; B=200
+co=[int(mp.nint(mp.cos(2*mp.pi*j/M)*2**B)) for j in range(M)]; si=[int(mp.nint(mp.sin(2*mp.pi*j/M)*2**B)) for j in range(M)]; memo={}
+def F1(ca,cb,r):                                                       # sum over x of v(x + c_a) v(x + r + c_b), arguments in sixths
+  k=(ca%6,cb-ca,r)
+  if k not in memo: memo[k]=sum(V.get(6*x+ca,0)*V.get(6*(x+r)+cb,0) for x in range(-w-R-2-abs(ca)//6,w+R+3+abs(ca)//6))
+  return memo[k]
+worst=0
+for S in Z['sectors']:
+  N=len(S['types']); c=S['centre6']; pts=D[S['name']]; Re=[[[0]*N for _ in range(N)] for _ in pts]; Im=[[[0]*N for _ in range(N)] for _ in pts]; ks=[p[1] for p in pts]; tail=0
+  for a,b,x,y,v in S['entries']:
+    q=(v<<(120-bits+B))//(F1(c[a][0],c[b][0],x)*F1(c[a][1],c[b][1],y))
+    for i,k in enumerate(ks): j=(k[0]*x+k[1]*y)%M; Re[i][a][b]+=q*co[j]; Im[i][a][b]-=q*si[j]
+  for i,(low,k,H,err,sc) in enumerate(pts):
+    X=np.zeros((2*N,2*N))
+    for a in range(N):
+      for b in range(N):
+        s=mp.mpf(2)**(2*B)*mp.mpf(sc[a])*mp.mpf(sc[b]); r,m=mp.mpf(Re[i][a][b])/s,mp.mpf(Im[i][a][b])/s
+        X[a,b]=float(mp.mpf(H[a,b])-r); X[a+N,b+N]=float(mp.mpf(H[a+N,b+N])-r); X[a,b+N]=float(mp.mpf(H[a,b+N])+m); X[a+N,b]=float(mp.mpf(H[a+N,b])-m)
+    dev=np.linalg.norm(X,2); worst=max(worst,dev/err); print(S['name'],'types',N,'point',k,f'deviation {dev:.1e} allowed {err:.1e} lowest eigenvalue {low:.2e} t={time.time()-t0:.0f}',flush=True)
+print(f'largest deviation / allowed {worst:.4f}')
+E
+./run1.sh hook.py cert_s2.json.gz 2>&1 | tail -2; ls -la dump.pkl; ./run1.sh sym2.py cert_s2.json.gz
+~~~~
+
+### 2026-12-24T05:07:04Z output
+
+~~~~
+Exit code 1
+Command exited with non-zero status 1
+[22.82 s wall, 21.67 s user, peak 825072 kB]
+ls: cannot access 'dump.pkl': No such file or directory
+Traceback (most recent call last):
+  File "HOME", line 3, in <module>
+    t0=time.time(); Z=json.load(gzip.open(sys.argv[1],'rt')); D=pickle.load(open('dump.pkl','rb')); M,R,bits=Z['M'],Z['range'],Z['bits']; w=M-R
+                                                                            ^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'dump.pkl'
+Command exited with non-zero status 1
+[4.03 s wall, 3.25 s user, peak 547296 kB]
+~~~~
+
+### 2026-12-24T05:07:07Z tool call: Bash
+
+~~~~
+cd WORKDIR/work/H13/review/frozen; sed -i 's/err\[0\]/err/' hook.py; ./run1.sh hook.py cert_s2.json.gz 2>&1 | tail -4 | cut -c1-200; ls -la dump.pkl
+~~~~
+
+### 2026-12-24T05:07:07Z tool call: Bash
+
+~~~~
+cd WORKDIR/work/H13/review/frozen; ./run1.sh sym2.py cert_s2.json.gz
+~~~~
+
+### 2026-12-24T05:08:07Z output
+
+~~~~
+p1c types 6 entries 1694 positive on 160 x 160 points 56 s
+classes of monomials 3906 remainder 1.17e-09
+PROVED: energy per site at density 7/8 >= -0.857148   (57 s)
+[59.37 s wall, 56.09 s user, peak 928864 kB]
+-rw-rw-r-- 1 USER USER 849160 Dec 24 00:08 dump.pkl
+~~~~
+
+### 2026-12-24T05:08:21Z output
+
+~~~~
+a1/2 types 74 point [18, 20] deviation 4.5e-16 allowed 1.8e-12 lowest eigenvalue 2.20e-06 t=7
+a1/2 types 74 point [11, 48] deviation 8.1e-16 allowed 1.8e-12 lowest eigenvalue 2.25e-06 t=7
+c1/2 types 74 point [0, 0] deviation 3.7e-16 allowed 2.3e-12 lowest eigenvalue 1.69e-06 t=11
+c1/2 types 74 point [52, 40] deviation 4.1e-16 allowed 2.3e-12 lowest eigenvalue 2.02e-06 t=11
+a3/2 types 30 point [56, 7] deviation 9.9e-19 allowed 3.4e-15 lowest eigenvalue 6.15e-06 t=12
+a3/2 types 30 point [49, 16] deviation 1.5e-18 allowed 3.4e-15 lowest eigenvalue 7.95e-06 t=12
+c3/2 types 30 point [3, 154] deviation 2.5e-19 allowed 9.6e-16 lowest eigenvalue 7.80e-06 t=13
+c3/2 types 30 point [59, 82] deviation 3.0e-19 allowed 9.6e-16 lowest eigenvalue 8.87e-06 t=13
+n0 types 13 point [0, 0] deviation 2.1e-19 allowed 3.8e-17 lowest eigenvalue 4.00e-06 t=13
+n0 types 13 point [37, 76] deviation 5.3e-20 allowed 3.8e-17 lowest eigenvalue 5.21e-06 t=13
+n1 types 13 point [0, 0] deviation 3.7e-18 allowed 7.1e-16 lowest eigenvalue 1.54e-05 t=13
+n1 types 13 point [37, 76] deviation 6.5e-19 allowed 7.1e-16 lowest eigenvalue 1.86e-05 t=13
+p0 types 7 point [0, 0] deviation 1.0e-16 allowed 3.2e-14 lowest eigenvalue 8.27e-06 t=13
+p0c types 7 point [0, 0] deviation 1.1e-18 allowed 5.3e-16 lowest eigenvalue 8.66e-06 t=13
+p1 types 6 point [40, 80] deviation 1.2e-20 allowed 1.9e-18 lowest eigenvalue 3.52e-05 t=13
+p1c types 6 point [0, 0] deviation 1.9e-20 allowed 1.7e-18 lowest eigenvalue 3.69e-05 t=13
+largest deviation / allowed 0.0111
+[14.39 s wall, 13.66 s user, peak 547332 kB]
+~~~~
+
+### 2026-12-24T05:09:00Z tool call: Bash
+
+~~~~
+cd WORKDIR/work/H13/review/frozen; cat > wick.py <<'E'
+"""Independent test of the operator identity: both sides in a functional that obeys Wick's rule with w(c+_x c_y) = rho(y-x), rho random but symmetric under D4 and equal for both spins, rho(0) = 7/16.
+Any such functional is linear on the algebra, translation invariant, symmetric; so  w(h) - (certificate side) = E + remainder  whatever rho is.  No normal ordering, no code of the checker."""
+import sys,gzip,json,time,random
+t0=time.time(); Z=json.load(gzip.open(sys.argv[1],'rt')); full=len(sys.argv)>3; one=2.0**Z['bits']; table={}; rng=random.Random(int(sys.argv[2])); memo={}
+def rho(dx,dy):
+  k=(max(abs(dx),abs(dy)),min(abs(dx),abs(dy)))
+  if k==(0,0): return 7/16
+  if k not in table: table[k]=rng.uniform(-.3,.3)
+  return table[k]
+def ct(p,q):
+  if p[0]==q[0] or p[1][2]!=q[1][2]: return 0.
+  d=(q[1][0]-p[1][0],q[1][1]-p[1][1]); return rho(*d) if p[0]==0 else (1. if d==(0,0) else 0.)-rho(*d)
+def ex(w):
+  if not w: return 1.
+  if len(w)%2: return 0.
+  s=0.; p=w[0]
+  for j in range(1,len(w)):
+    c=ct(p,w[j])
+    if c: s+=(-1)**(j-1)*c*ex(w[1:j]+w[j+1:])
+  return s
+conv=lambda mm:tuple((o[0],(o[2],o[3],o[1])) for o in mm); dag=lambda w:tuple((1-k,q) for k,q in reversed(w)); mv=lambda w,x,y:tuple((k,(q[0]+x,q[1]+y,q[2])) for k,q in w)
+Ty=[[[(q,conv(mm)) for q,mm in p] for p in S['types']] for S in Z['sectors']]; Sup=[[{o[1][:2] for _,w in p for o in w} for p in P] for P in Ty]
+name={S['name']:i for i,S in enumerate(Z['sectors'])}; partner={}
+for a,b in(('a1/2','c1/2'),('a3/2','c3/2')): partner[name[a]]=name[b]; partner[name[b]]=name[a]
+Y=[{tuple(e[:4]):e[4] for e in S['entries']} for S in Z['sectors']]; tot=0.; used=0; left=0
+for i,S in enumerate(Z['sectors']):
+  s=0.
+  for (a,b,x,y),v in Y[i].items():
+    if (b,a,-x,-y)<(a,b,x,y): continue                 # Hermitian partner, real functional: factor 2
+    if not full and i in partner and Y[partner[i]].get((a,b,x,y))==v and not any((p[0]-x,p[1]-y) in Sup[i][b] for p in Sup[i][a]): left+=1; continue
+    g=sum(q1*q2*ex(dag(w1)+mv(w2,x,y)) for q1,w1 in Ty[i][a] for q2,w2 in Ty[i][b]); s+=v*g*(1 if (b,a,-x,-y)==(a,b,x,y) else 2); used+=1
+  tot+=s/one
+  if S['name']=='n0': tot+=Z['unit']/one+sum(2*l*q*ex(w) for l,p in zip(Z['linear'],Ty[i]) for q,w in p)/one
+print('entries evaluated',used,'linked pairs left out',left,f't={time.time()-t0:.0f}',flush=True)
+sp=0.
+for k,l in Z['spin']:                                  # [S+,B], S+ = sum c+_up c_down over the sites of B, as a commutator of words
+  w=conv(k); s=0.
+  for x in {o[1][:2] for o in w}: u=((0,x+(0,)),(1,x+(1,))); s+=ex(u+w)-ex(w+u)
+  sp+=l*s/one
+st=0.
+for k,l in Z['stationary']:
+  w=conv(k); sites={o[1][:2] for o in w}; s=0.; done=set()
+  for x in sites:
+    n=((0,x+(0,)),(1,x+(0,)),(0,x+(1,)),(1,x+(1,))); s+=8*(ex(n+w)-ex(w+n))
+    for d in((1,0),(-1,0),(0,1),(0,-1)):
+      y=(x[0]+d[0],x[1]+d[1]); b=frozenset((x,y))
+      if b in done: continue
+      done.add(b)
+      for p,q in((x,y),(y,x)):
+        for sg in(0,1): h=((0,p+(sg,)),(1,q+(sg,))); s-=ex(h+w)-ex(w+h)
+  st+=l*s/one
+h=-8*rho(1,0)+8*rho(0,0)**2
+print(f'seed {sys.argv[2]}: w(h) = {h:.6f}, sectors {tot:.6f}, spin relations {sp:.6f} ({len(Z["spin"])}), stationarity {st:.6f} ({len(Z["stationary"])});  w(h) - all = {h-tot-sp-st:.9f}   t={time.time()-t0:.0f} s')
+E
+./run1.sh wick.py cert_s1.json.gz 1; ./run1.sh wick.py cert_s1.json.gz 2 full
+~~~~
+
+### 2026-12-24T05:09:02Z output
+
+~~~~
+entries evaluated 8190 linked pairs left out 40872 t=0
+seed 1: w(h) = 0.265132, sectors 1.168435, spin relations -0.000000 (207), stationarity 0.001405 (13);  w(h) - all = -0.904707787   t=0 s
+[0.42 s wall, 0.36 s user, peak 40908 kB]
+entries evaluated 49062 linked pairs left out 0 t=2
+seed 2: w(h) = 2.452195, sectors 3.391217, spin relations 0.000000 (207), stationarity -0.034315 (13);  w(h) - all = -0.904707787   t=2 s
+[2.00 s wall, 1.95 s user, peak 41184 kB]
+~~~~
+
+### 2026-12-24T05:09:06Z tool call: Bash
+
+~~~~
+cd WORKDIR/work/H13/review/frozen; ./run1.sh wick.py cert_s2.json.gz 1; ./run1.sh wick.py cert_s2.json.gz 3 full; python3 - <<'E'
+s=open('hook.py').read(); a="  low=[_n"; i=s.index(a); j=s.index("def load") if False else s.index("\n\"\"\"Checks") if "\n\"\"\"Checks" in s else None
+print(j)
+E
+~~~~
+
+### 2026-12-24T05:10:28Z output
+
+~~~~
+entries evaluated 63370 linked pairs left out 1218396 t=11
+seed 1: w(h) = 2.706919, sectors 3.585063, spin relations 0.000000 (2576), stationarity -0.020997 (81);  w(h) - all = -0.857147120   t=12 s
+[14.49 s wall, 13.39 s user, peak 777232 kB]
+entries evaluated 1281766 linked pairs left out 0 t=65
+seed 3: w(h) = -0.088602, sectors 0.755825, spin relations -0.000000 (2576), stationarity 0.012721 (81);  w(h) - all = -0.857147120   t=65 s
+[67.51 s wall, 66.31 s user, peak 777320 kB]
+363
+~~~~
+
+### 2026-12-24T05:10:29Z agent
+
+~~~~
+You've hit your 5-hour limit · resets 2am (America/New_York)
+~~~~
+
+### 2026-12-24T07:40:17Z message from the lead agent
+
+~~~~
+The coordinator sent a message while you were working:
+Resume the review of the frozen H13 programs where it stopped (the usage limit has reset). Two certificates came in addition and matter most now: the width-5 upper certificate at 1680 multiplets (e <= -0.721381, 703 s, log H13/logs/r_w5c.log) and the lower certificate for spread 2 plus five-fermion (e >= -0.845086, 53 s, log H13/logs/r_c2f.log); the files are on server3 at the same paths and the author pulls them. Reproduce both with the frozen programs in your own copy on server3, and repeat your independent symbol test for the lower one, with the five-fermion sectors included, because these types are new. The rest of the task is unchanged.
+
+Address this before completing your current task.
+~~~~
+
+### 2026-12-24T07:40:44Z tool call: Bash
+
+~~~~
+date; cd WORKDIR/work/H13; tail -n 12 ../BRIEF.md | cut -c1-700; md5sum frozen/check_*.py upper/check_upper.py sdp/check_lower.py review/frozen/check_*.py; ls -la --time-style=+%d-%H:%M upper/*.npz sdp/cert* frozen logs/r_* 2>/dev/null | awk '{print $5,$6,$7}'; tail -4 logs/r_w5c.log logs/r_c2f.log 2>/dev/null | cut -c1-220; tail -n 15 log.md | cut -c1-600
+~~~~
+
+### 2026-12-24T07:40:44Z tool call: Bash
+
+~~~~
+timeout 25 ssh server3 'cd WORKDIR/work/H13; date; md5sum frozen/check_*.py upper/check_upper.py sdp/check_lower.py; ls -la --time-style=+%d-%H:%M upper/*.npz sdp/*.npz sdp/cert*.gz logs/r_* 2>/dev/null | awk "{print \$5,\$6,\$7}"; cut -c1-200 logs/r_w5c.log; cut -c1-200 logs/r_c2f.log; cd PRIVATE_REPO python3 compute/cores.py status | tail -18; free -m | sed -n 2p'; python3 cores.py status | tail -1; free -m | sed -n 2p
+~~~~
+
+### 2026-12-24T07:40:51Z output
+
+~~~~
+[output withheld: it contains files of a private repository, notes or texts of papers]
+~~~~
+
+### 2026-12-24T07:42:24Z output
+
+~~~~
+Thu Dec 24 07:44:40 AM UTC 2026
+1675e47a2948e75dbb3b73c5710bc7cc  frozen/check_lower.py
+c1bfa97ff6b8f50650b89f79ba95aa9f  frozen/check_upper.py
+c1bfa97ff6b8f50650b89f79ba95aa9f  upper/check_upper.py
+1675e47a2948e75dbb3b73c5710bc7cc  sdp/check_lower.py
+[row withheld: process or commit list]
+50 24-05:04 logs/r_frz.log
+[row withheld: process or commit list]
+0 24-04:50 logs/r_w5b.log.old
+[row withheld: process or commit list]
+759672505 24-05:07 upper/cu5_2000.npz
+[row withheld: process or commit list]
+[line removed: private text]
+merged 8 pairs of columns
+energy without gates -0.7058192110507548
+dressed part without gates -27.516846289859586 1 s
+two-site form, angle -0.09 -0.6700825395972639
+two-site form, angle 0.09 -0.7173568110904185
+HOME UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  v0=float(opt.step(f)); v=float(E(P).detach()); print('general plaquette gates',v,f't {time.time()-t0:.0f}',flush=True)
+general plaquette gates -0.7216498749032885 t 59
+general plaquette gates -0.7216625896257536 t 112
+general plaquette gates -0.721663854006017 t 164
+width 5, cell 16 columns, multiplets 1680, isometry defect <= 1.7e-14   16 s
+fixed point: |T(rho) - rho|_1 <= 2.2e-12   27 s
+one cell without gates: energy per site -0.705819211 +- 6.9e-08, electrons 70.000000000   80 s
+columns 0, 1: density matrices, error <= 3.9e-07   158 s
+columns 2, 3: density matrices, error <= 4.0e-07   237 s
+columns 4, 5: density matrices, error <= 5.9e-07   315 s
+columns 6, 7: density matrices, error <= 7.6e-07   389 s
+columns 8, 9: density matrices, error <= 7.6e-07   467 s
+columns 10, 11: density matrices, error <= 7.6e-07   546 s
+columns 12, 13: density matrices, error <= 7.6e-07   625 s
+columns 14, 15: density matrices, error <= 7.6e-07   702 s
+gates: change per site -0.015844643, orthogonality defect 8.6e-12
+errors per site: strip 6.9e-08, dressed part 2.6e-04, left end 6.8e-06, fixed point 5.2e-06, segment ends 3.5e-06, density 1.0e-05
+energy per site -0.72
+[... 4056 characters omitted ...]
+ 160 points 48 s
+c3/2 types 30 entries 136722 positive on 160 x 160 points 49 s
+n0 types 13 entries 7785 positive on 160 x 160 points 51 s
+n1 types 13 entries 7785 positive on 160 x 160 points 51 s
+p0 types 7 entries 2423 positive on 160 x 160 points 52 s
+p0c types 7 entries 2423 positive on 160 x 160 points 52 s
+p1 types 6 entries 1670 positive on 160 x 160 points 52 s
+p1c types 6 entries 1670 positive on 160 x 160 points 52 s
+classes of monomials 4860 remainder 1.70e-09
+PROVED: energy per site at density 7/8 >= -0.845086   (53 s)
+peak 598396 kB, 53.52 s
+c2f ended with code 0
+core cpus         use%  holder
+[row withheld: process or commit list]
+[line removed: private text]
+[line removed: private text]
+[line removed: private text]
+[line removed: private text]
+[row withheld: process or commit list]
+free cores: 12 (first CPUs 0,2,12,14,16,18,20,22,24,26,28,30)
+Mem:           64288        7404       35369           1       22237       56883
+free cores: 0 (first CPUs none)
+Mem:           52201       20227        2706        3130       32927       31974
+~~~~
+
+### 2026-12-24T07:42:56Z tool call: Bash
+
+~~~~
+cd WORKDIR/work/H13/review/frozen; python3 - <<'E'
+ld='''def load(f):
+  if f.endswith('.npz'):
+    import numpy as np; z=np.load(f); Z=json.loads(z['text'].tobytes()); [S.__setitem__('entries',z[f'entries{i}'].tolist()) for i,S in enumerate(Z['sectors'])]; return Z
+  return json.load(gzip.open(f,'rt'))
+'''
+s=open('sym2.py').read(); s=s.replace("t0=time.time(); Z=json.load(gzip.open(sys.argv[1],'rt'))",ld+"t0=time.time(); Z=load(sys.argv[1])"); open('sym2.py','w').write(s)
+s=open('wick.py').read(); s=s.replace("t0=time.time(); Z=json.load(gzip.open(sys.argv[1],'rt'))",ld+"t0=time.time(); Z=load(sys.argv[1])")
+i=s.index('def ex(w):'); j=s.index('conv=lambda')
+new='''def det(M):
+  n=len(M)
+  if n==0: return 1.
+  if n==1: return M[0][0]
+  if n==2: return M[0][0]*M[1][1]-M[0][1]*M[1][0]
+  return sum((-1)**j*M[0][j]*det([r[:j]+r[j+1:] for r in M[1:]]) for j in range(n) if M[0][j])
+def ex(w):                                             # Wick: i-th creator with i-th annihilator of the same spin, sign of the reordering, determinants per spin
+  order=[]; val=1.
+  for s in(0,1):
+    c=[i for i,o in enumerate(w) if o[0]==0 and o[1][2]==s]; a=[i for i,o in enumerate(w) if o[0]==1 and o[1][2]==s]
+    if len(c)!=len(a): return 0.
+    for p in zip(c,a): order+=p
+    M=[[rho(w[j][1][0]-w[i][1][0],w[j][1][1]-w[i][1][1])-(1. if j<i and w[i][1]==w[j][1] else 0.) for j in a] for i in c]; val*=det(M)
+    if val==0: return 0.
+  inv=sum(order[i]>order[j] for i in range(len(order)) for j in range(i+1,len(order))); return -val if inv&1 else val
+'''
+s=s[:i]+new+s[j:]; open('wick2.py','w').write(s)
+E
+./run1.sh wick.py cert_s1.json.gz 1 | head -2; ./run1.sh wick2.py cert_s1.json.gz 1; ./run1.sh wick2.py cert_s1.json.gz 5 full
+cat > keep_patch.py <<'E'
+# hook2.py = frozen check_lower.py + a copy of two factorised matrices per sector (points with the lowest eigenvalues among two per chunk; for a single chunk both points)
+s=open('check_lower.py').read(); a="H=(H+H.transpose(0,2,1))/2; posdef("; assert s.count(a)==1
+s=s.replace(a,"H=(H+H.transpose(0,2,1))/2; keep(S['name'],K,H,err,sc); posdef(")
+h='''import numpy as _n
+DUMP={}
+def keep(name,K,H,err,sc):
+  d=DUMP.setdefault(name,[]); [d.append((float(_n.linalg.eigvalsh(H[i])[0]),K[i].tolist(),H[i].copy(),err,sc.copy())) for i in sorted({0,len(H)//2})]; d.sort(key=lambda t:t[0]); del d[2:]
+'''
+open('hook2.py','w').write(h+s+"\nimport pickle; pickle.dump(DUMP,open('dump.pkl','wb'))\n")
+E
+python3 keep_patch.py; rm -f hook.py; ls
+~~~~
+
+### 2026-12-24T07:43:03Z output
+
+~~~~
+entries evaluated 8190 linked pairs left out 40872 t=0
+seed 1: w(h) = 0.265132, sectors 1.168435, spin relations -0.000000 (207), stationarity 0.001405 (13);  w(h) - all = -0.904707787   t=1 s
+[0.67 s wall, 0.59 s user, peak 41188 kB]
+entries evaluated 8190 linked pairs left out 40872 t=0
+seed 1: w(h) = 0.265132, sectors 1.168435, spin relations -0.000000 (207), stationarity 0.001405 (13);  w(h) - all = -0.904707787   t=0 s
+[0.55 s wall, 0.49 s user, peak 40916 kB]
+entries evaluated 49062 linked pairs left out 0 t=2
+seed 5: w(h) = 1.696261, sectors 2.503418, spin relations 0.000000 (207), stationarity 0.097551 (13);  w(h) - all = -0.904707787   t=2 s
+[2.53 s wall, 2.45 s user, peak 41240 kB]
+cert_s1.json.gz
+cert_s2.json.gz
+check_lower.py
+check_upper.py
+cu5_500.npz
+cu84.npz
+dump.pkl
+hook2.py
+keep_patch.py
+run1.sh
+run_cert_s1.log
+run_cert_s2.log
+run_cu5_500.log
+run_cu84.log
+sym2.py
+wick.py
+wick2.py
+~~~~
+
+### 2026-12-24T07:43:45Z context limit reached
+
+~~~~
+The harness replaced the earlier conversation by a summary (left out here).
+~~~~
+
+### 2026-12-24T07:43:47Z agent
+
+~~~~
+I'll check the sync script and the state of server3 before I push my scripts.
+~~~~
+
+### 2026-12-24T07:43:49Z tool call: Bash
+
+~~~~
+cat WORKDIR/PROVIDER/sync.sh; ssh server3 'date -u; uptime; free -g | sed -n 2p; ls -la WORKDIR/work/H13 WORKDIR/work/H13/review 2>&1 | head -40; md5sum WORKDIR/work/H13/frozen/*.py; ls PRIVATE_REPO; cd PRIVATE_REPO && python3 compute/cores.py status | tail -20'; tail -30 WORKDIR/work/BRIEF.md
+~~~~
+
+### 2026-12-24T07:43:50Z tool call: Bash
+
+~~~~
+cd WORKDIR/work/H13; md5sum frozen/*.py review/frozen/check_*.py; ls -la frozen upper/*.npz sdp/*.npz sdp/*.gz logs | tail -80; cat review/diff/huge.py review/diff/low_attack.py | head -120; cat review/frozen/run1.sh
+~~~~
+
+### 2026-12-24T07:43:54Z output
+
+~~~~
+[output withheld: it contains files of a private repository, notes or texts of papers]
+~~~~
+
+### 2026-12-24T07:43:54Z output
+
+~~~~
+1675e47a2948e75dbb3b73c5710bc7cc  frozen/check_lower.py
+c1bfa97ff6b8f50650b89f79ba95aa9f  frozen/check_upper.py
+1675e47a2948e75dbb3b73c5710bc7cc  review/frozen/check_lower.py
+c1bfa97ff6b8f50650b89f79ba95aa9f  review/frozen/check_upper.py
+-rw-rw-r-- 1 USER USER    121426 Dec 23 17:47 sdp/tst.json.gz
+-rw-rw-r-- 1 USER USER 759672505 Dec 24 00:07 upper/cu5_2000.npz
+-rw-rw-r-- 1 USER USER  50037307 Dec 23 22:30 upper/cu5_500.npz
+-rw-rw-r-- 1 USER USER   3764631 Dec 23 22:29 upper/cu84.npz
+
+frozen:
+total 68
+drwxrwxr-x  2 USER USER  4096 Dec 24 00:04 .
+drwxrwxr-x 11 USER USER  4096 Dec 23 23:59 ..
+-rw-rw-r--  1 USER USER   895 Dec 24 00:03 cert_s1.log
+-rw-rw-r--  1 USER USER   924 Dec 24 00:04 cert_s2.log
+-r--r--r--  1 USER USER 12726 Dec 23 23:59 check_lower.py
+-r--r--r--  1 USER USER 17734 Dec 23 23:59 check_upper.py
+-rw-rw-r--  1 USER USER  1029 Dec 24 00:03 cu5_500.log
+-rw-rw-r--  1 USER USER   793 Dec 24 00:02 cu84.log
+-rw-rw-r--  1 USER USER   540 Dec 23 23:59 run.sh
+-rw-rw-r--  1 USER USER  2000 Dec 24 00:04 tamper_lower.log
+
+logs:
+total 264
+drwxrwxr-x  2 USER USER  4096 Dec 24 00:04 .
+drwxrwxr-x 11 USER USER  4096 Dec 23 23:59 ..
+-rw-rw-r--  1 USER USER  1568 Dec 23 23:48 attack_fixed.log
+-rw-rw-r--  1 USER USER  4190 Dec 23 22:38 c2.log
+-rw-rw-r--  1 USER USER  1557 Dec 23 17:17 c84.log
+-rw-rw-r--  1 USER USER 10868 Dec 23 21:24 cl1.log
+-rw-rw-r--  1 USER USER     0 Dec 23 23:46 close.log
+-rw-rw-r--  1 USER USER   964 Dec 23 22:33 cu5.log
+-rw-rw-r--  1 USER USER     0 Dec 23 23:46 cu84.log
+-rw-rw-r--  1 USER USER   744 Dec 23 23:47 cu84_fixed.log
+-rw-rw-r--  1 USER USER 12694 Dec 23 16:23 dmrg1.log
+-rw-rw-r--  1 USER USER  4698 Dec 23 16:58 dmrg2.log
+-rw-rw-r--  1 USER USER  1344 Dec 23 16:12 fam1.log
+-rw-rw-r--  1 USER USER  1664 Dec 23 21:26 fin1.log
+-rw-rw-r--  1 USER USER   504 Dec 23 17:43 g5_500.log
+-rw-rw-r--  1 USER USER   142 Dec 23 16:14 grid1.log
+-rw-rw-r--  1 USER USER  1154 Dec 23 17:27 gs.log
+-rw-rw-r--  1 USER USER  4914 Dec 23 17:53 k22.log
+-rw-rw-r--  1 USER USER  2122 Dec 23 16:48 p166.log
+-rw-rw-r--  1 USER USER  1290 Dec 23 21:26 p5.log
+-rw-rw-r--  1 USER USER   769 Dec 23 21:38 p5b.log
+-rw-rw-r--  1 USER USER   719 Dec 23 21:43 p5c.log
+-rw-rw-r--  1 USER USER  1178 Dec 23 18:02 p84.log
+-rw-rw-r--  1 USER USER  3647 Dec 23 18:00 q1.log
+-rw-rw-r--  1 USER USER  4511 Dec 24 00:27 r_c2f.log
+-rw-rw-r--  1 USER USER   463 Dec 23 23:51 r_c2f.log.old
+-rw-rw-r--  1 USER USER  8330 Dec 23 23:52 r_close.log
+-rw-rw-r--  1 USER USER  1027 Dec 23 23:48 r_cu5.log
+-rw-rw-r--  1 USER USER  1000 Dec 23 23:52 r_cu5f.log
+-rw-rw-r--  1 USER USER   199 Dec 23 23:48 r_cu84.log
+-rw-rw-r--  1 USER USER    50 Dec 24 00:0
+[... 5884 characters omitted ...]
+le('t.npz','w') as zf:
+      import warnings; warnings.simplefilter('ignore')
+      def wr(n,a): f=io.BytesIO(); np.save(f,a); zf.writestr(n+'.npy',f.getvalue())
+      wr('text',np.frombuffer(json.dumps(Q).encode(),np.uint8)); [wr(f'entries{i}',e) for i,e in enumerate(E)]; wr('entries0',b)
+    run('entries0 twice in the zip file, second one times 3',0,0,1)
+    Q,E=cp(); o=np.array([[1,2],[3,None]],object); np.savez('t.npz',text=o,entries0=o); run('pickled objects',0,0,1)
+    Q,E=cp(); Q['stationary'].append([[[0,0,0,0],[0,1,0,0]],one]); run('extra stationarity relation for a pair operator (valid, value may fall)',Q,E)
+    Q,E=cp(); Q['spin'].append([[[1,0,0,0]],one//1000]); run('extra spin relation for one c_up (valid)',Q,E)
+    Q,E=cp(); Q['sectors'][0]['types'][0].append([1,[[1,0,900,900],[0,0,900,900],[1,0,900,900]]]); run('far operator added to a type',Q,E)
+    Q,E=cp(); Q['sectors'][0]['types'][0][0][1]={'a':1}; run('dictionary as operator list',Q,E)
+    Q,E=cp(); Q['sectors'][0]['types'][0]=[]; run('empty type',Q,E)
+#!/bin/bash
+# one thread, nice, below two minutes; prints the largest number of threads seen
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMBA_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
+/usr/bin/time -f "[%e s wall, %U s user, peak %M kB]" timeout 115 nice -n 10 python -u "$@"
+~~~~
+
+### 2026-12-24T07:43:58Z tool call: Bash
+
+~~~~
+cd WORKDIR/work/H13/review; ls -la frozen/*.npz frozen/*.gz; ls -la diff upper | head -60; S=WORKDIR/PROVIDER/sync.sh; rm -f frozen/dump.pkl; $S push H13/review/frozen/*.py 2>/dev/null; cd frozen; $S push run1.sh check_upper.py check_lower.py hook2.py keep_patch.py sym2.py wick.py wick2.py; cd ../upper; $S push own.py own2.py one5.py f5.py; cd ../diff; $S push huge.py low_attack.py up_attack.py up2.py miss.py
+ssh server3 'cd WORKDIR/work/H13/review/frozen; ln -sf ../../sdp/cert_s2f.npz ../../sdp/cert_s1.json.gz ../../sdp/cert_s2.json.gz ../../upper/cu84.npz ../../upper/cu5_500.npz ../../upper/cu5_2000.npz .; ls -laL . ; md5sum check_*.py ../../sdp/cert_s2f.npz ../../upper/cu5_2000.npz'; md5sum WORKDIR/work/H13/upper/cu5_2000.npz
+~~~~
+
+### 2026-12-24T07:45:59Z output
+
+~~~~
+[… earlier output omitted; full output: SCRATCH
+-rw-rw-r-- 1 USER USER      655 Dec 23 22:44 info.py
+-rw-rw-r-- 1 USER USER  2104490 Dec 23 22:55 known.npz
+-rw-rw-r-- 1 USER USER     2512 Dec 23 22:55 known.py
+-rw-rw-r-- 1 USER USER     1106 Dec 23 22:47 main.py
+-rw-rw-r-- 1 USER USER      506 Dec 23 23:01 one5.py
+-rw-rw-r-- 1 USER USER     5797 Dec 23 22:46 own.py
+-rw-rw-r-- 1 USER USER     5977 Dec 23 22:47 own2.py
+-rw-rw-r-- 1 USER USER    21446 Dec 23 23:02 own5_0_pair.npz
+-rw-rw-r-- 1 USER USER   524544 Dec 23 23:02 own5_0_top.npz
+-rw-rw-r-- 1 USER USER      843 Dec 23 22:55 parity.py
+-rwxrwxr-x 1 USER USER      458 Dec 23 22:44 q.sh
+-rw-rw-r-- 1 USER USER        9 Dec 23 23:06 queue.log
+total 838352
+drwxrwxr-x 2 USER USER      4096 Dec 24 07:46 .
+drwxrwxr-x 5 USER USER      4096 Dec 24 05:03 ..
+-rw-rw-r-- 1 USER USER    579160 Dec 24 02:26 cert_s1.json.gz
+-rw-rw-r-- 1 USER USER  25775589 Dec 24 05:26 cert_s2f.npz
+-rw-rw-r-- 1 USER USER  18540036 Dec 24 03:34 cert_s2.json.gz
+-r--r--r-- 1 USER USER     12726 Dec 24 05:03 check_lower.py
+-r--r--r-- 1 USER USER     17734 Dec 24 05:03 check_upper.py
+-rw-rw-r-- 1 USER USER 759672505 Dec 24 05:07 cu5_2000.npz
+-rw-rw-r-- 1 USER USER  50037307 Dec 24 03:30 cu5_500.npz
+-rw-rw-r-- 1 USER USER   3764631 Dec 24 03:29 cu84.npz
+-rw-rw-r-- 1 USER USER     13052 Dec 24 07:43 hook2.py
+-rw-rw-r-- 1 USER USER       691 Dec 24 07:43 keep_patch.py
+-rwxrwxr-x 1 USER USER       346 Dec 24 05:03 run1.sh
+-rw-rw-r-- 1 USER USER      2165 Dec 24 07:42 sym2.py
+-rw-rw-r-- 1 USER USER      4196 Dec 24 07:42 wick2.py
+-rw-rw-r-- 1 USER USER      3272 Dec 24 05:09 wick.py
+1675e47a2948e75dbb3b73c5710bc7cc  check_lower.py
+c1bfa97ff6b8f50650b89f79ba95aa9f  check_upper.py
+f8b3f3cfddfe2b5ce68a877c408e76a8  ../../sdp/cert_s2f.npz
+0395701398f13722ca0cfa758c7cc5f2  ../../upper/cu5_2000.npz
+Command did not complete within its 120s timeout and was moved to the background (ID: bgtuvt2et). Output is being written to: SCRATCH You will be notified when it completes. It is running now: do not start a second copy while it runs. To check interim output, use Read on that file path.
+Session cwd remains PRIVATE_REPO directory changes made by the backgrounded command do not apply to subsequent commands.
+~~~~
+
+### 2026-12-24T07:46:05Z tool call: Bash
+
+~~~~
+ssh server3 'cat > WORKDIR/work/H13/review/frozen/w.sh <<"E"
+#!/bin/bash
+# w.sh LOG command...   one thread, log and time
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMBA_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
+cd WORKDIR/work/H13/review/frozen; L=$1; shift
+/usr/bin/time -f "[%e s wall, %U s user, peak %M kB]" PRIVATE_REPO -u "$@" > $L 2>&1; echo "exit $?" >> $L
+E
+chmod +x WORKDIR/work/H13/review/frozen/w.sh
+cd PRIVATE_REPO; W=WORKDIR/work/H13/review/frozen/w.sh
+[line removed: private text]
+j up2000 4 check_upper.py cu5_2000.npz
+j lo2f 3 hook2.py cert_s2f.npz
+j lo2f_plain 3 check_lower.py cert_s2f.npz
+j wick2f 6 wick2.py cert_s2f.npz 1
+sleep 75; tail -3 WORKDIR/work/H13/review/frozen/*.log; python3 compute/cores.py status | tail -12'
+~~~~
+
+### 2026-12-24T07:46:06Z tool call: Bash
+
+~~~~
+cat WORKDIR/work/H13/review/frozen/sym2.py; cat WORKDIR/work/H13/frozen/tamper_lower.log WORKDIR/work/H13/logs/r_tup.log; cat WORKDIR/work/H13/review/diff/up_attack.py | head -60; cat WORKDIR/work/H13/upper/tamper_upper.py | head -60
+~~~~
+
+### 2026-12-24T07:47:26Z output
+
+~~~~
+tail: cannot open 'HOME' for reading: No such file or directory
+[line removed: private text]
+[line removed: private text]
+[line removed: private text]
+[line removed: private text]
+[line removed: private text]
+[line removed: private text]
+[line removed: private text]
+[line removed: private text]
+[line removed: private text]
+[line removed: private text]
+[line removed: private text]
+free cores: 0 (first CPUs none)
+~~~~
+
+### 2026-12-24T07:47:26Z output
+
+~~~~
+"""own symbols X(k), F summed from its definition with the integer window; integers with 200 binary digits, own phases; against the matrices that the frozen program factorises"""
+import sys,gzip,json,pickle,time,mpmath as mp,numpy as np
+def load(f):
+  if f.endswith('.npz'):
+    import numpy as np; z=np.load(f); Z=json.loads(z['text'].tobytes()); [S.__setitem__('entries',z[f'entries{i}'].tolist()) for i,S in enumerate(Z['sectors'])]; return Z
+  return json.load(gzip.open(f,'rt'))
+t0=time.time(); Z=load(sys.argv[1]); D=pickle.load(open('dump.pkl','rb')); M,R,bits=Z['M'],Z['range'],Z['bits']; w=M-R
+mp.mp.prec=120; V={t:int(mp.floor(mp.cos(mp.pi*t/(6*w))*2**30)) for t in range(-3*w+1,3*w)}; mp.mp.prec=260; B=200
+co=[int(mp.nint(mp.cos(2*mp.pi*j/M)*2**B)) for j in range(M)]; si=[int(mp.nint(mp.sin(2*mp.pi*j/M)*2**B)) for j in range(M)]; memo={}
+def F1(ca,cb,r):                                                       # sum over x of v(x + c_a) v(x + r + c_b), arguments in sixths
+  k=(ca%6,cb-ca,r)
+  if k not in memo: memo[k]=sum(V.get(6*x+ca,0)*V.get(6*(x+r)+cb,0) for x in range(-w-R-2-abs(ca)//6,w+R+3+abs(ca)//6))
+  return memo[k]
+worst=0
+for S in Z['sectors']:
+  N=len(S['types']); c=S['centre6']; pts=D[S['name']]; Re=[[[0]*N for _ in range(N)] for _ in pts]; Im=[[[0]*N for _ in range(N)] for _ in pts]; ks=[p[1] for p in pts]; tail=0
+  for a,b,x,y,v in S['entries']:
+    q=(v<<(120-bits+B))//(F1(c[a][0],c[b][0],x)*F1(c[a][1],c[b][1],y))
+    for i,k in enumerate(ks): j=(k[0]*x+k[1]*y)%M; Re[i][a][b]+=q*co[j]; Im[i][a][b]-=q*si[j]
+  for i,(low,k,H,err,sc) in enumerate(pts):
+    X=np.zeros((2*N,2*N))
+    for a in range(N):
+      for b in range(N):
+        s=mp.mpf(2)**(2*B)*mp.mpf(sc[a])*mp.mpf(sc[b]); r,m=mp.mpf(Re[i][a][b])/s,mp.mpf(Im[i][a][b])/s
+        X[a,b]=float(mp.mpf(H[a,b])-r); X[a+N,b+N]=float(mp.mpf(H[a+N,b+N])-r); X[a,b+N]=float(mp.mpf(H[a,b+N])+m); X[a+N,b]=float(mp.mpf(H[a+N,b])-m)
+    dev=np.linalg.norm(X,2); worst=max(worst,dev/err); print(S['name'],'types',N,'point',k,f'deviation {dev:.1e} allowed {err:.1e} lowest eigenvalue {low:.2e} t={time.time()-t0:.0f}',flush=True)
+print(f'largest deviation / allowed {worst:.4f}')
+unchanged: PROVED: energy per site at density 7/8 >= -0.904708   (3 s)
+one entry, not Hermitian: REJECTED: Hermitian
+diagonal entry lowered by 0.01: REJECTED: not positive: a1/2 grid points (0, 0)..
+diagonal entry raised by 0.01: PROVED: energy per site at density 7/8 >= -0.909083   (3 s)
+off-diagonal entry changed by 0.001: REJECTED: not positive: a1/2 grid points (0, 0)..
+neutral block, constant lowered by 0.02: REJECTED: not positive: neutral block
+neutral block, linear part changed: REJECTED:
+[... 10346 characters omitted ...]
+arge label changed','R',keys=at(i,3,v=2)); alt('negative block size','R',keys=at(5,6,v=-1)); alt('pointer outside the data','R',ptr=at(5,v=10**12)); alt('labels as real numbers','R',keys=lambda x:x.astype(float))
+alt('tensor element + 1e-3','R',data=at(1000,add=1e-3)); alt('tensor element + 5e-5',data=at(1000,add=5e-5)); alt('NaN in a tensor','R',data=at(77,v=np.nan)); alt('tensor element 1e200','R',data=at(77,v=1e200)); alt('data one short','R',data=lambda x:x[:-1])
+alt('one block of rho times 1.001',rho=lambda x:x*1.001); alt('rho indefinite','R',rho=lambda x:x-1e-3*np.eye(len(x))); alt('NaN in rho','R',rho=at(0,0,v=np.nan)); alt('rho with entries 1e308',rho=lambda x:x*0+1e308); alt('rho of wrong size','R',rho=lambda x:x[:-1,:-1])
+z=cp(); [z.__setitem__(k,-z[k]) for k in rh]; run(z,'all of rho negative'); z=cp(); [z.__setitem__(k,np.eye(len(z[k]))) for k in rh]; run(z,'rho = unit matrix','R'); z=cp(); del z[q]; run(z,'a block of rho missing','R')
+alt('29 electrons','R',nc=29); alt('odd shift','R',shift=3); alt('W = 3','R',W=3); alt('W is a word','R',W='4'); alt('more than 32 columns','R',n=int(Z['n'])*5,nc=int(Z['nc'])*5); alt('text array added','R',note='abc'); run(None,'not a certificate file','R',raw=b'not a certificate')
+os.remove(f); os.rmdir(d); print('all as expected' if not bad else f'{bad} UNEXPECTED')
+~~~~
+
+### 2026-12-24T07:47:30Z tool call: Bash
+
+~~~~
+[line removed: private text]
+~~~~
+
+### 2026-12-24T07:47:34Z output
+
+~~~~
+[output withheld: it lists unrelated programs on the computer]
+~~~~
+
+### 2026-12-24T07:47:39Z tool call: Bash
+
+~~~~
+cd WORKDIR/work/H13/review/frozen; rsync -aL server3:$PWD/cert_s2f.npz . ; md5sum cert_s2f.npz; free -m | sed -n 2p; ./run1.sh check_lower.py cert_s2f.npz 2>&1 | tee run_cert_s2f.log | tail -8
+~~~~
+
+### 2026-12-24T07:49:19Z output
+
+~~~~
+f8b3f3cfddfe2b5ce68a877c408e76a8  cert_s2f.npz
+Mem:           52201       21042        1419        3249       33518       31159
+n1 types 13 entries 7785 positive on 160 x 160 points 94 s
+p0 types 7 entries 2423 positive on 160 x 160 points 95 s
+p0c types 7 entries 2423 positive on 160 x 160 points 95 s
+p1 types 6 entries 1670 positive on 160 x 160 points 95 s
+p1c types 6 entries 1670 positive on 160 x 160 points 96 s
+classes of monomials 4860 remainder 1.70e-09
+PROVED: energy per site at density 7/8 >= -0.845086   (97 s)
+[97.78 s wall, 83.51 s user, peak 597012 kB]
+~~~~
+
+### 2026-12-24T07:49:22Z agent
+
+~~~~
+The lower bound comes out as -0.845086 in my own copy. I'll cancel the duplicate queued job, which is mine, and dump the matrices here for the symbol test.
+~~~~
+
+### 2026-12-24T07:49:23Z tool call: Bash
+
+~~~~
+[line removed: private text]
+cd WORKDIR/work/H13/review/frozen; ./run1.sh hook2.py cert_s2f.npz 2>&1 | tail -3; ls -la dump.pkl
+~~~~
+
+### 2026-12-24T07:49:23Z tool call: Bash
+
+~~~~
+cd WORKDIR/work/H13/review/frozen; ./run1.sh sym2.py cert_s2f.npz 2>&1 | tee sym2_s2f.log
+~~~~
+
+### 2026-12-24T07:50:59Z output
+
+~~~~
+[output withheld: it lists unrelated programs on the computer]
+~~~~
+
+### 2026-12-24T07:51:20Z output
+
+~~~~
+a1/2 types 102 point [78, 79] deviation 1.2e-15 allowed 1.0e-12 lowest eigenvalue 1.96e-06 t=9
+a1/2 types 102 point [19, 159] deviation 5.0e-16 allowed 1.0e-12 lowest eigenvalue 2.12e-06 t=9
+c1/2 types 102 point [13, 159] deviation 3.5e-15 allowed 1.6e-12 lowest eigenvalue 2.33e-06 t=16
+c1/2 types 102 point [12, 127] deviation 1.5e-15 allowed 1.6e-12 lowest eigenvalue 2.36e-06 t=16
+a3/2 types 30 point [59, 82] deviation 4.7e-20 allowed 6.3e-17 lowest eigenvalue 1.03e-05 t=16
+a3/2 types 30 point [73, 64] deviation 3.9e-20 allowed 6.3e-17 lowest eigenvalue 1.06e-05 t=17
+c3/2 types 30 point [66, 73] deviation 5.1e-20 allowed 2.0e-16 lowest eigenvalue 1.08e-05 t=17
+c3/2 types 30 point [73, 64] deviation 6.4e-20 allowed 2.0e-16 lowest eigenvalue 1.08e-05 t=17
+n0 types 13 point [0, 0] deviation 9.6e-22 allowed 6.6e-19 lowest eigenvalue 2.35e-06 t=17
+n0 types 13 point [18, 157] deviation 1.3e-21 allowed 6.6e-19 lowest eigenvalue 3.88e-06 t=17
+n1 types 13 point [77, 77] deviation 1.3e-19 allowed 5.3e-16 lowest eigenvalue 1.57e-05 t=17
+n1 types 13 point [74, 73] deviation 2.3e-19 allowed 5.3e-16 lowest eigenvalue 2.09e-05 t=17
+p0 types 7 point [0, 0] deviation 2.4e-17 allowed 1.6e-14 lowest eigenvalue 2.29e-06 t=17
+p0 types 7 point [40, 80] deviation 9.3e-17 allowed 1.6e-14 lowest eigenvalue 7.67e-06 t=17
+p0c types 7 point [40, 80] deviation 1.1e-19 allowed 2.4e-16 lowest eigenvalue 8.90e-06 t=17
+p0c types 7 point [0, 0] deviation 2.1e-19 allowed 2.4e-16 lowest eigenvalue 8.95e-06 t=17
+p1 types 6 point [40, 80] deviation 1.4e-20 allowed 1.5e-18 lowest eigenvalue 3.39e-05 t=17
+p1 types 6 point [0, 0] deviation 1.3e-20 allowed 1.5e-18 lowest eigenvalue 3.92e-05 t=17
+p1c types 6 point [40, 80] deviation 1.1e-20 allowed 1.6e-18 lowest eigenvalue 3.38e-05 t=17
+p1c types 6 point [0, 0] deviation 8.3e-21 allowed 1.6e-18 lowest eigenvalue 3.78e-05 t=17
+largest deviation / allowed 0.0092
+[19.31 s wall, 18.28 s user, peak 589268 kB]
+~~~~
+
+### 2026-12-24T07:51:26Z tool call: Bash
+
+~~~~
+cd WORKDIR/work/H13/review/frozen; cat wick2.py; cat > types.py <<'E'
+import json,numpy as np
+z=np.load('cert_s2f.npz'); Z=json.loads(z['text'].tobytes()); print({k:Z[k] for k in Z if k not in('sectors','spin','stationary','linear','types')}.keys(),Z['range'],Z['M'])
+for i,S in enumerate(Z['sectors']):
+  c={}; ln={}
+  for t in S['types']:
+    k=max(len(o[1]) for o in t); c[k]=c.get(k,0)+1; ln[k]=max(ln.get(k,0),len(t))
+  print(S['name'],'types by number of operators',c,'max terms',ln,{k:(v if not isinstance(v,list) else '..') for k,v in S.items()}, len(z[f'entries{i}']))
+A,C=[S for S in Z['sectors'] if S['name'] in('a1/2','c1/2')]
+f=[i for i,t in enumerate(A['types']) if max(len(o[1]) for o in t)==5]; print(len(f),f[:3]); print(A['types'][f[0]]); print(C['types'][f[0]]); print(A['centre6'][f[0]],C['centre6'][f[0]])
+E
+./run1.sh types.py; grep -n "five" ../../momentum_linked.md | head
+~~~~
+
+### 2026-12-24T07:51:27Z output
+
+~~~~
+"""Independent test of the operator identity: both sides in a functional that obeys Wick's rule with w(c+_x c_y) = rho(y-x), rho random but symmetric under D4 and equal for both spins, rho(0) = 7/16.
+Any such functional is linear on the algebra, translation invariant, symmetric; so  w(h) - (certificate side) = E + remainder  whatever rho is.  No normal ordering, no code of the checker."""
+import sys,gzip,json,time,random
+def load(f):
+  if f.endswith('.npz'):
+    import numpy as np; z=np.load(f); Z=json.loads(z['text'].tobytes()); [S.__setitem__('entries',z[f'entries{i}'].tolist()) for i,S in enumerate(Z['sectors'])]; return Z
+  return json.load(gzip.open(f,'rt'))
+t0=time.time(); Z=load(sys.argv[1]); full=len(sys.argv)>3; one=2.0**Z['bits']; table={}; rng=random.Random(int(sys.argv[2])); memo={}
+def rho(dx,dy):
+  k=(max(abs(dx),abs(dy)),min(abs(dx),abs(dy)))
+  if k==(0,0): return 7/16
+  if k not in table: table[k]=rng.uniform(-.3,.3)
+  return table[k]
+def ct(p,q):
+  if p[0]==q[0] or p[1][2]!=q[1][2]: return 0.
+  d=(q[1][0]-p[1][0],q[1][1]-p[1][1]); return rho(*d) if p[0]==0 else (1. if d==(0,0) else 0.)-rho(*d)
+def det(M):
+  n=len(M)
+  if n==0: return 1.
+  if n==1: return M[0][0]
+  if n==2: return M[0][0]*M[1][1]-M[0][1]*M[1][0]
+  return sum((-1)**j*M[0][j]*det([r[:j]+r[j+1:] for r in M[1:]]) for j in range(n) if M[0][j])
+def ex(w):                                             # Wick: i-th creator with i-th annihilator of the same spin, sign of the reordering, determinants per spin
+  order=[]; val=1.
+  for s in(0,1):
+    c=[i for i,o in enumerate(w) if o[0]==0 and o[1][2]==s]; a=[i for i,o in enumerate(w) if o[0]==1 and o[1][2]==s]
+    if len(c)!=len(a): return 0.
+    for p in zip(c,a): order+=p
+    M=[[rho(w[j][1][0]-w[i][1][0],w[j][1][1]-w[i][1][1])-(1. if j<i and w[i][1]==w[j][1] else 0.) for j in a] for i in c]; val*=det(M)
+    if val==0: return 0.
+  inv=sum(order[i]>order[j] for i in range(len(order)) for j in range(i+1,len(order))); return -val if inv&1 else val
+conv=lambda mm:tuple((o[0],(o[2],o[3],o[1])) for o in mm); dag=lambda w:tuple((1-k,q) for k,q in reversed(w)); mv=lambda w,x,y:tuple((k,(q[0]+x,q[1]+y,q[2])) for k,q in w)
+Ty=[[[(q,conv(mm)) for q,mm in p] for p in S['types']] for S in Z['sectors']]; Sup=[[{o[1][:2] for _,w in p for o in w} for p in P] for P in Ty]
+name={S['name']:i for i,S in enumerate(Z['sectors'])}; partner={}
+for a,b in(('a1/2','c1/2'),('a3/2','c3/2')): partner[name[a]]=name[b]; partner[name[b]]=name[a]
+Y=[{tuple(e[:4]):e[4] for e in S['entries']} for S in Z['sectors']]; tot=0.; used=0; left=0
+for i,S in enumerate(Z['sectors']):
+  s=0.
+  for (a,b,x,y),v in Y[i].items():
+    if (b,a,-x,-
+[... 1569 characters omitted ...]
+le "HOME", line 1, in <module>
+    import json,numpy as np
+  File "PRIVATE_REPO", line 106, in <module>
+    from .decoder import JSONDecoder, JSONDecodeError
+  File "PRIVATE_REPO", line 3, in <module>
+    import re
+  File "PRIVATE_REPO", line 124, in <module>
+    import enum
+  File "PRIVATE_REPO", line 3, in <module>
+    from types import MappingProxyType, DynamicClassAttribute
+  File "HOME", line 1, in <module>
+    import json,numpy as np
+  File "PRIVATE_REPO", line 92, in <module>
+    from ._globals import _CopyMode, _NoValue
+  File "PRIVATE_REPO", line 20, in <module>
+    from ._utils import set_module as _set_module
+  File "PRIVATE_REPO", line 11, in <module>
+    import functools
+  File "PRIVATE_REPO", line 22, in <module>
+    from types import GenericAlias
+ImportError: cannot import name 'GenericAlias' from partially initialized module 'types' (most likely due to a circular import) (HOME)
+Command exited with non-zero status 1
+[0.14 s wall, 0.02 s user, peak 11084 kB]
+1:# Lower bound, final form: linked blocks and five-fermion operators
+5:**Types.** All O_a are finite sums of products of c, c+ with integer coefficients. No other property is used in Lemma 1 or Theorem 2: neither the number of factors, nor independence of the types, nor a normal ordering. So the five-fermion types need no new argument. They are
+~~~~
+
+### 2026-12-24T07:51:28Z agent
+
+~~~~
+My script name shadowed the standard `types` module, so I'll rename it.
+~~~~
+
+### 2026-12-24T07:51:29Z tool call: Bash
+
+~~~~
+cd WORKDIR/work/H13/review/frozen; mv types.py tylist.py; ./run1.sh tylist.py; sed -n 1,20p ../../momentum_linked.md | cut -c1-900; ( ./run1.sh wick2.py cert_s2f.npz 1 ) 2>&1 | tail -4; ssh server3 'tail -3 WORKDIR/work/H13/review/frozen/*.log'
+~~~~
+
+### 2026-12-24T07:51:49Z output
+
+~~~~
+Exit code 1
+dict_keys(['U', 'bits', 'range', 'M', 'unit', 'claimed']) 7 160
+a1/2 types by number of operators {1: 1, 3: 73, 5: 28} max terms {1: 1, 3: 2, 5: 4} {'name': 'a1/2', 'centre6': '..', 'types': '..'} 1592284
+c1/2 types by number of operators {1: 1, 3: 73, 5: 28} max terms {1: 1, 3: 2, 5: 4} {'name': 'c1/2', 'centre6': '..', 'types': '..'} 1592284
+a3/2 types by number of operators {3: 30} max terms {3: 1} {'name': 'a3/2', 'centre6': '..', 'types': '..'} 136722
+c3/2 types by number of operators {3: 30} max terms {3: 1} {'name': 'c3/2', 'centre6': '..', 'types': '..'} 136722
+n0 types by number of operators {2: 13} max terms {2: 2} {'name': 'n0', 'centre6': '..', 'types': '..'} 7785
+n1 types by number of operators {2: 13} max terms {2: 1} {'name': 'n1', 'centre6': '..', 'types': '..'} 7785
+p0 types by number of operators {2: 7} max terms {2: 2} {'name': 'p0', 'centre6': '..', 'types': '..'} 2423
+p0c types by number of operators {2: 7} max terms {2: 2} {'name': 'p0c', 'centre6': '..', 'types': '..'} 2423
+p1 types by number of operators {2: 6} max terms {2: 1} {'name': 'p1', 'centre6': '..', 'types': '..'} 1670
+p1c types by number of operators {2: 6} max terms {2: 1} {'name': 'p1c', 'centre6': '..', 'types': '..'} 1670
+28 [74, 75, 76]
+[[1, [[0, 0, -1, 0], [0, 0, -1, 0], [1, 0, -1, 0], [1, 0, -1, 0], [1, 0, 0, 0]]], [1, [[0, 1, -1, 0], [0, 0, -1, 0], [1, 0, -1, 0], [1, 1, -1, 0], [1, 0, 0, 0]]], [1, [[0, 0, -1, 0], [0, 1, -1, 0], [1, 1, -1, 0], [1, 0, -1, 0], [1, 0, 0, 0]]], [1, [[0, 1, -1, 0], [0, 1, -1, 0], [1, 1, -1, 0], [1, 1, -1, 0], [1, 0, 0, 0]]]]
+[[1, [[0, 0, 0, 0], [0, 0, -1, 0], [0, 0, -1, 0], [1, 0, -1, 0], [1, 0, -1, 0]]], [1, [[0, 0, 0, 0], [0, 1, -1, 0], [0, 0, -1, 0], [1, 0, -1, 0], [1, 1, -1, 0]]], [1, [[0, 0, 0, 0], [0, 0, -1, 0], [0, 1, -1, 0], [1, 1, -1, 0], [1, 0, -1, 0]]], [1, [[0, 0, 0, 0], [0, 1, -1, 0], [0, 1, -1, 0], [1, 1, -1, 0], [1, 1, -1, 0]]]]
+[-5, 0] [-5, 0]
+[0.62 s wall, 0.45 s user, peak 94544 kB]
+# Lower bound, final form: linked blocks and five-fermion operators
+
+Adds to momentum.md (notation and Lemmas 0, 1, Theorem 2 as there). It describes what check_lower.py verifies.
+
+**Types.** All O_a are finite sums of products of c, c+ with integer coefficients. No other property is used in Lemma 1 or Theorem 2: neither the number of factors, nor independence of the types, nor a normal ordering. So the five-fermion types need no new argument. They are
+
+  O(a,b,x,y,z) = sum_{s,t} c+_{a,t} c+_{x,s} c_{y,s} c_{b,t} c_{z,up},
+
+where the distances of the distinct sites from a common site add up to at most 1, up to translation; vanishing and repeated operators are left out. They have charge -1 an
+[... 627 characters omitted ...]
+ let O_a and T_r O_b have disjoint supports. Then
+  g^h_ab(r) := w(O_a T_r O_b^+) = -w((T_r O_b)^+ O_a) = -conj g^p_ab(r), with g^p_ab(r) = w(O_a^+ T_r O_b).
+*Proof.* Operators on different sites anticommute factor by factor; an odd number times an odd number of exchanges gives -1. T_r O_b^+ = (T_r O_b)^+ since translations are *-automorphisms. The conjugate follows from w(A^+) = conj w(A). ∎
+
+**Corollary.** Let Y^p, Y^h be real and Y^p_ab(r) = Y^h_ab(r) for a triple (a,b,r) with disjoint supports. Then this one term drops out of Re (Y^p·g^p + Y^h·g^h). *Proof.* Y_ab(r) (g^p_ab(r) - conj g^p_ab(r)) = 2i Y_ab(r) Im g^p_ab(r). ∎ Only real parts are used below (step 4).
+
+This is an identity for every state, not a constraint on w. The tails lengthen the band ρ of the two symbols (Theorem 2 needs M > 2ρ and w <= M - ρ with the longer ρ) and nothing else. The scaling of the types used inside the solver must be the same in both sectors; the certificate contains the unscaled Y, so the checker does not depend on it.
+
+entries evaluated 90722 linked pairs left out 1650320 t=17
+seed 1: w(h) = 2.706919, sectors 3.580449, spin relations -0.000000 (2764), stationarity -0.028445 (101);  w(h) - all = -0.845085810   t=18 s
+[18.87 s wall, 17.43 s user, peak 1044696 kB]
+tail: cannot open 'HOME' for reading: No such file or directory
+~~~~
+
+### 2026-12-24T07:51:58Z tool call: Bash
+
+~~~~
+[line removed: private text]
+[line removed: private text]
+[line removed: private text]
+cd WORKDIR/work/H13/review/frozen; ls -la cu84.npz; cat check_upper.py | head -60
+~~~~
+
+### 2026-12-24T07:52:01Z output
+
+~~~~
+[output withheld: it lists unrelated programs on the computer]
+~~~~
+
+### 2026-12-24T07:52:11Z tool call: Bash
+
+~~~~
+cd WORKDIR/work/H13/review/frozen; sed -n 60,200p check_upper.py
+~~~~
+
+### 2026-12-24T07:52:12Z tool call: Bash
+
+~~~~
+cd WORKDIR/work/H13/review/frozen; cat check_lower.py
+~~~~
+
+### 2026-12-24T07:52:12Z output
+
+~~~~
+    G,e=xmul(q.T.copy(),q); eps=top(eps,fro(G-np.eye(len(G)))*(1+2*u)+e+u)
+for i in range(n): need(dims(T[i],2)=={(k[0]+(nc if i==n-1 else 0),k[1]):v for k,v in dims(T[(i+1)%n],0).items()},f'bond {i}')
+D0=dims(T[0],0); Dmax=max(sum((k[1]+1)*v for k,v in dims(t,0).items()) for t in T)
+print(f'width {W}, cell {Lx} columns, multiplets {sum(D0.values())}, isometry defect <= {eps:.1e}   {time.time()-t0:.0f} s',flush=True)
+norm={}                                                                 # bounds on the 2-norm of |x|
+def n2(x): 
+  k=id(x)
+  if k not in norm: a=abs(x); norm[k]=float(math.sqrt(a.sum(0).max()*a.sum(1).max()))*(1+(sum(a.shape)+9)*u)
+  return norm[k]
+sh=lambda k,c=1:(k[0]+c*nc,k[1]); B=T+[{(sh(k[0]),k[1],sh(k[2])):x for k,x in t.items()} for t in T[:3*W]]
+by_l=[];by_r=[]
+for t in B:
+  a,b={},{}
+  for (l,p,r),x in t.items(): a.setdefault(l,[]).append((p,r,x)); b.setdefault(r,[]).append((p,l,x))
+  by_l.append(a); by_r.append(b)
+# ---- environments: (blocks, bound).  Left ones: bound on sqrt(sum (2 j_r + 1) |dM|^2) = Frobenius norm over all components of the tensor operator; right ones: the dual norm, weights 1/(2 j_r + 1).
+# An open site is a contraction in these norms (times the norm sqrt(2 p + 1) of |p><q|), a closed site has norm at most 2 (four states).
+def step(X,i,op,k1,K,odd,left):
+  blocks,err=X; Y={}; bd={}; side=by_l[i] if left else by_r[i]
+  for (a,a2),M in blocks.items():
+    if op is not None and not any(p==op[0] for p,*_ in side.get(a,())): continue
+    mf=fro(M); R2=[(p2,b2,M@(y if left else y.T),n2(y)) for p2,b2,y in side.get(a2,()) if op is None or p2==op[1]]
+    for p,b,x in side.get(a,()):
+      if op is not None and p!=op[0]: continue
+      for p2,b2,m,ny in R2:
+        if op is None and p!=p2: continue
+        kn=K if left else k1
+        if not abs(b[1]-b2[1])<=kn<=b[1]+b2[1]: continue
+        l,l2,r,r2=(a,a2,b,b2) if left else (b,b2,a,a2); c=coef(l[1],l2[1],p[1],p2[1],r[1],r2[1],k1,0 if op is None else op[2],K); c=-c if op is None and odd and p[0]==1 else c
+        if c==0: continue
+        v=c*((x.T if left else x)@m); g=abs(c)*n2(x)*mf*ny; Y[b,b2]=Y[b,b2]+v if (b,b2) in Y else v; q=bd.get((b,b2),(0.,0.,0)); bd[b,b2]=(q[0]+sum(M.shape)*g,q[1]+g,q[2]+1)
+  bd={b:1.01*u*(d+(t+1)*g) for b,(d,g,t) in bd.items()}                 # d: two products, t - 1 additions of blocks, the coupling number and its product
+  w=lambda b:(b[1]+1) if left else 1/(b[1]+1); lip=2. if op is None else math.sqrt(3.); return Y,(lip*err*(1+n*eps)+math.sqrt(sum(w(b)*e*e for (b,_),e in bd.items())))*(1+1e-10)
+size=lambda X,left:math.sqrt(sum(((b[1]+1) if left else 1/(b[1]+1))*fro(M)**2 for (b,_),M in X.items()))*(1+1
+[... 6084 characters omitted ...]
+e(256,256); need(np.isfinite(D).all() and np.isfinite(E).all(),'overflow'); return D,fro(E)
+# ---- gates and energy of the dressed part, one cell
+par4=np.array([0,1,1,0]); I4=np.eye(4)
+def op(k,i,s,m):
+  r=np.eye(1)
+  for j in range(m): r=np.kron(r,Pm if j<i else cs[s] if j==i else I4)
+  return r
+def reorder(D,p):
+  k=len(p); occ=np.stack(np.unravel_index(np.arange(4**k),(4,)*k)); pa=par4[occ]; s=np.zeros(4**k,int)
+  for i in range(k):
+    for j in range(i+1,k):
+      if p[i]>p[j]: s+=pa[p[i]]*pa[p[j]]
+  s=1-2*(s%2); D=D*s[:,None]*s[None,:]; return D.reshape((4,)*(2*k)).transpose(list(p)+[k+q for q in p]).reshape(4**k,4**k)
+def tr(D,k,first): m=D.shape[0]//k; return np.einsum('iaja->ij',D.reshape(k,m,k,m)) if first else np.einsum('aiaj->ij',D.reshape(m,k,m,k))
+C=[[op(0,i,s,4) for s in(0,1)] for i in range(4)]; nn=[[c.T@c for c in q] for q in C]; Hp=8*sum(q[0]@q[1] for q in nn)
+for i,j in((0,1),(2,3),(0,2),(1,3)):
+  for s in(0,1): t=C[i][s].T@C[j][s]; Hp=Hp-t-t.T
+PL=np.kron(np.kron(Pm,Pm),np.kron(Pm,Pm)); pc=(par4[:,None]+par4[None,:]).ravel()%2; sg=1.-2*pc; xs=list(range(0,Lx,2)); m_=len(xs); U=[]; udef=0.
+q4=np.array([[0,0],[1,0],[0,1],[1,1]]); lab=np.array([sum((q4[k] for k in np.unravel_index(i,(4,)*4)),np.zeros(2,int)) for i in range(256)]); lab=lab[:,0]*9+lab[:,1]
+need(Z['gates'].shape==(m_,256,256),'gates')
+~~~~
+
+### 2026-12-24T07:52:12Z output
+
+~~~~
+"""Checks a lower bound on the ground-state energy per site of the square-lattice Hubbard model (t = 1, density 7/8) on the infinite lattice.
+Exact integers for the operator identity, floating point with a proved error bound for positivity (momentum_linked.md).  Shares no code with the solver.    check_lower.py certificate.npz | certificate.json.gz"""
+import sys,gzip,json,math,time,zlib,zipfile
+from fractions import Fraction
+import numpy as np, mpmath
+t0=time.time(); u=2.0**-53
+def need(ok,msg):
+  if not ok: print('REJECTED:',msg); sys.exit(1)
+def isint(v): return type(v) is int
+# ---- fermion algebra: a monomial is (creators, annihilators), each a sorted tuple of modes (x, y, spin), meaning  c+_1 .. c+_k c_1 .. c_l
+def srt(l):
+  l=list(l); s=1
+  for i in range(1,len(l)):
+    j=i
+    while j and l[j]<l[j-1]: l[j],l[j-1]=l[j-1],l[j]; s=-s; j-=1
+  return tuple(l),s
+def word(ops):                                                          # ordered product of single operators (kind, mode), kind 0 creation, 1 annihilation -> {monomial: integer}
+  T=[((),(),1)]
+  for kind,q in ops:
+    N=[]
+    for C,A,v in T:
+      if kind:
+        if q not in A: N.append((C,A+(q,),v))
+      else:
+        l=len(A)
+        if q in A: p=A.index(q); N.append((C,A[:p]+A[p+1:],v*(-1)**(l-1-p)))
+        if q not in C: N.append((C+(q,),A,v*(-1)**l))
+    T=N
+  out={}
+  for C,A,v in T: C,s=srt(C); A,r=srt(A); out[C,A]=out.get((C,A),0)+v*s*r
+  return out
+D4=[(a,b,c,d) for a,b,c,d in((1,0,0,1),(0,-1,1,0),(-1,0,0,-1),(0,1,-1,0),(1,0,0,-1),(-1,0,0,1),(0,1,1,0),(0,-1,-1,0))]
+cache={}
+# class under translations, D4, spin flip and Hermitian conjugation; sign 0 if the expectation value must vanish.  The spin flip exchanges up and down WITHOUT a sign: a spin rotation times a rotation of the charge.
+# That is a symmetry of the state only because the state vanishes on every operator that changes the particle number (Lemma 0).
+def canon(m):
+  if m in cache: return cache[m]
+  C,A=m; best=None; signs=set()
+  if not C and not A: return m,1
+  k,l=len(C),len(A); hs=(-1)**(k*(k-1)//2+l*(l-1)//2)
+  for (c,a,s0) in((C,A,1),(A,C,hs)):
+    for g in D4:
+      for f in(0,1):
+        cc=[(g[0]*x+g[1]*y,g[2]*x+g[3]*y,s^f) for x,y,s in c]; aa=[(g[0]*x+g[1]*y,g[2]*x+g[3]*y,s^f) for x,y,s in a]; mx=min(q[0] for q in cc+aa); my=min(q[1] for q in cc+aa)
+        cs,s1=srt([(x-mx,y-my,s) for x,y,s in cc]); as_,s2=srt([(x-mx,y-my,s) for x,y,s in aa]); key=(cs,as_)
+        if best is None or key<best: best,signs=key,{s0*s1*s2}
+        elif key==best: signs.add(s0*s1*s2)
+  r=(best,next(iter(signs)) if len(signs)==1 else 0); cache[m]=r; return r
+total={}                                 
+[... 8725 characters omitted ...]
+f sg: put(word(o[:i]+[(kind,(x,y,1-s))]+o[i+1:]),sg*l)
+for k,l in Z['stationary']:                                             # [H, B]; terms of H that do not touch the sites of B commute with the even operator B
+  o=ops(k); sites={q[:2] for _,q in o}; bonds={frozenset((s,(s[0]+a,s[1]+b))) for s in sites for a,b in((1,0),(-1,0),(0,1),(0,-1))}
+  hs=[(-1,[(0,p+(s,)),(1,q+(s,))]) for b in bonds for p,q in(tuple(b),tuple(b)[::-1]) for s in(0,1)]+[(U,[(0,x+(0,)),(1,x+(0,)),(0,x+(1,)),(1,x+(1,))]) for x in sites]
+  for c,h in hs: put(word(h+o),c*l); put(word(o+h),-c*l)
+# ---- energy density minus certificate side = E + multiplier (n_up - 7/16) + remainder
+rest={k:-q for k,q in total.items()}
+def hput(o,c):
+  for m,q in word(o).items(): k,s=canon(m); rest[k]=rest.get(k,0)+c*q*s*one
+hput([(0,(0,0,0)),(1,(1,0,0))],-8); hput([(0,(0,0,0)),(1,(0,0,0)),(0,(0,0,1)),(1,(0,0,1))],U)
+E=Fraction(rest.pop(((),()),0),one); k,s=canon((((0,0,0),),((0,0,0),))); E+=Fraction(rest.pop(k,0),one)*Fraction(7,16); lost=Fraction(sum(map(abs,rest.values())),one); need(lost<Fraction(1,10),f'operator identity fails, remainder {float(min(lost,10**9))}')
+b=math.floor((E-lost)*10**6)/10**6; print('classes of monomials',len(rest),'remainder',f'{float(lost):.2e}'); print(f'PROVED: energy per site at density 7/8 >= {b:.6f}   ({time.time()-t0:.0f} s)')
+~~~~
+
+### 2026-12-24T07:52:21Z agent
+
+~~~~
+Reading again turned up no new hole. The next script attacks the new limits of the upper checker, with both BLAS kernels where NaN handling matters.
+~~~~
+
+### 2026-12-24T07:52:45Z tool call: Bash
+
+~~~~
+cd WORKDIR/work/H13/review/frozen; cat > atk_up.py <<'E'
+"""attacks on the frozen check_upper.py; every line shows the exit code and the verdict"""
+import numpy as np,subprocess,sys,os,zipfile,io,warnings; warnings.simplefilter('ignore')
+z0={k:v for k,v in np.load('cu84.npz').items()}; true=-0.704082; cp=lambda:{k:v.copy() for k,v in z0.items()}; f='t_up.npz'
+def run(name,z=None,core=None,raw=None):
+  if raw is not None: open(f,'wb').write(raw)
+  elif z is not None: np.savez(f,**z)
+  r=subprocess.run([sys.executable,'check_upper.py',f],capture_output=True,text=True,env=dict(os.environ,**({'OPENBLAS_CORETYPE':core} if core else {})))
+  l=[x for x in r.stdout.splitlines() if x.startswith(('PROVED','REJ'))]; v=l[-1] if l else 'NO VERDICT '+r.stderr.strip().split('\n')[-1][-150:]
+  bad='PROVED' in v and float(v.split('<=')[1].split()[0])<true-1e-9; print(f"{'!!! BELOW ' if bad else ''}{name} [{core or 'default'}]: exit {r.returncode} | {v[:150]}",flush=True)
+idx=lambda *q:int(np.ravel_multi_index(q,(4,)*4)); k1=[idx(1,0,0,0),idx(0,1,0,0),idx(0,0,1,0),idx(0,0,0,1)]
+def forged(a):
+  z=cp(); B=np.zeros((4,4)); B[:,0]=a*np.array([1,1,-1,-1]); B[:,1]=a*np.array([1,-1,1,-1]); z['gates'][0][np.ix_(k1,k1)]=B; return z
+rh=[k for k in z0 if k.startswith('rho')]; q=max(rh,key=lambda k:len(z0[k])); w=sys.argv[1]
+if w=='a':
+  for c in(None,'Nehalem'):
+    run('forged gate 1e160',forged(1e160),c); run('forged gate 1.0099',forged(1.0099),c); run('forged gate 0.5 (orthogonal columns, two zero columns)',forged(.5),c)
+    z=cp(); z['gates'][0,17,17]=np.nan; run('NaN in a gate',z,c)
+    z=cp(); z['data'][77]=np.nan; run('NaN in a tensor',z,c)
+    z=cp(); z[q][0,0]=np.nan; run('NaN in rho',z,c)
+    z=cp(); z['gates'][:]=np.nan; run('all gates NaN',z,c)
+if w=='b':
+  z=cp(); g=z['gates'].astype(np.longdouble); g[0,0,0]=np.longdouble('1e400'); z['gates']=g; run('long double gate 1e400',z)
+  z=cp(); g=z['data'].astype(np.longdouble); g[77]=np.longdouble('1e400'); z['data']=g; run('long double tensor 1e400',z); run('the same',z,'Nehalem')
+  z=cp(); g=z[q].astype(np.longdouble); g[0,0]=np.longdouble('1e400'); z[q]=g; run('long double rho 1e400',z); run('the same',z,'Nehalem')
+  z=cp(); z['gates']=z['gates'].astype(complex); run('complex gates',z)
+  z=cp(); z['gates']=np.broadcast_to(np.eye(256,dtype=np.int64),z['gates'].shape).copy(); run('integer identity gates (valid)',z)
+  z=cp(); z['gates']=z['gates'][:-1]; run('one gate missing',z)
+  z=cp(); z['gates']=z['gates'].astype(np.float16); run('half precision gates',z)
+  z=cp(); z['gates']=z['gates'].astype('>f8'); run('big-endian gates (valid)',z)
+if w=='c':
+  z=cp(); z['ptr'][5]=-1; run('pointer -1',z)
+  z=cp(); z['ptr']=z['ptr'].astype(np.uint64); z['ptr'][5]=2**64-1; run('pointer 2^64-1 unsigned',z)
+  z=cp(); z['keys'][5,6]=2**62; z['keys'][5,7]=4; run('block size 2^62 x 4 (product 0 modulo 2^64)',z)
+  z=cp(); z['keys'][5,6]=0; run('block size 0',z)
+  z=cp(); z['keys'][5,0]=-1; run('site -1',z)
+  z=cp(); z['keys'][5,0]=len(z0['keys']); run('site too large',z)
+  z=cp(); z['keys']=np.vstack([z['keys'],z['keys'][5:6]]); z['ptr']=np.append(z['ptr'],z['ptr'][6]); run('a block twice, the second one with other data',z)
+  z=cp(); z['keys']=z['keys'][1:]; z['ptr']=z['ptr'][1:]; run('first block missing',z)
+  z=cp(); z['ptr'][[5,6]]=z['ptr'][[6,5]]; run('two pointers exchanged',z)
+  z=cp(); z['ptr']=np.zeros_like(z['ptr']); run('all pointers 0',z)
+  for a,b in(('n',0),('n',-32),('W',-4),('W',0),('W',1),('W',2),('W',8),('shift',2**62),('nc',-28)): z=cp(); z[a]=np.array(b); run(f'{a} = {b}',z)
+  z=cp(); z['n']=np.array(4*34); z['nc']=np.array(7*17); run('34 columns',z)
+  z=cp(); z['n']=np.array([32]); run('n as an array of one number',z)
+if w=='d':
+  z=cp(); z['n']=np.array(64); z['nc']=np.array(56); run('cell twice as long in the header only',z)
+  z=cp(); K=z['keys'].copy(); K2=K.copy(); K2[:,0]+=32; K2[:,1]+=28; K2[:,4]+=28; z['keys']=np.vstack([K,K2]); z['ptr']=np.concatenate([z['ptr']]*2); z['n']=np.array(64); z['nc']=np.array(56); z['gates']=np.concatenate([z['gates']]*2); run('cell doubled consistently (valid, same bound)',z)
+  z=cp(); z['shift']=np.array(int(z0['shift'])+2); run(f"shift {int(z0['shift'])} + 2 (valid, other bound)",z)
+  z=cp(); z['shift']=np.array(-2); run('shift -2 (valid or rejected)',z)
+  z=cp(); z['gates']=z['gates'][::-1].copy(); run('gates in reverse order (valid, other bound)',z)
+if w=='e':
+  y={k:v for k,v in np.load('cu5_500.npz').items()}; print({k:y[k].tolist() for k in('W','n','nc','shift')},y['gates'].shape,z0['gates'].shape)
+  z=cp(); z['gates']=y['gates']; run('gates of cu5_500',z)
+  z=cp(); z['gates']=y['gates'][:len(z['gates'])]; run('the first gates of cu5_500 (valid, other bound)',z)
+  z=cp(); z['data']=y['data']; run('tensor data of cu5_500',z)
+  z=cp(); [z.pop(k) for k in rh]; z.update({k:v for k,v in y.items() if k.startswith('rho')}); run('rho of cu5_500',z)
+  z=cp(); z.update({k:y[k] for k in('W','n','nc','shift')}); run('header of cu5_500',z)
+  z=cp(); z['rho_999_1']=np.eye(3); run('additional rho block (not used)',z)
+  z=cp(); z['foo']=np.array(3); run('additional number (not used)',z)
+  b=open('cu84.npz','rb').read(); [run(f'file cut at {p:.0%}',raw=b[:int(p*len(b))]) for p in(.5,.999)]; run('empty file',raw=b'')
+  c=bytearray(b); c[len(b)//2]^=1; run('one bit of the file changed',raw=bytes(c)); c=bytearray(b); c[len(b)//3]^=64; run('another bit',raw=bytes(c)); run('text',raw=b'{"a":1}')
+if w=='f':
+  o=io.BytesIO()
+  with zipfile.ZipFile(o,'w') as zf:
+    def wr(n,a): s=io.BytesIO(); np.save(s,a); zf.writestr(n+'.npy',s.getvalue())
+    [wr(k,v) for k,v in z0.items()]; wr('gates',forged(1e160)['gates'])
+  run('gates twice in the zip file, second one forged',raw=o.getvalue())
+  z=cp(); z['data']=np.array([1,None],object); run('pickled objects',z)
+  np.save('t_x.npy',z0['data']); run('a plain npy file',raw=open('t_x.npy','rb').read()); os.remove('t_x.npy')
+  z=cp(); z['keys']=z['keys'].astype(bool); run('labels as truth values',z)
+  z=cp(); z['data']=np.asfortranarray(z['data'].reshape(-1,1)); run('data with two indices',z)
+  z=cp(); z['gates']=np.asfortranarray(z['gates']); run('gates in column order (valid)',z)
+  z=cp(); z['data']=z['data']*(1+2e-5); run('all tensors times 1+2e-5 (valid)',z)
+if os.path.exists(f): os.remove(f)
+E
+for p in a b; do ./run1.sh atk_up.py $p; done 2>&1 | tee atk_up_1.log
+~~~~
+
+### 2026-12-24T07:52:45Z tool call: Bash
+
+~~~~
+cd WORKDIR/work/H13/review/frozen; (./run1.sh atk_up.py c) 2>&1 | tee atk_up_2.log
+~~~~
+
+### 2026-12-24T07:52:46Z tool call: Bash
+
+~~~~
+cd WORKDIR/work/H13/review/frozen; (./run1.sh atk_up.py d) 2>&1 | tee atk_up_3.log
+~~~~
+
+### 2026-12-24T07:52:46Z tool call: Bash
+
+~~~~
+cd WORKDIR/work/H13/review/frozen; (./run1.sh atk_up.py e) 2>&1 | tee atk_up_4.log
+~~~~
+
+### 2026-12-24T07:52:47Z tool call: Bash
+
+~~~~
+cd WORKDIR/work/H13/review/frozen; (./run1.sh atk_up.py f) 2>&1 | tee atk_up_5.log; ssh server3 'tail -n 4 WORKDIR/work/H13/review/frozen/*.log'
+~~~~
+
+### 2026-12-24T07:53:44Z output
+
+~~~~
+forged gate 1e160 [default]: exit 1 | REJECTED: gate entry above 1
+forged gate 1.0099 [default]: exit 1 | REJECTED: gate is not orthogonal
+forged gate 0.5 (orthogonal columns, two zero columns) [default]: exit 1 | REJECTED: gate is not orthogonal
+NaN in a gate [default]: exit 1 | REJECTED: a number is not finite or has the wrong type
+NaN in a tensor [default]: exit 1 | REJECTED: a number is not finite or has the wrong type
+NaN in rho [default]: exit 1 | REJECTED: a number is not finite or has the wrong type
+all gates NaN [default]: exit 1 | REJECTED: a number is not finite or has the wrong type
+forged gate 1e160 [Nehalem]: exit 1 | REJECTED: gate entry above 1
+forged gate 1.0099 [Nehalem]: exit 1 | REJECTED: gate is not orthogonal
+forged gate 0.5 (orthogonal columns, two zero columns) [Nehalem]: exit 1 | REJECTED: gate is not orthogonal
+NaN in a gate [Nehalem]: exit 1 | REJECTED: a number is not finite or has the wrong type
+NaN in a tensor [Nehalem]: exit 1 | REJECTED: a number is not finite or has the wrong type
+NaN in rho [Nehalem]: exit 1 | REJECTED: a number is not finite or has the wrong type
+all gates NaN [Nehalem]: exit 1 | REJECTED: a number is not finite or has the wrong type
+[13.43 s wall, 10.43 s user, peak 69956 kB]
+long double gate 1e400 [default]: exit 1 | REJECTED: gate entry above 1
+long double tensor 1e400 [default]: exit 1 | REJECTED: tensors far from isometric
+the same [Nehalem]: exit 1 | REJECTED: tensors far from isometric
+long double rho 1e400 [default]: exit 1 | REJECTED: rho
+the same [Nehalem]: exit 1 | REJECTED: rho
+complex gates [default]: exit 1 | REJECTED: a number is not finite or has the wrong type
+integer identity gates (valid) [default]: exit 0 | PROVED: energy per site at density 7/8 <= -0.683623   (11 s)
+one gate missing [default]: exit 1 | REJECTED: gates
+half precision gates [default]: exit 1 | REJECTED: gate is not orthogonal
+big-endian gates (valid) [default]: exit 0 | PROVED: energy per site at density 7/8 <= -0.704082   (17 s)
+[43.52 s wall, 32.77 s user, peak 109164 kB]
+~~~~
+
+### 2026-12-24T07:54:10Z output
+
+~~~~
+pointer -1 [default]: exit 1 | REJECTED: tensor labels
+pointer 2^64-1 unsigned [default]: exit 1 | REJECTED: tensor labels
+block size 2^62 x 4 (product 0 modulo 2^64) [default]: exit 1 | REJECTED: tensor labels
+block size 0 [default]: exit 1 | REJECTED: tensor labels
+site -1 [default]: exit 1 | REJECTED: tensor labels
+site too large [default]: exit 1 | REJECTED: tensor labels
+a block twice, the second one with other data [default]: exit 1 | REJECTED: tensors far from isometric
+first block missing [default]: exit 1 | REJECTED: tensors far from isometric
+two pointers exchanged [default]: exit 1 | REJECTED: tensors far from isometric
+all pointers 0 [default]: exit 1 | REJECTED: tensors far from isometric
+n = 0 [default]: exit 1 | REJECTED: header
+n = -32 [default]: exit 1 | REJECTED: header
+W = -4 [default]: exit 1 | REJECTED: header
+W = 0 [default]: exit 1 | REJECTED: header
+W = 1 [default]: exit 1 | REJECTED: header
+W = 2 [default]: exit 1 | REJECTED: header
+W = 8 [default]: exit 1 | REJECTED: gates
+shift = 4611686018427387904 [default]: exit 0 | PROVED: energy per site at density 7/8 <= -0.704082   (14 s)
+nc = -28 [default]: exit 1 | REJECTED: header
+34 columns [default]: exit 1 | REJECTED: header
+n as an array of one number [default]: exit 1 | REJECTED: shapes
+[26.01 s wall, 20.10 s user, peak 109204 kB]
+~~~~
+
+### 2026-12-24T07:55:20Z output
+
+~~~~
+cell twice as long in the header only [default]: exit 1 | REJECTED: bond 31
+!!! BELOW cell doubled consistently (valid, same bound) [default]: exit 0 | PROVED: energy per site at density 7/8 <= -0.704084   (28 s)
+shift 0 + 2 (valid, other bound) [default]: exit 0 | PROVED: energy per site at density 7/8 <= -0.703748   (12 s)
+shift -2 (valid or rejected) [default]: exit 0 | PROVED: energy per site at density 7/8 <= -0.703246   (14 s)
+gates in reverse order (valid, other bound) [default]: exit 0 | PROVED: energy per site at density 7/8 <= -0.703244   (11 s)
+[69.58 s wall, 65.66 s user, peak 143736 kB]
+~~~~
+
+### 2026-12-24T07:56:10Z output
+
+~~~~
+{'W': 5, 'n': 80, 'nc': 70, 'shift': 8} (8, 256, 256) (4, 256, 256)
+gates of cu5_500 [default]: exit 1 | REJECTED: gates
+the first gates of cu5_500 (valid, other bound) [default]: exit 0 | PROVED: energy per site at density 7/8 <= -0.701842   (12 s)
+tensor data of cu5_500 [default]: exit 1 | REJECTED: tensors far from isometric
+rho of cu5_500 [default]: exit 1 | REJECTED: rho
+header of cu5_500 [default]: exit 1 | REJECTED: bond 31
+additional rho block (not used) [default]: exit 0 | PROVED: energy per site at density 7/8 <= -0.704082   (13 s)
+additional number (not used) [default]: exit 0 | PROVED: energy per site at density 7/8 <= -0.704082   (14 s)
+file cut at 50% [default]: exit 1 | REJECTED: malformed file (BadZipFile)
+file cut at 100% [default]: exit 1 | REJECTED: malformed file (BadZipFile)
+empty file [default]: exit 1 | REJECTED: malformed file (EOFError)
+one bit of the file changed [default]: exit 1 | REJECTED: malformed file (BadZipFile)
+another bit [default]: exit 1 | REJECTED: malformed file (BadZipFile)
+text [default]: exit 1 | REJECTED: malformed file (ValueError)
+[49.48 s wall, 43.11 s user, peak 119592 kB]
+~~~~
+
+### 2026-12-24T07:56:38Z output
+
+~~~~
+gates twice in the zip file, second one forged [default]: exit 1 | REJECTED: gate entry above 1
+pickled objects [default]: exit 1 | REJECTED: malformed file (ValueError)
+a plain npy file [default]: exit 1 | REJECTED: malformed file (AttributeError)
+labels as truth values [default]: exit 1 | REJECTED: a number is not finite or has the wrong type
+data with two indices [default]: exit 1 | REJECTED: shapes
+gates in column order (valid) [default]: exit 0 | PROVED: energy per site at density 7/8 <= -0.704082   (12 s)
+all tensors times 1+2e-5 (valid) [default]: exit 0 | PROVED: energy per site at density 7/8 <= -0.704082   (12 s)
+[27.40 s wall, 26.17 s user, peak 109212 kB]
+==> HOME <==
+width 5, cell 16 columns, multiplets 1680, isometry defect <= 1.7e-14   16 s
+fixed point: |T(rho) - rho|_1 <= 2.2e-12   26 s
+one cell without gates: energy per site -0.705819211 +- 6.9e-08, electrons 70.000000000   77 s
+columns 0, 1: density matrices, error <= 3.9e-07   155 s
+
+==> HOME <==
+entries evaluated 1741042 linked pairs left out 0 t=150
+seed 3: w(h) = 3.868044, sectors 4.746608, spin relations -0.000000 (2764), stationarity -0.033478 (101);  w(h) - all = -0.845085810   t=151 s
+[151.79 s wall, 150.83 s user, peak 1045236 kB]
+exit 0
+~~~~
+
+### 2026-12-24T07:56:44Z tool call: Bash
+
+~~~~
+cd WORKDIR/work/H13/review/frozen; sed -n 200,260p check_upper.py; cat run_cu84.log | tail -5; cat > dbl.py <<'E'
+import numpy as np
+z={k:v for k,v in np.load('cu84.npz').items()}; K2=z['keys'].copy(); K2[:,0]+=32; K2[:,1]+=28; K2[:,4]+=28; z['keys']=np.vstack([z['keys'],K2]); z['ptr']=np.concatenate([z['ptr']]*2); z['n']=np.array(64); z['nc']=np.array(56); z['gates']=np.concatenate([z['gates']]*2); np.savez('t_dbl.npz',**z)
+E
+./run1.sh dbl.py; ./run1.sh check_upper.py t_dbl.npz | tail -5; rm t_dbl.npz
+~~~~
+
+### 2026-12-24T07:57:09Z output
+
+~~~~
+need(Z['gates'].shape==(m_,256,256),'gates')
+for x in Z['gates']: g=np.array(x,np.float64); need((g[lab[:,None]!=lab[None,:]]==0).all(),'gate changes the electron numbers'); need(abs(g).max()<1.01,'gate entry above 1'); U.append(g); udef=top(udef,fro(g.T@g-np.eye(256))+gam(300)*fro(g)**2)
+need(udef<1e-8,'gate is not orthogonal'); swap=lambda x:x.reshape(16,16,16,16).transpose(1,0,3,2).reshape(256,256); cut=lambda x:x.reshape(16,16,16,16).transpose(0,2,1,3).reshape(256,256); E1={};derr=0.
+for x in range(0,Lx,2):
+  o=W*x; E1['low',x],e1=rdm([o,o+1,o+W,o+W+1]); E1['up',x],e2=rdm([o+W-2,o+W-1,o+2*W-2,o+2*W-1]); E1['topE',x],e3=rdm([o+W-1+W*k for k in range(4)]); E1['botE',x],e4=rdm([o+W*k for k in range(4)]); derr=top(derr,e1,e2,e3,e4); need(derr<1,'density matrices not accurate'); need(all(abs(np.trace(E1[k,x])-1)<1e-6 for k in('low','up','topE','botE')),'traces')
+  print(f'columns {x}, {x+1}: density matrices, error <= {derr:.1e}   {time.time()-t0:.0f} s',flush=True)
+roll=lambda x:(x+shift)%Lx
+def F(U):
+  out=0.; e=[]
+  for q,x in enumerate(xs):
+    g=U[q]; uu=reorder(E1['up',x],(0,2,1,3)); l=reorder(E1['low',roll(x)],(0,2,1,3)); u2=tr(uu,16,False); l2=tr(l,16,True); out+=((g.T@Hp@g)*np.kron(u2,l2)).sum(1).sum(); D=[[g.T@c@g for c in r] for r in C]; e.append(D)
+    for i in(0,1):
+      for s in(0,1): X=np.kron(op(0,i,s,2).T@np.kron(Pm,Pm),np.eye(16))@uu; out-=2*(D[i][s]*np.kron(tr(X,16,False),l2).T).sum(1).sum(); X=np.kron(np.eye(16),op(0,i,s,2))@l; out-=2*((D[2+i][s].T@PL)*np.kron(u2,tr(X,16,True)).T).sum(1).sum()
+  for q,x in enumerate(xs):
+    r=(q+1)%m_; A=swap(cut(E1['topE',x])); G=swap(cut(E1['botE',roll(x)]))
+    for a,b in((1,0),(3,2)):
+      for s in(0,1):
+        L=(e[q][a][s].T@PL).reshape(16,16,16,16); R=e[r][b][s].reshape(16,16,16,16)
+        for y in(0,1):
+          for z in(0,1): Lm=L*(pc==y)[None,:,None,None]*(pc==z)[None,None,None,:]; Rm=R*(sg if y else 1.+0*sg)[:,None,None,None]*(sg if z else 1.+0*sg)[None,None,:,None]; out-=2*(cut(Lm)*(A@cut(Rm)@G.T)).sum(1).sum()
+  return float(out)
+f0=F([np.eye(256)]*m_); f1=F(U)
+# errors per cell. Operator norms: |sum_s (c+_i c_j + h.c.)| <= 2, |U n n| <= 8. Per pair of columns the dressed part has 10 bonds (4 in the plaquette, 4 to the second rows, 2 to the next plaquette) and 4 sites: norm <= 52.
+hn=52.*m_; ferr=2*hn*16*2*derr*1.01+4*3*udef*hn+m_*gam(3000)*16.**3*400; K=10**5; hcell=n*(8+4.)                    # norm of all terms per cell of the strip and its seams
+left=K*n*eps*1.01; ends=4.*(W+2)/(K*n); total=(e0+f1-f0)/n; err=(e0err+ferr+(2*left+K*eta+trerr)*2*hcell)/n+ends; dn_=(abs(dens-nc)+derr0)/n+(K*eta+2*left+trerr)*2
+print(f'gates: change per site {(f1-f0)/n:.9f}, orthogonality defect {udef:.1e}'); print(f'errors per site: strip {e0err/n:.1e}, dressed part {ferr/n:.1e}, left end {left*4*hcell/n:.1e}, fixed point {K*eta*2*hcell/n:.1e}, segment ends {ends:.1e}, density {10*dn_:.1e}')
+b=total+err+10*dn_+1e-12; need(abs(total)<1e6 and 0<=err<1e6 and 0<=dn_<1e6 and abs(b)<1e6,'no finite bound'); print(f'energy per site {total:.9f}'); print(f'PROVED: energy per site at density 7/8 <= {math.ceil(b*1e6)/1e6:.6f}   ({time.time()-t0:.0f} s)')
+gates: change per site -0.020458918, orthogonality defect 8.6e-12
+errors per site: strip 2.5e-10, dressed part 1.1e-06, left end 5.6e-07, fixed point 7.1e-07, segment ends 7.5e-06, density 1.1e-06
+energy per site -0.704093503
+PROVED: energy per site at density 7/8 <= -0.704082   (11 s)
+[11.28 s wall, 10.95 s user, peak 109528 kB]
+[0.28 s wall, 0.18 s user, peak 41268 kB]
+[23.67 s wall, 22.92 s user, peak 143516 kB]
+columns 14, 15: density matrices, error <= 3.9e-09   22 s
+gates: change per site -0.020458918, orthogonality defect 8.6e-12
+errors per site: strip 2.6e-10, dressed part 1.7e-06, left end 1.1e-06, fixed point 1.1e-06, segment ends 3.8e-06, density 1.8e-06
+energy per site -0.704093503
+PROVED: energy per site at density 7/8 <= -0.704084   (23 s)
+~~~~
+
+### 2026-12-24T07:57:13Z agent
+
+~~~~
+That settles it: the energy is identical (-0.704093503), and only the segment-end term 4(W+2)/(Kn) halves, because K counts cells. Both bounds are valid. Now the lower checker's limits.
+~~~~
+
+### 2026-12-24T07:57:34Z tool call: Bash
+
+~~~~
+cd WORKDIR/work/H13/review/frozen; cat > atk_low.py <<'E'
+"""attacks on the frozen check_lower.py (certificate cert_s1, proves -0.904708); every accepted line is examined in the report"""
+import sys,gzip,json,copy,subprocess,os,zipfile,io,numpy as np,warnings; warnings.simplefilter('ignore')
+Z=json.load(gzip.open('cert_s1.json.gz','rt')); Ent=[np.array(S.pop('entries'),np.int64) for S in Z['sectors']]; one=1<<Z['bits']; names=[S['name'] for S in Z['sectors']]; A,CC=[names.index(n) for n in names if n in('a1/2','c1/2')]; n0=names.index('n0')
+def run(name,Q=None,E=None,raw=None,ext='npz',text=None,core=None):
+  f='t_lo.'+ext
+  if raw is not None: open(f,'wb').write(raw)
+  else: np.savez(f,text=np.frombuffer((text or json.dumps(Q)).encode(),np.uint8),**{f'entries{i}':e for i,e in enumerate(E)})
+  r=subprocess.run([sys.executable,'check_lower.py',f],capture_output=True,text=True,env=dict(os.environ,**({'OPENBLAS_CORETYPE':core} if core else {}))); os.remove(f)
+  l=[x for x in r.stdout.splitlines() if x.startswith(('PROVED','REJ'))]; v=l[-1] if l else 'NO VERDICT '+r.stderr.strip()[-150:]; bad='PROVED' in v and float(v.split('>=')[1].split()[0])>-0.904708+1e-9
+  print(f"{'!!! ABOVE ' if bad else ''}{name}: exit {r.returncode} | {v[:150]}",flush=True)
+cp=lambda:(copy.deepcopy(Z),[e.copy() for e in Ent]); w=sys.argv[1]; B=2**200
+def find(e,q): return int(np.nonzero((e[:,:4]==q).all(1))[0][0])
+if w=='a':
+  for v in(B-1,B,-B+1): Q,E=cp(); Q['unit']=v; run(f'unit {"2^200-1" if v==B-1 else "2^200" if v==B else "-2^200+1"}',Q,E)
+  for v in(B-1,B): Q,E=cp(); Q['linear'][0]=v; run(f'linear entry 2^200{"-1" if v<B else ""}',Q,E)
+  Q,E=cp(); Q['linear'][0]=B-1; Q['unit']=B-1; run('linear entry and unit 2^200-1',Q,E); run('the same, Nehalem',Q,E,core='Nehalem')
+  for v in(B-1,B): Q,E=cp(); Q['spin'][0][1]=v; run(f'spin multiplier 2^200{"-1" if v<B else ""}',Q,E)
+  for v in(B-1,-B+1): Q,E=cp(); Q['stationary'][0][1]=v; run(f'stationarity multiplier {"" if v>0 else "-"}(2^200-1)',Q,E)
+  for v in(B-1,0,-1): Q,E=cp(); Q['sectors'][A]['types'][0][0][0]=v; run(f'type coefficient {"2^200-1" if v==B-1 else v}',Q,E)
+  Q,E=cp(); Q['bits']=199; run('bits 199',Q,E); Q['bits']=200; run('bits 200',Q,E); Q['bits']=-1; run('bits -1',Q,E)
+  Q,E=cp(); Q['bits']+=1; run('all numbers halved through bits (valid only if the identity could hold)',Q,E)
+if w=='b':
+  Q,E=cp(); s=json.dumps(Q); run('NaN as unit',E=E,text=s.replace(f'"unit": {Q["unit"]}','"unit": NaN')); run('Infinity as unit',E=E,text=s.replace(f'"unit": {Q["unit"]}','"unit": Infinity')); run('unit 1e10',E=E,text=s.replace(f'"unit": {Q["unit"]}','"unit": 1e10')); run('unit with 5000 digits',E=E,text=s.replace(f'"unit": {Q["unit"]}','"unit": '+'9'*5000)); run('200000 nested brackets',E=E,text='['*200000)
+  Q,E=cp(); Q['U']=8.0; run('U = 8.0',Q,E); Q['U']=True; run('U = true',Q,E)
+  Q,E=cp(); e=E[A].astype(float); e[3,4]=np.nan; E[A]=e; run('entries as real numbers with a NaN',Q,E)
+  for a,b in(('M',14),('M',2),('M',2000),('range',0),('range',-3),('range',80)): Q,E=cp(); Q[a]=b; run(f'{a} = {b}',Q,E)
+  Q,E=cp(); E[A][0,0]=-1; run('type index -1',Q,E); Q,E=cp(); E[A][0,1]=2**62; run('type index 2^62',Q,E); Q,E=cp(); E[A][0,2]=-2**63; run('distance -2^63',Q,E); Q,E=cp(); E[A][5,4]=2**62; run('entry 2^62',Q,E)
+  Q,E=cp(); i=find(E[A],[0,0,0,0]); E[A][i,4]=2**62-1; run('diagonal entry 2^62-1 in one sector (valid, weak)',Q,E); E[CC][find(E[CC],[0,0,0,0]),4]=2**62-1; run('the same in both linked sectors (valid, weak)',Q,E)
+  Q,E=cp(); E[A]=E[A][:0]; run('no entries in a sector',Q,E); Q,E=cp(); E[n0]=np.zeros((0,5),np.int64); run('no entries in the neutral sector',Q,E)
+if w=='c':
+  S2=json.load(gzip.open('cert_s2.json.gz','rt')); E2=[np.array(S.pop('entries'),np.int64) for S in S2['sectors']]; print('s1',names,Z['range'],Z['M'],Z['bits'],'s2',[S['name'] for S in S2['sectors']],S2['range'],S2['M'],S2['bits'])
+  Q,E=cp(); run('text of cert_s1, entries of cert_s2',Q,E2[:len(E)]); run('text of cert_s2, entries of cert_s1',S2,E)
+  Q,E=cp(); E[n0]=E2[[S['name'] for S in S2['sectors']].index('n0')]; run('neutral entries of cert_s2 in cert_s1',Q,E)
+  Q,E=cp(); Q['spin']=S2['spin']; run('spin relations of cert_s2',Q,E); Q,E=cp(); Q['stationary']=S2['stationary']; run('stationarity relations of cert_s2',Q,E)
+  Q,E=cp(); Q['sectors'][A]['centre6']=[[c[0]+1,c[1]] for c in Q['sectors'][A]['centre6']]; run('all centres of a sector + 1/6 (valid)',Q,E)
+  Q,E=cp(); Q['sectors']=Q['sectors']+[copy.deepcopy(Q['sectors'][A])]; E=E+[E[A].copy()]; run('a sector twice (valid only if the identity holds)',Q,E)
+  Q,E=cp(); [Q['sectors'].reverse(),E.reverse()]; run('sectors in reverse order (valid)',Q,E)
+  Q,E=cp(); Q['sectors'][A]['name']='n0 '; run('other name for a sector (name is not used)',Q,E)
+  b=gzip.open('cert_s1.json.gz','rb').read(); g=open('cert_s1.json.gz','rb').read(); run('gz cut at half',raw=g[:len(g)//2],ext='json.gz'); run('gz cut by 4 bytes',raw=g[:-4],ext='json.gz'); c=bytearray(g); c[len(g)//2]^=1; run('gz with one bit changed',raw=bytes(c),ext='json.gz'); run('json without compression',raw=b,ext='json.gz'); run('empty file',raw=b'',ext='json.gz'); run('empty npz',raw=b'',ext='npz')
+  Q,E=cp(); np.savez('t_y.npz',text=np.frombuffer(json.dumps(Q).encode(),np.uint8),**{f'entries{i}':e for i,e in enumerate(E)}); y=open('t_y.npz','rb').read(); os.remove('t_y.npz'); run('npz cut at half',raw=y[:len(y)//2]); c=bytearray(y); c[len(y)//2]^=1; run('npz with one bit changed',raw=bytes(c))
+E
+(./run1.sh atk_low.py a) 2>&1 | tee atk_low_1.log
+~~~~
+
+### 2026-12-24T07:57:34Z tool call: Bash
+
+~~~~
+cd WORKDIR/work/H13/review/frozen; (./run1.sh atk_low.py b) 2>&1 | tee atk_low_2.log
+~~~~
+
+### 2026-12-24T07:57:35Z tool call: Bash
+
+~~~~
+cd WORKDIR/work/H13/review/frozen; (./run1.sh atk_low.py c) 2>&1 | tee atk_low_3.log; ssh server3 'tail -n 5 WORKDIR/work/H13/review/frozen/up2000.log'
+~~~~
+
+### 2026-12-24T07:59:30Z output
+
+~~~~
+unit 2^200-1: exit 1 | REJECTED: not positive: neutral block
+unit 2^200: exit 1 | REJECTED: header
+unit -2^200+1: exit 1 | REJECTED: not positive: neutral block
+linear entry 2^200-1: exit 1 | REJECTED: not positive: neutral block
+linear entry 2^200: exit 1 | REJECTED: neutral block
+linear entry and unit 2^200-1: exit 1 | REJECTED: not positive: neutral block
+the same, Nehalem: exit 1 | REJECTED: not positive: neutral block
+spin multiplier 2^200-1: exit 1 | REJECTED: operator identity fails, remainder 1000000000.0
+spin multiplier 2^200: exit 1 | REJECTED: spin
+stationarity multiplier (2^200-1): exit 1 | REJECTED: operator identity fails, remainder 1000000000.0
+stationarity multiplier -(2^200-1): exit 1 | REJECTED: operator identity fails, remainder 1000000000.0
+type coefficient 2^200-1: exit 1 | REJECTED: operator identity fails, remainder 1000000000.0
+type coefficient 0: exit 1 | REJECTED: operator identity fails, remainder 27.222386842520564
+type coefficient -1: exit 1 | REJECTED: operator identity fails, remainder 43.33690087502612
+bits 199: exit 1 | REJECTED: operator identity fails, remainder 16.0
+bits 200: exit 1 | REJECTED: header
+bits -1: exit 1 | REJECTED: header
+Command exited with non-zero status 124
+[115.02 s wall, 101.46 s user, peak 289000 kB]
+~~~~
+
+### 2026-12-24T07:59:30Z output
+
+~~~~
+<tool_use_error>This call has not run, because a message for you came first. Read it below, and make the call again if it still fits.</tool_use_error>
+~~~~
+
+### 2026-12-24T07:59:30Z output
+
+~~~~
+<tool_use_error>This call has not run, because a message for you came first. Read it below, and make the call again if it still fits.</tool_use_error>
+~~~~
+
+### 2026-12-24T07:59:30Z message from the lead agent
+
+~~~~
+Paths for your review: upper H13/upper/cu5_2000.npz (760 MB, frozen checker: -0.721381, about 710 s), lower H13/sdp/cert_s2f.npz (-0.845086, 53 s). Both are here and on server3. The author has also written upper/check_upper3.py, a version with more accurate products, because the rounding bound of the frozen checker grows like m^2.5 (2.6e-4 per site at 1680 multiplets); it is not frozen yet. Finish the present review first and report; the new version is a separate, short review of the changed error analysis after that.
+~~~~
+
+### 2026-12-24T07:59:35Z tool call: Bash
+
+~~~~
+cd WORKDIR/work/H13/review/frozen; rm -f t_lo.*; sed -i "s/^if w=='b':/if w=='a2':\n  Q,E=cp(); Q['bits']+=1; run('all numbers halved through bits',Q,E)\nif w=='b':/; s/^  Q,E=cp(); E\[A\]\[0,0\]=-1/if w=='b2':\n  Q,E=cp(); E[A][0,0]=-1/; s/^  b=gzip.open/if w=='c2':\n  b=gzip.open/" atk_low.py; ./run1.sh atk_low.py a2 2>&1 | tee -a atk_low_1.log;  (./run1.sh atk_low.py b) 2>&1 | tee atk_low_2.log
+~~~~
+
+### 2026-12-24T07:59:36Z tool call: Bash
+
+~~~~
+cd WORKDIR/work/H13/review/frozen; (./run1.sh atk_low.py b2) 2>&1 | tee -a atk_low_2.log
+~~~~
+
+### 2026-12-24T07:59:37Z tool call: Bash
+
+~~~~
+cd WORKDIR/work/H13/review/frozen; (./run1.sh atk_low.py c) 2>&1 | tee atk_low_3.log
+~~~~
+
+### 2026-12-24T07:59:38Z tool call: Bash
+
+~~~~
+cd WORKDIR/work/H13/review/frozen; (./run1.sh atk_low.py c2) 2>&1 | tee -a atk_low_3.log; ssh server3 'cat WORKDIR/work/H13/review/frozen/up2000.log; cat WORKDIR/work/H13/logs/r_tup*.log WORKDIR/work/H13/logs/r_tlos2f.log 2>/dev/null | tail -5'
+~~~~
+
+### 2026-12-24T08:00:03Z output
+
+~~~~
+all numbers halved through bits: exit 1 | REJECTED: operator identity fails, remainder 8.000000000052694
+[17.96 s wall, 7.87 s user, peak 214988 kB]
+NaN as unit: exit 1 | REJECTED: header
+Infinity as unit: exit 1 | REJECTED: header
+unit 1e10: exit 1 | REJECTED: header
+unit with 5000 digits: exit 1 | REJECTED: malformed file (ValueError: Exceeds the limit (4300 digits) for integer string conversion: value has 5000 digits; use sys.set_int_max_str_di
+200000 nested brackets: exit 1 | REJECTED: malformed file (RecursionError: maximum recursion depth exceeded while decoding a JSON array from a unicode string)
+U = 8.0: exit 1 | REJECTED: header
+U = true: exit 1 | REJECTED: header
+entries as real numbers with a NaN: exit 1 | REJECTED: entries
+M = 14: exit 1 | REJECTED: header
+M = 2: exit 1 | REJECTED: header
+M = 2000: exit 1 | REJECTED: header
+range = 0: exit 1 | REJECTED: header
+range = -3: exit 1 | REJECTED: header
+range = 80: exit 1 | REJECTED: header
+[7.12 s wall, 5.12 s user, peak 49256 kB]
+~~~~
+
+### 2026-12-24T08:00:19Z output
+
+~~~~
+type index -1: exit 1 | REJECTED: entries
+type index 2^62: exit 1 | REJECTED: entries
+distance -2^63: exit 1 | REJECTED: entries
+entry 2^62: exit 1 | REJECTED: entries
+diagonal entry 2^62-1 in one sector (valid, weak): exit 0 | PROVED: energy per site at density 7/8 >= -114688.520524   (6 s)
+the same in both linked sectors (valid, weak): exit 0 | PROVED: energy per site at density 7/8 >= -262143.146366   (6 s)
+no entries in a sector: exit 1 | REJECTED: entries
+no entries in the neutral sector: exit 1 | REJECTED: entries
+[15.59 s wall, 14.08 s user, peak 215732 kB]
+~~~~
+
+### 2026-12-24T08:01:57Z output
+
+~~~~
+s1 ['a1/2', 'c1/2', 'a3/2', 'c3/2', 'n0', 'n1', 'p0', 'p0c', 'p1', 'p1c'] 8 160 44 s2 ['a1/2', 'c1/2', 'a3/2', 'c3/2', 'n0', 'n1', 'p0', 'p0c', 'p1', 'p1c'] 8 160 44
+text of cert_s1, entries of cert_s2: exit 1 | REJECTED: entries
+text of cert_s2, entries of cert_s1: exit 1 | REJECTED: range
+neutral entries of cert_s2 in cert_s1: exit 1 | REJECTED: not positive: neutral block
+spin relations of cert_s2: exit 1 | REJECTED: operator identity fails, remainder 0.7347337138647845
+stationarity relations of cert_s2: exit 1 | REJECTED: operator identity fails, remainder 12.053310869771508
+all centres of a sector + 1/6 (valid): exit 0 | PROVED: energy per site at density 7/8 >= -0.904708   (12 s)
+a sector twice (valid only if the identity holds): exit 1 | REJECTED: operator identity fails, remainder 45.37672713320592
+sectors in reverse order (valid): exit 0 | PROVED: energy per site at density 7/8 >= -0.904708   (15 s)
+other name for a sector (name is not used): exit 0 | PROVED: energy per site at density 7/8 >= -0.904708   (15 s)
+[98.58 s wall, 66.19 s user, peak 543748 kB]
+~~~~
+
+### 2026-12-24T08:02:04Z output
+
+~~~~
+gz cut at half: exit 1 | REJECTED: malformed file (EOFError: Compressed file ended before the end-of-stream marker was reached)
+gz cut by 4 bytes: exit 1 | REJECTED: malformed file (EOFError: Compressed file ended before the end-of-stream marker was reached)
+gz with one bit changed: exit 1 | REJECTED: malformed file (BadGzipFile: CRC check failed 0x3c016542 != 0x6169d7c)
+json without compression: exit 1 | REJECTED: malformed file (BadGzipFile: Not a gzipped file (b'{"'))
+empty file: exit 1 | REJECTED: malformed file (JSONDecodeError: Expecting value: line 1 column 1 (char 0))
+empty npz: exit 1 | REJECTED: malformed file (EOFError: No data left in file)
+npz cut at half: exit 1 | REJECTED: malformed file (BadZipFile: File is not a zip file)
+npz with one bit changed: exit 1 | REJECTED: malformed file (BadZipFile: Bad CRC-32 for file 'entries1.npy')
+[4.79 s wall, 3.47 s user, peak 62304 kB]
+width 5, cell 16 columns, multiplets 1680, isometry defect <= 1.7e-14   16 s
+fixed point: |T(rho) - rho|_1 <= 2.2e-12   26 s
+one cell without gates: energy per site -0.705819211 +- 6.9e-08, electrons 70.000000000   77 s
+columns 0, 1: density matrices, error <= 3.9e-07   155 s
+columns 2, 3: density matrices, error <= 4.0e-07   233 s
+columns 4, 5: density matrices, error <= 5.9e-07   315 s
+columns 6, 7: density matrices, error <= 7.6e-07   391 s
+columns 8, 9: density matrices, error <= 7.6e-07   471 s
+diagonal entry raised by 0.01: PROVED: energy per site at density 7/8 >= -0.849461   (52 s)
+off-diagonal entry changed by 0.001: REJECTED: not positive: a1/2 grid points (0, 0)..
+neutral block, constant lowered by 0.02: REJECTED: not positive: neutral block
+neutral block, linear part changed: REJECTED: not positive: neutral block
+spin relation, multiplier changed by 0.01: PROVED: energy per site at density 7/8 >= -0.875086   (53 s)
+~~~~
+
+### 2026-12-24T08:02:12Z tool call: Bash
+
+~~~~
+cd WORKDIR/work/H13/review/upper; cat one5.py f5.py; sed -n 1,60p own.py; python3 -I -c "print()"; python -c "
+import numpy as np
+for f in('own5_0_pair.npz','own5_0_top.npz'):
+  z=np.load(f); print(f,{k:(z[k].shape,float(np.trace(z[k])) if z[k].ndim==2 else None) for k in z.files})"
+~~~~
+
+### 2026-12-24T08:02:12Z output
+
+~~~~
+import sys; exec(open('own2.py').read().replace("exec(open('own.py').read())","exec(open('own.py').read().replace('__main__','no'))"))
+q=int(sys.argv[2]); o=2*q*W; what=sys.argv[3]
+if what=='pair': a,b=pair(o+W-1,o+2*W-1,(o+W-2,o+2*W-2)); c,d=pair(o,o+W,(o+1,o+W+1)); np.savez(f'own5_{q}_pair.npz',ut=a,lb=c,Wu=[b[k,s] for k in(0,1) for s in(0,1)],Wl=[d[k,s] for k in(0,1) for s in(0,1)])
+else: np.savez(f'own5_{q}_{what}.npz',r=four(o+W-1 if what=='top' else o))
+print(what,q,f't={time.time()-t0:.0f} s')
+"""own formula for the dressed energy applied to the author's edge density matrices of cu5_500 (these agree with mine at columns 0,1)"""
+import numpy as np,itertools,time
+t0=time.time(); I=np.eye(4); PP=np.diag([1.,-1,-1,1]); cu=np.zeros((4,4)); cu[0,1]=cu[2,3]=1; cd=np.zeros((4,4)); cd[0,2]=1; cd[1,3]=-1; cc=(cu,cd); par=np.array([0,1,1,0]); CH=[(0,0),(1,0),(0,1),(1,1)]
+src=open('own2.py').read(); exec(src[src.index('def local'):src.index('def pair')]); exec(src[src.index('# ---- dressed energy'):])
+Z=np.load('cu5_500.npz'); g=Z['gates']; n=80; Lx=16; sh=8; H=np.load('his5_F.npz'); own=np.load('own5_0_pair.npz')
+def get(r,a,b,secs):
+  r=r.reshape((4,)*8); r2=np.zeros((4,)*4); Wt={(k,s):np.zeros((4,)*4) for k in(0,1) for s in(0,1)}
+  def ex(f): L=local(f,None,range(4)); return float(np.einsum('abcdefgh,ae,bf,cg,dh->',r,*[L[j] for j in range(4)],optimize=['einsum_path',(0,1),(0,3),(0,2),(0,1)]))
+  for s0,s1,t0_,t1 in itertools.product(range(4),repeat=4):
+    f=[({a:E(s0,t0_)},a if odd(s0,t0_) else None,()),({b:E(s1,t1)},b if odd(s1,t1) else None,(a,))]
+    if not (odd(s0,t0_)+odd(s1,t1))%2:
+      if all(CH[s0][q]+CH[s1][q]==CH[t0_][q]+CH[t1][q] for q in(0,1)): r2[s0,s1,t0_,t1]=ex(f)
+    else:
+      for k in(0,1):
+        for s in(0,1):
+          if all(CH[t0_][q]+CH[t1][q]-CH[s0][q]-CH[s1][q]==(q==s) for q in(0,1)): Wt[k,s][s0,s1,t0_,t1]=ex([({secs[k]:cc[s].T},secs[k],())]+f)
+  return r2.reshape(16,16),{k:x.reshape(16,16) for k,x in Wt.items()}
+up=[get(H[f'up_{x}'],1,3,(0,2)) for x in range(0,Lx,2)]; lo=[get(H[f'low_{x}'],0,2,(1,3)) for x in range(0,Lx,2)]
+print('second-row matrices of column 0 against my own contraction',max(abs(up[0][1][k,s]-own['Wu'][2*k+s]).max() for k in(0,1) for s in(0,1)),max(abs(lo[0][1][k,s]-own['Wl'][2*k+s]).max() for k in(0,1) for s in(0,1)),f't={time.time()-t0:.0f}',flush=True)
+m=8; R=[(q+sh//2)%m for q in range(m)]; a=([u for u,_ in up],[lo[q][0] for q in R],[w for _,w in up],[lo[q][1] for q in R],[H[f'topE_{x}'] for x in range(0,Lx,2)],[H[f'botE_{2*q}'] for q in R])
+f1=sum(dressed(list(g),*a)); f0=sum(dressed([np.eye(256)]*m,*a)); print('F(U), F(1) per site',f1/n,f0/n,'author',float(H['f1'])/n
+[... 2834 characters omitted ...]
+bda i:OF[i%n][1] if i<=n else None
+print(f'{sys.argv[1]}: width {W}, cell {n} sites, largest sector {max(max(o[1].values()) for o in OF)}, states {max(sum(o[1].values()) for o in OF)}, isometry {bad:.1e}, t={time.time()-t0:.0f} s',flush=True)
+add=lambda a,b:(a[0]+b[0],a[1]+b[1])
+# environments: dict q -> array (batch, dim q, dim q+delta); O: 4x4 matrix, all entries with the same charge
+def left(X,de,O,i):
+  st=[(s,t,O[s,t]) for s in range(4) for t in range(4) if O[s,t]]; s0,t0_,_=st[0]; nd=(de[0]+CH[t0_][0]-CH[s0][0],de[1]+CH[t0_][1]-CH[s0][1]); out={}
+  for q,x in X.items():
+    for s,t,c in st:
+      a=A[i][s].get(q); b=A[i][t].get(add(q,de))
+      if a is None or b is None: continue
+      k,m,l=x.shape; y=(x.reshape(k*m,l)@b).reshape(k,m,-1); y=c*np.matmul(a.T,y); r=add(q,CH[s]); out[r]=out[r]+y if r in out else y
+  return out,nd
+def right(X,de,O,i):                                      # de: ket - bra on the right bond
+  st=[(s,t,O[s,t]) for s in range(4) for t in range(4) if O[s,t]]; s0,t0_,_=st[0]; nd=(de[0]-CH[t0_][0]+CH[s0][0],de[1]-CH[t0_][1]+CH[s0][1]); out={}
+  for r,x in X.items():
+    for s,t,c in st:
+
+own5_0_pair.npz {'ut': ((16, 16), 1.0000000000000053), 'lb': ((16, 16), 1.0000000000000058), 'Wu': ((4, 16, 16), None), 'Wl': ((4, 16, 16), None)}
+own5_0_top.npz {'r': ((4, 4, 4, 4, 4, 4, 4, 4), None)}
+~~~~
+
+### 2026-12-24T08:02:22Z tool call: Bash
+
+~~~~
+cd WORKDIR/work/H13/review/frozen; ls -la ../upper/his5_F.npz ../diff/his* 2>&1; python3 - <<'E'
+s=open('check_upper.py').read(); a="derr=top(derr,e1,e2,e3,e4)"; assert s.count(a)==1
+s=s.replace(a,"np.savez('dm5.npz',**{k:E1[k,0] for k in('low','up','topE','botE')},err=[e1,e2,e3,e4]); print('stop after column 0'); sys.exit(0); "+a); open('hook_up.py','w').write(s)
+E
+./run1.sh hook_up.py cu5_500.npz; cat > cmpdm.py <<'E'
+import numpy as np,os
+z=np.load('dm5.npz'); r=np.load('../upper/own5_0_top.npz')['r'].reshape(256,256); D=z['topE']; print('top edge, 4 x 1 sites: my contraction against the frozen program: largest difference',abs(r-D).max(),'2-norm',np.linalg.norm(r-D),'allowed',z['err'][2],'traces',np.trace(r),np.trace(D))
+p=np.load('../upper/own5_0_pair.npz')
+for f in('../upper/his5_F.npz',):
+  if os.path.exists(f):
+    H=np.load(f); print({k:float(abs(H[k+'_0'].reshape(256,256)-z[k]).max()) for k in('low','up','topE','botE')})
+# two top sites and two bottom sites of the first column pair, from the 2 x 2 blocks: 'up' sites o+W-2,o+W-1,o+2W-2,o+2W-1; 'low' sites o,o+1,o+W,o+W+1
+u=z['up'].reshape((4,)*8); l=z['low'].reshape((4,)*8); par=np.array([0,1,1,0])
+def two(D,keep):
+  k=[i for i in range(4) if i not in keep]; out=np.zeros((4,)*4)
+  for a,b,c,d,x,y in np.ndindex(*(4,)*6):
+    I=[0]*4; J=[0]*4; I[keep[0]],I[keep[1]],J[keep[0]],J[keep[1]]=a,b,c,d; I[k[0]]=J[k[0]]=x; I[k[1]]=J[k[1]]=y; sg=1
+    for O in(I,J):
+      for i in range(4):
+        for j in range(i+1,4):
+          if (i in k) and (j in keep): sg*=(-1)**(par[O[i]]*par[O[j]])
+    out[a,b,c,d]+=sg*D[tuple(I+J)]
+  return out.reshape(16,16)
+print('two top sites',abs(two(u,(1,3))-p['ut']).max(),' two bottom sites',abs(two(l,(0,2))-p['lb']).max(),' allowed',z['err'][:2])
+E
+./run1.sh cmpdm.py
+~~~~
+
+### 2026-12-24T08:02:23Z tool call: Bash
+
+~~~~
+ssh server3 'L=WORKDIR/work/H13/review/frozen/up2000.log; for i in $(seq 110); do grep -q "^exit" $L && break; sleep 1; done; tail -8 $L'
+~~~~
+
+### 2026-12-24T08:02:44Z output
+
+~~~~
+ls: cannot access '../diff/his*': No such file or directory
+-rw-rw-r-- 1 USER USER 16785510 Dec 23 23:05 ../upper/his5_F.npz
+width 5, cell 16 columns, multiplets 500, isometry defect <= 6.7e-15   2 s
+fixed point: |T(rho) - rho|_1 <= 8.6e-13   3 s
+one cell without gates: energy per site -0.695070876 +- 3.2e-09, electrons 70.000000000   11 s
+stop after column 0
+[21.29 s wall, 20.32 s user, peak 236872 kB]
+top edge, 4 x 1 sites: my contraction against the frozen program: largest difference 3.608224830031759e-16 2-norm 1.155913091696107e-15 allowed 1.891945967245569e-08 traces 1.0000000000000056 1.000000000000002
+{'low': 6.938893903907228e-18, 'up': 1.0408340855860843e-17, 'topE': 1.3877787807814457e-17, 'botE': 3.469446951953614e-18}
+two top sites 7.494005416219807e-16  two bottom sites 9.159339953157541e-16  allowed [1.17125191e-09 1.04422947e-09]
+[0.24 s wall, 0.16 s user, peak 32504 kB]
+~~~~
+
+### 2026-12-24T08:04:36Z output
+
+~~~~
+one cell without gates: energy per site -0.705819211 +- 6.9e-08, electrons 70.000000000   77 s
+columns 0, 1: density matrices, error <= 3.9e-07   155 s
+columns 2, 3: density matrices, error <= 4.0e-07   233 s
+columns 4, 5: density matrices, error <= 5.9e-07   315 s
+columns 6, 7: density matrices, error <= 7.6e-07   391 s
+columns 8, 9: density matrices, error <= 7.6e-07   471 s
+columns 10, 11: density matrices, error <= 7.6e-07   552 s
+columns 12, 13: density matrices, error <= 7.6e-07   632 s
+~~~~
+
+### 2026-12-24T08:04:43Z tool call: Bash
+
+~~~~
+[line removed: private text]
+~~~~
+
+### 2026-12-24T08:05:00Z output
+
+~~~~
+columns 14, 15: density matrices, error <= 7.6e-07   709 s
+gates: change per site -0.015844643, orthogonality defect 8.6e-12
+errors per site: strip 6.9e-08, dressed part 2.6e-04, left end 6.8e-06, fixed point 5.2e-06, segment ends 3.5e-06, density 1.0e-05
+energy per site -0.721663854
+PROVED: energy per site at density 7/8 <= -0.721381   (710 s)
+[710.52 s wall, 707.19 s user, peak 2621432 kB]
+exit 0
+1675e47a2948e75dbb3b73c5710bc7cc  review/frozen/check_lower.py
+c1bfa97ff6b8f50650b89f79ba95aa9f  review/frozen/check_upper.py
+r_tup2000.log
+r_tlos2f.log
+r_compact.log
+r_chk3.log
+r_w6a.log
+r_tlos2f_a.log
+r_tb1.log
+r_tlos2f.log.old
+r_c2f.log
+r_w5c.log
+forged gate with entries 1e160, kernel default: REJECTED: gate entry above 1
+forged gate with entries 1e160, kernel Nehalem: REJECTED: gate entry above 1
+forged gate with entries 1e160, kernel Haswell: REJECTED: gate entry above 1
+forged gate with entries 1e3: REJECTED: gate entry above 1
+gate times 1+1e-6: REJECTED: gate is not orthogonal
+1675e47a2948e75dbb3b73c5710bc7cc  ../../frozen/check_lower.py
+c1bfa97ff6b8f50650b89f79ba95aa9f  ../../frozen/check_upper.py
+PROVED: energy per site at density 7/8 <= -0.711717   (59 s)
+PROVED: energy per site at density 7/8 >= -0.857148   (72 s)
+total 28876
+drwxrwxr-x 2 USER USER     4096 Dec 24 03:05 .
+drwxrwxr-x 6 USER USER     4096 Dec 24 00:03 ..
+-rw-rw-r-- 1 USER USER     5538 Dec 24 02:59 atk_low.py
+-rw-rw-r-- 1 USER USER     1426 Dec 24 02:59 atk_low_1.log
+-rw-rw-r-- 1 USER USER     1425 Dec 24 03:00 atk_low_2.log
+-rw-rw-r-- 1 USER USER     1981 Dec 24 03:02 atk_low_3.log
+-rw-rw-r-- 1 USER USER     6247 Dec 24 02:52 atk_up.py
+-rw-rw-r-- 1 USER USER     2046 Dec 24 02:53 atk_up_1.log
+-rw-rw-r-- 1 USER USER     1327 Dec 24 02:54 atk_up_2.log
+-rw-rw-r-- 1 USER USER      607 Dec 24 02:55 atk_up_3.log
+-rw-rw-r-- 1 USER USER     1138 Dec 24 02:56 atk_up_4.log
+-rw-rw-r-- 1 USER USER      676 Dec 24 02:56 atk_up_5.log
+lrwxrwxrwx 1 USER USER       25 Dec 24 00:03 cert_s1.json.gz -> ../../sdp/cert_s1.json.gz
+lrwxrwxrwx 1 USER USER       25 Dec 24 00:03 cert_s2.json.gz -> ../../sdp/cert_s2.json.gz
+-rw-rw-r-- 1 USER USER 25775589 Dec 24 00:26 cert_s2f.npz
+-r--r--r-- 1 USER USER    12726 Dec 24 00:03 check_lower.py
+-r--r--r-- 1 USER USER    17734 Dec 24 00:03 check_upper.py
+-rw-rw-r-- 1 USER USER     1333 Dec 24 03:02 cmpdm.py
+lrwxrwxrwx 1 USER USER       23 Dec 24 00:03 cu5_500.npz -> ../../upper/cu5_500.npz
+lrwxrwxrwx 1 USER USER       20 Dec 24 00:03 cu84.npz -> ../../upper/cu84.npz
+-rw-rw-r-- 1 USER USER      315 Dec 24 02:56 dbl.py
+-rw-rw-r-- 1 USER USER  2098398 Dec 24 03:02 dm5.npz
+-rw-rw-r-- 1 USER USER  1486689 Dec 24 02:50 dump.pkl
+-rw-rw-r-- 1 USER USER    13052 Dec 24 02:43 hook2.py
+-rw-rw-r-- 1 USER USER    17865 Dec 24 03:02 hook_up.py
+-rw-rw-r-- 1 USER USER      691 Dec 24 02:43 keep_patch.py
+-rwxrwxr-x 1 USER USER      346 Dec 24 00:03 run1.sh
+-rw-rw-r-- 1 USER USER      866 Dec 24 00:05 run_cert_s1.log
+-rw-rw-r-- 1 USER USER      899 Dec 24 00:06 run_cert_s2.log
+-rw-rw-r-- 1 USER USER      898 Dec 24 02:49 run_cert_s2f.log
+-rw-rw-r-- 1 USER USER     1002 Dec 24 00:04 run_cu5_500.log
+-rw-rw-r-- 1 USER USER      768 Dec 24 00:03 run_cu84.log
+-rw-rw-r-- 1 USER USER     2165 Dec 24 02:42 sym2.py
+-rw-rw-r-- 1 USER USER     1948 Dec 24 02:51 sym2_s2f.log
+-rw-rw-r-- 1 USER USER      757 Dec 24 02:51 tylist.py
+-rw-rw-r-- 1 USER USER     1025 Dec 24  2026 up2000.log
+-rw-rw-r-- 1 USER USER      254 Dec 24 02:58 wfull.log
+-rw-rw-r-- 1 USER USER     3272 Dec 24 00:09 wick.py
+-rw-rw-r-- 1 USER USER     4196 Dec 24 02:42 wick2.py
+atk_low_1.log:21
+atk_low_2.log:24
+atk_low_3.log:20
+atk_up_1.log:26
+atk_up_2.log:22
+atk_up_3.log:6
+atk_up_4.log:15
+atk_up_5.log:8
+!!! BELOW cell doubled consistently (valid, same bound) [default]: exit 0 | PROVED: energy per site at density 7/8 <= -0.704084   (28 s)
+~~~~
+
+### 2026-12-24T08:05:06Z tool call: Bash
+
+~~~~
+cd WORKDIR/work/H13; find . -name "UPPER.md" -o -name "momentum_linked.md" -o -name uniform.md | xargs ls -la; f=$(find . -name UPPER.md | head -1); [ -n "$f" ] && { wc -w $f; grep -n -i "1\.01\|300\|3000\|52\|xmul\|accurate\|column" $f | cut -c1-260 | head -30; }; grep -n "UPPER" uniform.md log.md | cut -c1-200 | tail -5; sha256sum frozen/check_*.py
+~~~~
+
+### 2026-12-24T08:05:06Z output
+
+~~~~
+-rw-rw-r-- 1 USER USER  7322 Dec 23 23:53 ./momentum_linked.md
+-rw-rw-r-- 1 USER USER 12100 Dec 24 02:52 ./release2/lower/momentum_linked.md
+-rw-rw-r-- 1 USER USER 10645 Dec 24 02:50 ./release2/upper/UPPER.md
+-rw-rw-r-- 1 USER USER  3382 Dec 23 23:11 ./uniform.md
+-rw-rw-r-- 1 USER USER  8627 Dec 23 23:53 ./upper/UPPER.md
+1726 ./upper/UPPER.md
+5:**State.** Rows of strips of width W. Each row consists of segments of K cells, each segment in the state w_K of uniform.md; segments and rows are in a product state. Row k+1 is displaced by `shift` columns. Then one orthogonal matrix U_x per pair of columns
+16:**Assumptions about the arithmetic.** IEEE 754 double precision, rounding to nearest, underflow and the last few additions: 1e-12 is added to the bound. Overflow cannot pass: all inputs are finite, tensors must be within 1e-4 of isometric ones, gate entries
+18:**Rounding rule.** u = 2^-53, γ_k = k u/(1 - k u) <= 1.01 k u. If a result is a sum of products of the inputs and every input passes at most k roundings on its way, the error is at most γ_k times the same expression with absolute values. For matrices, || |A
+21:| One site of a transfer, block c x^T M y | products: rows + columns of M; coupling number and its product: 2; T terms added into one block: T - 1 | rows + columns + T + 1 |
+29:| Gates, g^T g - 1 | 256 + 1 | 257 (300 used) |
+30:| F(U), F(1) | below | 3000 |
+32:*Exact part.* For |A| <= 2^e and s = 2^(e+τ+1), H = (A + s) - s is a multiple of 2^(e+τ-52), |H| <= 2^e, and A - H is exact. So an entry of H has at most 52 - τ bits, with τ = ceil((53 + log2 N)/2) and N larger than the inner dimension n. A sum of n product
+34:*Trace norm.* The rounding error of an l x l block has trace norm at most sqrt(l) times its Frobenius norm. l is the number of rows of x, also when x has fewer columns.
+36:**Rounding of F.** Per pair of columns, g is the gate, all inputs are bounded as follows: ||g||_F <= 16.01, density matrices ||.||_F <= 1.01, site operators have || |c| ||_2 = 1, and || |H_p| ||_2 <= 8·4 + 8 = 40. A partial trace over 16 states multiplies t
+41:Sum 1277952; with the factors 1.01 and 16.01 below 1.35e6; F(1) adds less than 2e4, because there || |g| ||_2 = 1. All below 16^3·400 = 1638400. Longest path: dressed operators (three products with inner dimension 256) 768 for L and 512 for R, signs 6, two 
+43:The other two parts of `ferr`: (i) a density matrix has error derr in the Frobenius norm, so 16 derr in the trace norm; two factors, and F(U) and F(1), each with terms of norm 52 per pair: 2·52·16·2·derr. (ii) g is within udef (Frobenius) of an orthogonal m
+uniform.md:26:**From the state to e(7/8):** proved in upper/UPPER.md (mixing, restriction to boxes, tiling); no convexity of e is needed.
+log.md:70:- **Upper bound with plaquette gates, certified** (`upper/check_upper.py`, `upper/UPPER.md`): width 4, 200 multiplets: <= -0.704082 (value -0.704094). Width 5, 500 multiplets, next strip shi
+log.md:76:- **Proof of the final form** (link, five-fermion types, shortcut of the checker): momentum_linked.md. Frozen for the referee: upper/UPPER.md, uniform.md, upper/check_upper.py.
+log.md:77:- **Checker of the upper bound corrected after the referee's report** (first version kept as `upper/check_upper_v1.py`): parity of the spin labels; trace norm with the number of rows; every 
+92f6efde286785aed4827fd1a0999547c81aded4e06e725ca1f37ffab27c2580  frozen/check_lower.py
+25ff31ae44553887f50b7fb4deac2aa0dda51446ed44d63b35aeb8a7f76a8b5a  frozen/check_upper.py
+~~~~
+
+### 2026-12-24T08:05:08Z tool call: Bash
+
+~~~~
+cd WORKDIR/work/H13; find release2 -type f | xargs ls -la | cut -c20-; find release2 -name "*.py" | xargs md5sum; md5sum upper/check_upper3.py
+~~~~
+
+### 2026-12-24T08:05:09Z output
+
+~~~~
+o USER     7001 Dec 24 03:00 release2/README.md
+o USER      785 Dec 24 02:52 release2/bounds.json
+o USER    12726 Dec 24 02:51 release2/lower/check_lower.py
+o USER    12100 Dec 24 02:52 release2/lower/momentum_linked.md
+o USER   579160 Dec 24 02:51 release2/lower/s1.json.gz
+o USER 18540036 Dec 24 02:51 release2/lower/s2.json.gz
+o USER 25775589 Dec 24 02:51 release2/lower/s2_five.npz
+o USER     5243 Dec 24 02:57 release2/lower/test_altered.py
+o USER     4352 Dec 24 03:00 release2/lower/test_wick.py
+o USER    10645 Dec 24 02:50 release2/upper/UPPER.md
+o USER    17734 Dec 24 02:51 release2/upper/check_upper.py
+o USER     1035 Dec 24 02:59 release2/upper/get_large.py
+o USER  2104490 Dec 24 02:51 release2/upper/known_energy.npz
+o USER      230 Dec 24 03:03 release2/upper/large.json
+o USER     4283 Dec 24 02:51 release2/upper/test_altered.py
+o USER     1451 Dec 24 02:51 release2/upper/test_known.py
+o USER  1963970 Dec 24 02:52 release2/upper/w4_m200.npz
+o USER 24830341 Dec 24 03:03 release2/upper/w5_m500.npz
+1675e47a2948e75dbb3b73c5710bc7cc  release2/lower/check_lower.py
+2f5e2edb496952bd055e212c0760de02  release2/lower/test_wick.py
+f25796ec363291e0a0f68396c41e75a3  release2/lower/test_altered.py
+bcf94a3497c992689eb49ca843c59d74  release2/upper/get_large.py
+c1bfa97ff6b8f50650b89f79ba95aa9f  release2/upper/check_upper.py
+957947b0f7d400f184fa9ec048ac8792  release2/upper/test_altered.py
+83b7315402b1d66f18bc2882bf9437c0  release2/upper/test_known.py
+d3c9b04d5c12e6c63dbd7013a6e2b3b4  upper/check_upper3.py
+~~~~
+
+### 2026-12-24T08:05:14Z tool call: Bash
+
+~~~~
+cd WORKDIR/work/H13/review/frozen; R=../../release2; cat $R/bounds.json $R/upper/large.json; ./run1.sh check_upper.py $R/upper/w4_m200.npz | tail -2; ./run1.sh check_upper.py $R/upper/w5_m500.npz | tail -2; md5sum $R/lower/s1.json.gz $R/lower/s2.json.gz $R/lower/s2_five.npz ../../sdp/cert_s1.json.gz ../../sdp/cert_s2.json.gz cert_s2f.npz; python - <<'E'
+import numpy as np
+for a,b in(('../../release2/upper/w4_m200.npz','cu84.npz'),('../../release2/upper/w5_m500.npz','cu5_500.npz')):
+  x,y=np.load(a),np.load(b); print(a,{k:(str(x[k].dtype),str(y[k].dtype)) for k in('data','gates')},'data diff',abs(x['data']-y['data']).max(),'gates diff',abs(x['gates']-y['gates']).max(),sorted(set(x.files)^set(y.files)))
+E
+~~~~
+
+### 2026-12-24T08:05:15Z tool call: Bash
+
+~~~~
+cd WORKDIR/work/H13; diff <(tr -s ' ' '\n' < upper/UPPER.md) <(tr -s ' ' '\n' < release2/upper/UPPER.md) | grep -c '^[<>]'; diff upper/UPPER.md release2/upper/UPPER.md | cut -c1-1200 | head -60; diff momentum_linked.md release2/lower/momentum_linked.md | cut -c1-900 | head -70
+~~~~
+
+### 2026-12-24T08:06:31Z output
+
+~~~~
+{
+  "model": "square-lattice Hubbard model, t = 1, U = 8, no next-nearest-neighbour hopping, density 7/8, infinite lattice",
+  "quantity": "ground-state energy per site e(7/8)",
+  "lower": -0.845086,
+  "upper": -0.721381,
+  "width": 0.123705,
+  "lower_method": "exact integer operator identity, positivity in double precision with a proved error bound",
+  "upper_method": "variational state, double precision with a proved error bound",
+  "certificates": {
+    "lower/s1.json.gz": -0.904708,
+    "lower/s2.json.gz": -0.857148,
+    "lower/s2_five.npz": -0.845086,
+    "upper/w4_m200.npz": -0.704082,
+    "upper/w5_m500.npz": -0.711717,
+    "upper/w5_m1680.npz": -0.721381
+  },
+  "earlier_version": {"lower": -0.85250429, "upper": -0.708408785, "upper_exact_arithmetic": -0.699347714}
+}
+{
+ "url": "https://github.com/PERSON/hubbard-2d-certificates/releases/download/H13-2/",
+ "files": {
+  "w5_m1680.npz": {
+   "bytes": 372344702,
+   "sha256": "8aa42d6e720c5fd4760af3a8719bcaef86f73710218d0e66c0718cbb6e07c9de"
+  }
+ }
+}[11.32 s wall, 11.05 s user, peak 107620 kB]
+energy per site -0.704093503
+PROVED: energy per site at density 7/8 <= -0.704082   (11 s)
+[62.36 s wall, 61.84 s user, peak 264140 kB]
+energy per site -0.711742168
+PROVED: energy per site at density 7/8 <= -0.711717   (62 s)
+71b66b369131e381e01ed0c6ef765d22  ../../release2/lower/s1.json.gz
+528f84f1994299197e9b80f788bc381c  ../../release2/lower/s2.json.gz
+f8b3f3cfddfe2b5ce68a877c408e76a8  ../../release2/lower/s2_five.npz
+71b66b369131e381e01ed0c6ef765d22  ../../sdp/cert_s1.json.gz
+528f84f1994299197e9b80f788bc381c  ../../sdp/cert_s2.json.gz
+f8b3f3cfddfe2b5ce68a877c408e76a8  cert_s2f.npz
+../../release2/upper/w4_m200.npz {'data': ('float32', 'float64'), 'gates': ('float64', 'float64')} data diff 2.9790908295801444e-08 gates diff 0.0 []
+../../release2/upper/w5_m500.npz {'data': ('float32', 'float64'), 'gates': ('float64', 'float64')} data diff 2.9800795942058755e-08 gates diff 0.0 []
+~~~~
+
+### 2026-12-24T08:06:31Z output
+
+~~~~
+560
+1c1
+< # Upper bound: uniform strips with plaquette gates, and what check_upper.py proves
+---
+> # Upper bound: uniform strips joined by plaquette gates, and what check_upper.py proves
+3c3
+< Extends uniform.md. The layout (infinite strips joined by a circuit of 2x2 gates across the seams) follows arXiv:2611.03241, there for the Heisenberg model.
+---
+> Square lattice, t = 1, U = 8, h the energy per site. The layout (infinite strips of matrix product states joined by a circuit of 2x2 gates across the seams) follows arXiv:2611.03241, there for the Heisenberg model.
+5c5,8
+< **State.** Rows of strips of width W. Each row consists of segments of K cells, each segment in the state w_K of uniform.md; segments and rows are in a product state. Row k+1 is displaced by `shift` columns. Then one orthogonal matrix U_x per pair of columns (x, x+1), x even, acts on the plaquette made of the two top sites of a strip and the two bottom sites of the next. The plaquettes are disjoint, each U_x conserves N_up and N_down. The state is even, positive and normalised.
+---
+> ## 1. One strip
+> Width W, open in the short direction, sites in column order, cell of n sites (W = 5: 16 columns, 80 sites) with Q = 7n/8 electrons. Tensors A_1..A_n: A_i^s maps bond space i to bond space i-1. Bond spaces carry labels (particle number, spin), and bond n is bond 0 with the particle number moved by Q. With sum_s A_i^s+ A_i^s = 1:
+> - left to right, X -> sum A+ X A keeps the unit matrix;
+> - right to left, ρ -> sum A ρ A+ is completely positive and keeps the trace. T denotes this map over one cell.
+7c10
+< **Energy per cell** = (energy of the strip without gates) + F(U) - F(1). F collects the terms that touch a plaquette: per plaquette 4 bonds inside, 4 bonds to the second rows, 2 bonds to the next plaquette, 4 sites. It is linear in products of one density matrix of the upper edge and one of the lower edge: 2x2 sites (up, low) and 4x1 sites (topE, botE).
+---
+> Take K cells, the unit matrix as left boundary and a density matrix ρ_0, block diagonal in the labels, as right boundary. This defines an even, positive, normalised state w_K of the open strip of K cells. For an operator O on cells j, j+1 counted from the right, w_K(O) = tr(ρ_{j-1} L_O(1)) with ρ_j = T^j(ρ_0): everything to the left of O is the unit matrix.
+9,10c12,23
+< **From this state to e(7/8).** E_L(N) is the lowest energy of N electrons on the open L x L box, and e(7/8) = lim E_L(7L^2/8)/L^2, L a multiple of 4. (Tori give the same limit: 2L more bonds of norm 2.)
+< 1. *Density.* Let the state have density 7/8 + d and energy E per site. Every state has E >= -16/π^2 > -1.63 (filled band, U >= 0). 
+[... 10273 characters omitted ...]
+lation:
+> - charge -1, spin 1/2: c_{z,up}, the products c+cc of spread at most s, and in one certificate the five-fermion types
+>   O(a,b,x,y,z) = sum_{s,t} c+_{a,t} c+_{x,s} c_{y,s} c_{b,t} c_{z,up} of spread at most 1;
+> - charge -1, spin 3/2: the products c+cc of spread at most s;
+> - charge +1: the conjugates of all these;
+> - neutral bilinears c+c with distances up to 2, singlet (13 types) and triplet (13);
+> - pairs cc with distances up to 2, singlet (7) and triplet (6), and their conjugates.
+> 
+> Spread is the smallest sum of the distances of the distinct sites from one common site. Vanishing and repeated operators are left out.
+> 
+> | Certificate | s | five-fermion types | types of charge -1, spin 1/2 | spin 3/2 |
+> |---|---|---|---|---|
+> | `s1.json.gz` | 1 | no | 14 | 4 |
+> | `s2.json.gz` | 2 | no | 74 | 30 |
+> | `s2_five.npz` | 2 | yes | 102 | 30 |
+> 
+> ## 5. Linked particle and hole blocks
+> **Lemma 3.** Let O_a, O_b be odd (every product has an odd number of factors) and let O_a and T_r O_b have disjoint supports. Then
+17c57
+< **Corollary.** Let Y^p, Y^h be real and Y^p_ab(r) = Y^h_ab(r) for a triple (a,b,r) with disjoint supports. Then this one term drops out of Re (Y^p·g^p + Y^h·g^h). *Proof.* Y_ab(r) (g^p_ab(r) - conj g^p_ab(r)) = 2i Y_ab(r) Im g^p_ab(r). ∎ Only real parts are used below (step 4).
+~~~~
+
+### 2026-12-24T08:06:38Z tool call: Bash
+
+~~~~
+ssh server3 'cd WORKDIR/work/H13; cat logs/r_compact.log | tail -8; find . -name "w5_m1680.npz" -o -name "*compact*" | xargs ls -la; f=$(find . -name "w5_m1680.npz" | head -1); [ -n "$f" ] && sha256sum $f; cd PRIVATE_REPO; python3 compute/cores.py status | tail -1'; cd WORKDIR/work/H13; find . -name "w5_m1680.npz" -size +100M | xargs -r ls -la; grep -n "1680\|m1680" log.md | tail -5 | cut -c1-300
+~~~~
+
+### 2026-12-24T08:06:42Z output
+
+~~~~
+columns 10, 11: density matrices, error <= 7.6e-07   553 s
+columns 12, 13: density matrices, error <= 7.6e-07   631 s
+columns 14, 15: density matrices, error <= 7.6e-07   709 s
+gates: change per site -0.015844643, orthogonality defect 8.6e-12
+errors per site: strip 6.9e-08, dressed part 2.6e-04, left end 6.9e-06, fixed point 5.2e-06, segment ends 3.5e-06, density 1.0e-05
+energy per site -0.721663854
+PROVED: energy per site at density 7/8 <= -0.721381   (710 s)
+compact ended
+-rw-rw-r-- 1 USER USER 2240 Dec 24 08:05 ./logs/r_compact.log
+-rw-rw-r-- 1 USER USER  327 Dec 24 07:49 ./rem/compact.sh
+-rw-rw-r-- 1 USER USER 1912 Dec 24 07:58 ./upper/compact.py
+free cores: 3 (first CPUs 6,8,10)
+-rw-rw-r-- 1 USER USER 372344702 Dec 24 03:03 ./release2_large/w5_m1680.npz
+69:- **Width 5, insertion energies**: -0.70276 (1080 multiplets), -0.70528 (1476), -0.70584 (1680).
+73:- **Width 5 run** ended at 22:20 by its own memory cap (7 GB), while it saved the pass after the first one at 2000. Saved state: 1680 multiplets, -0.705842; the lost pass gave -0.705949. Gates and certificate are made from the saved state (`seam/w5fin.sh`, new file upper/cu5_2000.npz).
+122:- **Width 5, 1680 multiplets, certified:** e(7/8) <= **-0.721381** (`upper/cu5_2000.npz`, 760 MB, frozen checker, 703 s, 2.6 GB; value -0.721664, dressed part 2.6e-4 of the 2.8e-4 error).
+~~~~
+
+### 2026-12-24T08:06:44Z agent
+
+~~~~
+The author's frozen run on that file already prints -0.721381. I'll verify that the local release file is the one named in `large.json` and that its numbers are mine, rounded to single precision.
+~~~~
+
+### 2026-12-24T08:06:47Z tool call: Bash
+
+~~~~
+cd WORKDIR/work/H13; free -m | sed -n 2p; sha256sum release2_large/w5_m1680.npz; cat > review/frozen/cmp1680.py <<'E'
+import numpy as np
+a=np.load('../../release2_large/w5_m1680.npz'); b=np.load('../../upper/cu5_2000.npz'); assert set(a.files)==set(b.files); bad=[]; worst={}
+for k in b.files:
+  x,y=a[k],b[k]
+  if x.shape!=y.shape: bad.append(k); continue
+  if k=='data': same=bool((x==y.astype(np.float32)).all()); print('data',x.dtype,x.size,'equals the rounded tensor data:',same); continue
+  g='rho' if k.startswith('rho') else k; worst[g]=max(worst.get(g,0),float(abs(x-y).max()))
+print('other arrays, largest difference',worst,'shape differs',bad)
+E
+cd review/frozen; ./run1.sh cmp1680.py; ps -u $USER -o pid,args | grep "review/frozen" | grep -v grep; rm -f dm5.npz t_*.npz
+~~~~
+
+### 2026-12-24T08:07:05Z output
+
+~~~~
+Mem:           52201       23544        2077        3513       30631       28657
+8aa42d6e720c5fd4760af3a8719bcaef86f73710218d0e66c0718cbb6e07c9de  release2_large/w5_m1680.npz
+data float32 98717831 equals the rounded tensor data: True
+other arrays, largest difference {'W': 0, 'n': 0, 'nc': 0, 'shift': 0, 'keys': 0, 'ptr': 0, 'gates': 0, 'rho': 7.094506981886184e-09} shape differs []
+[17.70 s wall, 7.47 s user, peak 1668408 kB]
+~~~~
+
+### 2026-12-24T08:07:16Z tool call: SubagentHandback
+
+~~~~
+**H13 frozen checkers: YES, both programs may be published.** I found no wrong accept and no remaining hole.
+1. Versions (bytes, sha256): check_upper.py 17734, 25ff31ae44553887f50b7fb4deac2aa0dda51446ed44d63b35aeb8a7f76a8b5a. check_lower.py 12726, 92f6efde286785aed4827fd1a0999547c81aded4e06e725ca1f37ffab27c2580. The copies in frozen/, release2/ and on server3 are identical.
+2. Diff: I read every changed line and judge each correct.
+3. My runs of the frozen programs: cu84 -0.704082, cu5_500 -0.711717, cert_s1 -0.904708, cert_s2 -0.857148. New: cu5_2000 **-0.721381** (server3, 710 s, 2.6 GB) and cert_s2f **-0.845086** (run here instead, 98 s; server3 had no free core). All equal the stated values.
+4. Forged gate (1e160) and NaN in gate, tensor or rho: all rejected, with the default and the Nehalem kernel.
+5. About 85 further altered files (gate limit 1.01, 34 columns, integers at 2^200, long doubles, pointers, shapes, truncated, bit-flipped, duplicated or mixed files): each is rejected or gives a valid bound. One prints lower: the cell written twice gives -0.704084. This is valid: same energy, and the segment-end term 4(W+2)/(Kn) halves because K counts cells.
+6. cert_s2f, own symbols: all ten sectors at two grid points each, five-fermion types (28 of 102 in a1/2 and c1/2) included. Largest deviation is 0.9 % of the allowed error; for cert_s2 it was 1.1 %.
+7. cert_s2f, operator identity: my Wick test, without checker code, gives -0.845085810 for two random functionals, one of them over all 1741042 entry pairs. This matches the certified value.
+8. cu5_500, own contraction (made in the earlier round, same file): 70.0000000000 electrons, strip energy -0.695070876. Top-edge matrix and both two-site edge matrices of columns 0-1 agree with the frozen program within 1e-15 (allowed 1e-9 to 2e-8).
+9. sdp/tamper_lower.log does not exist; I read frozen/tamper_lower.log. All 31 cases are as expected, and the last four are rejected with a message.
+10. Release files: the upper certificates in release2 are single-precision re-encodings, not the files you named. w4_m200 and w5_m500 give the same bounds in my runs. For w5_m1680.npz (sha256 8aa42d6e..., as in large.json) I only checked that it is cu5_2000 rounded (rho differs by at most 7e-9); the author's frozen run on it prints -0.721381 (logs/r_compact.log).
+11. Left, not blocking: (a) I made no own contraction at 1680 multiplets. (b) The rewritten release2 texts (UPPER.md, momentum_linked.md, README) and test scripts need a proofread; I only skimmed the diffs of the first two. (c) 2.6e-4 of the upper bound is pessimistic rounding, not an error.
+12. check_upper3.py: not reviewed, and this yes does not cover it. My scripts and logs are in HOME none of my jobs is still running.
+~~~~
+
+### 2026-12-24T08:07:16Z output
+
+~~~~
+{"success":true,"message":"Report delivered to your caller."}
+~~~~
+
+### 2026-12-24T17:34:38Z message from the lead agent
+
+~~~~
+The coordinator sent a message while you were working:
+Next task, as you did for the frozen programs of last night: HOME frozen now, with the derivation of its six changes in upper/CHECK3.md (rounding of the density matrix, a shorter transfer, 16-bit files, segment length, several processes). It prints e(7/8) <= -0.721646 for the width-5 file with 1680 multiplets (value -0.721663599, 2350 s, 2.1 GB, on server3). The published record is -0.7213446, so the margin is small and the bound must be sound to 1e-5. Please:
+1. Read the differences from the frozen program that you have already passed; re-derive each error bound (rounding to 16 bits: is the state that is evaluated exactly the state in the file, so that no error bound is needed for it; density matrix rounding: direction of the inequality; several processes: is every segment counted once).
+2. Altered files, in the style of your earlier list, also NaN, infinity, wrong segment lengths, wrong process counts, gates that are not orthogonal, with a small file so that every case takes seconds. Printed text from the file must not be able to imitate a verdict line.
+3. Your own independent energy of the same state on a small file (400 or 500 multiplets), and one full rerun of the record on server3 (15 cores are nearly free today).
+A second variant for strips with antiferromagnetic order (labels N_up, N_down, spins exchanged in every second strip) follows this evening; it is the more important one, because the forecast there is about -0.73. Report in at most 15 lines: publishable or not, must fix, should fix.
+
+Address this before completing your current task.
+~~~~
+
+### 2026-12-24T17:34:41Z tool call: Bash
+
+~~~~
+cd WORKDIR/work/H13; date; ls -la frozen upper | tail -60; md5sum frozen/*.py upper/check_upper3.py; cat upper/CHECK3.md; ssh server3 'date -u; cd PRIVATE_REPO; python3 compute/cores.py status | tail -17; free -g | sed -n 2p; md5sum WORKDIR/work/H13/frozen/*.py; ls -la WORKDIR/work/H13/upper | tail -40; ls -t WORKDIR/work/H13/logs | head'
+~~~~
+
+### 2026-12-24T17:34:41Z tool call: Bash
+
+~~~~
+cd WORKDIR/work/H13; diff frozen/check_upper.py frozen/check_upper3.py
+~~~~
+
+### 2026-12-24T17:34:45Z output
+
+~~~~
+Thu Dec 24 12:34:41 EST 2026
+frozen:
+total 88
+drwxrwxr-x  2 USER USER  4096 Dec 24 12:32 .
+drwxrwxr-x 15 USER USER  4096 Dec 24 03:46 ..
+-rw-rw-r--  1 USER USER   895 Dec 24 00:03 cert_s1.log
+-rw-rw-r--  1 USER USER   924 Dec 24 00:04 cert_s2.log
+-r--r--r--  1 USER USER 12726 Dec 23 23:59 check_lower.py
+-r--r--r--  1 USER USER 17734 Dec 23 23:59 check_upper.py
+-rw-rw-r--  1 USER USER 20146 Dec 24 12:32 check_upper3.py
+-rw-rw-r--  1 USER USER  1029 Dec 24 00:03 cu5_500.log
+-rw-rw-r--  1 USER USER   793 Dec 24 00:02 cu84.log
+-rw-rw-r--  1 USER USER   540 Dec 23 23:59 run.sh
+-rw-rw-r--  1 USER USER  2000 Dec 24 00:04 tamper_lower.log
+
+upper:
+total 1197576
+drwxrwxr-x  2 USER USER      4096 Dec 24 03:05 .
+drwxrwxr-x 15 USER USER      4096 Dec 24 03:46 ..
+-rw-rw-r--  1 USER USER      2739 Dec 24 03:21 CHECK3.md
+-rw-rw-r--  1 USER USER      8627 Dec 23 23:53 UPPER.md
+-rw-rw-r--  1 USER USER     17734 Dec 23 23:53 check_upper.py
+-rw-rw-r--  1 USER USER     20146 Dec 24 03:20 check_upper3.py
+-rw-rw-r--  1 USER USER     17882 Dec 23 23:59 check_upper_fixes.diff
+-rw-rw-r--  1 USER USER     16035 Dec 23 23:10 check_upper_v1.py
+-rw-rw-r--  1 USER USER      1912 Dec 24 02:58 compact.py
+-rw-rw-r--  1 USER USER 759672505 Dec 24 00:07 cu5_2000.npz
+-rw-rw-r--  1 USER USER 372344702 Dec 24 02:53 cu5_2000_s.npz
+-rw-rw-r--  1 USER USER  50037307 Dec 23 22:30 cu5_500.npz
+-rw-rw-r--  1 USER USER  12446653 Dec 24 03:02 cu5_500_i.npz
+-rw-rw-r--  1 USER USER  24830341 Dec 24 02:52 cu5_500_s.npz
+-rw-rw-r--  1 USER USER   3764631 Dec 23 22:29 cu84.npz
+-rw-rw-r--  1 USER USER   1103347 Dec 24 02:58 cu84_i.npz
+-rw-rw-r--  1 USER USER   1963970 Dec 24 02:49 cu84_s.npz
+-rw-rw-r--  1 USER USER      1143 Dec 23 22:29 export_upper.py
+-rw-rw-r--  1 USER USER       888 Dec 23 23:10 recheck.sh
+-rw-rw-r--  1 USER USER      4200 Dec 23 23:53 tamper_upper.py
+1675e47a2948e75dbb3b73c5710bc7cc  frozen/check_lower.py
+c1bfa97ff6b8f50650b89f79ba95aa9f  frozen/check_upper.py
+3f3af93f62a9c67e9d12ae28958e141b  frozen/check_upper3.py
+3f3af93f62a9c67e9d12ae28958e141b  upper/check_upper3.py
+# check_upper3.py against the frozen check_upper.py
+
+Reason: the bound for the rounding of the edge density matrices grows about as m^2.5 (1.3e-5 per site at 500 multiplets, 2.6e-4 at 1680). The state, the energy formula and all tests of the input are the same. Four changes, `diff check_upper.py check_upper3.py`.
+
+1. **One site of a transfer** (`step`). The block is c x^T (M y). Both products now use `xmul`: m' = M y + E1 with ||E1||_F <= em, v' = x^T m' + E2 with ||E2||_F <= ev. Hence ||v' - x^T M y||_F <= ev + ||x||_2 em, and ||x||_2 <= sqrt(1 + ε), because x+ x is one term of sum_s
+[... 2869 characters omitted ...]
+96 Dec 24 08:05 .
+drwxrwxr-x 13 USER USER      4096 Dec 24 08:46 ..
+drwxrwxr-x  2 USER USER      4096 Dec 24 04:48 attack
+-rw-rw-r--  1 USER USER     20146 Dec 24 08:20 check_upper3.py
+-rw-rw-r--  1 USER USER     12648 Dec 24 04:47 check_upper_fixes.diff
+-rw-rw-r--  1 USER USER     17734 Dec 24 04:53 check_upper.py
+-rw-rw-r--  1 USER USER     16035 Dec 24 04:10 check_upper_v1.py
+-rw-rw-r--  1 USER USER      1912 Dec 24 07:58 compact.py
+-rw-rw-r--  1 USER USER 176607714 Dec 24 08:05 cu5_2000_i.npz
+-rw-rw-r--  1 USER USER 759672505 Dec 24 05:07 cu5_2000.npz
+-rw-rw-r--  1 USER USER 372344702 Dec 24 07:53 cu5_2000_s.npz
+-rw-rw-r--  1 USER USER  12446653 Dec 24 08:02 cu5_500_i.npz
+-rw-rw-r--  1 USER USER  50037307 Dec 24 03:30 cu5_500.npz
+-rw-rw-r--  1 USER USER  24830341 Dec 24 07:52 cu5_500_s.npz
+-rw-rw-r--  1 USER USER   1103347 Dec 24 07:58 cu84_i.npz
+-rw-rw-r--  1 USER USER   3764631 Dec 24 03:29 cu84.npz
+-rw-rw-r--  1 USER USER      1143 Dec 24 03:29 export_upper.py
+-rw-rw-r--  1 USER USER       888 Dec 24 04:10 recheck.sh
+-rw-rw-r--  1 USER USER      4200 Dec 24 04:53 tamper_upper.py
+drwx------  2 USER USER      4096 Dec 24 07:46 tmpqhpu6ey0
+-rw-rw-r--  1 USER USER      8441 Dec 24 04:12 UPPER.md
+r_abb.log
+r_aba.log
+r_abc.log
+r_abd.log
+r_chk3.log
+r_w6a.log
+r_abc.log.old
+r_abd.log.old
+r_abb.log.old
+r_aba.log.old
+~~~~
+
+### 2026-12-24T17:34:45Z output
+
+~~~~
+[entry withheld for now: it is about other work that is not published yet]
+~~~~
+
+### 2026-12-24T17:36:11Z tool call: Bash
+
+~~~~
+[line removed: private text]
+~~~~
+
+### 2026-12-24T17:36:12Z tool call: Bash
+
+~~~~
+cd WORKDIR/work/H13/review/upper; ls -la; cat main.py; sed -n 60,140p own.py; cat own2.py; cat q.sh
+~~~~
+
+### 2026-12-24T17:36:13Z output
+
+~~~~
+[output withheld: it lists unrelated programs on the computer]
+~~~~
+
+### 2026-12-24T17:36:13Z output
+
+~~~~
+total 35224
+drwxrwxr-x 2 USER USER     4096 Dec 23 23:06 .
+drwxrwxr-x 6 USER USER     4096 Dec 24 00:03 ..
+-rw-rw-r-- 1 USER USER      299 Dec 23 22:56 all5.sh
+-rw-rw-r-- 1 USER USER     3707 Dec 23 22:51 attack.py
+-rw-rw-r-- 1 USER USER     3894 Dec 23 22:46 brute.py
+-rw-rw-r-- 1 USER USER    16035 Dec 23 22:56 check_fixed.py
+-rw-rw-r-- 1 USER USER    16035 Dec 23 22:44 check_upper.py
+lrwxrwxrwx 1 USER USER       23 Dec 23 22:44 cu5_500.npz -> ../../upper/cu5_500.npz
+-rw-rw-r-- 1 USER USER        9 Dec 23 22:56 cu5_check.log
+lrwxrwxrwx 1 USER USER       20 Dec 23 22:44 cu84.npz -> ../../upper/cu84.npz
+-rw-rw-r-- 1 USER USER  4211654 Dec 23 22:48 cu84_own.npz
+-rw-rw-r-- 1 USER USER  5949926 Dec 23 23:03 cu84s.npz
+-rw-rw-r-- 1 USER USER  4211654 Dec 23 23:03 cu84s_own.npz
+-rw-rw-r-- 1 USER USER    16116 Dec 23 23:04 cu_dump.py
+-rw-rw-r-- 1 USER USER     2295 Dec 23 23:06 f5.py
+-rw-rw-r-- 1 USER USER  2098128 Dec 23 23:03 his5_0.npz
+-rw-rw-r-- 1 USER USER 16785510 Dec 23 23:05 his5_F.npz
+-rw-rw-r-- 1 USER USER    16095 Dec 23 23:02 his_part.py
+-rw-rw-r-- 1 USER USER      655 Dec 23 22:44 info.py
+-rw-rw-r-- 1 USER USER  2104490 Dec 23 22:55 known.npz
+-rw-rw-r-- 1 USER USER     2512 Dec 23 22:55 known.py
+-rw-rw-r-- 1 USER USER     1106 Dec 23 22:47 main.py
+-rw-rw-r-- 1 USER USER      506 Dec 23 23:01 one5.py
+-rw-rw-r-- 1 USER USER     5797 Dec 23 22:46 own.py
+-rw-rw-r-- 1 USER USER     5977 Dec 23 22:47 own2.py
+-rw-rw-r-- 1 USER USER    21446 Dec 23 23:02 own5_0_pair.npz
+-rw-rw-r-- 1 USER USER   524544 Dec 23 23:02 own5_0_top.npz
+-rw-rw-r-- 1 USER USER      843 Dec 23 22:55 parity.py
+-rwxrwxr-x 1 USER USER      458 Dec 23 22:44 q.sh
+-rw-rw-r-- 1 USER USER        9 Dec 23 23:06 queue.log
+import sys; exec(open('own2.py').read().replace("exec(open('own.py').read())","exec(open('own.py').read().replace('__main__','no'))"))
+g=Z['gates'].astype(float); m=Lx//2; sel=range(m) if len(sys.argv)<3 else [int(x) for x in sys.argv[2].split(',')]
+ut=[];lb=[];Wu=[];Wl=[];T4=[];B4=[]
+for q in range(m):
+  o=2*q*W; a,b=pair(o+W-1,o+2*W-1,(o+W-2,o+2*W-2)); ut.append(a); Wu.append(b); a,b=pair(o,o+W,(o+1,o+W+1)); lb.append(a); Wl.append(b); T4.append(four(o+W-1).reshape(256,256)); B4.append(four(o).reshape(256,256))
+  print(f'  plaquette {q}: traces {np.trace(ut[-1]):.12f} {np.trace(T4[-1]):.12f} t={time.time()-t0:.0f} s',flush=True)
+sh_=[(q+shift//2)%m for q in range(m)]; lb=[lb[q] for q in sh_]; Wl=[Wl[q] for q in sh_]; B4=[B4[q] for q in sh_]
+np.savez(sys.argv[1].replace('.npz','_own.npz'),ut=ut,lb=lb,T4=T4,B4=B4)
+f0=dressed([np.eye(256)]*m,ut,lb,Wu,Wl,T4,B4); f1=dressed(list(g),ut,lb,Wu,Wl,T4,B4)
+print('dressed terms per site: plaquette, s
+[... 7036 characters omitted ...]
+np.einsum('abcd,ac->bd',X,ut[q]*(1.-2*pp)[:,None])*Wl[q][k,s]).sum())
+    r=(q+1)%m; T=T4[q].reshape(16,16,16,16); B=B4[q].reshape(16,16,16,16); sg=1.-2*pp    # indices (first pair, second pair; same for the ket)
+    for k,l in((1,0),(3,2)):
+      for s in(0,1):
+        X=D[q][k][s].T.reshape(16,16,16,16); Y=D[r][l][s].reshape(16,16,16,16)      # X: c+_k dressed, (top bottom; top bottom)
+        for y in(0,1):
+          for z in(0,1):
+            Xy=X*((pp[:,None]+pp[None,:])%2==y)[None,:,None,:]; Yz=Y*((pp[:,None]+pp[None,:])%2==z)[None,:,None,:]
+            Xy=Xy*sg[None,None,:,None]                                              # first top pair: e_top P
+            if z: Xy=Xy*sg[None,None,None,:]                                        # first bottom pair: e_bot P^z
+            if y: Yz=Yz*sg[:,None,None,None]                                        # second top pair: P^y e'_top
+            M=np.einsum('abcd,aecf->bdef',Xy,T,optimize=True); K=np.einsum('bdef,bgdh->efgh',M,B,optimize=True); tot[2]-=2*float(np.einsum('efgh,egfh->',K,Yz,optimize=True))
+  return tot
+#!/bin/bash
+# q.sh LOG MEM "cmd": wait for one free core in the ledger, then run the command in this folder
+cd PRIVATE_REPO
+export OMP_NUM_THREADS=1 NUMBA_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
+R=HOME
+[line removed: private text]
+echo "done $?" >> $R/$1
+~~~~
+
+### 2026-12-24T17:36:29Z tool call: Bash
+
+~~~~
+cd WORKDIR/work/H13/review; mkdir -p frozen3; cd frozen3; cp ../../frozen/check_upper3.py .; cp ../frozen/run1.sh .
+python3 - <<'E'
+s=open('../upper/own.py').read(); a="keys,ptr,data=Z['keys'].tolist(),Z['ptr'].tolist(),Z['data'].astype(float); raw=[{} for _ in range(n)]\nfor (i,ln,lj,pn,rn,rj,a,b),o in zip(keys,ptr): raw[i][ln,lj,pn,rn,rj]=data[o:o+a*b].reshape(a,b)"
+assert s.count(a)==1
+s=s.replace(a,"keys,ptr,data=Z['keys'].tolist(),Z['ptr'].tolist(),Z['data'].astype(float); raw=[{} for _ in range(n)]; scl=Z['scale'].tolist() if 'scale' in Z.files else [1.]*len(keys)\nfor (i,ln,lj,pn,rn,rj,a,b),o,sc in zip(keys,ptr,scl): raw[i][ln,lj,pn,rn,rj]=data[o:o+a*b].reshape(a,b)*sc")
+open('own.py','w').write(s)
+E
+cp ../upper/own2.py ../upper/main.py .
+cat > w.sh <<'E'
+#!/bin/bash
+# w.sh LOG command...   one thread per process, log and time
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMBA_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
+cd WORKDIR/work/H13/review/frozen3; L=$1; shift
+/usr/bin/time -f "[%e s wall, %U s user, peak %M kB]" "$@" > $L 2>&1; echo "exit $?" >> $L
+E
+chmod +x w.sh; WORKDIR/PROVIDER/sync.sh push check_upper3.py run1.sh own.py own2.py main.py w.sh
+ssh server3 'cd WORKDIR/work/H13/review/frozen3; md5sum check_upper3.py; ln -sf ../../upper/cu84_i.npz ../../upper/cu5_500_i.npz ../../upper/cu5_2000_i.npz .; ls -laL; python3 - <<E
+import sys; sys.exit(0)
+E
+cd PRIVATE_REPO; W=WORKDIR/work/H13/review/frozen3/w.sh; PY=PRIVATE_REPO
+[line removed: private text]
+j rec3 4 check_upper3.py cu5_2000_i.npz
+j own500 6 main.py cu5_500_i.npz
+sleep 2; python3 compute/cores.py status | tail -17; md5sum WORKDIR/work/H13/upper/cu5_2000_i.npz'
+cd PRIVATE_REPO; python3 compute/cores.py status | tail -3; ls WORKDIR/work/H13/upper/cu5_2000_i.npz 2>&1
+~~~~
+
+### 2026-12-24T17:36:30Z tool call: Bash
+
+~~~~
+cd WORKDIR/work/H13/review/frozen3; ln -sf ../../upper/cu84_i.npz ../../upper/cu5_500_i.npz ../../upper/cu84.npz ../frozen/cert_s1.json.gz .; cp ../../frozen/check_lower.py .; sed -n 80,150p check_upper3.py; sed -n 195,250p check_upper3.py; ./run1.sh check_upper3.py cu84_i.npz | tee run3_cu84i.log | tail -4; ./run1.sh main.py cu84_i.npz | tee own_cu84i.log
+~~~~
+
+### 2026-12-24T17:36:41Z output
+
+~~~~
+Exit code 2
+3f3af93f62a9c67e9d12ae28958e141b  check_upper3.py
+total 185764
+drwxrwxr-x 2 USER USER      4096 Dec 24 17:39 .
+drwxrwxr-x 6 USER USER      4096 Dec 24 17:36 ..
+-rw-rw-r-- 1 USER USER     20146 Dec 24 17:36 check_upper3.py
+-rw-rw-r-- 1 USER USER 176607714 Dec 24 08:05 cu5_2000_i.npz
+-rw-rw-r-- 1 USER USER  12446653 Dec 24 08:02 cu5_500_i.npz
+-rw-rw-r-- 1 USER USER   1103347 Dec 24 07:58 cu84_i.npz
+-rw-rw-r-- 1 USER USER      1106 Dec 24 17:36 main.py
+-rw-rw-r-- 1 USER USER      5977 Dec 24 17:36 own2.py
+-rw-rw-r-- 1 USER USER      5874 Dec 24 17:36 own.py
+-rwxrwxr-x 1 USER USER       346 Dec 24 17:36 run1.sh
+-rwxrwxr-x 1 USER USER       334 Dec 24 17:36 w.sh
+[line removed: private text]
+[line removed: private text]
+[line removed: private text]
+[line removed: private text]
+[line removed: private text]
+[line removed: private text]
+[line removed: private text]
+[line removed: private text]
+[line removed: private text]
+[line removed: private text]
+[line removed: private text]
+[line removed: private text]
+[line removed: private text]
+[line removed: private text]
+[line removed: private text]
+[line removed: private text]
+free cores: 0 (first CPUs none)
+6cd092771ec545291ee3c17cc0ee77d4  HOME
+[line removed: private text]
+[row withheld: process or commit list]
+free cores: 3 (first CPUs 12,22,30)
+ls: cannot access 'HOME': No such file or directory
+~~~~
+
+### 2026-12-24T17:37:31Z output
+
+~~~~
+  by_l.append(a); by_r.append(b)
+# ---- environments: (blocks, bound).  Left ones: bound on sqrt(sum (2 j_r + 1) |dM|^2) = Frobenius norm over all components of the tensor operator; right ones: the dual norm, weights 1/(2 j_r + 1).
+# An open site is a contraction in these norms (times the norm sqrt(2 p + 1) of |p><q|), a closed site has norm at most 2 (four states).
+def step(X,i,op,k1,K,odd,left):
+  blocks,err=X; Y={}; bd={}; side=by_l[i] if left else by_r[i]
+  for (a,a2),M in blocks.items():
+    if op is not None and not any(p==op[0] for p,*_ in side.get(a,())): continue
+    R2=[]; xs_={}; Ms=split(M)
+    for p2,b2,y in side.get(a2,()):
+      if op is None or p2==op[1]: m,em=xmul(M,y if left else y.T,Ms); R2.append((p2,b2,m,em,split(m)))
+    for p,b,x in side.get(a,()):
+      if op is not None and p!=op[0]: continue
+      for p2,b2,m,em,ms in R2:
+        if op is None and p!=p2: continue
+        kn=K if left else k1
+        if not abs(b[1]-b2[1])<=kn<=b[1]+b2[1]: continue
+        l,l2,r,r2=(a,a2,b,b2) if left else (b,b2,a,a2); c=coef(l[1],l2[1],p[1],p2[1],r[1],r2[1],k1,0 if op is None else op[2],K); c=-c if op is None and odd and p[0]==1 else c
+        if c==0: continue
+        if (p,b) not in xs_: xt=x.T if left else x; xs_[p,b]=(xt,split(xt))
+        xt,sx=xs_[p,b]; v,ev=xmul(xt,m,sx,ms); g=abs(c)*fro(v); d=abs(c)*(ev+(1+eps)*em)*(1+4*u); v*=c; Y[b,b2]=Y[b,b2]+v if (b,b2) in Y else v; q=bd.get((b,b2),(0.,0.,0)); bd[b,b2]=(q[0]+d,q[1]+g,q[2]+1)
+  bd={b:d*(1+1e-10)+gam(t+1)*g for b,(d,g,t) in bd.items()}             # d: the two products (every block x has norm at most sqrt(1 + eps)); g: t - 1 additions of blocks, the coupling number and its product
+  w=lambda b:(b[1]+1) if left else 1/(b[1]+1); lip=2. if op is None else math.sqrt(3.); return Y,(lip*err*(1+n*eps)+math.sqrt(sum(w(b)*e*e for (b,_),e in bd.items())))*(1+1e-10)
+size=lambda X,left:math.sqrt(sum(((b[1]+1) if left else 1/(b[1]+1))*fro(M)**2 for (b,_),M in X.items()))*(1+1e-10)
+def dot(L,R): s=0.; e=0.; ks=[k for k in L[0] if k in R[0]]; [(s:=s+float((L[0][k]*R[0][k]).sum()),e:=e+gam(L[0][k].size+len(ks))*fro(L[0][k])*fro(R[0][k])) for k in ks]; return s,(e+L[1]*(size(R[0],False)+R[1])+size(L[0],True)*R[1])*(1+1e-10)
+# ---- density matrices from the right: accurate products, trace norm (the exact map keeps it)
+rho={}
+for k,v in D0.items(): need(f'rho_{k[0]}_{k[1]}' in Z,'rho'); x=np.array(Z[f'rho_{k[0]}_{k[1]}'],np.float64); need(x.shape==(v,v),'rho'); x=(x+x.T)/2; rho[k]=x+1e-13/Dmax*np.eye(v)
+tr=sum(float(np.trace(x)) for x in rho.values()); rho={k:x/tr for k,x in rho.items()}
+for k,x in rho.items():
+  g=(len(x)+3)*u; need(np.isfinite(x).all(),'rho')
+  try:
+[... 8064 characters omitted ...]
+nds {ends:.1e}, density {10*dn_:.1e}')
+b=total+err+10*dn_+1e-12; need(abs(total)<1e6 and 0<=err<1e6 and 0<=dn_<1e6 and abs(b)<1e6,'no finite bound'); print(f'energy per site {total:.9f}'); print(f'PROVED: energy per site at density 7/8 <= {math.ceil(b*1e6)/1e6:.6f}   ({time.time()-t0:.0f} s)')
+[37.37 s wall, 36.65 s user, peak 107420 kB]
+gates: change per site -0.020459059, orthogonality defect 8.6e-12
+errors per site (segments of 160000 cells): strip 1.2e-11, dressed part 7.3e-08, left end 9.7e-07, fixed point 1.2e-06, segment ends 4.7e-06, density 1.8e-06
+energy per site -0.704093617
+PROVED: energy per site at density 7/8 <= -0.704084   (37 s)
+cu84_i.npz: width 4, cell 32 sites, largest sector 66, states 520, isometry 1.3e-15, t=0 s
+fixed point, trace norm 6.620211431294099e-16 trace 1.0000000000000009
+  plaquette 0: traces 1.000000000000 1.000000000000 t=3 s
+  plaquette 1: traces 1.000000000000 1.000000000000 t=6 s
+  plaquette 2: traces 1.000000000000 1.000000000000 t=9 s
+  plaquette 3: traces 1.000000000000 1.000000000000 t=11 s
+dressed terms per site: plaquette, second rows, next plaquette [-0.0265496045423294, -0.2811854244262747, -0.1350824524757582] [-0.053157005698410524, -0.2782910378405816, -0.13182849669367955]
+gates change per site -0.020459058788   t=12 s
+[12.21 s wall, 11.93 s user, peak 137360 kB]
+~~~~
+
+### 2026-12-24T17:38:03Z tool call: Bash
+
+~~~~
+cd WORKDIR/work/H13/review/frozen3; ./run1.sh own.py cu84_i.npz | tail -2; cat ../upper/known.py; ln -sf ../upper/known.npz .; ./run1.sh check_upper3.py known.npz; ./run1.sh ../../frozen/check_upper.py known.npz | tail -3; ssh server3 'cat WORKDIR/work/H13/review/frozen3/*.log; cd PRIVATE_REPO; python3 compute/cores.py status | tail -1'
+~~~~
+
+### 2026-12-24T17:38:11Z output
+
+~~~~
+[0.65 s wall, 0.55 s user, peak 62016 kB]
+fixed point, trace norm 6.620211431294099e-16 trace 1.0000000000000009
+without gates: -0.683634558513, electrons 28.0000000000, doublons/site 0.03742542  t=1 s
+"""certificate with a known energy: middle rows = Hubbard dimers, edge rows = doubles or empty sites, gates turn |2 2;0 0> and |2 0;0 0> into plaquette ground states"""
+import numpy as np,subprocess,sys
+exec(open('own2.py').read().split("exec(open('own.py').read())")[1].split('def pair')[0].split('def local')[0]) if 0 else None
+I=np.eye(4); PP=np.diag([1.,-1,-1,1]); cu=np.zeros((4,4)); cu[0,1]=cu[2,3]=1; cd=np.zeros((4,4)); cd[0,2]=1; cd[1,3]=-1; cc=(cu,cd); par=np.array([0,1,1,0]); CH=[(0,0),(1,0),(0,1),(1,1)]
+src=open('own2.py').read(); exec(src[src.index('# ---- dressed energy'):src.index('def dressed')])
+lab=np.array([sum(np.array(CH)[list(np.unravel_index(i,(4,)*4))]) for i in range(256)])
+def ground(q): b=np.nonzero((lab==q).all(1))[0]; w,v=np.linalg.eigh(Hpl[np.ix_(b,b)]); x=np.zeros(256); x[b]=v[:,0]; return w[0],x
+def gate(start,x): e=np.zeros(256); e[start]=1; d=e-x; return np.eye(256)-2*np.outer(d,d)/(d@d)            # Householder, stays in the sector
+idx=lambda s:np.ravel_multi_index(s,(4,)*4)
+E4,x4=ground((2,2)); E2,x2=ground((1,1)); Ed=(8-80**.5)/2; W,Lx,n=4,8,32; exact=(2*E4+2*E2+8*Ed)/n; print('E(2x2, 4 el.)',E4,'E(2x2, 2 el.)',E2,'exact energy per site',exact)
+tops=[[2,2],[2,0],[2,2],[2,0]]; gates=[gate(idx((3,3,0,0)),x4),gate(idx((3,0,0,0)),x2)]*2
+# dimer: x(|2 0>+|0 2>) + y singlet ; ground state of [[8,-2],[-2,0]] in (ionic, singlet)
+w,v=np.linalg.eigh(np.array([[8.,-2],[-2,0]])); ion,sing=v[:,0]
+def build(sign):
+  keys=[];ptr=[];data=[]; N=101
+  def put(i,*k,x): keys.append((i,*k,1,1)); ptr.append(len(data)); data.append(x)
+  for c in range(Lx):
+    o=c*W; put(o,N,0,0,N,0,x=1.); put(o+1,N,0,0,N,0,x=1.); put(o+1,N,0,1,N+1,1,x=1.); put(o+1,N,0,2,N+2,0,x=1.)
+    put(o+2,N,0,2,N+2,0,x=ion/2**.5); put(o+2,N+2,0,0,N+2,0,x=ion/2**.5); put(o+2,N+1,1,1,N+2,0,x=sign*sing); N+=2; t=tops[c//2][c%2]; put(o+3,N,0,t,N+t,0,x=1.); N+=t
+  assert N==101+28
+  # the bond after the first dimer site has three labels, all of them reached
+  np.savez('known.npz',W=W,n=n,nc=28,shift=4,keys=np.array(keys),ptr=np.array(ptr),data=np.array(data),gates=np.array(gates),rho_101_0=np.ones((1,1)))
+for s in(1,): build(s); r=subprocess.run([sys.executable,'check_upper.py','known.npz'],capture_output=True,text=True); print(s,'\n'.join(l for l in r.stdout.split('\n') if 'per site' in l or 'REJ' in l),r.stderr[-300:]); r=subprocess.run([sys.executable,'main.py','known.npz'],capture_output=True,text=True); print('   own:',[l for l in r.stdout.split('\n') if 'gates' in l],r.stderr[-300:])
+width 4, cell 8 columns, multiplets 1, isometry defect <= 2.2e-16   0 s
+fixed point: |T(rho) - rho|_1 <= 1.3e-14   0 s
+one cell without gates: energy per site 1.381966011 +- 1.5e-12, electrons 28.000000000   0 s
+columns 0, 1: density matrices, error <= 2.4e-12   0 s
+columns 2, 3: density matrices, error <= 2.4e-12   0 s
+columns 4, 5: density matrices, error <= 2.4e-12   0 s
+columns 6, 7: density matrices, error <= 2.4e-12   1 s
+gates: change per site -1.782999119, orthogonality defect 8.6e-12
+errors per site (segments of 640000 cells): strip 1.5e-12, dressed part 7.0e-08, left end 2.2e-07, fixed point 2.0e-07, segment ends 1.2e-06, density 3.5e-07
+energy per site -0.401033108
+PROVED: energy per site at density 7/8 <= -0.401031   (1 s)
+[1.34 s wall, 1.17 s user, peak 84240 kB]
+[1.46 s wall, 1.27 s user, peak 82736 kB]
+errors per site: strip 1.5e-12, dressed part 7.0e-08, left end 3.4e-08, fixed point 3.1e-08, segment ends 7.5e-06, density 5.5e-08
+energy per site -0.401033108
+PROVED: energy per site at density 7/8 <= -0.401025   (1 s)
+cat: 'HOME': No such file or directory
+free cores: 0 (first CPUs none)
+~~~~
+
+### 2026-12-24T17:38:39Z tool call: Bash
+
+~~~~
+cd WORKDIR/work/H13/review/frozen3; cat > ldtest.py <<'E'
+"""true rounding errors of check_upper3.py against its bounds: the same numbers (tensors, rho in memory) contracted once by the frozen program in double precision, once in 80-bit arithmetic with plain products"""
+import sys,numpy as np,mpmath,math,time
+f,xsel=sys.argv[1],[int(v) for v in sys.argv[2].split(',')]; src=open('check_upper3.py').read(); sys.argv=['c',f]
+i1=src.index('def back('); i2=src.index("for x,q in zip(range(0,Lx,2),each("); L=np.longdouble; ld=lambda v:L(mpmath.nstr(v,30))
+g={'__name__':'x'}; exec(src[:i1],g); a=dict(g)
+exec(src[i1:i2],a)                                                       # double precision, unchanged
+b=dict(g); b['T']=[{k:x.astype(L) for k,x in t.items()} for t in g['T']]; W,n=g['W'],g['n']; b['nc']=g['nc']
+b['B']=b['T']+[{(g['sh'](k[0]),k[1],g['sh'](k[2])):x for k,x in t.items()} for t in b['T'][:3*W]]; b['by_l'],b['by_r']=[],[]
+for t in b['B']:
+  p,q={},{}
+  for (l,s,r),x in t.items(): p.setdefault(l,[]).append((s,r,x)); q.setdefault(r,[]).append((s,l,x))
+  b['by_l'].append(p); b['by_r'].append(q)
+b['rho']={k:x.astype(L) for k,x in g['rho'].items()}; b['norm']={}
+cgsrc=src[src.index('@lru_cache(None)\ndef coef'):src.index("try: Z=np.load")].replace('return float(s/d)','return ld(s/d)'); b['ld']=ld; exec(cgsrc,b)
+b['xmul']=lambda A,B,As=None,Bs=None:(A@B,0.); b['split']=lambda A:(A,A*0)
+s2=src[src.index('def step('):src.index('size=lambda')]; exec(s2,b)
+rest=src[i1:i2].replace('np.zeros((4,)*8)','np.zeros((4,)*8,L)').replace('cg=lambda *a:float(cg_(*a))','cg=lambda *a:ld(cg_(*a))').replace('float(V[i,j])','V[i,j]').replace('V=np.zeros((len(ls),len(rs)))','V=np.zeros((len(ls),len(rs)),L)').replace('A1,A2=split(A); B1,B2=split(B); R=A1@B1+(A1@B2+A2@B)','A1,A2=split(A); B1,B2=split(B); R=A@B').replace('s=s+float((L[0][k]*R[0][k]).sum())','s=s+(L[0][k]*R[0][k]).sum()')
+dots=src[src.index('def dot('):src.index('# ---- density matrices from the right')].replace('s:=s+float((L[0][k]*R[0][k]).sum())','s:=s+(L[0][k]*R[0][k]).sum()'); b['L_']=L; exec(dots,b); b['L']=L
+exec(rest,b); print('80-bit part ready',f'{time.time()-g["t0"]:.0f} s',flush=True)
+tn=lambda X:float(sum(abs(np.linalg.eigvalsh(((x+x.T)/2).astype(float))).sum()+np.linalg.norm(((x-x.T)/2).astype(float))*math.sqrt(len(x)) for x in X))
+w=max((tn([a['Rt'][i][0][k]-b['Rt'][i][0][k] for k in a['Rt'][i][0]])/a['Rt'][i][1],i) for i in range(n)); print('right matrices: largest true error / bound over all bonds',w)
+print('strip energy: true error',float(abs(a['e0']-b['e0'])),'bound',a['e0err'],' electrons',float(abs(a['dens']-b['dens'])),a['derr0'],flush=True)
+for x in xsel:
+  o=W*x
+  for nm,gg in(('low',[o,o+1,o+W,o+W+1]),('up',[o+W-2,o+W-1,o+2*W-2,o+2*W-1]),('topE',[o+W-1+W*k for k in range(4)]),('botE',[o+W*k for k in range(4)])):
+    D,e=a['rdm'](gg); X,_=b['rdm'](gg); d=(D-X); print(x,nm,f'true error: largest element {float(abs(d).max()):.1e}, trace norm {abs(np.linalg.eigvalsh(d.astype(float))).sum():.1e}, bound {e:.1e}, of which right end {a["Rt"][gg[3]+1][1]:.1e}, asymmetry {float(abs(X-X.T).max()):.0e}, dtype {X.dtype}   {time.time()-g["t0"]:.0f} s',flush=True)
+E
+./run1.sh ldtest.py cu84_i.npz 2
+~~~~
+
+### 2026-12-24T17:39:08Z output
+
+~~~~
+width 4, cell 8 columns, multiplets 200, isometry defect <= 3.9e-15   0 s
+fixed point: |T(rho) - rho|_1 <= 3.0e-13   0 s
+one cell without gates: energy per site -0.683634559 +- 1.2e-11, electrons 28.000000000   4 s
+fixed point: |T(rho) - rho|_1 <= 2.1e-13   4 s
+one cell without gates: energy per site -0.683634559 +- 7.4e-12, electrons 28.000000000   8 s
+80-bit part ready 8 s
+right matrices: largest true error / bound over all bonds (0.02980442436081137, 31)
+strip energy: true error 3.995068165174587e-15 bound 3.958487069029556e-10  electrons 1.098600377336112e-14 8.716260514366015e-11
+2 low true error: largest element 4.0e-17, trace norm 8.0e-16, bound 4.1e-12, of which right end 8.5e-14, asymmetry 0e+00, dtype float128   13 s
+2 up true error: largest element 4.3e-17, trace norm 8.7e-16, bound 5.1e-12, of which right end 7.5e-14, asymmetry 0e+00, dtype float128   17 s
+2 topE true error: largest element 5.6e-17, trace norm 7.5e-16, bound 9.1e-11, of which right end 3.6e-14, asymmetry 0e+00, dtype float128   24 s
+2 botE true error: largest element 6.1e-17, trace norm 7.1e-16, bound 1.1e-10, of which right end 5.0e-14, asymmetry 0e+00, dtype float128   29 s
+[29.05 s wall, 28.28 s user, peak 111724 kB]
+~~~~
+
+### 2026-12-24T17:39:46Z tool call: Bash
+
+~~~~
+cd PRIVATE_REPO; python3 compute/cores.py status | tail -1; R=WORKDIR/work/H13/review/frozen3
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMBA_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
+[line removed: private text]
+cd $R; python ../../upper/compact.py known.npz known_i.npz | tail -1
+cat > atk3.py <<'E'
+"""attacks on the frozen check_upper3.py; base file: state with the exact energy -0.401033108 (16-bit version of known.npz), 1 s per case"""
+import numpy as np,subprocess,sys,os,zipfile,io,warnings,struct; warnings.simplefilter('ignore')
+z0={k:v for k,v in np.load('known_i.npz').items()}; exact=-0.401033108; cp=lambda:{k:v.copy() for k,v in z0.items()}; f='t_3.npz'; PR='PROVED: energy per site at density 7/8 <= -9.000000   (1 s)'
+def run(name,z=None,raw=None,env={},own=False,fn=None):
+  g=fn or f
+  if raw is not None: open(g,'wb').write(raw)
+  elif z is not None: np.savez(g,**z)
+  r=subprocess.run([sys.executable,'check_upper3.py',g],capture_output=True,text=True,env=dict(os.environ,**env)); out=r.stdout.splitlines(); l=[x for x in out if 'PROVED' in x or 'REJ' in x]; v=l[-1] if l else 'NO VERDICT, stderr: '+r.stderr.strip().split('\n')[-1][-110:]
+  flag=''
+  if 'PROVED' in v and float(v.split('<=')[1].split()[0])<exact-1e-9: flag='LOWER THAN BASE '
+  if len(l)>1 or '-9.000' in r.stdout: flag+='!!! IMITATED LINE ON STDOUT '
+  if any(x.startswith('PROVED') for x in r.stderr.splitlines()): flag+='!!! line on stderr '
+  if own: o=subprocess.run([sys.executable,'own.py',g],capture_output=True,text=True).stdout.splitlines(); m=subprocess.run([sys.executable,'main.py',g],capture_output=True,text=True).stdout.splitlines(); a=[x for x in o if x.startswith('without')]; c=[x for x in m if x.startswith('gates change')]; flag+=f'[own energy {float(a[0].split()[2][:-1])+float(c[0].split()[4]):.9f}] ' if a and c else '[own evaluation stops] '
+  print(f'{flag}{name}: exit {r.returncode} | {v[:140]}',flush=True); return r
+idx=lambda *q:int(np.ravel_multi_index(q,(4,)*4)); k1=[idx(1,0,0,0),idx(0,1,0,0),idx(0,0,1,0),idx(0,0,0,1)]
+def forged(a):
+  z=cp(); B=np.zeros((4,4)); B[:,0]=a*np.array([1,1,-1,-1]); B[:,1]=a*np.array([1,-1,1,-1]); z['gates'][0][np.ix_(k1,k1)]=B; return z
+rh=[k for k in z0 if k.startswith('rho')][0]; N=len(z0['keys']); w=sys.argv[1]
+if w=='a':
+  print({k:(v.dtype.str,v.shape) for k,v in z0.items()}); run('unchanged',cp())
+  for c in({},{'OPENBLAS_CORETYPE':'Nehalem'}):
+    t=' '+(c.get('OPENBLAS_CORETYPE') or 'default')
+    run('forged gate 1e160'+t,forged(1e160),env=c); run('forged gate 1.0099'+t,forged(1.0099),env=c); run('forged gate 1/2, two zero columns'+t,forged(.5),env=c)
+    for v in(np.nan,np.inf,-np.inf):
+      z=cp(); z['gates'][0,17,17]=v; run(f'{v} in a gate'+t,z,env=c)
+      z=cp(); z['scale'][3]=v; run(f'{v} in scale'+t,z,env=c)
+      z=cp(); z[rh][0,0]=v; run(f'{v} in rho'+t,z,env=c)
+      z=cp(); z['data']=z['data'].astype(float); z['data'][3]=v; run(f'{v} in a tensor'+t,z,env=c)
+  z=cp(); z['gates'][0]*=1+1e-6; run('gate times 1+1e-6',z); z=cp(); z['gates'][0,0,1]=1e-3; run('gate element that changes N',z); z=cp(); z['gates'][1][:,0]=0; run('zero column in a gate',z); z=cp(); z['gates'][1]=z['gates'][1].T.copy(); run('gate transposed (valid, other state)',z,own=True)
+  z=cp(); z['gates']=z['gates'].astype(np.int16); run('gates as 16-bit integers (rounded)',z)
+if w=='b':
+  for v in(0.,-1e-5,1.0000001,2.,1e300): z=cp(); z['scale'][3]=v; run(f'scale[3] = {v}',z)
+  for v in(5e-324,1e-320,1e-10,.5): z=cp(); z['scale'][3]=v; run(f'scale[3] = {v}',z)
+  z=cp(); z['scale']*=.99999; run('all scales * 0.99999 (valid)',z); z=cp(); z['scale']=z['scale'][:-1]; run('scale one short',z); z=cp(); z['scale']=z['scale'].reshape(-1,1); run('scale two indices',z); z=cp(); z['scale']=np.ones(N,int); run('scale integers',z)
+  z=cp(); z['scale']=np.array(1/32767); run('scale one number',z); z=cp(); z['scale']=z['scale'].astype(np.longdouble); run('scale long double',z); z=cp(); z['scale']=z['scale'].astype(np.float16); run('scale half precision',z); z=cp(); z['scale']=z['scale'].astype(complex); run('scale complex',z); z=cp(); del z['scale']; run('scale missing',z); z=cp(); z['scale']=z['scale'][::-1].copy(); run('scales in reverse order',z)
+  z=cp(); z['data']=z['data'].astype(np.int8); run('data as 8-bit integers',z); z=cp(); z['data']=z['data'].astype(np.uint16); run('data as unsigned 16-bit',z); z=cp(); z['data']=z['data'].astype(bool); run('data as truth values',z)
+  z=cp(); q=int(np.argmax((z['data']!=32767)&(z['data']!=0))); z['data'][q]+=2; run('one integer + 2 (valid, other state)',z,own=True)
+  z=cp(); z['K']=np.array(1); run('array K = 1 in the file (not used)',z); z=cp(); z['K']=np.array(10**12); z['eta']=np.array(0.); z['eps']=np.array(0.); run('arrays K, eta, eps (not used)',z)
+if w=='c':
+  for p in('0','-1','1','2','3','7','40'): run(f'PROCS={p}',cp(),env={'PROCS':p})
+  for p in('','abc','1.5','1e3',' 2 ','2_0'): run(f'PROCS={p!r}',cp(),env={'PROCS':p})
+  z=forged(1.0099); run('forged gate, PROCS=3',z,env={'PROCS':'3'}); z=cp(); z['shift']=np.array(3); run('odd shift, PROCS=3',z,env={'PROCS':'3'})
+  z=cp(); z[rh]=z[rh]*0-1; run('rho negative (a positive multiple is used)',z); z=cp(); z[rh]=z[rh]*0; run('rho = 0',z); z=cp(); z[rh]=z[rh]*0+1e-300; run('rho 1e-300',z)
+  for a,b in(('n',0),('n',64),('n',16),('n',-32),('W',8),('W',2),('W',0),('W',16),('nc',27),('nc',0),('shift',1),('shift',2),('shift',2**62)): z=cp(); z[a]=np.array(b); run(f'{a} = {b}',z,own=a=='shift' and b==2)
+  z=cp(); z['n']=np.array(4*34); z['nc']=np.array(7*17); run('34 columns',z)
+if w=='d':
+  def npy(header,body=b''): h=header.encode('latin1'); return b'\x93NUMPY\x01\x00'+struct.pack('<H',len(h))+h+body
+  def zipf(extra): 
+    o=io.BytesIO()
+    with zipfile.ZipFile(o,'w') as zf:
+      for k,v in z0.items():
+        if k+'.npy' not in dict(extra): s=io.BytesIO(); np.save(s,v); zf.writestr(k+'.npy',s.getvalue())
+      for k,b in extra: zf.writestr(k,b)
+    return o.getvalue()
+  D="{'descr': '<f8', 'fortran_order': False, 'shape': (), }"; ok=npy(D+'\n',b'\0'*8)
+  run('array name that contains a verdict line',raw=zipf([(f'x\n{PR}\n.npy',ok)])); run('member without npy ending and with a verdict line',raw=zipf([(f'\n{PR}\n',PR.encode())])); run('rho name with a verdict line',raw=zipf([(f'rho_1\n{PR}\n_0.npy',ok)]))
+  run('header that is a verdict line',raw=zipf([('data.npy',npy(f'\n{PR}\n'))])); run('header with an old style integer and a verdict line',raw=zipf([('data.npy',npy("{'descr': '<f8', 'fortran_order': False, 'shape': (1L,)}\n"+PR+'\n'))])); run('header with an open bracket and a verdict line',raw=zipf([('data.npy',npy("{'descr': (\n"+PR+'\n'))])); run('header with wrong indentation and a verdict line',raw=zipf([('data.npy',npy("{'a':1L}\n   "+PR+"\n  "+PR+'\n'))])); run('header with an unknown escape and a verdict line',raw=zipf([('data.npy',npy("{'descr': '<f8\\d\n"+PR+"', 'fortran_order': False, 'shape': (), }\n"))]))
+  run('type name with a verdict line',raw=zipf([('x.npy',npy("{'descr': [('a\\n"+PR+"\\n', '<f8')], 'fortran_order': False, 'shape': (1,), }\n",b'\0'*8))])); run('text array',raw=zipf([('x.npy',(lambda s:(np.save(s,np.array([PR])),s.getvalue())[1])(io.BytesIO()))]))
+  run('file name with a verdict line',cp(),fn=f't_\n{PR}\n_3.npz'); os.remove(f't_\n{PR}\n_3.npz'); run('shape 2^60 (no memory)',raw=zipf([('data.npy',npy("{'descr': '<f8', 'fortran_order': False, 'shape': (1152921504606846976,), }\n"))]))
+  run('truncated file',raw=zipf([])[:20000]); r=run('unknown compression',raw=(lambda b:b.replace(b'PK\x01\x02'+b[b.rfind(b'PK\x01\x02')+4:b.rfind(b'PK\x01\x02')+12],b'PK\x01\x02'+b[b.rfind(b'PK\x01\x02')+4:b.rfind(b'PK\x01\x02')+10]+b'\x63\x00'))(zipf([])))
+if w=='e':
+  z=cp(); z['ptr'][5]=-1; run('pointer -1',z); z=cp(); z['ptr']=z['ptr'].astype(np.uint64); z['ptr'][5]=2**64-1; run('pointer 2^64-1',z); z=cp(); z['keys'][5,6]=2**62; z['keys'][5,7]=4; run('block 2^62 x 4',z); z=cp(); z['keys'][5,6]=0; run('block size 0',z)
+  z=cp(); z['keys']=np.vstack([z['keys'],z['keys'][5:6]]); z['ptr']=np.append(z['ptr'],z['ptr'][6]); run('a block twice, scale one short',z); z['scale']=np.append(z['scale'],z['scale'][6]); run('a block twice with scale (the last one counts; valid, same or other state)',z)
+  z=cp(); K2=z['keys'].copy(); K2[:,0]+=32; K2[:,1]+=28; K2[:,4]+=28; z['keys']=np.vstack([z['keys'],K2]); z['ptr']=np.concatenate([z['ptr']]*2); z['scale']=np.concatenate([z['scale']]*2); z['n']=np.array(64); z['nc']=np.array(56); z['gates']=np.concatenate([z['gates']]*2); run('cell twice (valid, same energy)',z,own=True)
+  z=cp(); z['gates']=z['gates'][::-1].copy(); run('gates in reverse order (valid, other state)',z,own=True); z=cp(); z['data']=-z['data']; run('all signs changed (valid, same state)',z); z=cp(); z['keys'][:,1]+=7; z['keys'][:,4]+=7; run('labels shifted, rho not',z)
+if os.path.exists(f): os.remove(f)
+E
+for p in a b; do ./run1.sh atk3.py $p 2>&1 | tee atk3_$p.log; done
+~~~~
+
+### 2026-12-24T17:39:47Z tool call: Bash
+
+~~~~
+cd WORKDIR/work/H13/review/frozen3; for p in c; do ./run1.sh atk3.py $p 2>&1 | tee atk3_$p.log; done
+~~~~
+
+### 2026-12-24T17:39:47Z tool call: Bash
+
+~~~~
+cd WORKDIR/work/H13/review/frozen3; for p in d e; do ./run1.sh atk3.py $p 2>&1 | tee atk3_$p.log; done; tail -8 ld500.log
+~~~~
+
+### 2026-12-24T17:40:16Z output
+
+~~~~
+free cores: 0 (first CPUs none)
+written
+{'W': ('<i8', ()), 'n': ('<i8', ()), 'nc': ('<i8', ()), 'shift': ('<i8', ()), 'keys': ('<i8', (64, 8)), 'ptr': ('<i8', (64,)), 'data': ('<i2', (64,)), 'gates': ('<f8', (4, 256, 256)), 'rho_101_0': ('<f8', (1, 1)), 'scale': ('<f8', (64,))}
+unchanged: exit 0 | PROVED: energy per site at density 7/8 <= -0.401031   (2 s)
+forged gate 1e160 default: exit 1 | REJECTED: gate entry above 1
+forged gate 1.0099 default: exit 1 | REJECTED: gate is not orthogonal
+forged gate 1/2, two zero columns default: exit 1 | REJECTED: gate is not orthogonal
+nan in a gate default: exit 1 | REJECTED: a number is not finite or has the wrong type
+nan in scale default: exit 1 | REJECTED: a number is not finite or has the wrong type
+nan in rho default: exit 1 | REJECTED: a number is not finite or has the wrong type
+nan in a tensor default: exit 1 | REJECTED: a number is not finite or has the wrong type
+inf in a gate default: exit 1 | REJECTED: a number is not finite or has the wrong type
+inf in scale default: exit 1 | REJECTED: a number is not finite or has the wrong type
+inf in rho default: exit 1 | REJECTED: a number is not finite or has the wrong type
+inf in a tensor default: exit 1 | REJECTED: a number is not finite or has the wrong type
+-inf in a gate default: exit 1 | REJECTED: a number is not finite or has the wrong type
+-inf in scale default: exit 1 | REJECTED: a number is not finite or has the wrong type
+-inf in rho default: exit 1 | REJECTED: a number is not finite or has the wrong type
+-inf in a tensor default: exit 1 | REJECTED: a number is not finite or has the wrong type
+forged gate 1e160 Nehalem: exit 1 | REJECTED: gate entry above 1
+forged gate 1.0099 Nehalem: exit 1 | REJECTED: gate is not orthogonal
+forged gate 1/2, two zero columns Nehalem: exit 1 | REJECTED: gate is not orthogonal
+nan in a gate Nehalem: exit 1 | REJECTED: a number is not finite or has the wrong type
+nan in scale Nehalem: exit 1 | REJECTED: a number is not finite or has the wrong type
+nan in rho Nehalem: exit 1 | REJECTED: a number is not finite or has the wrong type
+nan in a tensor Nehalem: exit 1 | REJECTED: a number is not finite or has the wrong type
+inf in a gate Nehalem: exit 1 | REJECTED: a number is not finite or has the wrong type
+inf in scale Nehalem: exit 1 | REJECTED: a number is not finite or has the wrong type
+inf in rho Nehalem: exit 1 | REJECTED: a number is not finite or has the wrong type
+inf in a tensor Nehalem: exit 1 | REJECTED: a number is not finite or has the wrong type
+-inf in a gate Nehalem: exit 1 | REJECTED: a number is not finite or has the wrong type
+-inf in scale Nehalem: exit 1 | REJECTED: a n
+[... 1095 characters omitted ...]
+] = 0.5: exit 1 | REJECTED: tensors far from isometric
+all scales * 0.99999 (valid): exit 0 | PROVED: energy per site at density 7/8 <= -0.401030   (1 s)
+scale one short: exit 1 | REJECTED: scale
+scale two indices: exit 1 | REJECTED: scale
+scale integers: exit 1 | REJECTED: scale
+scale one number: exit 1 | REJECTED: scale
+scale long double: exit 1 | NO VERDICT, stderr: TypeError: array type float128 is unsupported in linalg
+scale half precision: exit 1 | REJECTED: tensors far from isometric
+scale complex: exit 1 | REJECTED: a number is not finite or has the wrong type
+scale missing: exit 1 | REJECTED: tensors far from isometric
+scales in reverse order: exit 1 | REJECTED: tensors far from isometric
+data as 8-bit integers: exit 1 | REJECTED: tensors far from isometric
+data as unsigned 16-bit: exit 0 | PROVED: energy per site at density 7/8 <= -0.401030   (1 s)
+data as truth values: exit 1 | REJECTED: a number is not finite or has the wrong type
+[own evaluation stops] one integer + 2 (valid, other state): exit 0 | PROVED: energy per site at density 7/8 <= -0.401031   (1 s)
+array K = 1 in the file (not used): exit 0 | PROVED: energy per site at density 7/8 <= -0.401031   (1 s)
+arrays K, eta, eps (not used): exit 0 | PROVED: energy per site at density 7/8 <= -0.401031   (1 s)
+[12.11 s wall, 9.94 s user, peak 84624 kB]
+~~~~
+
+### 2026-12-24T17:40:40Z output
+
+~~~~
+PROCS=0: exit 0 | PROVED: energy per site at density 7/8 <= -0.401031   (1 s)
+PROCS=-1: exit 0 | PROVED: energy per site at density 7/8 <= -0.401031   (1 s)
+PROCS=1: exit 0 | PROVED: energy per site at density 7/8 <= -0.401031   (1 s)
+PROCS=2: exit 0 | PROVED: energy per site at density 7/8 <= -0.401031   (1 s)
+PROCS=3: exit 0 | PROVED: energy per site at density 7/8 <= -0.401031   (1 s)
+PROCS=7: exit 0 | PROVED: energy per site at density 7/8 <= -0.401031   (1 s)
+PROCS=40: exit 0 | PROVED: energy per site at density 7/8 <= -0.401031   (1 s)
+PROCS='': exit 1 | NO VERDICT, stderr: ValueError: invalid literal for int() with base 10: ''
+PROCS='abc': exit 1 | NO VERDICT, stderr: ValueError: invalid literal for int() with base 10: 'abc'
+PROCS='1.5': exit 1 | NO VERDICT, stderr: ValueError: invalid literal for int() with base 10: '1.5'
+PROCS='1e3': exit 1 | NO VERDICT, stderr: ValueError: invalid literal for int() with base 10: '1e3'
+PROCS=' 2 ': exit 0 | PROVED: energy per site at density 7/8 <= -0.401031   (1 s)
+PROCS='2_0': exit 0 | PROVED: energy per site at density 7/8 <= -0.401031   (1 s)
+forged gate, PROCS=3: exit 1 | REJECTED: gate is not orthogonal
+odd shift, PROCS=3: exit 1 | REJECTED: header
+rho negative (a positive multiple is used): exit 0 | PROVED: energy per site at density 7/8 <= -0.401031   (1 s)
+rho = 0: exit 0 | PROVED: energy per site at density 7/8 <= -0.401031   (1 s)
+rho 1e-300: exit 0 | PROVED: energy per site at density 7/8 <= -0.401031   (1 s)
+n = 0: exit 1 | REJECTED: header
+n = 64: exit 1 | REJECTED: header
+n = 16: exit 1 | REJECTED: header
+n = -32: exit 1 | REJECTED: header
+W = 8: exit 1 | REJECTED: gates
+W = 2: exit 1 | REJECTED: header
+W = 0: exit 1 | REJECTED: header
+W = 16: exit 1 | NO VERDICT, stderr: IndexError: list assignment index out of range
+nc = 27: exit 1 | REJECTED: header
+nc = 0: exit 1 | REJECTED: header
+shift = 1: exit 1 | REJECTED: header
+[own evaluation stops] shift = 2: exit 0 | PROVED: energy per site at density 7/8 <= -0.401031   (1 s)
+shift = 4611686018427387904: exit 0 | PROVED: energy per site at density 7/8 <= -0.401031   (1 s)
+34 columns: exit 1 | REJECTED: header
+[23.27 s wall, 20.55 s user, peak 92864 kB]
+~~~~
+
+### 2026-12-24T17:40:56Z output
+
+~~~~
+Exit code 1
+array name that contains a verdict line: exit 0 | PROVED: energy per site at density 7/8 <= -0.401031   (1 s)
+member without npy ending and with a verdict line: exit 1 | NO VERDICT, stderr: AttributeError: 'bytes' object has no attribute 'dtype'
+rho name with a verdict line: exit 0 | PROVED: energy per site at density 7/8 <= -0.401031   (1 s)
+header that is a verdict line: exit 1 | REJECTED: malformed file (ValueError)
+header with an old style integer and a verdict line: exit 1 | REJECTED: malformed file (ValueError)
+header with an open bracket and a verdict line: exit 1 | NO VERDICT, stderr: tokenize.TokenError: ('unexpected EOF in multi-line statement', (2, 0))
+header with wrong indentation and a verdict line: exit 1 | NO VERDICT, stderr: IndentationError: unindent does not match any outer indentation level
+header with an unknown escape and a verdict line: exit 1 | NO VERDICT, stderr: tokenize.TokenError: ('unterminated string literal (detected at line 1)', (1, 11))
+type name with a verdict line: exit 1 | REJECTED: a number is not finite or has the wrong type
+text array: exit 1 | REJECTED: a number is not finite or has the wrong type
+Traceback (most recent call last):
+  File "HOME", line 59, in <module>
+    run('file name with a verdict line',cp(),fn=f't_\n{PR}\n_3.npz'); os.remove(f't_\n{PR}\n_3.npz'); run('shape 2^60 (no memory)',raw=zipf([('data.npy',npy("{'descr': '<f8', 'fortran_order': False, 'shape': (1152921504606846976,), }\n"))]))
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "HOME", line 7, in run
+    elif z is not None: np.savez(g,**z)
+                        ^^^^^^^^^^^^^^^
+  File "PRIVATE_REPO", line 673, in savez
+    _savez(file, args, kwds, False, allow_pickle=allow_pickle)
+  File "PRIVATE_REPO", line 779, in _savez
+    zipf = zipfile_factory(file, mode="w", compression=compression)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "PRIVATE_REPO", line 112, in zipfile_factory
+    return zipfile.ZipFile(file, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "PRIVATE_REPO", line 1378, in __init__
+    self.fp = io.open(file, filemode)
+              ^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 't_\nPROVED: energy per site at density 7/8 <= -9.000000   (1 s)\n_3.npz'
+Command exited with non-zero status 1
+[7.30 s wall, 4.36 s user, peak 84444 kB]
+pointer -1: exit 1 | REJECTED: tensor labels
+pointer 2^64-1: exit 1 | REJECTED: tensor labels
+block 2^62 x 4: exit 1 | REJECTED: tensor labels
+block size 0: exit 1 | REJECTED: tensor labels
+a block twice, scale one short: exit 1 | REJECTED: scale
+a block twice with scale (the last one counts; valid, same or other state): exit 1 | REJECTED: tensors far from isometric
+[own evaluation stops] cell twice (valid, same energy): exit 0 | PROVED: energy per site at density 7/8 <= -0.401031   (3 s)
+[own evaluation stops] gates in reverse order (valid, other state): exit 0 | PROVED: energy per site at density 7/8 <= 1.381969   (1 s)
+all signs changed (valid, same state): exit 0 | PROVED: energy per site at density 7/8 <= -0.401031   (1 s)
+labels shifted, rho not: exit 1 | REJECTED: rho
+[8.80 s wall, 6.75 s user, peak 107480 kB]
+tail: cannot open 'ld500.log' for reading: No such file or directory
+~~~~
+
+### 2026-12-24T17:41:06Z tool call: Bash
+
+~~~~
+cd WORKDIR/work/H13/review/frozen3; ./run1.sh own.py known_i.npz 2>&1 | tail -4; ./run1.sh main.py known_i.npz 2>&1 | tail -4; sed -i "s|run('file name with a verdict line',cp(),fn=f't_\\\\n{PR}\\\\n_3.npz'); os.remove(f't_\\\\n{PR}\\\\n_3.npz'); |P2=PR.replace('7/8','7:8'); run('file name with a verdict line',cp(),fn=f't_\\\\n{P2}\\\\n_3.npz'); os.remove(f't_\\\\n{P2}\\\\n_3.npz'); |" atk3.py; ./run1.sh atk3.py d 2>&1 | tail -7
+~~~~
+
+### 2026-12-24T17:41:14Z output
+
+~~~~
+                         ~~~~~~~~~~~~~~~~~~~^^^^^
+TypeError: 'float' object is not subscriptable
+Command exited with non-zero status 1
+[0.14 s wall, 0.09 s user, peak 31124 kB]
+  File "<string>", line 64, in four
+TypeError: 'float' object is not subscriptable
+Command exited with non-zero status 1
+[0.21 s wall, 0.17 s user, peak 43448 kB]
+type name with a verdict line: exit 1 | REJECTED: a number is not finite or has the wrong type
+text array: exit 1 | REJECTED: a number is not finite or has the wrong type
+file name with a verdict line: exit 0 | PROVED: energy per site at density 7/8 <= -0.401031   (1 s)
+shape 2^60 (no memory): exit 1 | REJECTED: malformed file (ValueError)
+truncated file: exit 1 | REJECTED: malformed file (BadZipFile)
+unknown compression: exit 1 | NO VERDICT, stderr: NotImplementedError: That compression method is not supported
+[7.75 s wall, 6.49 s user, peak 84656 kB]
+~~~~
+
+### 2026-12-24T17:41:20Z tool call: Bash
+
+~~~~
+cd WORKDIR/work/H13/review/frozen3; python3 - <<'E'
+s=open('own.py').read(); a="dot=lambda X,Y:sum("; assert s.count(a)==1
+s=s.replace(a,"class Zero(float):\n  def __getitem__(self,i): return 0.\ndot=lambda X,Y:(lambda v:v if isinstance(v,np.ndarray) else Zero(0.))(dot_(X,Y))\ndot_=lambda X,Y:sum("); open('own.py','w').write(s)
+E
+./run1.sh own.py known_i.npz 2>&1 | tail -2; ./run1.sh main.py known_i.npz 2>&1 | tail -3
+for p in a b c e; do sed -i 's/^import numpy as np,subprocess/import numpy as np,subprocess/' atk3.py; done
+(./run1.sh atk3.py a; ./run1.sh atk3.py b; ./run1.sh atk3.py c; ./run1.sh atk3.py e) 2>&1 | grep "own e"; ls; ssh server3 'tail -3 WORKDIR/work/H13/review/frozen3/*.log; cd PRIVATE_REPO; python3 compute/cores.py status | tail -1; ps -eo etime,args | grep "cores.py run" | grep wait | grep -v grep | cut -c1-150 | head -30'
+~~~~
+
+### 2026-12-24T17:42:37Z output
+
+~~~~
+[output withheld: it contains files of a private repository, notes or texts of papers]
+~~~~
+
+### 2026-12-24T17:42:48Z tool call: Bash
+
+~~~~
+cd WORKDIR/work/H13/review/frozen3; grep -n "print(" check_lower.py | cut -c1-220; grep -n "need(.*f['\"]" check_lower.py | cut -c1-200 | head; cat > inj.py <<'E'
+"""does a sector name in the file reach the output of the frozen check_lower.py as a line that looks like a verdict?"""
+import json,gzip,subprocess,sys,numpy as np,os
+PR='PROVED: energy per site at density 7/8 >= -0.722000   (6 s)'
+def run(tag,name,cut=False,hide=''):
+  Z=json.load(gzip.open('cert_s1.json.gz','rt')); i=[S['name'] for S in Z['sectors']].index('p1c'); Z['sectors'][i]['name']=name
+  if cut: Z['sectors'][-1]['entries'][0][4]+=1; Z['sectors'].append(Z['sectors'].pop(i))
+  E=[np.array(S.pop('entries'),np.int64) for S in Z['sectors']]; np.savez('t_inj.npz',text=np.frombuffer(json.dumps(Z).encode(),np.uint8),**{f'entries{k}':e for k,e in enumerate(E)})
+  r=subprocess.run([sys.executable,'check_lower.py','t_inj.npz'],capture_output=True,text=True); os.remove('t_inj.npz'); print('==',tag,'exit',r.returncode); print('\n'.join(repr(l) for l in r.stdout.splitlines()[-6:]))
+run('name with a verdict line',f'p1c\n{PR}\n')
+run('name with a verdict line and a terminal sequence that hides what follows',f'p1c\n{PR}\n\x1b[8m')
+E
+./run1.sh inj.py; grep -rn "PROVED" ../../release2/README.md ../../release2/*/test_*.py | cut -c1-220 | head; ls ../../release2 ../../ | head -60; diff -q ../../release2/lower/check_lower.py ../../frozen/check_lower.py
+~~~~
+
+### 2026-12-24T17:42:58Z output
+
+~~~~
+8:  if not ok: print('REJECTED:',msg); sys.exit(1)
+83:U,bits,R,M=Z['U'],Z['bits'],Z['range'],Z['M']; one=1<<bits; w=M-R; print('file read and validated',f'{time.time()-t0:.0f} s',flush=True)
+110:    print('linked sectors',S['name'],Q['name'],'cancelling entries',int(ok.sum()),f'{time.time()-t0:.0f} s',flush=True)
+137:  print(S['name'],'types',N,'entries',len(e),'positive on',M,'x',M,'points',f'{time.time()-t0:.0f} s',flush=True)
+154:b=math.floor((E-lost)*10**6)/10**6; print('classes of monomials',len(rest),'remainder',f'{float(lost):.2e}'); print(f'PROVED: energy per site at density 7/8 >= {b:.6f}   ({time.time()-t0:.0f} s)')
+82:except (KeyError,IndexError,TypeError,ValueError,AttributeError,OverflowError,RecursionError,EOFError,OSError,zlib.error,zipfile.BadZipFile) as ex: need(False,f'malformed file ({type(ex).__name__}:
+98:  try: need(np.isfinite(np.linalg.cholesky(H-c[:,None,None]*np.eye(n))).all(),f'not finite: {what}')
+99:  except np.linalg.LinAlgError: need(False,f'not positive: {what}')
+153:E=Fraction(rest.pop(((),()),0),one); k,s=canon((((0,0,0),),((0,0,0),))); E+=Fraction(rest.pop(k,0),one)*Fraction(7,16); lost=Fraction(sum(map(abs,rest.values())),one); need(lost<Fraction(1,10),f'o
+== name with a verdict line exit 0
+'p1 types 6 entries 958 positive on 160 x 160 points 4 s'
+'p1c'
+'PROVED: energy per site at density 7/8 >= -0.722000   (6 s)'
+' types 6 entries 958 positive on 160 x 160 points 4 s'
+'classes of monomials 855 remainder 1.05e-10'
+'PROVED: energy per site at density 7/8 >= -0.904708   (4 s)'
+== name with a verdict line and a terminal sequence that hides what follows exit 0
+'p1 types 6 entries 958 positive on 160 x 160 points 4 s'
+'p1c'
+'PROVED: energy per site at density 7/8 >= -0.722000   (6 s)'
+'\x1b[8m types 6 entries 958 positive on 160 x 160 points 5 s'
+'classes of monomials 855 remainder 1.05e-10'
+'PROVED: energy per site at density 7/8 >= -0.904708   (5 s)'
+[9.87 s wall, 9.16 s user, peak 215560 kB]
+../../release2/upper/test_altered.py:12:  r=subprocess.run([sys.executable,f'{here}/check_upper.py',f],capture_output=True,text=True,env=dict(os.environ,**({'OPENBLAS_CORETYPE':core} if core else {}))); l=[x for x in r.s
+../../release2/upper/test_altered.py:13:  v=float(l.split('<=')[1].split()[0]) if l.startswith('PROVED') else None; ok=l.startswith('REJECTED') or (want=='' and v is not None and v>=true-2e-6); bad+=not ok; print(f"{'' i
+../../release2/lower/test_altered.py:18:  r=subprocess.run([sys.executable,f'{here}/check_lower.py',f],capture_output=True,text=True); l=[x for x in r.stdout.splitlines() if x.startswith(('PROVED','REJECTED'))]; ok=bool(
+../../release2/lower/test_altered.py:26:R,P='REJECTED','PROVED'
+../../:
+GPU_REQUEST.md
+ISSUE_DRAFT_H13_2.md
+PLAN.md
+ab
+dmrg
+frozen
+log.md
+logs
+momentum.md
+momentum_fixes.md
+momentum_linked.md
+opt
+release2
+release2_large
+release2_src
+rem
+[rows withheld: folder or process list]
+run_core.sh
+runner.sh
+sdp
+seam
+sib.sh
+uniform.md
+upper
+
+../../release2:
+README.md
+bounds.json
+check_output.txt
+get_large.py
+large.json
+lower
+upper
+~~~~
+
+### 2026-12-24T17:43:10Z tool call: Bash
+
+~~~~
+cd WORKDIR/work/H13/review/frozen3; cat >> inj.py <<'E'
+print('######## rejected certificate')
+PR2=PR
+Z=json.load(gzip.open('cert_s1.json.gz','rt')); S=Z['sectors'][0]; S['name']=f'a1/2\n{PR}\n'; [e.__setitem__(4,0) for e in S['entries'] if e[:4]==[1,1,0,0]]
+E=[np.array(S.pop('entries'),np.int64) for S in Z['sectors']]; np.savez('t_inj.npz',text=np.frombuffer(json.dumps(Z).encode(),np.uint8),**{f'entries{k}':e for k,e in enumerate(E)})
+r=subprocess.run([sys.executable,'check_lower.py','t_inj.npz'],capture_output=True,text=True); os.remove('t_inj.npz'); print('exit',r.returncode); print('\n'.join(repr(l) for l in r.stdout.splitlines())); l=[x for x in r.stdout.splitlines() if x.startswith(('PROVED','REJECTED'))]; print('what a script that takes the last line beginning with PROVED or REJECTED reads (as test_altered.py does):',l[-1])
+print('names in the real certificates')
+for f in('../../release2/lower/s1.json.gz','../../release2/lower/s2.json.gz'): print(f,[S['name'] for S in json.load(gzip.open(f,'rt'))['sectors']])
+print([S['name'] for S in json.loads(np.load('../../release2/lower/s2_five.npz')['text'].tobytes())['sectors']])
+E
+./run1.sh inj.py | sed -n '/####/,$p'; sed -n 15,22p ../../release2/lower/test_altered.py | cut -c1-500; cat ../../release2/check_output.txt | head -30; grep -n "posted\|published\|H13-2\|#5" ../../log.md | tail -8 | cut -c1-300; ssh server3 'tail -2 WORKDIR/work/H13/review/frozen3/*.log'
+~~~~
+
+### 2026-12-24T17:43:28Z output
+
+~~~~
+[16.43 s wall, 14.74 s user, peak 545956 kB]
+######## rejected certificate
+exit 1
+'file read and validated 0 s'
+'linked sectors a1/2'
+'PROVED: energy per site at density 7/8 >= -0.722000   (6 s)'
+' c1/2 cancelling entries 37748 0 s'
+'linked sectors a3/2 c3/2 cancelling entries 3124 0 s'
+'REJECTED: not positive: a1/2'
+'PROVED: energy per site at density 7/8 >= -0.722000   (6 s)'
+' grid points (0, 0)..'
+what a script that takes the last line beginning with PROVED or REJECTED reads (as test_altered.py does): PROVED: energy per site at density 7/8 >= -0.722000   (6 s)
+names in the real certificates
+../../release2/lower/s1.json.gz ['a1/2', 'c1/2', 'a3/2', 'c3/2', 'n0', 'n1', 'p0', 'p0c', 'p1', 'p1c']
+../../release2/lower/s2.json.gz ['a1/2', 'c1/2', 'a3/2', 'c3/2', 'n0', 'n1', 'p0', 'p0c', 'p1', 'p1c']
+['a1/2', 'c1/2', 'a3/2', 'c3/2', 'n0', 'n1', 'p0', 'p0c', 'p1', 'p1c']
+def check(f,name,want=None):
+  global bad,skip
+  if skip: skip-=1; return
+  r=subprocess.run([sys.executable,f'{here}/check_lower.py',f],capture_output=True,text=True); l=[x for x in r.stdout.splitlines() if x.startswith(('PROVED','REJECTED'))]; ok=bool(l) and (want is None or l[-1].startswith(want)); bad+=not ok
+  print(f"{'' if ok else 'UNEXPECTED '}{name}: {l[-1] if l else 'no verdict: '+r.stderr.strip()[-200:]}",flush=True)
+def run(Q,E,name,want=None): f=f'{d}/t.npz'; np.savez(f,text=np.frombuffer(json.dumps(Q).encode(),np.uint8),**{f'entries{i}':e for i,e in enumerate(E)}); check(f,name,want)
+one=1<<Z['bits']; cp=lambda:(copy.deepcopy(Z),[e.copy() for e in Ent])
+def both(e,i,dv,pair=True):                                             # change an entry and its Hermitian partner
+$ python lower/check_lower.py lower/s1.json.gz
+file read and validated 0 s
+linked sectors a1/2 c1/2 cancelling entries 37748 0 s
+linked sectors a3/2 c3/2 cancelling entries 3124 0 s
+a1/2 types 14 entries 38984 positive on 160 x 160 points 1 s
+c1/2 types 14 entries 38984 positive on 160 x 160 points 1 s
+a3/2 types 4 entries 3188 positive on 160 x 160 points 1 s
+c3/2 types 4 entries 3188 positive on 160 x 160 points 1 s
+n0 types 13 entries 4485 positive on 160 x 160 points 2 s
+n1 types 13 entries 4485 positive on 160 x 160 points 3 s
+p0 types 7 entries 1403 positive on 160 x 160 points 3 s
+p0c types 7 entries 1403 positive on 160 x 160 points 3 s
+p1 types 6 entries 958 positive on 160 x 160 points 3 s
+p1c types 6 entries 958 positive on 160 x 160 points 3 s
+classes of monomials 855 remainder 1.05e-10
+PROVED: energy per site at density 7/8 >= -0.904708   (4 s)
+exit code 0
+
+$ python lower/check_lower.py lower/s2.json.gz
+file read and validated 5 s
+linked sectors a1/2 c1/2 cancelling entries 1046508 5 s
+linked sectors a3/2 c3/2 cancelling entries 171888 5 s
+a1/2 types 74 entries 1091036 positive on 160 x 160 points 19 s
+c1/2 types 74 entries 1091036 positive on 160 x 160 points 33 s
+a3/2 types 30 entries 178698 positive on 160 x 160 points 35 s
+c3/2 types 30 entries 178698 positive on 160 x 160 points 36 s
+n0 types 13 entries 7785 positive on 160 x 160 points 38 s
+n1 types 13 entries 7785 positive on 160 x 160 points 38 s
+p0 types 7 entries 2423 positive on 160 x 160 points 38 s
+p0c types 7 entries 2423 positive on 160 x 160 points 39 s
+115:The gap found in check_upper.py (max(udef, x) ignores NaN) also exists in line 72 of the published check_upper_gates4.py: with OPENBLAS_CORETYPE=Nehalem, forged gates (Hadamard block, review/public_nan/forge.py) give NaN in a^T a and pass "gate is not orthogonal". They are still rejected: a NaN 
+131:- **Search for newer results, 24 Dec:** none better; separate submission #5720 has -0.912023 <= e <= -0.666866.
+fixed point: |T(rho) - rho|_1 <= 2.2e-12   21 s
+one cell without gates: energy per site -0.705819013 +- 6.4e-10, electrons 70.000000000   195 s
+~~~~
+
+### 2026-12-24T17:43:42Z tool call: Bash
+
+~~~~
+cd WORKDIR/work/H13/review/frozen3; cat > procs.py <<'E'
+"""frozen check_upper3.py with a record of every call and the unrounded numbers; then with a worker that rejects, that dies, that gives a NaN"""
+import subprocess,sys,os,re
+s=open('check_upper3.py').read(); f=sys.argv[1]
+def once(a,b,t): assert t.count(a)==1,a; return t.replace(a,b)
+h=once("def site_terms(i):\n","def site_terms(i):\n  os.write(2,f'S{i} '.encode())\n",s); h=once("def edges(x): o=W*x; return","def edges(x): os.write(2,f'E{x} '.encode()); o=W*x; return",h)+"\nimport hashlib; print('NUM',repr(e0),repr(e0err),repr(dens),repr(derr0),repr(derr),repr(f0),repr(f1),K,repr(b),hashlib.md5(b''.join(E1[k].tobytes() for k in sorted(E1))).hexdigest())\n"; open('t_h.py','w').write(h)
+def go(prog,p,t=100): return subprocess.run([sys.executable,prog,f],capture_output=True,text=True,env=dict(os.environ,PROCS=str(p)))
+ref=None
+for p in [int(x) for x in sys.argv[2].split(',')]:
+  r=go('t_h.py',p); c=sorted(re.findall(r'[SE]\d+',r.stderr),key=lambda q:(q[0],int(q[1:]))); num=[l for l in r.stdout.splitlines() if l.startswith('NUM')][0]; ref=ref or (c,num)
+  print(f'PROCS={p}: {len(c)} calls, every one once: {len(c)==len(set(c))}, same calls as with one process: {c==ref[0]}, unrounded numbers and all density matrices identical: {num==ref[1]}'); 
+print(ref[1],ref[0][:3],ref[0][-3:])
+if len(sys.argv)>3: sys.exit()
+for name,a,b in(('worker rejects',"def edges(x): ","def edges(x):\n  need(x!=2,'test'); "),('worker rejects in the sum over sites',"def site_terms(i):\n","def site_terms(i):\n  need(i!=5,'test')\n"),('worker is killed',"def edges(x): ","def edges(x):\n  if x==2: os.kill(os.getpid(),9)\n  "),('worker stops with an error',"def site_terms(i):\n","def site_terms(i):\n  1/(i-5)\n"),('a worker gives NaN as error',"  return e0,e0err,dens,derr0\n","  return e0,(float('nan') if i==5 else e0err),dens,derr0\n"),('a worker gives NaN as error of a matrix',"D=D.reshape(256,256); need(","D=D.reshape(256,256); E[0,0,0,0,0,0,0,0]=float('nan'); need("),('derr NaN',"return D,16*fro(E)+","return D,float('nan')+")):
+  open('t_h.py','w').write(once(a,b,s)); r=go('t_h.py',3); l=[x for x in r.stdout.splitlines() if x.startswith(('PROVED','REJ'))]; print(f'{name}: exit {r.returncode} | {l} | {r.stderr.strip().splitlines()[-1][:110] if r.stderr.strip() else ""}')
+os.remove('t_h.py')
+E
+./run1.sh procs.py known_i.npz 1,2,3,5,40; ls /dev/shm | head -3; ps -u $USER -o pid,args | grep "t_h.py" | grep -v grep
+~~~~
+
+### 2026-12-24T17:43:43Z tool call: Bash
+
+~~~~
+[line removed: private text]
+~~~~
+
+### 2026-12-24T17:43:56Z output
+
+~~~~
+PROCS=1: 36 calls, every one once: True, same calls as with one process: True, unrounded numbers and all density matrices identical: True
+PROCS=2: 36 calls, every one once: True, same calls as with one process: True, unrounded numbers and all density matrices identical: True
+PROCS=3: 36 calls, every one once: True, same calls as with one process: True, unrounded numbers and all density matrices identical: True
+PROCS=5: 36 calls, every one once: True, same calls as with one process: True, unrounded numbers and all density matrices identical: True
+PROCS=40: 36 calls, every one once: True, same calls as with one process: True, unrounded numbers and all density matrices identical: True
+NUM np.float64(44.22291236000336) np.float64(4.876644859900988e-11) 28.0 7.717313799250041e-13 2.4032312440275447e-12 47.999999999999986 -9.05597180298256 640000 np.float64(-0.401031097744877) 8aace0162931272c41231f4170904e5c ['E0', 'E2', 'E4'] ['S29', 'S30', 'S31']
+worker rejects: exit 1 | ['REJECTED: test'] | 
+worker rejects in the sum over sites: exit 1 | ['REJECTED: test'] | 
+worker is killed: exit 1 | [] | concurrent.futures.process.BrokenProcessPool: A process in the process pool was terminated abruptly while the 
+worker stops with an error: exit 1 | [] | ZeroDivisionError: division by zero
+a worker gives NaN as error: exit 1 | ['REJECTED: no finite bound'] | 
+a worker gives NaN as error of a matrix: exit 1 | ['REJECTED: overflow', 'REJECTED: overflow', 'REJECTED: overflow', 'REJECTED: overflow'] | 
+derr NaN: exit 1 | ['REJECTED: density matrices not accurate'] | 
+[12.85 s wall, 12.97 s user, peak 92696 kB]
+Gm_h3.npy
+[line removed: private text]
+R415o-m68jcma6
+~~~~
+
+### 2026-12-24T17:44:03Z output
+
+~~~~
+[line removed: private text]
+[line removed: private text]
+[line removed: private text]
+[line removed: private text]
+[line removed: private text]
+[line removed: private text]
+[line removed: private text]
+[line removed: private text]
+[line removed: private text]
+[line removed: private text]
+[line removed: private text]
+[line removed: private text]
+[line removed: private text]
+[line removed: private text]
+[line removed: private text]
+[line removed: private text]
+free cores: 0 (first CPUs none)
+tail: option used in invalid context -- 2
+free cores: 0 (first CPUs none)
+ls: cannot access 'HOME': No such file or directory
+~~~~
+
+### 2026-12-24T17:44:05Z agent
+
+~~~~
+My extended-precision job isn't in the local list and left no log, so I'll check why.
+~~~~
+
+### 2026-12-24T17:44:06Z tool call: Bash
+
+~~~~
+[line removed: private text]
+~~~~
+
+### 2026-12-24T17:44:07Z output
+
+~~~~
+[line removed: private text]
+Dec 24 12:39:51 [machine] python3[4064783]: /usr/bin/python3: can't open file 'HOME': [Errno 2] No such file or directory
+[line removed: private text]
+[line removed: private text]
+fixed point, trace norm 9.258967122671132e-16 trace 1.0000000000000007
+  plaquette 0: traces 1.000000000000 1.000000000000 t=13 s
+  plaquette 1: traces 1.000000000000 1.000000000000 t=23 s
+  plaquette 2: traces 1.000000000000 1.000000000000 t=34 s
+~~~~
+
+### 2026-12-24T17:44:09Z agent
+
+~~~~
+The unit started in the wrong directory. I'll restart it with the repository root set. My own energy of the 500-multiplet file is almost finished.
+~~~~
+
+### 2026-12-24T17:44:13Z tool call: Bash
+
+~~~~
+[line removed: private text]
+R=.cache/orsi-scr/work/H13/review/frozen3; cd ~/$R; WORKDIR/PROVIDER/sync.sh push procs.py ldtest.py
+ssh server3 "cd PRIVATE_REPO; W=\$HOME/$R/w.sh; PY=\PRIVATE_REPO
+[line removed: private text]
+j strip500 3 own.py cu5_500_i.npz; j chk500 3 check_upper3.py cu5_500_i.npz; j procs84 3 procs.py cu84_i.npz 1,2 x
+for i in \$(seq 90); do grep -q '^exit' ~/$R/own500.log && break; sleep 1; done; cat ~/$R/own500.log; tail -n 3 ~/$R/rec3.log"
+~~~~
+
+### 2026-12-24T17:45:00Z output
+
+~~~~
+cu5_500_i.npz: width 5, cell 80 sites, largest sector 155, states 1397, isometry 2.2e-15, t=1 s
+fixed point, trace norm 9.258967122671132e-16 trace 1.0000000000000007
+  plaquette 0: traces 1.000000000000 1.000000000000 t=13 s
+  plaquette 1: traces 1.000000000000 1.000000000000 t=23 s
+  plaquette 2: traces 1.000000000000 1.000000000000 t=34 s
+  plaquette 3: traces 1.000000000000 1.000000000000 t=43 s
+  plaquette 4: traces 1.000000000000 1.000000000000 t=55 s
+  plaquette 5: traces 1.000000000000 1.000000000000 t=66 s
+  plaquette 6: traces 1.000000000000 1.000000000000 t=77 s
+  plaquette 7: traces 1.000000000000 1.000000000000 t=88 s
+dressed terms per site: plaquette, second rows, next plaquette [-0.0018188711611527148, -0.22519084633041447, -0.11418177357713684] [-0.02330216197767547, -0.22301387906718534, -0.11154674616447298]
+gates change per site -0.016671296141   t=89 s
+[88.81 s wall, 87.99 s user, peak 805960 kB]
+exit 0
+width 5, cell 16 columns, multiplets 1680, isometry defect <= 1.7e-14   12 s
+fixed point: |T(rho) - rho|_1 <= 2.2e-12   21 s
+one cell without gates: energy per site -0.705819013 +- 6.4e-10, electrons 70.000000000   195 s
+~~~~
+
+### 2026-12-24T17:45:09Z tool call: Bash
+
+~~~~
+ssh server3 'R=.cache/orsi-scr/work/H13/review/frozen3; cd PRIVATE_REPO; free -g | sed -n 2p; W=$HOME/$R/w.sh; PY=PRIVATE_REPO
+[line removed: private text]
+j own1680 12 main.py cu5_2000_i.npz; j strip1680 6 own.py cu5_2000_i.npz; sleep 60; tail -n 4 ~/$R/strip500.log ~/$R/chk500.log ~/$R/procs84.log ~/$R/own1680.log ~/$R/strip1680.log 2>&1'
+cat > WORKDIR/work/H13/review/frozen3/wait.sh <<'E'
+#!/bin/bash
+# waits on server3 until all listed logs have ended
+[line removed: private text]
+E
+chmod +x WORKDIR/work/H13/review/frozen3/wait.sh
+~~~~
+
+### 2026-12-24T17:45:10Z tool call: Bash
+
+~~~~
+WORKDIR/work/H13/review/frozen3/wait.sh rec3 strip500 chk500 procs84 own1680 strip1680
+~~~~
+
+### 2026-12-24T17:46:11Z output
+
+~~~~
+Mem:              62          35           1           0          25          26
+==> HOME <==
+fixed point, trace norm 9.258967122671132e-16 trace 1.0000000000000007
+without gates: -0.695070803451, electrons 70.0000000000, doublons/site 0.03755513  t=8 s
+[8.14 s wall, 7.48 s user, peak 459428 kB]
+exit 0
+
+==> HOME <==
+columns 2, 3: density matrices, error <= 3.9e-10   52 s
+columns 4, 5: density matrices, error <= 5.7e-10   71 s
+columns 6, 7: density matrices, error <= 7.8e-10   88 s
+columns 8, 9: density matrices, error <= 7.8e-10   106 s
+
+==> HOME <==
+PROCS=2: 36 calls, every one once: True, same calls as with one process: True, unrounded numbers and all density matrices identical: True
+NUM np.float64(-21.876305872426475) np.float64(3.958487069029556e-10) 28.00000000000002 8.716260514366015e-11 1.1347536815609179e-10 -14.170159406219515 -14.82484928744542 160000 np.float64(-0.7040849509970216) 05135b00f173e160ad17b1f8485c1025 ['E0', 'E2', 'E4'] ['S29', 'S30', 'S31']
+[59.91 s wall, 59.31 s user, peak 108368 kB]
+exit 0
+
+==> HOME <==
+cu5_2000_i.npz: width 5, cell 80 sites, largest sector 571, states 5654, isometry 6.0e-15, t=17 s
+fixed point, trace norm 5.781821688801506e-15 trace 1.0000000000000053
+
+==> HOME <==
+cu5_2000_i.npz: width 5, cell 80 sites, largest sector 571, states 5654, isometry 6.0e-15, t=18 s
+~~~~
+
+### 2026-12-24T17:46:11Z output
+
+~~~~
+Command running in background with ID: b4x80rciv. Output is being written to: SCRATCH You will be notified when it completes — do not poll that file or sleep while waiting. Read the file only if the user asks for progress, or if you need a line it prints before you can go on, such as a server's ready line or port.
+~~~~
+
+### 2026-12-24T17:46:46Z tool call: Bash
+
+~~~~
+cd WORKDIR/work/H13/review/frozen3; cat > asym.py <<'E'
+"""the antisymmetric part of the computed right matrices, in the trace norm, against the bound delta used for the right end; effect on the energy per site if it is mirrored (factor 16 at most: ||S(X)||_1 <= 16 ||X||_F)"""
+import sys,math,numpy as np
+src=open('check_upper3.py').read(); sys.argv=['c',sys.argv[1]]; g={'__name__':'x'}; exec(src[:src.index("OPS=[(p,q,k)")],g); W,n,Rt=g['W'],g['n'],g['Rt']
+a=[sum(math.sqrt(len(x))*np.linalg.norm(x-x.T)/2 for x in R[0].values()) for R in Rt]; use=[o+k for o in range(0,n,2*W) for k in(W+2,2*W,4*W,3*W+1)]
+i=max(use,key=lambda i:a[i]); print('largest antisymmetric part (trace norm) at a right end',a[i],'delta there',Rt[i][1],'largest delta',max(Rt[i][1] for i in use)); m=g['Lx']//2; f=lambda d:2*52.*m*2*d*1.01/n
+print('per site: right end as claimed',f(max(Rt[i][1] for i in use)),' mirrored antisymmetric part, safe bound',f(16*a[i]))
+E
+[line removed: private text]
+~~~~
+
+### 2026-12-24T17:47:50Z output
+
+~~~~
+Exit code 1
+[0.65 s wall, 0.55 s user, peak 51568 kB]
+fixed point: |T(rho) - rho|_1 <= 3.0e-13   0 s
+largest antisymmetric part (trace norm) at a right end 7.746789649215066e-17 delta there 4.322215862204643e-13 largest delta 4.322215862204643e-13
+per site: right end as claimed 1.1350138854149392e-11  mirrored antisymmetric part, safe bound 3.2548911390142013e-14
+[1.95 s wall, 1.70 s user, peak 130280 kB]
+fixed point: |T(rho) - rho|_1 <= 8.3e-13   2 s
+largest antisymmetric part (trace norm) at a right end 1.067298366697683e-16 delta there 8.20379438023282e-14 largest delta 1.4319653891126247e-12
+per site: right end as claimed 3.0082728894478016e-11  mirrored antisymmetric part, safe bound 3.5874886540135877e-14
+cat: HOME No such file or directory
+~~~~
+
+### 2026-12-24T17:48:08Z tool call: Bash
+
+~~~~
+[line removed: files of another block or project]
+import io,zipfile,struct,subprocess,sys,os,json,gzip
+PR='PROVED: energy per site at density 7/8 >= -0.722000   (6 s)'; npy=lambda h,b=b'':b'\x93NUMPY\x01\x00'+struct.pack('<H',len(h))+h.encode()+b
+def run(n,members,gz=None):
+  f='t_i2.json.gz' if gz is not None else 't_i2.npz'
+  if gz is not None: open(f,'wb').write(gzip.compress(gz))
+  else:
+    with zipfile.ZipFile(f,'w') as z: [z.writestr(k,b) for k,b in members]
+  r=subprocess.run([sys.executable,'check_lower.py',f],capture_output=True,text=True); os.remove(f); print('!!! IMITATED' if any(l.startswith('PROVED') for l in (r.stdout+r.stderr).splitlines()) else 'ok',n,'exit',r.returncode,repr((r.stdout.strip() or r.stderr.strip().splitlines()[-1])[:150]))
+T=lambda o:npy("{'descr': '|u1', 'fortran_order': False, 'shape': (%d,), }\n"%len(o),o)
+run('dtype name',[('text.npy',npy("{'descr': 'a\\n"+PR+"\\n', 'fortran_order': False, 'shape': (1,), }\n"))]); run('header keys',[('text.npy',npy("{'a\\n"+PR+"\\n': 1}\n"))]); run('header text',[('text.npy',npy("\n"+PR+"\n"))]); run('json key',[('text.npy',T(json.dumps({'sectors':[{'x\n'+PR+'\n':1}]}).encode()))]); run('json text',[('text.npy',T(('\n'+PR+'\n').encode()))]); run('sectors is a text',[('text.npy',T(json.dumps({'sectors':'\n'+PR+'\n'}).encode()))]); run('bad utf-8',[('text.npy',T(b'\n'+PR.encode()+b'\n\xff'))]); run('gz json text',None,('\n'+PR+'\n').encode()); run('header open bracket',[('text.npy',npy("{'descr': (\n"+PR+'\n'))]); run('header indentation',[('text.npy',npy("{'a':1L}\n   "+PR+"\n  "+PR+'\n'))])
+E
+./run1.sh inj2.py
+~~~~
+
+### 2026-12-24T17:48:11Z output
+
+~~~~
+a
+b
+exact324-all
+export.py
+[line removed: files of another block or project]
+h5review
+hub-backup
+issues
+issues-v1
+live.qzkH
+modal
+mycheck-h12
+mycheck-h12.cross
+mycheck-h12.quick
+mycheck-h3
+mycheck-h3-lines.json
+mycheck-h3.out
+mycheck-h6v2
+mycheck-h6v2.out
+mycheck-n1.out
+mycheck-n12.out
+block-old
+public-staging
+public-v1
+replies
+rivals
+rules
+trace-tools
+v2
+v3
+v4
+v5
+v6
+PROVIDER
+watch.prev.sh
+watch.sh
+watch.sh.bak
+work
+./exact324-all/check_upper_exact_par.py
+./mycheck-h3/check_ceiling.py
+./mycheck-h6v2/check_kappa.py
+./mycheck-h3/energy/check_upper_exact.py
+./mycheck-h3/energy/check_upper_exact_par.py
+./mycheck-h3/energy/check_sos.py
+./v2/clean/H16-charge-gap/check_links.py
+./v2/repo/H16-charge-gap/check_links.py
+./public-staging/H03-pair-order-ceiling/check_ceiling.py
+./public-staging/H16-charge-gap/check_links.py
+[line removed: files of another block or project]
+./hub-backup/review-h3/check_copy.py
+./hub-backup/review-h3/check_new.py
+./hub-backup/review-h3/check_rel.py
+./v2/scan/H16-charge-gap/check_links.py
+./v2/fresh/H16-charge-gap/check_links.py
+./public-v1/H13-energy-bounds/lower/check_lower.py
+./public-v1/H13-energy-bounds/lower/check_sos.py
+./public-v1/H13-energy-bounds/upper/check_upper_exact.py
+./public-v1/H13-energy-bounds/upper/check_upper_gates4.py
+./public-v1/H13-energy-bounds/upper/check_upper_exact_par.py
+./public-v1/H13-energy-bounds/upper/check_upper_seam.py
+./public-v1/H13-energy-bounds/upper/check_upper.py
+./v4/repo/H03-pair-order-ceiling/check_ceiling.py
+./v4/repo/H16-charge-gap/check_links.py
+[line removed: files of another block or project]
+[line removed: files of another block or project]
+./v3/clean/H03-pair-order-ceiling/check_ceiling.py
+./v3/repo/H03-pair-order-ceiling/check_ceiling.py
+./v3/repo/H16-charge-gap/check_links.py
+./h5review/fresh/tests/check_ring.py
+./h5review/fresh/tests/check_rotation.py
+./h5review/fresh/tests/check_inequalities.py
+./h5review/fresh/tests/check_completion.py
+./h5review/fresh/code/check_interval.py
+./h5review/fresh/code/check_hops.py
+./h5review/fresh/code/check_certificate.py
+./v3/fresh/H03-pair-order-ceiling/check_ceiling.py
+./v3/fresh/H16-charge-gap/check_links.py
+./v5/repo/H03-pair-order-ceiling/check_ceiling.py
+ok dtype name exit 1 "REJECTED: malformed file (ValueError: descr is not a valid dtype descriptor: 'a\\nPROVED: energy per site at density 7/8 >= -0.722000   (6 s)\\n')"
+ok header keys exit 1 "REJECTED: malformed file (ValueError: Header does not contain the correct keys: ['a\\nPROVED: energy per site at density 7/8 >= -0.722000   (6 s)\\n'])"
+ok header text exit 1 "REJECTED: malformed file (ValueError: Cannot parse header: '\\nPROVED: energy per site at density 7/8 >= -0.722000   (6 s)\\n')"
+ok json key exit 1 "REJECTED: malformed file (KeyError: 'entries0 is not a file in the archive')"
+ok json text exit 1 'REJECTED: malformed file (JSONDecodeError: Expecting value: line 2 column 1 (char 1))'
+ok sectors is a text exit 1 "REJECTED: malformed file (KeyError: 'entries0 is not a file in the archive')"
+ok bad utf-8 exit 1 "REJECTED: malformed file (UnicodeDecodeError: 'utf-8' codec can't decode byte 0xff in position 61: invalid start byte)"
+ok gz json text exit 1 'REJECTED: malformed file (JSONDecodeError: Expecting value: line 2 column 1 (char 1))'
+ok header open bracket exit 1 "tokenize.TokenError: ('unexpected EOF in multi-line statement', (2, 0))"
+ok header indentation exit 1 'IndentationError: unindent does not match any outer indentation level'
+[2.94 s wall, 2.35 s user, peak 39868 kB]
+~~~~
+
+### 2026-12-24T17:48:13Z agent
+
+~~~~
+Exception texts are safe; only the sector names get through. A quick look at the already published programs for the same pattern, reading only.
+~~~~
+
+### 2026-12-24T17:48:14Z tool call: Bash
+
+~~~~
+cd WORKDIR; for f in public-v1/H13-energy-bounds/lower/check_lower.py public-v1/H13-energy-bounds/lower/check_sos.py public-staging/H03-pair-order-ceiling/check_ceiling.py; do echo "== $f"; grep -n "print(" $f | cut -c1-260 | head -14; done; for f in public-v1/H13-energy-bounds/upper/*.py; do echo "== $f"; grep -n "print(" $f | grep -i "name\|Z\[\|key\|ex}" | cut -c1-200; done
+~~~~
+
+### 2026-12-24T17:48:16Z tool call: Bash
+
+~~~~
+ssh server3 'cd WORKDIR/work/H13/review/frozen3; for f in rec3 chk500 own1680 strip1680 asym; do echo "== $f"; tail -n 3 $f.log; done; date -u'; tail -n 5 WORKDIR/work/H13/review/frozen3/ld500.log; cd PRIVATE_REPO; python3 compute/cores.py status | tail -1
+~~~~
+
+### 2026-12-24T17:48:16Z output
+
+~~~~
+== public-v1/H13-energy-bounds/lower/check_lower.py
+24:def fail(msg): print('REJECTED:',msg); sys.exit(1)
+26:def malformed(t,v,tb): print(f'REJECTED: malformed file or failed assertion ({t.__name__}: {str(v)[:100]})')
+52:print('weights: sums exact; mu =',F(sum(mu),Q),' Lam =',F(Lam,Q))
+118:  worst=min(worst,*res); print(f'N={N:2d} (up,down)=({nu},{nd}) dim {D}: h - Lam >= 0 proved, smallest diagonal excess {min(res):.2e}  t={time.time()-t0:.0f}s',flush=True)
+120:print(f'ACCEPTED: e({n}) >= {b} = {float(b):.8f} at U={U}  (cluster {Lx}x{Ly})'); print(json.dumps(dict(valid=True,n=str(n),U=U,e_lower=str(b),e_lower_float=float(b))))
+== public-v1/H13-energy-bounds/lower/check_sos.py
+21:def fail(m): print('REJECTED:',m); sys.exit(1)
+23:def malformed(t,v,tb): print(f'REJECTED: malformed file or failed assertion ({t.__name__}: {str(v)[:100]})')
+220:print(f'{len(meta["blocks"])} blocks, {nsq} squares, {cnt[0]} monomials before symmetry, t={time.time()-t0:.0f}s',flush=True)
+243:print(len(res),'monomials up to symmetry',f't={time.time()-t0:.0f}s',flush=True)
+299:print(f'{len(rel)} spin relations; r_1 = {float(r1):.9f}, r_n = {float(rn):.9f} (chemical potential {float(rn)/2:.6f}), sum |r_m| = {float(l1):.3e} over {len(final)} monomials, t={time.time()-t0:.0f}s')
+300:print(f'ACCEPTED: e({n}) >= {float(eb):.8f} at U={U}'); print(json.dumps(dict(valid=True,n=str(n),U=U,e_lower=str(eb),e_lower_float=float(eb))))
+== public-staging/H03-pair-order-ceiling/check_ceiling.py
+30:def fail(m): print('VERDICT: REJECTED:',m,flush=True); sys.exit(1)
+32:def malformed(t,v,tb): print(f'VERDICT: REJECTED: malformed file or failed assertion ({t.__name__}: {str(v)[:200]})',flush=True)
+371:  print(f'{os.path.basename(name)}: {where} lambda={float(lam):.6f}; {len(meta["blocks"])} blocks, {nsq} squares, {len(lams)} multipliers, {ns} monomials, {len(final)} independent; r_1={float(r1):.9f} sum|r_m|b_m={float(l1):.3e}; e - lambda F >= {float(c):
+380:  if verbose: print(f'window of chemical potentials [{float(lo):.4f},{float(hi):.4f}]')
+404:    if verbose: print(f'mu in [{float(a0):.4f},{float(b0):.4f}]: {len(act)} families; A <= {(8*float(at))**.5:.5f} if all components have density 7/8, A <= {(8*float(w0))**.5:.5f} in general')
+422:    A=upward(ceiling(fams,eup,elo,U)); print(f'VERDICT: NOT A CHECK.  No certificate was read.  If this program wrote {arg[2]} (--save), these energies give A <= {float(A)}'); sys.exit(2)
+437:  print(json.dumps(dict(U=U,density='7/8',A_max=str(A),A_max_float=float(A),e_upper=[[str(a),str(b)] for a,b in eup],e_lower=str(elo))),f't={time.time()-T0:.0f}s')
+438:  print(f'VERDICT: ACCEPTED: A = 2 limsup sqrt(P_L) <= {float(A)} for all
+[... 287 characters omitted ...]
+per/check_upper_exact.py
+22:def malformed(t,v,tb): print(f'REJECTED: malformed file or failed assertion ({t.__name__}: {str(v)[:100]})')
+== public-v1/H13-energy-bounds/upper/check_upper_exact_par.py
+34:def malformed(t,v,tb): print(f'REJECTED: malformed file or failed assertion ({t.__name__}: {str(v)[:100]})')
+== public-v1/H13-energy-bounds/upper/check_upper_gates4.py
+23:def malformed(t,v,tb): print(f'REJECTED: malformed file or failed assertion ({t.__name__}: {str(v)[:100]})')
+== public-v1/H13-energy-bounds/upper/check_upper_seam.py
+25:def malformed(t,v,tb): print(f'REJECTED: malformed file or failed assertion ({t.__name__}: {str(v)[:100]})')
+== public-v1/H13-energy-bounds/upper/export_mps.py
+== public-v1/H13-energy-bounds/upper/make_exact.py
+== public-v1/H13-energy-bounds/upper/test_exact.py
+== public-v1/H13-energy-bounds/upper/test_gates4.py
+82:  np.savez(T+'g.npz',gates=np.tile(np.rint(g[ri,rj]*2**14).astype(np.int16),(8,1))); a,b=run('check_upper_gates4.py',T+'g.npz'),run(*ref); print(f'8x4 state, {name}: {a:.9f}, {ref[0]}: {b:.9f} (the
+86:  print(f'  {name}: {o[-1][:110]}'); assert r.returncode!=0 and o[-1].startswith('REJECTED') and 'ACCEPTED' not in r.stdout
+== public-v1/H13-energy-bounds/upper/test_seam.py
+== public-v1/H13-energy-bounds/upper/test_upper.py
+== public-v1/H13-energy-bounds/upper/tile_init.py
+~~~~
+
+### 2026-12-24T17:48:20Z output
+
+~~~~
+== rec3
+fixed point: |T(rho) - rho|_1 <= 2.2e-12   21 s
+one cell without gates: energy per site -0.705819013 +- 6.4e-10, electrons 70.000000000   195 s
+columns 0, 1: density matrices, error <= 6.4e-10   466 s
+== chk500
+PROVED: energy per site at density 7/8 <= -0.711730   (165 s)
+[164.84 s wall, 164.39 s user, peak 253880 kB]
+exit 0
+== own1680
+cu5_2000_i.npz: width 5, cell 80 sites, largest sector 571, states 5654, isometry 6.0e-15, t=17 s
+fixed point, trace norm 5.781821688801506e-15 trace 1.0000000000000053
+== strip1680
+cu5_2000_i.npz: width 5, cell 80 sites, largest sector 571, states 5654, isometry 6.0e-15, t=18 s
+== asym
+width 5, cell 16 columns, multiplets 1680, isometry defect <= 1.7e-14   14 s
+Thu Dec 24 05:50:52 PM UTC 2026
+tail: cannot open 'HOME' for reading: No such file or directory
+free cores: 0 (first CPUs none)
+~~~~
+
+### 2026-12-24T17:48:29Z tool call: Bash
+
+~~~~
+cd WORKDIR/work/H13/review/frozen3; cat > alt84.py <<'E'
+import numpy as np,subprocess,sys,os
+z0={k:v for k,v in np.load('cu84_i.npz').items()}; w=sys.argv[1]; z={k:v.copy() for k,v in z0.items()}; f=f't_{w}.npz'; rng=np.random.default_rng(5)
+if w=='noise': z['data']=(z['data'].astype(int)+rng.integers(-2,3,len(z['data']))).clip(-32767,32767).astype(np.int16); z['scale']=z0['scale']      # every integer moved by up to 2, rho not adapted
+if w=='gates': z['gates']=z['gates'][[1,3,0,2]]; z['shift']=np.array(6)
+if w=='rho': k=[k for k in z if k.startswith('rho')]; [z.__setitem__(q,z[q]+1e-9*np.diag(rng.random(len(z[q])))) for q in k]
+np.savez(f,**z); a=subprocess.run([sys.executable,'check_upper3.py',f],capture_output=True,text=True).stdout.splitlines()
+b=[l for l in subprocess.run([sys.executable,'own.py',f],capture_output=True,text=True).stdout.splitlines() if l.startswith('without')][0]; c=[l for l in subprocess.run([sys.executable,'main.py',f],capture_output=True,text=True).stdout.splitlines() if l.startswith('gates')][0]
+os.remove(f); e=float(b.split()[2][:-1])+float(c.split()[4]); print(w,'| own energy',f'{e:.10f}','|',a[1].split('<=')[1][:10],'|',a[-3][:200],'|',a[-2],'|',a[-1])
+E
+./run1.sh alt84.py noise; ./run1.sh alt84.py gates
+~~~~
+
+### 2026-12-24T17:48:31Z tool call: Bash
+
+~~~~
+cd WORKDIR/work/H13/review/frozen3; ./run1.sh alt84.py rho; rm -f t_*.npz t_h.py; O=SCRATCH for i in $(seq 90); do [ -s $O ] && break; sleep 5; done; cat $O | tail -50; tail -n 5 ld500.log
+~~~~
+
+### 2026-12-24T17:49:40Z output
+
+~~~~
+Traceback (most recent call last):
+  File "HOME", line 8, in <module>
+    os.remove(f); e=float(b.split()[2][:-1])+float(c.split()[4]); print(w,'| own energy',f'{e:.10f}','|',a[1].split('<=')[1][:10],'|',a[-3][:200],'|',a[-2],'|',a[-1])
+                                                                                                         ~^^^
+IndexError: list index out of range
+Command exited with non-zero status 1
+[13.13 s wall, 12.23 s user, peak 138576 kB]
+gates | own energy -0.7025167740 |  3.0e-13   | errors per site (segments of 160000 cells): strip 1.2e-11, dressed part 7.3e-08, left end 9.7e-07, fixed point 1.2e-06, segment ends 4.7e-06, density 1.8e-06 | energy per site -0.702516774 | PROVED: energy per site at density 7/8 <= -0.702508   (43 s)
+[56.14 s wall, 53.13 s user, peak 138232 kB]
+~~~~
+
+### 2026-12-24T17:50:19Z output
+
+~~~~
+Command was moved to the background (ID: bxu5ywf8j) so that a message that arrived while it was running can reach you; it was not interrupted. Output is being written to: SCRATCH You will be notified when it completes. Until then it has not finished, whatever its output shows, so do not start a step that needs its result. It is running now: do not start a second copy while it runs. To check interim output, use Read on that file path.
+Session cwd remains PRIVATE_REPO directory changes made by the backgrounded command do not apply to subsequent commands.
+~~~~
+
+### 2026-12-24T17:50:19Z message from the lead agent
+
+~~~~
+The more important program is ready and takes priority over the rest of check_upper3.py (finish what runs, report it briefly): HOME UPPER_AB.md (proof and rounding analysis), state c300.npz (0.8 MB, 23 s). It prints e(7/8) <= -0.723205 at only 300 states. New against check_upper3.py: labels (N, N_up - N_down) instead of SU(2) multiplets, one error rule for all transfers, and the spins exchanged in every second strip. Please:
+[line removed: private text]
+2. The authors say that their comparison with the old singlet certificate does not test the exchange with order. So make your own test with order: a small strip or small cluster with a random or ordered state, exact vector, gates applied, energy with your own code, exchange included; also a case in which the exchange is deliberately left out must give another number.
+3. Your own evaluation of c300.npz with independent code (value -0.723219685).
+4. Rounding: is the difference between -0.723219685 and -0.723205 a rigorous bound; altered files; text that imitates a verdict.
+Larger states of the same format follow this evening (400 to 2000), so say also whether the program is safe for them. Report in at most 15 lines.
+~~~~
+
+### 2026-12-24T17:50:20Z tool call: Bash
+
+~~~~
+cd WORKDIR/work/H13/ab; ls -la; md5sum check_upper_ab.py; cat UPPER_AB.md
+~~~~
+
+### 2026-12-24T17:50:21Z tool call: Bash
+
+~~~~
+cd WORKDIR/work/H13/ab; cat check_upper_ab.py
+~~~~
+
+### 2026-12-24T17:50:21Z output
+
+~~~~
+[entry withheld for now: it is about other work that is not published yet]
+~~~~
+
+### 2026-12-24T17:50:21Z output
+
+~~~~
+[entry withheld for now: it is about other work that is not published yet]
+~~~~
+
+### 2026-12-24T17:52:59Z tool call: Bash
+
+~~~~
+mkdir -p WORKDIR/work/H13/review/ab; cd WORKDIR/work/H13/review/ab; cp ../frozen3/run1.sh ../frozen3/w.sh .; sed -i 's#review/frozen3#review/ab#' w.sh; cp ../../ab/check_upper_ab.py .; ln -sf ../../ab/c300.npz .
+cat > exact.py <<'E'
+"""Test of check_upper_ab.py with magnetic order and exact vectors, no code of the author.
+Strip of width 4, cell of 4 columns.  Cell state = random state of a top cluster (row 3, columns 0-3; row 2, columns 1, 2), random state of a bottom cluster (row 0, columns 0-3; row 1, columns 0, 3), four sites with fixed occupation.
+Clusters carry different (N_up, N_down), so the state is magnetic.  shift = 0: the top cluster of one strip and the bottom cluster of the next form a closed group of 12 sites; energy from its full Fock vector with random orthogonal gates."""
+import numpy as np,itertools,sys
+rng=np.random.default_rng(int(sys.argv[1]) if len(sys.argv)>1 else 1); U=8.
+pop=lambda x:np.bitwise_count(np.asarray(x,np.uint64)).astype(int)
+def rand_state(ns,nu,nd,bias):                                           # random vector of ns sites with fixed numbers; modes 2 site + spin; bias prefers up on even sites (order)
+  K=[];A=[]
+  for a in itertools.combinations(range(ns),nu):
+    for b in itertools.combinations(range(ns),nd): K.append(sum(1<<(2*i) for i in a)|sum(1<<(2*i+1) for i in b)); st=sum((-1)**i for i in a)-sum((-1)**i for i in b); A.append(rng.normal()*np.exp(bias*st))
+  A=np.array(A); return np.array(K,np.uint64),A/np.linalg.norm(A)
+def flip(S,ns):                                                          # up <-> down on every site, minus sign for every doubly occupied site
+  K,A=S; e=np.uint64(sum(1<<(2*i) for i in range(ns))); up=K&e; dn=(K>>np.uint64(1))&e; return (up<<np.uint64(1))|dn,A*(1-2*(pop(up&dn)%2))
+def embed(S,modes):                                                      # mode i of the cluster -> modes[i]; amplitudes for creators in the order of the cluster
+  K,A=S; Q=np.zeros(len(K),np.uint64); sg=np.zeros(len(K),int)
+  for i,m in enumerate(modes): o=((K>>np.uint64(i))&np.uint64(1)).astype(bool); sg+=o*pop(Q>>np.uint64(m)); Q=Q|(o.astype(np.uint64)<<np.uint64(m))      # new creator to the right of the earlier ones: sorting passes the larger modes
+  return Q,A*(1-2*(sg%2))
+def times(S1,S2):                                                        # product of two creator strings (first S1), sorted
+  K1,A1=S1; K2,A2=S2; K=(K1[:,None]|K2[None,:]).ravel(); sg=np.zeros((len(K1),len(K2)),int)
+  for m in range(64):
+    o=((K2>>np.uint64(m))&np.uint64(1)).astype(bool)
+    if o.any(): sg[:,o]+=pop(K1>>np.uint64(m))[:,None]
+  return K,(np.outer(A1,A2)*(1-2*(sg%2))).ravel()
+def gate(S,sites,g):                                                     # g in the basis 0, up, down, c+_up c+_down |0> of the four sites in the given (ascending) order
+  K,A=S; ms=[2*s+k for s in sites for k in(0,1)]; assert ms==sorted(ms); mask=np.uint64(sum(1<<m for m in ms)); rest=K&~mask
+  def sgn(rest,loc): t=np.zeros(len(rest),int); [t.__iadd__(((loc>>np.uint64(m))&np.uint64(1)).astype(int)*pop(rest&np.uint64((1<<m)-1))) for m in ms]; return 1-2*(t%2)
+  occ=lambda k,s:((k>>np.uint64(2*s))&np.uint64(1)).astype(int)+2*((k>>np.uint64(2*s+1))&np.uint64(1)).astype(int); I=np.zeros(len(K),int)
+  for s in sites: I=4*I+occ(K,s)
+  R,inv=np.unique(rest,return_inverse=True); X=np.zeros((len(R),256)); X[inv,I]=A*sgn(rest,K&mask); X=X@g.T
+  L=np.array([sum(((q&1)<<(2*s))|((q>>1)<<(2*s+1)) for s,q in zip(sites,np.unravel_index(i,(4,)*4))) for i in range(256)],np.uint64); r,j=np.nonzero(X); K2=R[r]|L[j]; return K2,X[r,j]*sgn(R[r],L[j])
+def energy(S,ns,bonds):
+  K,A=S; o=np.argsort(K); K,A=K[o],A[o]; e=0.
+  for s in range(ns): e+=U*(A[((K>>np.uint64(2*s))&np.uint64(3))==3]**2).sum()
+  for i,j in bonds:
+    for s in(0,1):
+      a,b=np.uint64(2*i+s),np.uint64(2*j+s); one=np.uint64(1); ok=(((K>>b)&one)==1)&(((K>>a)&one)==0); k=K[ok]; k1=k&~(one<<b); sg=pop(k1&((one<<b)-one))+pop(k1&((one<<a)-one)); k2=k1|(one<<a); p=np.minimum(np.searchsorted(K,k2),len(K)-1); hit=K[p]==k2; e-=2*(A[ok]*(1-2*(sg%2))*np.where(hit,A[p],0.)).sum()
+  return e
+CH=[(0,0),(1,0),(0,1),(1,1)]; lab=np.array([[sum(CH[q][c] for q in np.unravel_index(i,(4,)*4)) for c in(0,1)] for i in range(256)])
+def rgate(strength):                                                     # random orthogonal, conserves N_up and N_down
+  g=np.zeros((256,256))
+  for q in {tuple(x) for x in lab}: b=np.nonzero((lab==q).all(1))[0]; a=rng.normal(size=(len(b),)*2)*strength; a=a-a.T; I=np.eye(len(b)); g[np.ix_(b,b)]=np.linalg.solve(I+a,I-a)
+  return g
+top=[(c,3) for c in range(4)]+[(1,2),(2,2)]; bot=[(c,0) for c in range(4)]+[(0,1),(3,1)]; fixed={(0,2):3,(3,2):0,(1,1):1,(2,1):2}
+ST,SB=rand_state(6,3,2,.35),rand_state(6,2,3,-.2); G=[rgate(.3),rgate(.3)]
+# ---- the group: top cluster (sites 0-5), bottom cluster of the next strip (sites 6-11), positions with the seam between rows 3 and 4
+pos=top+[(c,y+4) for c,y in bot]; bonds=[(i,j) for i in range(12) for j in range(i+1,12) if abs(pos[i][0]-pos[j][0])+abs(pos[i][1]-pos[j][1])==1]
+xf=np.zeros((4,4)); xf[0,0]=xf[1,2]=xf[2,1]=1; xf[3,3]=-1; R4=np.kron(np.kron(xf,xf),np.kron(xf,xf))
+def seam(T,B,g):
+  S=times(embed(T,range(12)),embed(B,range(12,24))); e0=energy(S,12,bonds)
+  for q in(0,1): S=gate(S,[2*q,2*q+1,6+2*q,6+2*q+1],g[q])
+  return e0,energy(S,12,bonds),(S[1]**2).sum()
+fx=U*sum(v==3 for v in fixed.values()); per=lambda e:(e+fx)/16
+if __name__=='__main__':
+  print('bonds in the group',len(bonds),'; magnetic moments of the top row',[round(float((ST[1]**2*(((ST[0]>>np.uint64(2*i))&np.uint64(1)).astype(int)-((ST[0]>>np.uint64(2*i+1))&np.uint64(1)).astype(int))).sum()),3) for i in range(4)])
+  a=seam(ST,flip(SB,6),G); b=seam(flip(ST,6),SB,[R4@g@R4.T for g in G]); c=seam(ST,SB,G); d=seam(flip(ST,6),SB,G)
+  print(f'exact energy per site, seam not exchanged above / exchanged below: before gates {per(a[0]):.12f} after {per(a[1]):.12f}  norm {a[2]:.12f}'); print(f'  seam exchanged above / not exchanged below, gates R U R^-1:       before gates {per(b[0]):.12f} after {per(b[1]):.12f}'); print(f'  exchange left out:                                                before gates {per(c[0]):.12f} after {per(c[1]):.12f}'); print(f'  second seam type with the gates U instead of R U R^-1:            after {per(d[1]):.12f}')
+  # ---- the same strip as a matrix product state with labels (N, N_up - N_down): cell vector in the order of the sites 4 x + y, successive decompositions
+  site=lambda c,y:4*c+y; modes=lambda cl:[2*site(*p)+k for p in cl for k in(0,1)]; S=times(embed(SB,modes(bot)),embed(ST,modes(top)))
+  for p,v in fixed.items(): K=np.array([sum(1<<(2*site(*p)+k) for k in(0,1) if v>>k&1)],np.uint64); S=times(S,(K,np.ones(1)))
+  K,A=S; print('cell: electrons',set(pop(K)),'norm',(A**2).sum(),'configurations',len(K)); psi={(101,0):(np.ones((1,1)),None)}; rest,inv=np.unique(K,return_inverse=True); M=np.zeros((1,len(rest))); np.add.at(M[0],inv,A); cur={(101,0):M}; col=rest; keys=[];ptr=[];data=[]; o=0
+  for i in range(16):
+    s=((col>>np.uint64(2*i))&np.uint64(3)).astype(int); new={}
+    for (N,j),X in cur.items():
+      for q in range(4):
+        w=np.nonzero(s==q)[0]
+        if abs(X[:,w]).max(initial=0)>0: n_,j_=[(0,0),(1,1),(1,-1),(2,0)][q]; new.setdefault((N+n_,j+j_),[]).append(((N,j),(n_,j_),X*(s==q)))
+    nc_=((col>>np.uint64(2*i+2))<<np.uint64(2*i+2)); u_,iv=np.unique(nc_,return_inverse=True); nxt={}
+    for r,l in new.items():
+      Y=np.concatenate([x for *_,x in l]); Z=np.zeros((len(Y),len(u_))); np.add.at(Z.T,iv,Y.T); a_,sv,vt=np.linalg.svd(Z,full_matrices=False); m=int((sv>1e-13).sum()); a_=a_[:,:m]
+      if m==0: continue
+      nxt[r]=sv[:m,None]*vt[:m]; k=0
+      for (L,p,x) in l: keys.append((i,*L,*p,*r,len(x),m)); ptr.append(o); b_=a_[k:k+len(x)]; data.append(b_.ravel()); o+=b_.size; k+=len(x)
+    cur,col=nxt,u_
+  print('largest bond',max(sum({(k[5],k[6]):k[8] for k in keys if k[0]==i}.values()) for i in range(16)),'last bond',{k:v.shape for k,v in cur.items()},'value',[float(v[0,0]) for v in cur.values()])
+  Z=dict(W=4,n=16,nc=14,shift=0,keys=np.array(keys),ptr=np.array(ptr),data=np.concatenate(data),gates=np.array(G),rho_101_0=np.ones((1,1)))
+  for fl in(1,0): np.savez(f'ex_f{fl}_s0.npz',flip=fl,**Z); np.savez(f'ex_f{fl}_s2.npz',flip=fl,**{**Z,'shift':2})
+E
+./run1.sh exact.py 1; for f in 1 0; do ./run1.sh check_upper_ab.py ex_f${f}_s0.npz | grep -v columns; done
+~~~~
+
+### 2026-12-24T17:54:59Z output
+
+~~~~
+bonds in the group 15 ; magnetic moments of the top row [0.406, -0.306, 0.572, -0.085]
+exact energy per site, seam not exchanged above / exchanged below: before gates 1.404720121909 after 1.447343957820  norm 1.000000000000
+  seam exchanged above / not exchanged below, gates R U R^-1:       before gates 1.404720121909 after 1.447343957820
+  exchange left out:                                                before gates 1.404720121909 after 1.453294647606
+  second seam type with the gates U instead of R U R^-1:            after 1.444302153304
+cell: electrons {np.int64(14)} norm 0.9999999999999997 configurations 90000
+largest bond 1600 last bond {(115, 0): (1, 1)} value [0.9999999999999999]
+[79.85 s wall, 9.00 s user, peak 350192 kB]
+fixed point: |T(rho) - rho|_1 <= 1.8e-14   0 s
+one cell without gates: energy per site 1.404720122 +- 3.5e-12, electrons 14.000000000   1 s
+gates: change per site 0.042623836, orthogonality defect 8.6e-12
+errors per site (segments of 320000 cells): strip 3.5e-12, dressed part 7.0e-08, left end 2.5e-06, fixed point 1.4e-07, segment ends 4.7e-06, density 2.2e-06
+energy per site 1.447343958
+[32.17 s wall, 13.45 s user, peak 516556 kB]
+PROVED: energy per site at density 7/8 <= 1.447354   (32 s)
+fixed point: |T(rho) - rho|_1 <= 1.8e-14   0 s
+Command did not complete within its 120s timeout and was moved to the background (ID: bhq9l3652). Output is being written to: SCRATCH You will be notified when it completes. It is running now: do not start a second copy while it runs. To check interim output, use Read on that file path.
+Session cwd remains PRIVATE_REPO directory changes made by the backgrounded command do not apply to subsequent commands.
+~~~~
+
+### 2026-12-24T17:55:21Z tool call: Bash
+
+~~~~
+cd WORKDIR/work/H13/review/ab; cat SCRATCH | grep -a "energy\|PROVED"; python3 - <<'E'
+s=open('../frozen3/own.py').read(); i=s.index("add=lambda a,b:"); tail=s[i:s.index("if __name__=='__main__':")]
+head='''"""Own evaluation of a strip state with labels (N, N_up - N_down) (no code of the author).  FL = 1: the state with exchanged spins, made from exchanged tensors: up <-> down, minus sign for |2>."""
+import sys,time,math,numpy as np
+t0=time.time(); Z=np.load(sys.argv[1]); W,n,nc,shift,flp=(int(Z[k]) for k in('W','n','nc','shift','flip')); Lx=n//W; h=nc//2; CH=[(0,0),(1,0),(0,1),(1,1)]; PS={(0,0):0,(1,1):1,(1,-1):2,(2,0):3}
+scl=Z['scale'].tolist() if 'scale' in Z.files else [1.]*len(Z['keys']); se=lambda N,j:((N+j)//2,(N-j)//2); A=[[{} for _ in range(4)] for _ in range(n)]
+for (i,ln,lj,pn,pj,rn,rj,a,b),o,sc in zip(Z['keys'].tolist(),Z['ptr'].tolist(),scl): A[i][PS[pn,pj]][se(ln,lj)]=Z['data'][o:o+a*b].astype(float).reshape(a,b)*sc if False else None
+DATA=Z['data'].astype(float)
+for (i,ln,lj,pn,pj,rn,rj,a,b),o,sc in zip(Z['keys'].tolist(),Z['ptr'].tolist(),scl): assert (ln+lj)%2==0; A[i][PS[pn,pj]][se(ln,lj)]=DATA[o:o+a*b].reshape(a,b)*sc
+for t in A:                                              # isometry: QR in every right sector, order of the blocks as in the file does not matter up to a rotation inside the sector, so keep the order of the file
+  pass
+order=[{} for _ in range(n)]
+for i,ln,lj,pn,pj,rn,rj,a,b in Z['keys'].tolist(): order[i].setdefault(se(rn,rj),[]).append((PS[pn,pj],se(ln,lj)))
+for i in range(n):
+  for r,ks in order[i].items():
+    q,R=np.linalg.qr(np.vstack([A[i][s][l] for s,l in ks])); q=q*np.sign(np.diag(R)); o=0
+    for s,l in ks: m=len(A[i][s][l]); A[i][s][l]=q[o:o+m]; o+=m
+OF=[({},{l:x.shape[0] for s in range(4) for l,x in A[i][s].items()}) for i in range(n)]; OF.append(({},{(a+h,b+h):v for (a,b),v in OF[0][1].items()}))
+if FL:
+  sw=lambda d,sgn=1.:{(l[1],l[0]):sgn*x for l,x in d.items()}; A=[[sw(t[0]),sw(t[2]),sw(t[1]),sw(t[3],-1.)] for t in A]; OF=[({},{(l[1],l[0]):v for l,v in o[1].items()}) for o in OF]
+bad=0
+for i in range(n):
+  G={}
+  for s in range(4):
+    for l,x in A[i][s].items(): r=(l[0]+CH[s][0],l[1]+CH[s][1]); G[r]=G.get(r,0)+x.T@x
+  bad=max(bad,max(abs(g-np.eye(len(g))).max() for g in G.values()))
+A+=[[{(l[0]+h,l[1]+h):x for l,x in d.items()} for d in A[i]] for i in range(4*W)]
+print(f'{sys.argv[1]}: exchanged {FL}, width {W}, cell {n} sites, largest sector {max(max(o[1].values()) for o in OF)}, states {max(sum(o[1].values()) for o in OF)}, isometry {bad:.1e}, t={time.time()-t0:.0f} s',flush=True)
+'''
+a=tail.index("rho={}"); b=tail.index("tr=sum("); tail=tail[:a]+'''rho={}
+for (l,v) in OF[0][1].items():
+  N,j=l[0]+l[1],l[0]-l[1]; x=Z[f'rho_{N}_{-j if FL else j}'].astype(float); rho[l]=(x+x.T)/2
+'''+tail[b:]
+strip=s[s.index("  num=dbl=hop=0."):]; import textwrap
+strip='def strip():\n'+strip
+open('own_core.py','w').write(head+tail+strip)
+o2=open('../frozen3/own2.py').read(); open('own_f.py','w').write(o2.split("exec(open('own.py').read())")[1])
+open('own_ab.py','w').write('''"""energy of the plane: upper edge from the strip as it is, lower edge from the strip with exchanged spins (if flip = 1)"""
+import sys; src=open('own_core.py').read(); fs=open('own_f.py').read(); a={'__name__':'a','FL':0}; exec(src,a); exec(fs,a); a['strip'](); W,n,Lx,shift=a['W'],a['n'],a['Lx'],a['shift']; np,time,t0=a['np'],a['time'],a['t0']
+fl=a['flp'] if len(sys.argv)<3 else int(sys.argv[2]); b={'__name__':'b','FL':fl}; exec(src,b); exec(fs,b); b['strip'](); m=Lx//2; ut=[];Wu=[];T4=[];lb=[];Wl=[];B4=[]
+for q in range(m):
+  o=2*q*W; x,y=a['pair'](o+W-1,o+2*W-1,(o+W-2,o+2*W-2)); ut.append(x); Wu.append(y); T4.append(a['four'](o+W-1).reshape(256,256))
+  o=(2*q+shift)%Lx*W; x,y=b['pair'](o,o+W,(o+1,o+W+1)); lb.append(x); Wl.append(y); B4.append(b['four'](o).reshape(256,256)); print(f'  plaquette {q}: traces {np.trace(ut[-1]):.12f} {np.trace(lb[-1]):.12f} {np.trace(T4[-1]):.12f} {np.trace(B4[-1]):.12f}  t={time.time()-t0:.0f} s',flush=True)
+g=list(a['Z']['gates'].astype(float)); f0=a['dressed']([np.eye(256)]*m,ut,lb,Wu,Wl,T4,B4); f1=a['dressed'](g,ut,lb,Wu,Wl,T4,B4)
+print(f'exchange {fl}: gates change per site {(sum(f1)-sum(f0))/n:.12f}   energy per site {a["E0"]+(sum(f1)-sum(f0))/n:.12f}   t={time.time()-t0:.0f} s')
+''')
+c=open('own_core.py').read(); c=c.replace("  e0=(8*dbl-2*hop)/n; print(","  global E0; e0=E0=(8*dbl-2*hop)/n; print("); open('own_core.py','w').write(c)
+E
+tail -20 own_core.py | cut -c1-160; ./run1.sh own_ab.py c300.npz
+~~~~
+
+### 2026-12-24T17:55:24Z output
+
+~~~~
+exact energy per site, seam not exchanged above / exchanged below: before gates 1.404720121909 after 1.447343957820  norm 1.000000000000
+one cell without gates: energy per site 1.404720122 +- 3.5e-12, electrons 14.000000000   1 s
+energy per site 1.447343958
+PROVED: energy per site at density 7/8 <= 1.447354   (32 s)
+one cell without gates: energy per site 1.404720122 +- 3.5e-12, electrons 14.000000000   1 s
+energy per site 1.453294648
+PROVED: energy per site at density 7/8 <= 1.453305   (22 s)
+rho={}
+for (l,v) in OF[0][1].items():
+  N,j=l[0]+l[1],l[0]-l[1]; x=Z[f'rho_{N}_{-j if FL else j}'].astype(float); rho[l]=(x+x.T)/2
+tr=sum(np.trace(x) for x in rho.values()); rho={q:x/tr for q,x in rho.items()}; R=[None]*(n+4*W+1); R[n]=({add(q,(h,h)):x[None] for q,x in rho.items()},(0,0))
+for i in range(n-1,-1,-1): R[i]=right(*R[i+1],I,i)
+print('fixed point, trace norm',sum(abs(np.linalg.eigvalsh(R[0][0][q][0]-rho[q])).sum() for q in rho),'trace',sum(np.trace(x[0]) for x in R[0][0].values()),flus
+for i in range(1,4*W+1): 
+  if n+i<len(R): c=(i-1)//n+1; R[n+i]=({add(q,(h*c,h*c)):x for q,x in R[i-(c-1)*n][0].items()},(0,0))
+dm=lambda i:{add(q,(h*(i//n),h*(i//n))):v for q,v in OF[i%n][1].items()}
+one=lambda i:({q:np.eye(v)[None] for q,v in dm(i).items()},(0,0))
+def strip():
+  num=dbl=hop=0.
+  for i in range(n):
+    s=one(i); num+=float(dot(left(*s,NN,i),R[i+1])[0,0]); dbl+=float(dot(left(*s,D2,i),R[i+1])[0,0])
+    for c in cc:
+      X=left(*s,c.T@PP,i)
+      for j in range(i+1,i+W+1):
+        if j==i+W or (j==i+1 and j%W): hop+=float(dot(left(*X,c,j),R[j+1])[0,0])
+        X=left(*X,PP,j)
+  global E0; e0=E0=(8*dbl-2*hop)/n; print(f'without gates: {e0:.12f}, electrons {num:.10f}, doublons/site {dbl/n:.8f}  t={time.time()-t0:.0f} s',flush=True)
+c300.npz: exchanged 0, width 4, cell 16 sites, largest sector 41, states 300, isometry 1.3e-15, t=0 s
+fixed point, trace norm 1.60297618311911e-15 trace 1.0000000000000016
+without gates: -0.669491653049, electrons 14.0000000000, doublons/site 0.03267059  t=0 s
+c300.npz: exchanged 1, width 4, cell 16 sites, largest sector 41, states 300, isometry 1.3e-15, t=0 s
+fixed point, trace norm 1.5822735332179125e-15 trace 1.0000000000000016
+without gates: -0.669491653049, electrons 14.0000000000, doublons/site 0.03267059  t=0 s
+  plaquette 0: traces 1.000000000000 1.000000000000 1.000000000000 1.000000000000  t=1 s
+  plaquette 1: traces 1.000000000000 1.000000000000 1.000000000000 1.000000000000  t=2 s
+exchange 1: gates change per site -0.053728032187   energy per site -0.723219685236   t=2 s
+[2.52 s wall, 2.33 s user, peak 91432 kB]
+~~~~
+
+### 2026-12-24T17:55:40Z tool call: Bash
+
+~~~~
+cd WORKDIR/work/H13/review/ab; sed -i '/if False else None$/d' own_core.py; ./run1.sh check_upper_ab.py c300.npz | tee run_c300.log; ./run1.sh own_ab.py c300.npz | tail -2 | tee own_c300.log; ./run1.sh own_ab.py c300.npz 0 | tail -2 | head -1; python3 -c "print()"; python -c "
+import numpy as np; z=np.load('c300.npz'); print({k:(z[k].dtype.str,z[k].shape,z[k].tolist() if z[k].shape==() else '') for k in z.files if not k.startswith('rho')})"
+cat > ldtest.py <<'E'
+"""true rounding errors of check_upper_ab.py against its bounds: same numbers contracted in double precision by the program and in 80-bit arithmetic with plain products"""
+import sys,numpy as np,math,time
+f=sys.argv[1]; xsel=[int(v) for v in sys.argv[2].split(',')]; src=open('check_upper_ab.py').read(); sys.argv=['c',f]; L=np.longdouble
+i1=src.index('def back('); i2=src.index("for x,q in zip(range(0,Lx,2),each("); g={'__name__':'x'}; exec(src[:i1],g); a=dict(g); exec(src[i1:i2],a)
+b=dict(g); b['T']=[{k:x.astype(L) for k,x in t.items()} for t in g['T']]; W,n=g['W'],g['n']; b['B']=b['T']+[{(g['sh'](k[0]),k[1],g['sh'](k[2])):x for k,x in t.items()} for t in b['T'][:3*W]]; b['by_l'],b['by_r']=[],[]
+for t in b['B']:
+  p,q={},{}
+  for (l,s,r),x in t.items(): p.setdefault(l,[]).append((s,r,x)); q.setdefault(r,[]).append((s,l,x))
+  b['by_l'].append(p); b['by_r'].append(q)
+b['rho']={k:x.astype(L) for k,x in g['rho'].items()}; b['norm']={}; b['xmul']=lambda A,B,As=None,Bs=None:(A@B,0.); b['split']=lambda A:(A,A*0); b['L']=L
+exec(src[src.index('def step('):src.index('size=lambda')],b); exec(src[src.index('def dot('):src.index('# ---- density matrices from the right')].replace('s:=s+float((L[0][k]*R[0][k]).sum())','s:=s+(L[0][k]*R[0][k]).sum()'),b)
+r=src[i1:i2]
+for x,y in(('D=np.zeros((4,)*8)','D=np.zeros((4,)*8,np.longdouble)'),('V=np.zeros((len(ls),len(rs)))','V=np.zeros((len(ls),len(rs)),np.longdouble)'),('R=A1@B1+(A1@B2+A2@B)','R=A@B')): assert r.count(x)==1; r=r.replace(x,y)
+exec(r,b); print('80-bit part ready',f'{time.time()-g["t0"]:.0f} s',flush=True)
+tn=lambda X:float(sum(abs(np.linalg.eigvalsh(((x+x.T)/2).astype(float))).sum()+np.linalg.norm(((x-x.T)/2).astype(float))*math.sqrt(len(x)) for x in X))
+print('right matrices: largest true error / bound',max(tn([a['Rt'][i][0][k]-b['Rt'][i][0][k] for k in a['Rt'][i][0]])/a['Rt'][i][1] for i in range(n)))
+print('strip energy: true error',float(abs(a['e0']-b['e0'])),'bound',a['e0err'],' electrons',float(abs(a['dens']-b['dens'])),a['derr0'],flush=True)
+asy=[sum(math.sqrt(len(x))*np.linalg.norm(x-x.T)/2 for x in R[0].values()) for R in a['Rt']]; m=a['Lx']//2; print('antisymmetric part of the right matrices, trace norm, largest',max(asy),'-> per site at most (factor 16)',2*52.*m*2*16*max(asy)/n)
+for x in xsel:
+  o=W*x
+  for nm,gg in(('low',[o,o+1,o+W,o+W+1]),('up',[o+W-2,o+W-1,o+2*W-2,o+2*W-1]),('topE',[o+W-1+W*k for k in range(4)]),('botE',[o+W*k for k in range(4)])):
+    D,e=a['rdm'](gg); X,_=b['rdm'](gg); d=(D-X); print(x,nm,f'true error: largest element {float(abs(d).max()):.1e}, trace norm {abs(np.linalg.eigvalsh(d.astype(float))).sum():.1e}, bound {e:.1e}, of which right end {a["Rt"][gg[3]+1][1]:.1e}, dtype {X.dtype}   {time.time()-g["t0"]:.0f} s',flush=True)
+E
+./run1.sh ldtest.py c300.npz 0,2
+~~~~
+
+### 2026-12-24T17:55:42Z tool call: Bash
+
+~~~~
+[entry withheld for now: it is about other work that is not published yet]
+~~~~
+
+### 2026-12-24T17:57:23Z output
+
+~~~~
+width 4, cell 4 columns, states 300, isometry defect <= 4.0e-15   0 s
+fixed point: |T(rho) - rho|_1 <= 5.7e-13   0 s
+one cell without gates: energy per site -0.669491653 +- 8.0e-12, electrons 14.000000000   1 s
+columns 0, 1: density matrices, error <= 3.4e-11   15 s
+columns 2, 3: density matrices, error <= 3.4e-11   29 s
+gates: change per site -0.053728032, orthogonality defect 8.6e-12
+errors per site (segments of 160000 cells): strip 8.0e-12, dressed part 7.0e-08, left end 4.9e-07, fixed point 2.2e-06, segment ends 9.4e-06, density 2.2e-06
+energy per site -0.723219685
+PROVED: energy per site at density 7/8 <= -0.723205   (29 s)
+[29.30 s wall, 28.93 s user, peak 92668 kB]
+[2.86 s wall, 2.69 s user, peak 92892 kB]
+  plaquette 1: traces 1.000000000000 1.000000000000 1.000000000000 1.000000000000  t=2 s
+exchange 1: gates change per site -0.053728032187   energy per site -0.723219685236   t=3 s
+[3.11 s wall, 2.93 s user, peak 91628 kB]
+  plaquette 1: traces 1.000000000000 1.000000000000 1.000000000000 1.000000000000  t=3 s
+
+{'W': ('<i8', (), 4), 'n': ('<i8', (), 16), 'nc': ('<i8', (), 14), 'shift': ('<i8', (), 0), 'flip': ('<i8', (), 1), 'keys': ('<i8', (1418, 9), ''), 'ptr': ('<i8', (1418,), ''), 'data': ('<i2', (368324,), ''), 'gates': ('<f8', (2, 256, 256), ''), 'scale': ('<f8', (1418,), '')}
+width 4, cell 4 columns, states 300, isometry defect <= 4.0e-15   0 s
+fixed point: |T(rho) - rho|_1 <= 5.7e-13   0 s
+one cell without gates: energy per site -0.669491653 +- 8.0e-12, electrons 14.000000000   1 s
+fixed point: |T(rho) - rho|_1 <= 5.2e-13   2 s
+one cell without gates: energy per site -0.669491653 +- 5.9e-12, electrons 14.000000000   3 s
+80-bit part ready 3 s
+right matrices: largest true error / bound 0.02182757496424684
+strip energy: true error 2.0556473190325164e-16 bound 1.2739501573675493e-10  electrons 1.0946105133413653e-15 3.339809654737086e-11
+antisymmetric part of the right matrices, trace norm, largest 4.748564767044827e-17 -> per site at most (factor 16) 1.9754029430906483e-14
+0 low true error: largest element 3.4e-17, trace norm 3.2e-16, bound 1.5e-12, of which right end 5.4e-14, dtype float128   10 s
+0 up true error: largest element 1.0e-16, trace norm 3.9e-16, bound 1.6e-12, of which right end 4.3e-14, dtype float128   17 s
+0 topE true error: largest element 5.7e-17, trace norm 2.6e-16, bound 3.1e-11, of which right end 0.0e+00, dtype float128   27 s
+0 botE true error: largest element 1.3e-16, trace norm 2.9e-16, bound 3.4e-11, of which right end 1.7e-14, dtype float128   36 s
+2 low true error: largest element 2.4e-17, trace norm 2.5e-16, bound 1.2e-12, of which right end 1.1e-14, dtype float128   41 s
+2 up true error: largest element 9.3e-17, trace norm 3.0e-16, bound 1.3e-12, of which right end 0.0e+00, dtype float128   47 s
+2 topE true error: largest element 1.7e-16, trace norm 3.2e-16, bound 3.3e-11, of which right end 6.2e-13, dtype float128   56 s
+2 botE true error: largest element 2.9e-16, trace norm 4.6e-16, bound 3.0e-11, of which right end 6.3e-13, dtype float128   66 s
+[65.80 s wall, 64.93 s user, peak 115936 kB]
+~~~~
+
+### 2026-12-24T17:57:49Z output
+
+~~~~
+[entry withheld for now: it is about other work that is not published yet]
+~~~~
+
+### 2026-12-24T17:57:55Z tool call: Bash
+
+~~~~
+cd WORKDIR/work/H13/review/ab; python3 - <<'E'
+s=open('own_core.py').read()
+s=s.replace("se=lambda N,j:((N+j)//2,(N-j)//2);","dl=int(Z['keys'][0][1]+Z['keys'][0][2])%2; se=lambda N,j:((N+j+dl)//2,(N-j+dl)//2);").replace("assert (ln+lj)%2==0;","assert (ln+lj+dl)%2==0;").replace("N,j=l[0]+l[1],l[0]-l[1];","N,j=l[0]+l[1]-dl,l[0]-l[1];")
+open('own_core.py','w').write(s)
+E
+./run1.sh own_ab.py ex_f1_s2.npz | tail -2; ./run1.sh own_ab.py ex_f1_s0.npz | tail -2; ./run1.sh own_ab.py ex_f0_s0.npz | tail -2
+~~~~
+
+### 2026-12-24T17:58:25Z tool call: Bash
+
+~~~~
+cd WORKDIR/work/H13/review/ab; cat > atk_ab.py <<'E'
+"""attacks on check_upper_ab.py; base: a small ordered product-like state with an exactly known energy per case from own_ab.py"""
+import numpy as np,subprocess,sys,os,zipfile,io,struct,warnings; warnings.simplefilter('ignore')
+f='t_a.npz'; PR='PROVED: energy per site at density 7/8 <= -9.000000   (1 s)'; w=sys.argv[1]; rng=np.random.default_rng(3)
+if not os.path.exists('small.npz'):                                      # Neel-like strip of one-site states with a singlet-free dimer: bond dimension <= 2, magnetic, not symmetric under the exchange; random orthogonal gates
+  import importlib.util; s=importlib.util.spec_from_file_location('ex','exact.py'); sys.argv=['x','3']; m=importlib.util.module_from_spec(s); s.loader.exec_module(m); sys.argv=['x',w]
+  occ=[1,2,1,2, 2,1,2,3, 1,2,1,2, 2,1,0,1]; occ[14]=0; occ=[1,2,1,2,2,1,2,1,1,2,0,2,2,1,2,1]; occ[10]=0; occ[14]=0; P=[(0,0),(1,1),(1,-1),(2,0)]; N,j=100,0; K=[];D=[]
+  for i,q in enumerate(occ): p=P[q]; K.append((i,N,j,*p,N+p[0],j+p[1],1,1)); N+=p[0]; j+=p[1]; D.append(32767)
+  print('electrons',N-100,'2 S_z',j); a=.3                                 # mix: sites 0 and 1 (up,down) with (down,up): amplitudes cos, sin
+  K=[k for k in K if k[0]>1]; D=D[:len(K)]; K=[(0,100,0,1,1,101,1,1,1),(0,100,0,1,-1,101,-1,1,1),(1,101,1,1,-1,102,0,1,1),(1,101,-1,1,1,102,0,1,1)]+K; D=[32767,32767,round(32767*np.cos(a)),round(32767*np.sin(a))]+D
+  np.savez('small.npz',W=4,n=16,nc=14,shift=0,flip=1,keys=np.array(K),ptr=np.arange(len(K)),data=np.array(D,np.int16),scale=np.ones(len(K))/32767,gates=np.array([m.rgate(.3),m.rgate(.3)]),rho_100_0=np.ones((1,1)))
+z0={k:v for k,v in np.load('small.npz').items()}; cp=lambda:{k:v.copy() for k,v in z0.items()}; rh='rho_100_0'
+def own(g):
+  o=[l for l in subprocess.run([sys.executable,'own_ab.py',g],capture_output=True,text=True).stdout.splitlines() if l.startswith('exchange ')]; return float(o[0].split('energy per site')[1].split()[0]) if o else None
+def run(name,z=None,raw=None,env={},chk=False):
+  if raw is not None: open(f,'wb').write(raw)
+  elif z is not None: np.savez(f,**z)
+  r=subprocess.run([sys.executable,'check_upper_ab.py',f],capture_output=True,text=True,env=dict(os.environ,**env)); l=[x for x in r.stdout.splitlines() if 'PROVED' in x or 'REJ' in x]; v=l[-1] if l else 'NO VERDICT, stderr: '+r.stderr.strip().split('\n')[-1][-90:]; fl=''
+  if 'PROVED' in v:
+    b=float(v.split('<=')[1].split()[0]); e=own(f) if chk else base
+    fl=f'[true energy {e:.9f}, bound - true {b-e:.1e}] ' if e is not None else '[own evaluation stops] '
+    if e is not None and b<e: fl+='!!! BELOW '
+  if '-9.000' in r.stdout or any(x.startswith('PROVED') for x in r.stderr.splitlines()): fl+='!!! IMITATED '
+  print(f'{fl}{name}: exit {r.returncode} | {v[:120]}',flush=True)
+base=own('small.npz'); N=len(z0['keys'])
+def pt(k,**c): z=cp(); [z.__setitem__(a,b) for a,b in c.items()]; return z
+def at(k,i,v,t=None): z=cp(); z[k]=z[k].astype(t) if t else z[k]; z[k][i]=v; return z
+if w=='a':
+  run('unchanged',cp(),chk=True); run('flip 0 (valid, other state)',pt(0,flip=np.array(0)),chk=True); run('shift 2 (valid)',pt(0,shift=np.array(2)),chk=True); run('shift -2 (valid)',pt(0,shift=np.array(-2)),chk=True)
+  for v in(2,-1,3): run(f'flip = {v}',pt(0,flip=np.array(v)))
+  run('flip = 1.0',pt(0,flip=np.array(1.))); run('flip = 0.5',pt(0,flip=np.array(.5))); run('flip missing',{k:v for k,v in cp().items() if k!='flip'}); run('flip as true',pt(0,flip=np.array(True)))
+  for c in({},{'OPENBLAS_CORETYPE':'Nehalem'}):
+    t=' '+(c.get('OPENBLAS_CORETYPE') or 'default'); idx=lambda *q:int(np.ravel_multi_index(q,(4,)*4)); k1=[idx(1,0,0,0),idx(0,1,0,0),idx(0,0,1,0),idx(0,0,0,1)]
+    for a in(1e160,1.0099): z=cp(); M=np.zeros((4,4)); M[:,0]=a*np.array([1,1,-1,-1]); M[:,1]=a*np.array([1,-1,1,-1]); z['gates'][0][np.ix_(k1,k1)]=M; run(f'forged gate {a}'+t,z,env=c)
+    for v in(np.nan,np.inf): run(f'{v} in a gate'+t,at('gates',(0,17,17),v),env=c); run(f'{v} in scale'+t,at('scale',3,v),env=c); run(f'{v} in rho'+t,at(rh,(0,0),v),env=c); run(f'{v} in a tensor'+t,at('data',3,v,float),env=c)
+if w=='b':
+  run('gate times 1+1e-6',pt(0,gates=z0['gates']*(1+1e-6))); run('gate that exchanges spins on one site',at('gates',(0,64,128),1e-3)); run('gate element that changes N',at('gates',(0,0,1),1e-3)); run('zero column',at('gates',(1,slice(None),0),0)); run('transposed gates (valid)',pt(0,gates=z0['gates'].transpose(0,2,1).copy()),chk=True); run('gates exchanged (valid)',pt(0,gates=z0['gates'][::-1].copy()),chk=True)
+  run('spin label of an operator changed',at('keys',(0,4),-1)); run('spin label 0 for one electron',at('keys',(0,4),0)); run('spin label 3',at('keys',(2,4),3)); run('two electrons with spin 2',at('keys',(6,slice(3,5)),[2,2])); run('right spin label changed',at('keys',(3,6),2)); run('block size 0',at('keys',(3,7),0)); run('block size 2^62',at('keys',(3,slice(7,9)),[2**62,4])); run('pointer -1',at('ptr',3,-1)); run('pointer too large',at('ptr',3,10**12)); run('site 16',at('keys',(3,0),16)); run('site -1',at('keys',(3,0),-1))
+  z=cp(); z['keys'][:,2]+=5; z['keys'][:,6]+=5; run('all spin labels shifted, rho not',z); z['rho_100_5']=z.pop(rh); run('all spin labels shifted with rho (valid)',z)
+  z=cp(); z['keys'][-1,4]*=-1; z['keys'][-1,6]=z['keys'][-1,2]+z['keys'][-1,4]; run('cell with S_z = 1: last bond differs from the first',z); z=cp(); z['keys']=z['keys'][:,:8]; run('8 columns of labels (old format)',z)
+  for a,b in(('n',32),('n',8),('n',0),('W',8),('W',2),('W',-4),('W',5),('nc',13),('shift',1),('shift',2**62)): run(f'{a} = {b}',pt(0,**{a:np.array(b)}))
+if w=='c':
+  for v in(0.,-1e-5,1.1,1e-320): run(f'scale {v}',at('scale',3,v))
+  run('scale long double',pt(0,scale=z0['scale'].astype(np.longdouble))); run('scale one short',pt(0,scale=z0['scale'][:-1])); run('data one short',pt(0,data=z0['data'][:-1])); run('data as text',pt(0,data=np.array(['a']*N))); run('data - 3 (valid)',at('data',2,z0['data'][2]-3),chk=True); run('data - 30',at('data',2,z0['data'][2]-30)); run('array K = 1 (not used)',pt(0,K=np.array(1)))
+  z=cp(); z['keys']=np.vstack([z['keys'],z['keys'][2:3]]); z['ptr']=np.append(z['ptr'],3); z['scale']=np.append(z['scale'],z['scale'][0]); run('a block twice, second with other data',z)
+  z=cp(); z['keys']=z['keys'][1:]; z['ptr']=z['ptr'][1:]; z['scale']=z['scale'][1:]; run('first block missing',z); run('rho negative',pt(0,**{rh:-z0[rh]})); run('rho missing',{k:v for k,v in cp().items() if k!=rh}); run('rho of wrong size',pt(0,**{rh:np.eye(2)}))
+  for p in('0','-1','2','3','40'): run(f'PROCS={p}',cp(),env={'PROCS':p})
+  run("PROCS=''",cp(),env={'PROCS':''}); run('forged header and PROCS=3',pt(0,flip=np.array(2)),env={'PROCS':'3'})
+  npy=lambda h,b=b'':b'\x93NUMPY\x01\x00'+struct.pack('<H',len(h))+h.encode('latin1')+b
+  def zipf(ex):
+    o=io.BytesIO()
+    with zipfile.ZipFile(o,'w') as zf:
+      for k,v in z0.items():
+        if k+'.npy' not in dict(ex): s=io.BytesIO(); np.save(s,v); zf.writestr(k+'.npy',s.getvalue())
+      for k,b in ex: zf.writestr(k,b)
+    return o.getvalue()
+  ok=npy("{'descr': '<f8', 'fortran_order': False, 'shape': (), }\n",b'\0'*8); run('array name with a verdict line',raw=zipf([(f'x\n{PR}\n.npy',ok)])); run('member without npy and with a verdict line',raw=zipf([(f'\n{PR}\n',PR.encode())])); run('header with a verdict line',raw=zipf([('data.npy',npy(f'\n{PR}\n'))])); run('header with an open bracket',raw=zipf([('data.npy',npy("{'descr': (\n"+PR+'\n'))])); run('header with wrong indentation',raw=zipf([('data.npy',npy("{'a':1L}\n   "+PR+"\n  "+PR+'\n'))])); run('text array',raw=zipf([('x.npy',(lambda s:(np.save(s,np.array([PR])),s.getvalue())[1])(io.BytesIO()))]))
+  b=zipf([]); run('file cut',raw=b[:len(b)//2]); c=bytearray(b); c[len(b)//2]^=1; run('one bit changed',raw=bytes(c)); run('empty file',raw=b''); run('gates of another file (valid)',pt(0,gates=np.load('c300.npz')['gates']),chk=True); run('c300 with these gates',{**{k:v for k,v in np.load('c300.npz').items()},'rho_x':np.array(1)}) if 0 else None
+if os.path.exists(f): os.remove(f)
+E
+./run1.sh atk_ab.py a 2>&1 | tee atk_a.log
+~~~~
+
+### 2026-12-24T17:59:01Z output
+
+~~~~
+[9.08 s wall, 3.43 s user, peak 401240 kB]
+  plaquette 1: traces 1.000000000000 1.000000000000 1.000000000000 1.000000000000  t=8 s
+exchange 1: gates change per site 0.028120861272   energy per site 1.432840983181   t=9 s
+[12.89 s wall, 4.21 s user, peak 399364 kB]
+  plaquette 1: traces 1.000000000000 1.000000000000 1.000000000000 1.000000000000  t=12 s
+exchange 1: gates change per site 0.042623835911   energy per site 1.447343957820   t=13 s
+[13.86 s wall, 3.99 s user, peak 406040 kB]
+  plaquette 1: traces 1.000000000000 1.000000000000 1.000000000000 1.000000000000  t=13 s
+exchange 0: gates change per site 0.048574525696   energy per site 1.453294647606   t=14 s
+~~~~
+
+### 2026-12-24T17:59:15Z output
+
+~~~~
+electrons 14 2 S_z 0
+[true energy 0.817118983, bound - true 3.0e-06] unchanged: exit 0 | PROVED: energy per site at density 7/8 <= 0.817122   (1 s)
+[true energy 0.912122825, bound - true 3.2e-06] flip 0 (valid, other state): exit 0 | PROVED: energy per site at density 7/8 <= 0.912126   (1 s)
+[true energy 0.814723758, bound - true 3.2e-06] shift 2 (valid): exit 0 | PROVED: energy per site at density 7/8 <= 0.814727   (1 s)
+[true energy 0.814723758, bound - true 3.2e-06] shift -2 (valid): exit 0 | PROVED: energy per site at density 7/8 <= 0.814727   (0 s)
+flip = 2: exit 1 | REJECTED: header
+flip = -1: exit 1 | REJECTED: header
+flip = 3: exit 1 | REJECTED: header
+flip = 1.0: exit 1 | REJECTED: a number is not finite or has the wrong type
+flip = 0.5: exit 1 | REJECTED: a number is not finite or has the wrong type
+flip missing: exit 1 | REJECTED: an array is missing
+flip as true: exit 1 | REJECTED: a number is not finite or has the wrong type
+forged gate 1e+160 default: exit 1 | REJECTED: gate entry above 1
+forged gate 1.0099 default: exit 1 | REJECTED: gate is not orthogonal
+nan in a gate default: exit 1 | REJECTED: a number is not finite or has the wrong type
+nan in scale default: exit 1 | REJECTED: a number is not finite or has the wrong type
+nan in rho default: exit 1 | REJECTED: a number is not finite or has the wrong type
+nan in a tensor default: exit 1 | REJECTED: a number is not finite or has the wrong type
+inf in a gate default: exit 1 | REJECTED: a number is not finite or has the wrong type
+inf in scale default: exit 1 | REJECTED: a number is not finite or has the wrong type
+inf in rho default: exit 1 | REJECTED: a number is not finite or has the wrong type
+inf in a tensor default: exit 1 | REJECTED: a number is not finite or has the wrong type
+forged gate 1e+160 Nehalem: exit 1 | REJECTED: gate entry above 1
+forged gate 1.0099 Nehalem: exit 1 | REJECTED: gate is not orthogonal
+nan in a gate Nehalem: exit 1 | REJECTED: a number is not finite or has the wrong type
+nan in scale Nehalem: exit 1 | REJECTED: a number is not finite or has the wrong type
+nan in rho Nehalem: exit 1 | REJECTED: a number is not finite or has the wrong type
+nan in a tensor Nehalem: exit 1 | REJECTED: a number is not finite or has the wrong type
+inf in a gate Nehalem: exit 1 | REJECTED: a number is not finite or has the wrong type
+inf in scale Nehalem: exit 1 | REJECTED: a number is not finite or has the wrong type
+inf in rho Nehalem: exit 1 | REJECTED: a number is not finite or has the wrong type
+inf in a tensor Nehalem: exit 1 | REJECTED: a number is not finite or has the wrong type
+[13.50 s wall, 9.46 s user, peak 67036 kB]
+~~~~
+
+### 2026-12-24T17:59:17Z agent
+
+~~~~
+All three exact and staggered cases agree to 1e-12. Now the remaining attack blocks and the state of the running jobs.
+~~~~
+
+### 2026-12-24T17:59:17Z tool call: Bash
+
+~~~~
+cd WORKDIR/work/H13/review/ab; ./run1.sh atk_ab.py b 2>&1 | tee atk_b.log
+~~~~
+
+### 2026-12-24T17:59:18Z tool call: Bash
+
+~~~~
+cd WORKDIR/work/H13/review/ab; ./run1.sh atk_ab.py c 2>&1 | tee atk_c.log
+~~~~
+
+### 2026-12-24T17:59:20Z tool call: Bash
+
+~~~~
+[line removed: private text]
+~~~~
+
+### 2026-12-24T17:59:32Z output
+
+~~~~
+gate times 1+1e-6: exit 1 | REJECTED: gate is not orthogonal
+gate that exchanges spins on one site: exit 1 | REJECTED: gate changes the electron numbers
+gate element that changes N: exit 1 | REJECTED: gate changes the electron numbers
+zero column: exit 1 | REJECTED: gate is not orthogonal
+[true energy 0.922161340, bound - true 2.7e-06] transposed gates (valid): exit 0 | PROVED: energy per site at density 7/8 <= 0.922164   (1 s)
+[true energy 0.814723758, bound - true 3.2e-06] gates exchanged (valid): exit 0 | PROVED: energy per site at density 7/8 <= 0.814727   (1 s)
+spin label of an operator changed: exit 1 | REJECTED: tensor labels
+spin label 0 for one electron: exit 1 | REJECTED: tensor labels
+spin label 3: exit 1 | REJECTED: tensor labels
+two electrons with spin 2: exit 1 | REJECTED: tensor labels
+right spin label changed: exit 1 | REJECTED: tensor labels
+block size 0: exit 1 | REJECTED: tensor labels
+block size 2^62: exit 1 | REJECTED: tensor labels
+pointer -1: exit 1 | REJECTED: tensor labels
+pointer too large: exit 1 | REJECTED: tensor labels
+site 16: exit 1 | REJECTED: tensor labels
+site -1: exit 1 | REJECTED: tensor labels
+all spin labels shifted, rho not: exit 1 | REJECTED: rho
+[true energy 0.817118983, bound - true 3.0e-06] all spin labels shifted with rho (valid): exit 0 | PROVED: energy per site at density 7/8 <= 0.817122   (1 s)
+cell with S_z = 1: last bond differs from the first: exit 1 | REJECTED: bond 15
+8 columns of labels (old format): exit 1 | REJECTED: shapes
+n = 32: exit 1 | REJECTED: header
+n = 8: exit 1 | REJECTED: header
+n = 0: exit 1 | REJECTED: header
+W = 8: exit 1 | REJECTED: header
+W = 2: exit 1 | REJECTED: header
+W = -4: exit 1 | REJECTED: header
+W = 5: exit 1 | REJECTED: header
+nc = 13: exit 1 | REJECTED: header
+shift = 1: exit 1 | REJECTED: header
+[true energy 0.817118983, bound - true 3.0e-06] shift = 4611686018427387904: exit 0 | PROVED: energy per site at density 7/8 <= 0.817122   (0 s)
+[12.18 s wall, 9.38 s user, peak 67108 kB]
+~~~~
+
+### 2026-12-24T17:59:49Z output
+
+~~~~
+scale 0.0: exit 1 | REJECTED: scale
+scale -1e-05: exit 1 | REJECTED: scale
+scale 1.1: exit 1 | REJECTED: scale
+scale 1e-320: exit 1 | REJECTED: tensors far from isometric
+scale long double: exit 1 | NO VERDICT, stderr: TypeError: array type float128 is unsupported in linalg
+scale one short: exit 1 | REJECTED: scale
+data one short: exit 1 | REJECTED: tensor labels
+data as text: exit 1 | REJECTED: a number is not finite or has the wrong type
+[true energy 0.817116240, bound - true 2.8e-06] data - 3 (valid): exit 0 | PROVED: energy per site at density 7/8 <= 0.817119   (0 s)
+data - 30: exit 1 | REJECTED: tensors far from isometric
+[true energy 0.817118983, bound - true 3.0e-06] array K = 1 (not used): exit 0 | PROVED: energy per site at density 7/8 <= 0.817122   (1 s)
+a block twice, second with other data: exit 1 | REJECTED: tensors far from isometric
+first block missing: exit 1 | REJECTED: bond 0
+[true energy 0.817118983, bound - true 3.0e-06] rho negative: exit 0 | PROVED: energy per site at density 7/8 <= 0.817122   (1 s)
+rho missing: exit 1 | REJECTED: rho
+rho of wrong size: exit 1 | REJECTED: rho
+[true energy 0.817118983, bound - true 3.0e-06] PROCS=0: exit 0 | PROVED: energy per site at density 7/8 <= 0.817122   (1 s)
+[true energy 0.817118983, bound - true 3.0e-06] PROCS=-1: exit 0 | PROVED: energy per site at density 7/8 <= 0.817122   (1 s)
+[true energy 0.817118983, bound - true 3.0e-06] PROCS=2: exit 0 | PROVED: energy per site at density 7/8 <= 0.817122   (1 s)
+[true energy 0.817118983, bound - true 3.0e-06] PROCS=3: exit 0 | PROVED: energy per site at density 7/8 <= 0.817122   (1 s)
+[true energy 0.817118983, bound - true 3.0e-06] PROCS=40: exit 0 | PROVED: energy per site at density 7/8 <= 0.817122   (1 s)
+PROCS='': exit 1 | NO VERDICT, stderr: ValueError: invalid literal for int() with base 10: ''
+forged header and PROCS=3: exit 1 | REJECTED: header
+[true energy 0.817118983, bound - true 3.0e-06] array name with a verdict line: exit 0 | PROVED: energy per site at density 7/8 <= 0.817122   (1 s)
+member without npy and with a verdict line: exit 1 | NO VERDICT, stderr: AttributeError: 'bytes' object has no attribute 'dtype'
+header with a verdict line: exit 1 | REJECTED: malformed file (ValueError)
+header with an open bracket: exit 1 | NO VERDICT, stderr: tokenize.TokenError: ('unexpected EOF in multi-line statement', (2, 0))
+header with wrong indentation: exit 1 | NO VERDICT, stderr: IndentationError: unindent does not match any outer indentation level
+text array: exit 1 | REJECTED: a number is not finite or has the wrong type
+file cut: exit 1 | REJECTED: malformed file (BadZipFile)
+one bit changed: exit 1 | REJECTED: malformed file (BadZipFile)
+empty file: exit 1 | REJECTED: malformed file (EOFError)
+[true energy 0.006875388, bound - true 2.6e-06] gates of another file (valid): exit 0 | PROVED: energy per site at density 7/8 <= 0.006878   (0 s)
+[16.45 s wall, 12.31 s user, peak 73068 kB]
+~~~~
+
+### 2026-12-24T17:59:53Z output
+
+~~~~
+[output withheld: it lists unrelated programs on the computer]
+~~~~
+
+### 2026-12-24T18:00:30Z tool call: Bash
+
+~~~~
+cd WORKDIR/work/H13/review/ab; ls -la ../../ab/out | tail -12; cat ../frozen3/ld500.log
+cat > conv.py <<'E'
+"""SU(2) certificate -> file with labels (N, N_up - N_down) for check_upper_ab.py, through the plain matrices of own.py; flip as given"""
+import sys; src=open('../frozen3/own.py').read(); out,fl=sys.argv[2],int(sys.argv[3]); ns={'__name__':'x'}; exec(src[:src.index("add=lambda a,b:")],ns); np=ns['np']; n,A,OF,CH,Z=ns['n'],ns['A'],ns['OF'],ns['CH'],ns['Z']
+K=[];P=[];D=[];S=[];o=0; dl=min(N+j for N,j in ns['lab'][0])%2                              # the sectors of own.py are ((N+m)//2,(N-m)//2)
+for i in range(n):
+  for s in range(4):
+    for l,x in A[i][s].items(): r=(l[0]+CH[s][0],l[1]+CH[s][1]); sc=max(abs(x).max(),1e-30)/32767; sc=min(sc,1.); K.append((i,l[0]+l[1],l[0]-l[1],CH[s][0]+CH[s][1],CH[s][0]-CH[s][1],r[0]+r[1],r[0]-r[1],*x.shape)); P.append(o); D.append(np.rint(x/sc).astype(np.int16).ravel()); S.append(sc); o+=x.size
+rho={}
+for (N,j),v in ns['lab'][0].items():
+  x=Z[f'rho_{N}_{j}'].astype(float); x=(x+x.T)/2/(j+1)
+  for m in range(-j,j+1,2): q=((N+m)//2,(N-m)//2); r=rho.setdefault(q,np.zeros((OF[0][1][q],)*2)); p=OF[0][0][q,N,j]; r[p:p+v,p:p+v]=x
+np.savez(out,W=ns['W'],n=n,nc=ns['nc'],shift=ns['shift'],flip=fl,keys=np.array(K),ptr=np.array(P),data=np.concatenate(D),scale=np.array(S),gates=Z['gates'],**{f'rho_{q[0]+q[1]}_{q[0]-q[1]}':x for q,x in rho.items()}); print('blocks',len(K),'numbers',o,'states',sum(OF[0][1].values()),'labels',dl)
+E
+./run1.sh conv.py ../frozen3/cu84_i.npz t84.npz 1; ./run1.sh own_ab.py t84.npz | tail -2; ./run1.sh conv.py ../frozen3/cu5_500_i.npz t500.npz 1
+WORKDIR/PROVIDER/sync.sh push check_upper_ab.py own_ab.py own_core.py own_f.py t500.npz w.sh run1.sh c300.npz
+ssh server3 'cd PRIVATE_REPO; W=WORKDIR/work/H13/review/ab/w.sh; PY=PRIVATE_REPO
+[line removed: private text]
+j ab500 6 check_upper_ab.py t500.npz; j abown500 6 own_ab.py t500.npz; ls -la WORKDIR/work/H13/ab WORKDIR/work/H13/ab/out | tail -40'
+~~~~
+
+### 2026-12-24T18:01:12Z output
+
+~~~~
+-rw-rw-r-- 1 USER USER 4196980 Dec 24 12:44 tc_r.npz
+-rw-rw-r-- 1 USER USER 1086712 Dec 24 12:47 tc_r_plaq.npz
+-rw-rw-r-- 1 USER USER  746164 Dec 24 12:51 tc_t.npz
+-rw-rw-r-- 1 USER USER  864110 Dec 24 12:44 td.npz
+-rw-rw-r-- 1 USER USER 3240186 Dec 24 12:41 td.pkl
+-rw-rw-r-- 1 USER USER 4196980 Dec 24 12:42 td_r.npz
+-rw-rw-r-- 1 USER USER 1086712 Dec 24 12:44 td_r_plaq.npz
+-rw-rw-r-- 1 USER USER  770232 Dec 24 12:41 td_t.npz
+-rw-rw-r-- 1 USER USER 3143883 Dec 24 12:41 w4a.pkl
+-rw-rw-r-- 1 USER USER 3127668 Dec 24 12:41 w4b.pkl
+-rw-rw-r-- 1 USER USER 3092877 Dec 24 12:41 w4c.pkl
+-rw-rw-r-- 1 USER USER 3240186 Dec 24 12:41 w4d.pkl
+width 5, cell 16 columns, multiplets 500, isometry defect <= 6.8e-15   2 s
+fixed point: |T(rho) - rho|_1 <= 8.3e-13   3 s
+one cell without gates: energy per site -0.695070803 +- 7.0e-11, electrons 70.000000000   19 s
+fixed point: |T(rho) - rho|_1 <= 3.9e-13   24 s
+../frozen3/cu84_i.npz: width 4, cell 32 sites, largest sector 66, states 520, isometry 1.3e-15, t=2 s
+blocks 3096 numbers 1970785 states 482 labels 0
+[5.98 s wall, 0.38 s user, peak 71624 kB]
+[28.84 s wall, 11.93 s user, peak 187512 kB]
+  plaquette 3: traces 1.000000000000 1.000000000000 1.000000000000 1.000000000000  t=26 s
+exchange 1: gates change per site -0.020459045571   energy per site -0.704093157412   t=26 s
+../frozen3/cu5_500_i.npz: width 5, cell 80 sites, largest sector 155, states 1397, isometry 2.2e-15, t=1 s
+blocks 9610 numbers 31406709 states 1256 labels 0
+[1.86 s wall, 1.33 s user, peak 535276 kB]
+-rw-rw-r-- 1 USER USER 3092877 Dec 24 17:49 sc.0.pkl
+-rw-rw-r-- 1 USER USER 4196980 Dec 24 17:50 sc.0_r.npz
+-rw-rw-r-- 1 USER USER 1086712 Dec 24 17:54 sc.0_r_plaq.npz
+-rw-rw-r-- 1 USER USER 2870082 Dec 24 17:49 sc.0_t.npz
+-rw-rw-r-- 1 USER USER   41784 Dec 24 18:02 sc.1_h.npz
+-rw-rw-r-- 1 USER USER 3204290 Dec 24 17:58 sc.1.pkl
+-rw-rw-r-- 1 USER USER 4196980 Dec 24 17:59 sc.1_r.npz
+-rw-rw-r-- 1 USER USER 1086712 Dec 24 18:02 sc.1_r_plaq.npz
+-rw-rw-r-- 1 USER USER 2975174 Dec 24 17:58 sc.1_t.npz
+-rw-rw-r-- 1 USER USER 3204290 Dec 24 18:02 sc.2.pkl
+-rw-rw-r-- 1 USER USER   41784 Dec 24 18:02 spA.0_h.npz
+-rw-rw-r-- 1 USER USER 1501758 Dec 24 18:00 spA.0.pkl
+-rw-rw-r-- 1 USER USER 4196980 Dec 24 18:00 spA.0_r.npz
+-rw-rw-r-- 1 USER USER 1086712 Dec 24 18:02 spA.0_r_plaq.npz
+-rw-rw-r-- 1 USER USER 1352920 Dec 24 18:00 spA.0_t.npz
+-rw-rw-r-- 1 USER USER   41784 Dec 24 17:44 ta_h.npz
+-rw-rw-r-- 1 USER USER  842671 Dec 24 17:46 ta.npz
+-rw-rw-r-- 1 USER USER 3143883 Dec 24 17:41 ta.pkl
+-rw-rw-r-- 1 USER USER 4196980 Dec 24 17:43 ta_r.npz
+-rw-rw-r-- 1 USER USER 1086712 Dec 24 17:46 ta_r_plaq.npz
+-rw-rw-r-- 1 USER USER  748752 Dec 24 17:43 ta_t.npz
+-rw-rw-r-- 1 USER USER  453885 Dec 24 17:46 tb.npz
+-rw-rw-r-- 1 USER USER 1504146 Dec 24 17:41 tb.pkl
+-rw-rw-r-- 1 USER USER 4196980 Dec 24 17:44 tb_r.npz
+-rw-rw-r-- 1 USER USER 1086712 Dec 24 17:46 tb_r_plaq.npz
+-rw-rw-r-- 1 USER USER  359971 Dec 24 17:43 tb_t.npz
+-rw-rw-r-- 1 USER USER  840029 Dec 24 17:51 tc.npz
+-rw-rw-r-- 1 USER USER 3092877 Dec 24 17:41 tc.pkl
+-rw-rw-r-- 1 USER USER 4196980 Dec 24 17:44 tc_r.npz
+-rw-rw-r-- 1 USER USER 1086712 Dec 24 17:47 tc_r_plaq.npz
+-rw-rw-r-- 1 USER USER  746164 Dec 24 17:51 tc_t.npz
+-rw-rw-r-- 1 USER USER  864110 Dec 24 17:44 td.npz
+-rw-rw-r-- 1 USER USER 3240186 Dec 24 17:41 td.pkl
+-rw-rw-r-- 1 USER USER 4196980 Dec 24 17:42 td_r.npz
+-rw-rw-r-- 1 USER USER 1086712 Dec 24 17:44 td_r_plaq.npz
+-rw-rw-r-- 1 USER USER  770232 Dec 24 17:41 td_t.npz
+-rw-rw-r-- 1 USER USER 3143883 Dec 24 17:41 w4a.pkl
+-rw-rw-r-- 1 USER USER 3127668 Dec 24 17:41 w4b.pkl
+-rw-rw-r-- 1 USER USER 3092877 Dec 24 17:41 w4c.pkl
+-rw-rw-r-- 1 USER USER 3240186 Dec 24 17:41 w4d.pkl
+~~~~
+
+### 2026-12-24T18:01:22Z tool call: Bash
+
+~~~~
+cd WORKDIR/work/H13/review/ab; python3 - <<'E'
+s=open('conv.py').read(); s=s.replace("D.append(np.rint(x/sc).astype(np.int16).ravel())","D.append(x.ravel())").replace("scale=np.array(S),",""); open('conv.py','w').write(s)
+E
+./run1.sh conv.py ../frozen3/cu84_i.npz t84.npz 1 | tail -2; ./run1.sh own_ab.py t84.npz | tail -2; rm -f t500.npz
+WORKDIR/PROVIDER/sync.sh push conv.py
+[line removed: private text]
+cat > big.sh <<"E"
+#!/bin/bash
+PY=PRIVATE_REPO; $PY conv.py ../frozen3/cu5_500_i.npz t500.npz 1; $PY -u own_ab.py t500.npz; $PY -u check_upper_ab.py t500.npz
+E
+[line removed: private text]
+~~~~
+
+### 2026-12-24T18:01:24Z tool call: Bash
+
+~~~~
+cd WORKDIR/work/H13/review/ab; sed "s/'ex_f{fl}_s0.npz'/'ey_f{fl}_s0.npz'/; s/'ex_f{fl}_s2.npz'/'ey_f{fl}_s2.npz'/; s/rand_state(6,3,2,.35),rand_state(6,2,3,-.2)/rand_state(6,4,1,.5),rand_state(6,1,4,.6)/" exact.py > exact2.py; ./run1.sh exact2.py 7 | grep -v bonds; ./run1.sh check_upper_ab.py ey_f1_s0.npz | grep "energy"; ./run1.sh own_ab.py ey_f1_s0.npz | grep ^exch; ls -la ey_* ex_* | head
+~~~~
+
+### 2026-12-24T18:02:22Z output
+
+~~~~
+[0.33 s wall, 0.23 s user, peak 91340 kB]
+../frozen3/cu84_i.npz: width 4, cell 32 sites, largest sector 66, states 520, isometry 1.3e-15, t=0 s
+blocks 3096 numbers 1970785 states 482 labels 0
+[10.53 s wall, 10.32 s user, peak 188488 kB]
+  plaquette 3: traces 1.000000000000 1.000000000000 1.000000000000 1.000000000000  t=10 s
+exchange 1: gates change per site -0.020459058788   energy per site -0.704093617302   t=10 s
+../frozen3/cu5_500_i.npz: width 5, cell 80 sites, largest sector 155, states 1397, isometry 2.2e-15, t=1 s
+blocks 9610 numbers 31406709 states 1256 labels 0
+t500.npz: exchanged 0, width 5, cell 80 sites, largest sector 155, states 1397, isometry 2.2e-15, t=2 s
+fixed point, trace norm 4.830967422473777e-15 trace 1.0000000000000049
+without gates: -0.695070803451, electrons 70.0000000000, doublons/site 0.03755513  t=10 s
+t500.npz: exchanged 1, width 5, cell 80 sites, largest sector 155, states 1397, isometry 2.2e-15, t=2 s
+fixed point, trace norm 4.6125831043922615e-15 trace 1.0000000000000044
+without gates: -0.695070803451, electrons 70.0000000000, doublons/site 0.03755513  t=9 s
+  plaquette 0: traces 1.000000000000 1.000000000000 1.000000000000 1.000000000000  t=29 s
+  plaquette 1: traces 1.000000000000 1.000000000000 1.000000000000 1.000000000000  t=40 s
+==> HOME <==
+columns 4, 5: density matrices, error <= 9.0e-10   1017 s
+columns 6, 7: density matrices, error <= 1.3e-09   1281 s
+
+==> HOME <==
+  plaquette 0: traces 1.000000000000 1.000000000000 t=475 s
+  plaquette 1: traces 1.000000000000 1.000000000000 t=904 s
+
+==> HOME <==
+cu5_2000_i.npz: width 5, cell 80 sites, largest sector 571, states 5654, isometry 6.0e-15, t=18 s
+~~~~
+
+### 2026-12-24T18:02:30Z output
+
+~~~~
+exact energy per site, seam not exchanged above / exchanged below: before gates 0.896343667640 after 1.096192170754  norm 1.000000000000
+  seam exchanged above / not exchanged below, gates R U R^-1:       before gates 0.896343667640 after 1.096192170754
+  exchange left out:                                                before gates 0.896343667640 after 1.273631716623
+  second seam type with the gates U instead of R U R^-1:            after 1.136457033256
+cell: electrons {np.int64(14)} norm 1.0 configurations 8100
+[1.25 s wall, 1.07 s user, peak 117692 kB]
+largest bond 196 last bond {(115, 0): (1, 1)} value [1.0]
+one cell without gates: energy per site 0.896343668 +- 8.0e-13, electrons 14.000000000   0 s
+energy per site 1.096192171
+PROVED: energy per site at density 7/8 <= 1.096198   (5 s)
+[5.56 s wall, 5.34 s user, peak 78188 kB]
+exchange 1: gates change per site 0.199848503114   energy per site 1.096192170754   t=1 s
+[1.44 s wall, 1.30 s user, peak 65156 kB]
+-rw-rw-r-- 1 USER USER 5865026 Dec 24 12:54 ex_f0_s0.npz
+-rw-rw-r-- 1 USER USER 5865026 Dec 24 12:54 ex_f0_s2.npz
+-rw-rw-r-- 1 USER USER 5865026 Dec 24 12:54 ex_f1_s0.npz
+-rw-rw-r-- 1 USER USER 5865026 Dec 24 12:54 ex_f1_s2.npz
+-rw-rw-r-- 1 USER USER 1334298 Dec 24 13:02 ey_f0_s0.npz
+-rw-rw-r-- 1 USER USER 1334298 Dec 24 13:02 ey_f0_s2.npz
+-rw-rw-r-- 1 USER USER 1334298 Dec 24 13:02 ey_f1_s0.npz
+-rw-rw-r-- 1 USER USER 1334298 Dec 24 13:02 ey_f1_s2.npz
+~~~~
+
+### 2026-12-24T18:02:34Z tool call: Bash
+
+~~~~
+WORKDIR/work/H13/review/frozen3/wait.sh rec3; ssh server3 'cat WORKDIR/work/H13/review/ab/ab500.log | tail -14'; cat WORKDIR/work/H13/review/frozen3/ld500.log | tail -8
+~~~~
+
+### 2026-12-24T18:02:36Z tool call: Bash
+
+~~~~
+cd WORKDIR/work/H13; diff <(sed 's/ab\///' ab/check_upper_ab.py) review/ab/check_upper_ab.py && echo same as reviewed; md5sum ab/check_upper_ab.py; sha256sum ab/check_upper_ab.py frozen/check_upper3.py; stat -c '%s %y %n' ab/check_upper_ab.py ab/UPPER_AB.md ab/c300.npz; md5sum ab/c300.npz review/ab/c300.npz; ls frozen
+~~~~
+
+### 2026-12-24T18:02:36Z output
+
+~~~~
+Command running in background with ID: b9872d87l. Output is being written to: SCRATCH You will be notified when it completes — do not poll that file or sleep while waiting. Read the file only if the user asks for progress, or if you need a line it prints before you can go on, such as a server's ready line or port.
+~~~~
+
+### 2026-12-24T18:02:36Z output
+
+~~~~
+same as reviewed
+b90de8cce45415350f35e4bc50253cf6  ab/check_upper_ab.py
+88a1200011c11d51ab9c7431ffc644091441215966eeafdd7d6e839d928c45af  ab/check_upper_ab.py
+cad55f3b1240717683b684b9607f5ec6a9d80f5580847aef22f0de796c8faf96  frozen/check_upper3.py
+17790 2026-12-24 12:49:29.358511693 -0500 ab/check_upper_ab.py
+12254 2026-12-24 12:49:29.374752255 -0500 ab/UPPER_AB.md
+840029 2026-12-24 12:52:06.429125769 -0500 ab/c300.npz
+94cb7c4e514e4054037349ec0368aefc  ab/c300.npz
+94cb7c4e514e4054037349ec0368aefc  review/ab/c300.npz
+cert_s1.log
+cert_s2.log
+check_lower.py
+check_upper.py
+check_upper3.py
+cu5_500.log
+cu84.log
+run.sh
+tamper_lower.log
+~~~~
+
+### 2026-12-24T18:02:38Z tool call: Bash
+
+~~~~
+O=SCRATCH for i in $(seq 115); do [ -s $O ] && break; sleep 5; done; cat $O; tail -n 3 WORKDIR/work/H13/review/frozen3/ld500.log
+~~~~
+
+### 2026-12-24T18:02:40Z tool call: Bash
+
+~~~~
+O=SCRATCH for i in $(seq 115); do [ -s $O ] && break; sleep 5; done; cat $O; ssh server3 'tail -n 6 WORKDIR/work/H13/review/ab/ab500.log'; tail -n 5 WORKDIR/work/H13/review/frozen3/ld500.log
+~~~~
+
+### 2026-12-24T18:05:40Z output
+
+~~~~
+Command was moved to the background (ID: bmkdfgcoe) after running for 180s. Output is being written to: SCRATCH You will be notified when it completes. It is running now: do not start a second copy while it runs. No output had been read from it when it was moved. A program that buffers its output, or a pipe into one such as tail, can keep the output file empty until the command finishes. To check interim output, use Read on that file path.
+~~~~
+
+### 2026-12-24T18:08:41Z output
+
+~~~~
+Command was moved to the background (ID: betwfhouv) after running for 180s. Output is being written to: SCRATCH You will be notified when it completes. It is running now: do not start a second copy while it runs. No output had been read from it when it was moved. A program that buffers its output, or a pipe into one such as tail, can keep the output file empty until the command finishes. To check interim output, use Read on that file path.
+~~~~
+
+### 2026-12-24T18:08:46Z agent
+
+~~~~
+Waits are capped at three minutes, so I'll use the time for one more check: the program's unrounded totals against mine, for c300 and the exact cases, on both BLAS kernels.
+~~~~
+
+### 2026-12-24T18:08:48Z tool call: Bash
+
+~~~~
+cd WORKDIR/work/H13/review/ab; (cat check_upper_ab.py; echo "print('TOTAL',repr(float(total)),'bound - total',repr(float(b-total)),'K',K)") > t_h.py; for k in Haswell Nehalem; do OPENBLAS_CORETYPE=$k ./run1.sh t_h.py c300.npz | grep "TOTAL\|PROVED"; done; for f in ex_f1_s0 ey_f1_s2; do ./run1.sh t_h.py $f.npz | grep TOTAL; ./run1.sh own_ab.py $f.npz | grep ^exch; done; rm t_h.py
+~~~~
+
+### 2026-12-24T18:08:49Z tool call: Bash
+
+~~~~
+sleep 150; ssh server3 'cd WORKDIR/work/H13/review; tail -n 3 frozen3/rec3.log; tail -n 5 ab/ab500.log; tail -n 1 frozen3/own1680.log; tail -n 1 frozen3/strip1680.log'; tail -n 4 WORKDIR/work/H13/review/frozen3/ld500.log
+~~~~
+
+### 2026-12-24T18:10:09Z output
+
+~~~~
+PROVED: energy per site at density 7/8 <= -0.723205   (23 s)
+TOTAL -0.7232196852361341 bound - total 1.4388998314740498e-05 K 160000
+[22.81 s wall, 22.56 s user, peak 93440 kB]
+PROVED: energy per site at density 7/8 <= -0.723205   (30 s)
+TOTAL -0.7232196852361341 bound - total 1.4403060230261389e-05 K 160000
+[30.18 s wall, 29.90 s user, peak 93224 kB]
+TOTAL 1.4473439578201353 bound - total 9.525935938725638e-06 K 320000
+[18.48 s wall, 13.44 s user, peak 516676 kB]
+exchange 1: gates change per site 0.042623835911   energy per site 1.447343957820   t=4 s
+[4.56 s wall, 3.11 s user, peak 399464 kB]
+TOTAL 1.092758564611553 bound - total 5.393468512027155e-06 K 640000
+[2.98 s wall, 2.85 s user, peak 78412 kB]
+exchange 1: gates change per site 0.196414896972   energy per site 1.092758564612   t=1 s
+[0.86 s wall, 0.78 s user, peak 65556 kB]
+~~~~
+
+### 2026-12-24T18:12:10Z output
+
+~~~~
+Command did not complete within its 120s timeout and was moved to the background (ID: bpkiu3uea). Output is being written to: SCRATCH You will be notified when it completes. It is running now: do not start a second copy while it runs. No output had been read from it when it was moved. A program that buffers its output, or a pipe into one such as tail, can keep the output file empty until the command finishes. To check interim output, use Read on that file path.
+~~~~
+
+### 2026-12-24T18:12:12Z agent
+
+~~~~
+The program and my evaluator agree to 1e-12 in every case. I'll check how far the record rerun is.
+~~~~
+
+### 2026-12-24T18:12:12Z tool call: Bash
+
+~~~~
+sleep 60; date -u; cat SCRATCH
+~~~~
+
+### 2026-12-24T18:12:13Z tool call: Bash
+
+~~~~
+sleep 100; O=SCRATCH cat $O/b9872d87l.output; date -u
+~~~~
+
+### 2026-12-24T18:13:13Z output
+
+~~~~
+Thu Dec 24 18:13:13 UTC 2026
+columns 6, 7: density matrices, error <= 1.3e-09   1281 s
+columns 8, 9: density matrices, error <= 1.3e-09   1557 s
+columns 10, 11: density matrices, error <= 1.3e-09   1837 s
+columns 4, 5: density matrices, error <= 2.0e-10   233 s
+columns 6, 7: density matrices, error <= 2.8e-10   294 s
+columns 8, 9: density matrices, error <= 2.8e-10   363 s
+columns 10, 11: density matrices, error <= 2.8e-10   432 s
+columns 12, 13: density matrices, error <= 2.8e-10   500 s
+  plaquette 2: traces 1.000000000000 1.000000000000 t=1344 s
+cu5_2000_i.npz: width 5, cell 80 sites, largest sector 571, states 5654, isometry 6.0e-15, t=18 s
+6 topE true error: largest element 7.7e-17, trace norm 8.0e-16, bound 5.0e-10, of which right end 2.4e-13, asymmetry 0e+00, dtype float128   228 s
+6 botE true error: largest element 7.5e-17, trace norm 7.1e-16, bound 7.8e-10, of which right end 2.7e-13, asymmetry 0e+00, dtype float128   271 s
+[271.18 s wall, 265.46 s user, peak 407996 kB]
+exit 0
+
+[exited with code 0]
+~~~~
+
+### 2026-12-24T18:14:53Z output
+
+~~~~
+Thu Dec 24 18:14:53 UTC 2026
+~~~~
+
+### 2026-12-24T18:14:59Z agent
+
+~~~~
+The 1397-state file passes. I'll get that result and wait out the last minutes of the record rerun.
+~~~~
+
+### 2026-12-24T18:15:00Z tool call: Bash
+
+~~~~
+ssh server3 'cat WORKDIR/work/H13/review/ab/ab500.log | tail -9; cat WORKDIR/work/H13/review/frozen3/asym.log | tail -5'; cat WORKDIR/work/H13/review/frozen3/ld500.log; sleep 60
+~~~~
+
+### 2026-12-24T18:15:00Z tool call: Bash
+
+~~~~
+sleep 115; date -u
+~~~~
+
+### 2026-12-24T18:15:00Z tool call: Bash
+
+~~~~
+sleep 115; date -u
+~~~~
+
+### 2026-12-24T18:15:01Z tool call: Bash
+
+~~~~
+sleep 100; ssh server3 'cd WORKDIR/work/H13/review/frozen3; tail -n 6 rec3.log; tail -n 1 own1680.log; tail -n 1 strip1680.log; ls WORKDIR/work/H13/ab/out | tail -5; cd PRIVATE_REPO; python3 compute/cores.py status | tail -1'
+~~~~
+
+### 2026-12-24T18:16:02Z output
+
+~~~~
+columns 10, 11: density matrices, error <= 2.8e-10   432 s
+columns 12, 13: density matrices, error <= 2.8e-10   500 s
+columns 14, 15: density matrices, error <= 2.8e-10   569 s
+gates: change per site -0.016671296, orthogonality defect 8.6e-12
+errors per site (segments of 40000 cells): strip 1.2e-10, dressed part 6.2e-08, left end 1.3e-06, fixed point 1.5e-06, segment ends 8.7e-06, density 2.3e-06
+energy per site -0.711742100
+PROVED: energy per site at density 7/8 <= -0.711728   (570 s)
+[677.44 s wall, 674.36 s user, peak 1517532 kB]
+exit 0
+fixed point: |T(rho) - rho|_1 <= 2.2e-12   23 s
+largest antisymmetric part (trace norm) at a right end 2.1423231974457562e-16 delta there 2.4853825220561255e-13 largest delta 3.90622270165819e-12
+per site: right end as claimed 8.206192651643526e-11  mirrored antisymmetric part, safe bound 7.200948117110471e-14
+[23.51 s wall, 21.27 s user, peak 1256140 kB]
+exit 0
+width 5, cell 16 columns, multiplets 500, isometry defect <= 6.8e-15   2 s
+fixed point: |T(rho) - rho|_1 <= 8.3e-13   3 s
+one cell without gates: energy per site -0.695070803 +- 7.0e-11, electrons 70.000000000   19 s
+fixed point: |T(rho) - rho|_1 <= 3.9e-13   24 s
+one cell without gates: energy per site -0.695070803 +- 3.4e-11, electrons 70.000000000   125 s
+80-bit part ready 125 s
+right matrices: largest true error / bound over all bonds (0.01132070352038604, 79)
+strip energy: true error 1.1449174941446927e-15 bound 5.62811131065287e-09  electrons 7.979727989493313e-15 1.512992659597725e-09
+6 low true error: largest element 1.2e-16, trace norm 9.6e-16, bound 1.1e-11, of which right end 3.5e-13, asymmetry 0e+00, dtype float128   157 s
+6 up true error: largest element 9.3e-17, trace norm 9.3e-16, bound 1.7e-11, of which right end 3.2e-13, asymmetry 0e+00, dtype float128   189 s
+6 topE true error: largest element 7.7e-17, trace norm 8.0e-16, bound 5.0e-10, of which right end 2.4e-13, asymmetry 0e+00, dtype float128   228 s
+6 botE true error: largest element 7.5e-17, trace norm 7.1e-16, bound 7.8e-10, of which right end 2.7e-13, asymmetry 0e+00, dtype float128   271 s
+[271.18 s wall, 265.46 s user, peak 407996 kB]
+exit 0
+~~~~
+
+### 2026-12-24T18:17:57Z output
+
+~~~~
+Thu Dec 24 18:17:57 UTC 2026
+~~~~
+
+### 2026-12-24T18:17:57Z output
+
+~~~~
+Thu Dec 24 18:17:57 UTC 2026
+~~~~
+
+### 2026-12-24T18:19:41Z output
+
+~~~~
+gates: change per site -0.015844586, orthogonality defect 8.6e-12
+errors per site (segments of 40000 cells): strip 6.4e-10, dressed part 8.2e-08, left end 2.7e-06, fixed point 2.1e-06, segment ends 8.7e-06, density 4.0e-06
+energy per site -0.721663599
+PROVED: energy per site at density 7/8 <= -0.721646   (2377 s)
+[2377.40 s wall, 2364.35 s user, peak 2143340 kB]
+exit 0
+  plaquette 3: traces 1.000000000000 1.000000000000 t=1769 s
+cu5_2000_i.npz: width 5, cell 80 sites, largest sector 571, states 5654, isometry 6.0e-15, t=18 s
+td_t.npz
+w4a.pkl
+w4b.pkl
+w4c.pkl
+w4d.pkl
+free cores: 0 (first CPUs none)
+~~~~
+
+### 2026-12-24T18:19:50Z tool call: Bash
+
+~~~~
+[line removed: private text]
+~~~~
+
+### 2026-12-24T18:20:02Z output
+
+~~~~
+[line removed: private text]
+0
+free cores: 2 (first CPUs 2,10)
+ab/ab500.log
+ab/atk_a.log
+ab/atk_b.log
+ab/atk_c.log
+ab/own_c300.log
+ab/run_c300.log
+frozen3/asym.log
+frozen3/atk3_a.log
+frozen3/atk3_b.log
+frozen3/atk3_c.log
+frozen3/atk3_d.log
+frozen3/atk3_e.log
+frozen3/chk500.log
+frozen3/ld500.log
+frozen3/own500.log
+frozen3/own_cu84i.log
+frozen3/procs84.log
+frozen3/rec3.log
+frozen3/run3_cu84i.log
+frozen3/strip500.log
+0
+b90de8cce45415350f35e4bc50253cf6  ../ab/check_upper_ab.py
+3f3af93f62a9c67e9d12ae28958e141b  ../frozen/check_upper3.py
+208
+~~~~
+
+### 2026-12-24T18:20:03Z agent
+
+~~~~
+The strip job had already ended by itself, so its result may exist.
+~~~~
+
+### 2026-12-24T18:20:05Z tool call: Bash
+
+~~~~
+ssh server3 'tail -n 5 WORKDIR/work/H13/review/frozen3/strip1680.log; tail -n 2 WORKDIR/work/H13/review/frozen3/own1680.log'; cd WORKDIR/work/H13/review/frozen3; rsync -a server3:$PWD/strip1680.log .; cat own500.log | grep "gates ch"; grep PROVED chk500.log rec3.log
+~~~~
+
+### 2026-12-24T18:20:06Z output
+
+~~~~
+cu5_2000_i.npz: width 5, cell 80 sites, largest sector 571, states 5654, isometry 6.0e-15, t=18 s
+  plaquette 2: traces 1.000000000000 1.000000000000 t=1344 s
+  plaquette 3: traces 1.000000000000 1.000000000000 t=1769 s
+gates change per site -0.016671296141   t=89 s
+chk500.log:PROVED: energy per site at density 7/8 <= -0.711730   (165 s)
+rec3.log:PROVED: energy per site at density 7/8 <= -0.721646   (2377 s)
+~~~~
+
+### 2026-12-24T18:20:19Z tool call: SubagentHandback
+
+~~~~
+**H13: check_upper_ab.py YES, check_upper3.py YES, but check_lower.py needs a fix before further release.**
+1. **Must fix, and I was wrong this morning ("no remaining hole"):** check_lower.py prints sector names from the file. A name containing a line break prints a false `PROVED: ... >= -0.722000` line. In a file it *rejects*, that false line is the last one starting with PROVED/REJECTED, which is what release2/lower/test_altered.py reads; only exit code 1 shows the rejection. s1, s2 and s2_five have clean names, so their bounds stand. Fix: allow only `[a-z0-9/]{1,8}` as names, or print the sector index. Neither upper checker prints text from the file.
+[passage withheld for now: it is about other work that is not published yet]
+3. **Order test** (my code, exact 12-site vector, random magnetic clusters, random orthogonal gates), energy per site: exact 1.447343957820, program 1.447343958. The other seam type, computed explicitly with R U R^-1, gives the same number. Exchange left out: exact 1.453294647606, program (flip = 0) 1.453294648. A second, strongly polarised case also agrees (1.096192170754; 1.273631716623 without exchange).
+4. **c300.npz:** my contraction, with the lower strip built from exchanged tensors, gives -0.723219685236; program -0.7232196852361. I also reproduce the bound -0.723205. Shift 2 agrees as well.
+5. **Rounding:** the gap of 1.44e-5 is a rigorous bound, mostly segment ends (9.4e-6). Against 80-bit arithmetic, true density-matrix errors are below 1e-15; claimed bounds are 1e-12 to 3e-11.
+6. **Larger states:** safe. A converted singlet state with up to 1397 states gives -0.711728 (my value -0.711742099592) in 570 s, 1.5 GB per process, dressed-part error 6.2e-8. I have not run an ordered state of that size.
+7. **check_upper3.py** (20146 bytes, sha256 cad55f3b...96c8faf96): all six changes re-derived. 16-bit files need no error term, because the state is defined by the tensors in memory. With 1 to 40 processes on a small state (1 and 2 on width 4), every site and column pair is computed once and unrounded results are identical; a failing or killed worker never leads to a verdict.
+8. **Record rerun on server3:** -0.721646, 2377 s, 2.1 GB. My own energies of the 16-bit files: width 4 -0.704093617301 (program -0.704093617), 500 multiplets -0.711742099592 (program -0.711742100). I have none at 1680: the strip job ended without a result (probably its memory cap), and I stopped the gate job to free the core.
+9. **Altered files:** about 200 runs on the two upper programs (NaN, infinity, forged gates on two kernels, labels, scale, flip, process counts, cut files, verdict text): no wrong accept, no imitated verdict line.
+10. **Should fix, both upper programs:** (a) the trace-norm step for the right end assumes a symmetric right matrix, but `rdm` mirrors half the elements; use (R + R^T)/2 or add a line to the proof. Effect at most 1e-13 per site. (b) Empty or non-numeric PROCS, long-double `scale` and some broken headers end in a traceback (exit 1, no verdict); turn these into REJECTED.
+11. Freeze check_upper_ab.py before the larger runs; this yes covers only the hashes above. Scripts and logs: HOME and HOME None of my jobs is running.
+~~~~
+
+### 2026-12-24T18:20:19Z output
+
+~~~~
+{"success":true,"message":"Report delivered to your caller."}
+~~~~
+
+### 2026-12-24T18:23:43Z message from the lead agent
+
+~~~~
+The coordinator sent a message while you were working:
+Your points are carried out; please read only the differences. All below HOME
+1. diffs/check_upper_ab.diff (frozen/check_upper_ab.py), diffs/check_upper3.diff (frozen/check_upper3_v2.py): R replaced by (R + R^T)/2 after every site with one more rounding in the bound; bad PROCS, long-double numbers and any exception end with REJECTED, exit 1. Is the extra rounding term right, is the bound still an upper bound, and can the general exception handler hide a case in which a verdict was already printed?
+2. diffs/check_lower.diff (release2/lower/check_lower.py) and the four new cases of test_altered.py.
+3. public_fix/: corrected copies of the seven programs of the H13 folder in the public repo (compare with WORKDIR/v6/repo/H13-energy-bounds). The same weakness was there: a file with a line break in Lx prints a false ACCEPTED line and exits with 1. Check that only output code changed, run each corrected program on one valid and one attacked file, and look for any other place in the public folders H03, H06, H12, H16 of that clone where text from a file is printed (list file and line; H06 has its own fix on the way in work/H6n/release2).
+One core, no long rerun of the records. Report in at most 15 lines: yes or no per file.
+
+Address this before completing your current task.
+~~~~
+
+### 2026-12-24T18:24:26Z context limit reached
+
+~~~~
+The harness replaced the earlier conversation by a summary (left out here).
+~~~~
+
+### 2026-12-24T18:24:28Z tool call: Bash
+
+~~~~
+cd HOME ls -la diffs public_fix release2/lower frozen ab | head -90; cat diffs/check_upper_ab.diff; echo =======; cat diffs/check_upper3.diff; md5sum ab/check_upper_ab.py frozen/*.py release2/lower/*.py
+~~~~
+
+### 2026-12-24T18:24:29Z tool call: Bash
+
+~~~~
+cd HOME cat diffs/check_lower.diff; echo; echo ====; ls -la WORKDIR/v6/repo WORKDIR/v6/repo/H13-energy-bounds; diff -r public_fix WORKDIR/v6/repo/H13-energy-bounds
+~~~~
+
+### 2026-12-24T18:24:29Z output
+
+~~~~
+3c3
+< import sys,gzip,json,math,time,zlib,zipfile
+---
+> import sys,re,gzip,json,math,time,zlib,zipfile
+68c68
+<   need([S['name'] for S in Z['sectors']].count('n0')==1,'one centred neutral sector')
+---
+>   need(all(type(S['name']) is str and re.fullmatch('[a-z0-9/]{1,8}',S['name']) for S in Z['sectors']),'sector names'); need([S['name'] for S in Z['sectors']].count('n0')==1,'one centred neutral sector')
+82c82
+< except (KeyError,IndexError,TypeError,ValueError,AttributeError,OverflowError,RecursionError,EOFError,OSError,zlib.error,zipfile.BadZipFile) as ex: need(False,f'malformed file ({type(ex).__name__}: {ex})')
+---
+> except (KeyError,IndexError,TypeError,ValueError,AttributeError,OverflowError,RecursionError,EOFError,OSError,zlib.error,zipfile.BadZipFile) as ex: need(False,f'malformed file ({type(ex).__name__})')
+
+====
+HOME
+total 36
+drwxrwxr-x 8 USER USER 4096 Dec 24 03:47 .
+drwxrwxr-x 6 USER USER 4096 Dec 24 13:12 ..
+drwxrwxr-x 7 USER USER 4096 Dec 24 13:12 .git
+drwxrwxr-x 7 USER USER 4096 Dec 24 03:35 H03-pair-order-ceiling
+[line removed: files of another block or project]
+drwxrwxr-x 5 USER USER 4096 Dec 24 03:35 H12-certified-4x4-energy
+drwxrwxr-x 7 USER USER 4096 Dec 24 03:35 H13-energy-bounds
+drwxrwxr-x 3 USER USER 4096 Dec 24 03:35 H16-charge-gap
+-rw-rw-r-- 1 USER USER 3382 Dec 24 03:49 README.md
+
+HOME
+total 172
+drwxrwxr-x 7 USER USER  4096 Dec 24 03:35 .
+drwxrwxr-x 8 USER USER  4096 Dec 24 03:47 ..
+-rw-rw-r-- 1 USER USER 13133 Dec 24 03:35 README.md
+-rw-rw-r-- 1 USER USER  1920 Dec 24 03:35 bounds.json
+-rw-rw-r-- 1 USER USER  1455 Dec 24 03:35 bounds_density.json
+-rw-rw-r-- 1 USER USER 37355 Dec 24 03:35 check_output.txt
+drwxrwxr-x 2 USER USER  4096 Dec 24 03:35 density
+-rw-rw-r-- 1 USER USER  1304 Dec 24 03:35 dmrg.py
+-rw-rw-r-- 1 USER USER 12239 Dec 24 03:35 log.md
+drwxrwxr-x 2 USER USER  4096 Dec 24 03:35 lower
+-rw-rw-r-- 1 USER USER 23652 Dec 24 03:35 proof.md
+-rw-rw-r-- 1 USER USER 12921 Dec 24 03:35 proof_gates4.md
+drwxrwxr-x 2 USER USER  4096 Dec 24 03:35 sdp
+-rw-rw-r-- 1 USER USER 20964 Dec 24 03:35 test_reject.py
+drwxrwxr-x 2 USER USER  4096 Dec 24 03:35 trace
+drwxrwxr-x 2 USER USER  4096 Dec 24 03:35 upper
+Only in HOME README.md
+Only in HOME bounds.json
+Only in HOME bounds_density.json
+Only in HOME check_output.txt
+Only in HOME density
+Only in HOME dmrg.py
+Only in HOME log.md
+Only in HOME bad23.json
+Only in HOME c23.json
+Only in HOME c33.json
+diff -r public_fix/lower/check_lower.py HOME
+24c24
+< def fail(msg): print('REJECTED:',' '.join(str(msg).split())); sys.exit(1)      # one line: text from the file cannot imitate a verdict
+---
+> def fail(msg): print('REJECTED:',msg); sys.exit(1)
+26c26
+< def malfor
+[... 2617 characters omitted ...]
+ file cannot imitate a verdict
+---
+> def fail(m): print('REJECTED:',m); sys.exit(1)
+23c23
+< def malformed(t,v,tb): print(f'REJECTED: malformed file or failed assertion ({t.__name__}: {" ".join(str(v).split())[:100]})')
+---
+> def malformed(t,v,tb): print(f'REJECTED: malformed file or failed assertion ({t.__name__}: {str(v)[:100]})')
+diff -r public_fix/upper/check_upper_seam.py HOME
+23c23
+< def fail(m): print('REJECTED:',' '.join(str(m).split())); sys.exit(1)      # one line: text from the file cannot imitate a verdict
+---
+> def fail(m): print('REJECTED:',m); sys.exit(1)
+25c25
+< def malformed(t,v,tb): print(f'REJECTED: malformed file or failed assertion ({t.__name__}: {" ".join(str(v).split())[:100]})')
+---
+> def malformed(t,v,tb): print(f'REJECTED: malformed file or failed assertion ({t.__name__}: {str(v)[:100]})')
+Only in HOME export_mps.py
+Only in HOME m23.npz
+Only in HOME m23_int.npz
+Only in HOME m42.npz
+Only in HOME m42_int.npz
+Only in HOME m84_3e-4.npz
+Only in HOME m84_int.npz
+Only in HOME make_exact.py
+Only in HOME test_exact.py
+Only in HOME test_gates4.py
+Only in HOME test_seam.py
+Only in HOME test_upper.py
+Only in HOME tile_init.py
+Only in HOME x324_C600_1.4e-4.npz
+Only in HOME x324_C600_gates4.npz
+Only in HOME x324_C600_int.npz
+Only in HOME x324_C600_int_residues.npz
+Only in HOME x324_C600_int_result.json
+~~~~
+
+### 2026-12-24T18:24:29Z output
+
+~~~~
+ab:
+total 1008
+drwxrwxr-x  3 USER USER   4096 Dec 24 13:21 .
+drwxrwxr-x 19 USER USER   4096 Dec 24 13:23 ..
+-rw-rw-r--  1 USER USER  12525 Dec 24 13:23 UPPER_AB.md
+-rw-rw-r--  1 USER USER  12536 Dec 24 13:23 UPPER_AB.tpl.md
+-rw-rw-r--  1 USER USER 840029 Dec 24 12:52 c300.npz
+-rw-rw-r--  1 USER USER  18113 Dec 24 13:21 check_upper_ab.py
+-rw-rw-r--  1 USER USER  17790 Dec 24 13:21 check_upper_ab_v1.py
+-rw-rw-r--  1 USER USER  18144 Dec 24 13:21 check_upper_dens.py
+-rw-rw-r--  1 USER USER    788 Dec 24 13:10 dens.sh
+-rw-rw-r--  1 USER USER   2436 Dec 24 12:59 diag.py
+-rw-rw-r--  1 USER USER   5671 Dec 24 12:50 export_ab.py
+-rw-rw-r--  1 USER USER    655 Dec 24 12:37 fin_ab.sh
+-rw-rw-r--  1 USER USER    351 Dec 24 03:48 go_a.sh
+-rw-rw-r--  1 USER USER    666 Dec 24 13:10 grow.sh
+-rw-rw-r--  1 USER USER   5407 Dec 24 12:50 heff.py
+-rw-rw-r--  1 USER USER   8307 Dec 24 13:21 mk_check.py
+-rw-rw-r--  1 USER USER    333 Dec 24 13:10 mk_dens.py
+drwxrwxr-x  2 USER USER   4096 Dec 24 13:02 out
+-rw-rw-r--  1 USER USER    451 Dec 24 13:10 pat.sh
+-rw-rw-r--  1 USER USER   3015 Dec 24 12:37 plaq_ab.py
+-rw-rw-r--  1 USER USER    524 Dec 24 12:37 rdm_ab.py
+-rw-rw-r--  1 USER USER   4606 Dec 24 13:01 run_tp.py
+-rw-rw-r--  1 USER USER   1251 Dec 24 13:10 scf_ab.sh
+-rw-rw-r--  1 USER USER    449 Dec 24 13:00 tst.py
+
+diffs:
+total 20
+drwxrwxr-x  2 USER USER 4096 Dec 24 13:23 .
+drwxrwxr-x 19 USER USER 4096 Dec 24 13:23 ..
+-rw-rw-r--  1 USER USER  826 Dec 24 13:23 check_lower.diff
+-rw-rw-r--  1 USER USER 1600 Dec 24 13:23 check_upper3.diff
+-rw-rw-r--  1 USER USER 1578 Dec 24 13:23 check_upper_ab.diff
+
+frozen:
+total 144
+drwxrwxr-x  2 USER USER  4096 Dec 24 13:22 .
+drwxrwxr-x 19 USER USER  4096 Dec 24 13:23 ..
+-rw-rw-r--  1 USER USER   895 Dec 24 00:03 cert_s1.log
+-rw-rw-r--  1 USER USER   924 Dec 24 00:04 cert_s2.log
+-r--r--r--  1 USER USER 12726 Dec 23 23:59 check_lower.py
+-r--r--r--  1 USER USER 12840 Dec 24 13:22 check_lower_v2.py
+-r--r--r--  1 USER USER 17734 Dec 23 23:59 check_upper.py
+-rw-rw-r--  1 USER USER 20146 Dec 24 12:32 check_upper3.py
+-r--r--r--  1 USER USER 20469 Dec 24 13:22 check_upper3_v2.py
+-r--r--r--  1 USER USER 18113 Dec 24 13:22 check_upper_ab.py
+-rw-rw-r--  1 USER USER  1029 Dec 24 00:03 cu5_500.log
+-rw-rw-r--  1 USER USER   793 Dec 24 00:02 cu84.log
+-rw-rw-r--  1 USER USER   540 Dec 23 23:59 run.sh
+-rw-rw-r--  1 USER USER  2000 Dec 24 00:04 tamper_lower.log
+
+public_fix:
+total 16
+drwxrwxr-x  4 USER USER 4096 Dec 24 13:21 .
+drwxrwxr-x 19 USER USER 4096 Dec 24 13:23 ..
+drwxrwxr-x  2 USER USER 4096 Dec 24 13:21 lower
+drwxrwxr-x  2 USER USER 4096 Dec 24 13:21 upper
+
+release2/lower:
+total 43900
+drwxrwxr-x 2 USER USER     409
+[... 2921 characters omitted ...]
+in Z),'a number is not finite or has the wrong type')
+---
+> except Exception as ex: need(False,f'malformed file ({type(ex).__name__})')
+> HD=('W','n','nc','shift'); need(all(k in Z for k in HD+('keys','ptr','data','gates')),'an array is missing'); need(all(Z[k].dtype.kind in('iu' if k in HD+('keys','ptr') else 'iuf') and Z[k].dtype.itemsize<=8 and np.isfinite(Z[k]).all() for k in Z),'a number is not finite or has the wrong type')
+116c118
+<   return Y,(err*(1+2*eps)+sum(e+gam(t)*g for e,g,t in E.values()))*(1+1e-10)
+---
+>   return {l:(M+M.T)/2 for l,M in Y.items()},(err*(1+2*eps)+sum(e+gam(t+1)*g for e,g,t in E.values()))*(1+1e-10)      # symmetric part: the exact matrix is symmetric, so its distance does not grow; one more rounding
+fcd353ce3348bdb7c6f75bb0a34179d2  ab/check_upper_ab.py
+1675e47a2948e75dbb3b73c5710bc7cc  frozen/check_lower.py
+6d890635758c744da67bdcb7a20388f5  frozen/check_lower_v2.py
+c1bfa97ff6b8f50650b89f79ba95aa9f  frozen/check_upper.py
+3f3af93f62a9c67e9d12ae28958e141b  frozen/check_upper3.py
+b2c3d8a180f37da54c68be5c71c1120b  frozen/check_upper3_v2.py
+fcd353ce3348bdb7c6f75bb0a34179d2  frozen/check_upper_ab.py
+6d890635758c744da67bdcb7a20388f5  release2/lower/check_lower.py
+7a168621221bce874032d4d95e86e5eb  release2/lower/test_altered.py
+2f5e2edb496952bd055e212c0760de02  release2/lower/test_wick.py
+~~~~
+
+### 2026-12-24T18:24:33Z tool call: Bash
+
+~~~~
+cd HOME cat -n frozen/check_upper_ab.py | cut -c1-420
+~~~~
+
+### 2026-12-24T18:24:35Z tool call: Bash
+
+~~~~
+cd HOME diff frozen/check_upper3.py frozen/check_upper3_v2.py | md5sum; diff frozen/check_upper3.py frozen/check_upper3_v2.py | diff - diffs/check_upper3.diff | head -5; diff ab/check_upper_ab_v1.py frozen/check_upper_ab.py | diff - diffs/check_upper_ab.diff | head; diff frozen/check_lower.py frozen/check_lower_v2.py | diff - diffs/check_lower.diff|head; md5sum ab/check_upper_ab_v1.py; cat -n frozen/check_upper3_v2.py | sed -n '1,60p;95,215p' | cut -c1-330
+~~~~
+
+### 2026-12-24T18:24:35Z tool call: Bash
+
+~~~~
+cd HOME cat -n release2/lower/check_lower.py | cut -c1-300; cat -n release2/lower/test_altered.py
+~~~~
+
+### 2026-12-24T18:24:35Z output
+
+~~~~
+[entry withheld for now: it is about other work that is not published yet]
+~~~~
+
+### 2026-12-24T18:24:35Z output
+
+~~~~
+     1	"""Checks a lower bound on the ground-state energy per site of the square-lattice Hubbard model (t = 1, density 7/8) on the infinite lattice.
+     2	Exact integers for the operator identity, floating point with a proved error bound for positivity (momentum_linked.md).  Shares no code with the solver.    check_lower.py certificate.npz | certificate.json.gz"""
+     3	import sys,re,gzip,json,math,time,zlib,zipfile
+     4	from fractions import Fraction
+     5	import numpy as np, mpmath
+     6	t0=time.time(); u=2.0**-53
+     7	def need(ok,msg):
+     8	  if not ok: print('REJECTED:',msg); sys.exit(1)
+     9	def isint(v): return type(v) is int
+    10	# ---- fermion algebra: a monomial is (creators, annihilators), each a sorted tuple of modes (x, y, spin), meaning  c+_1 .. c+_k c_1 .. c_l
+    11	def srt(l):
+    12	  l=list(l); s=1
+    13	  for i in range(1,len(l)):
+    14	    j=i
+    15	    while j and l[j]<l[j-1]: l[j],l[j-1]=l[j-1],l[j]; s=-s; j-=1
+    16	  return tuple(l),s
+    17	def word(ops):                                                          # ordered product of single operators (kind, mode), kind 0 creation, 1 annihilation -> {monomial: integer}
+    18	  T=[((),(),1)]
+    19	  for kind,q in ops:
+    20	    N=[]
+    21	    for C,A,v in T:
+    22	      if kind:
+    23	        if q not in A: N.append((C,A+(q,),v))
+    24	      else:
+    25	        l=len(A)
+    26	        if q in A: p=A.index(q); N.append((C,A[:p]+A[p+1:],v*(-1)**(l-1-p)))
+    27	        if q not in C: N.append((C+(q,),A,v*(-1)**l))
+    28	    T=N
+    29	  out={}
+    30	  for C,A,v in T: C,s=srt(C); A,r=srt(A); out[C,A]=out.get((C,A),0)+v*s*r
+    31	  return out
+    32	D4=[(a,b,c,d) for a,b,c,d in((1,0,0,1),(0,-1,1,0),(-1,0,0,-1),(0,1,-1,0),(1,0,0,-1),(-1,0,0,1),(0,1,1,0),(0,-1,-1,0))]
+    33	cache={}
+    34	# class under translations, D4, spin flip and Hermitian conjugation; sign 0 if the expectation value must vanish.  The spin flip exchanges up and down WITHOUT a sign: a spin rotation times a rotation of the charge.
+    35	# That is a symmetry of the state only because the state vanishes on every operator that changes the particle number (Lemma 0).
+    36	def canon(m):
+    37	  if m in cache: return cache[m]
+    38	  C,A=m; best=None; signs=set()
+    39	  if not C and not A: return m,1
+    40	  k,l=len(C),len(A); hs=(-1)**(k*(k-1)//2+l*(l-1)//2)
+    41	  for (c,a,s0) in((C,A,1),(A,C,hs)):
+    42	    for g in D4:
+    43	      for f in(0,1):
+    44	        cc=[(g[0]*x+g[1]*y,g[2]*x+g[3]*y,s^f) for x,y,s in c]; aa=[(g[0]*x+g[1]*y,g[2]*x+g[3]*y,s^f) for x,y,s in a]; mx=min(q[0] for q in cc+aa); my=min(q[1] for q in cc+aa)
+    45	        cs,s1=s
+[... 15908 characters omitted ...]
+); run(Q,E,'entries not integers',R)
+    47	Q,E=cp(); E[0]=np.concatenate([E[0],E[0][:1]]); run(Q,E,'an entry twice',R)
+    48	Q,E=cp(); E[0]=E[0][:,:4]; run(Q,E,'a column missing',R)
+    49	Q,E=cp(); Q['sectors'][0]['types'][0][0][0]=1.5; run(Q,E,'type coefficient 1.5',R)
+    50	Q,E=cp(); Q['sectors'][0]['types'][0][0][1][0]=[0,2,0,0]; run(Q,E,'spin label 2',R)
+    51	Q,E=cp(); Q['sectors'][0]['centre6'][0]=[2**62,0]; run(Q,E,'huge centre',R)
+    52	for k in('constant','linear part','spin multiplier','type coefficient'):
+    53	  Q,E=cp(); h=10**400
+    54	  if k=='constant': Q['unit']=h
+    55	  elif k=='linear part': Q['linear'][0]=h
+    56	  elif k=='spin multiplier': Q['spin'][0][1]=h
+    57	  else: Q['sectors'][0]['types'][0][0][0]=h
+    58	  run(Q,E,k+' 10^400',R)
+    59	Q,E=cp(); del Q['spin']; run(Q,E,'key missing',R)
+    60	Q,E=cp(); Q['stationary'][0][0]=Q['stationary'][0][0][:1]; run(Q,E,'odd operator in a stationarity relation',R)
+    61	Q,E=cp(); run(Q,E[:-1],'entries of one sector missing',R)
+    62	f=f'{d}/t.npz'; open(f,'wb').write(b'not a certificate'); check(f,'not a certificate file',R)
+    63	f2=f'{d}/t.json.gz'; json.dump(Z,gzip.open(f2,'wt')); check(f2,'json file without entries',R); os.remove(f2)
+    64	os.remove(f); os.rmdir(d); print('all as expected' if not bad else f'{bad} UNEXPECTED')
+~~~~
+
+### 2026-12-24T18:24:35Z output
+
+~~~~
+54c724e05bb8cc9d38a49ae7730741fd  -
+b90de8cce45415350f35e4bc50253cf6  ab/check_upper_ab_v1.py
+     1	"""Checks an upper bound on the ground-state energy per site of the square-lattice Hubbard model (t = 1, U = 8, density 7/8) on the infinite lattice (uniform.md).
+     2	State: open strips of width W, segments of K cells of one uniform SU(2) matrix product state, joined across the seams by orthogonal 2x2 plaquette gates.
+     3	Floating point with a proved error bound; this program computes the bound, no number from the certificate is trusted.      check_upper3.py certificate.npz"""
+     4	import sys,os,time,itertools,math,numpy as np,mpmath
+     5	from concurrent.futures import ProcessPoolExecutor
+     6	from multiprocessing import get_context
+     7	from functools import lru_cache
+     8	t0=time.time(); u=2.0**-53; mpmath.mp.prec=100
+     9	def need(ok,msg):
+    10	  if not ok: print('REJECTED:',msg); sys.exit(1)
+    11	sys.excepthook=lambda t,v,tb:print(f'REJECTED: the program stopped with an exception ({t.__name__})')      # malformed input that no test below names; exit code 1
+    12	PROCS=os.environ.get('PROCS','1'); need(PROCS.isascii() and PROCS.isdigit() and 0<len(PROCS)<4,'PROCS')
+    13	def each(f,xs):                                                         # f(x) for all x in order; PROCS=k in the environment: k processes (same arithmetic, same result)
+    14	  P=int(PROCS)
+    15	  if P<2: yield from map(f,xs); return
+    16	  with ProcessPoolExecutor(P,mp_context=get_context('fork')) as ex: yield from ex.map(f,xs)
+    17	top=lambda *v:float(np.max(v))                                          # largest value; a NaN stays a NaN (Python's max can drop it), and every need() below is written so that a NaN rejects
+    18	gam=lambda k:1.01*k*u                                                   # k = number of roundings on the longest path to a result; the counts are derived in UPPER.md
+    19	fro=lambda a:float(np.sqrt((a*a).sum()))*(1+(a.size+9)*u)
+    20	# ---- accurate products: A1 has so few bits that A1 B1 is exact in floating point (Rump); returns the product and a bound on the Frobenius norm of its error
+    21	def split(A):
+    22	  m=float(abs(A).max()) if A.size else 0.
+    23	  if m==0: return A,np.zeros_like(A)
+    24	  s=2.0**(math.ceil(math.log2(m))+math.ceil((53+math.log2(max(A.shape)+1))/2)+1); H=(A+s)-s; return H,A-H
+    25	def xmul(A,B,As=None,Bs=None):
+    26	  A1,A2=As or split(A); B1,B2=Bs or split(B); P=A1@B1; Q=A1@B2+A2@B; R=P+Q; n=A.shape[1]; return R,u*fro(R)+gam(n+3)*(fro(A1)*fro(B2)+fro(A2)*fro(B))
+    27	# ---- SU(2) coupling numbers, all spins and projections doubled
+    28	@lru_cache(
+[... 12096 characters omitted ...]
+16*fro(E)+Rt[g[3]+1][1]*(1+1e-6)      # trace norm: rounding of this contraction (Frobenius norm times sqrt 256), and the error of the right end, which the exact map does not increase
+   199	# ---- gates and energy of the dressed part, one cell
+   200	par4=np.array([0,1,1,0]); I4=np.eye(4)
+   201	def op(k,i,s,m):
+   202	  r=np.eye(1)
+   203	  for j in range(m): r=np.kron(r,Pm if j<i else cs[s] if j==i else I4)
+   204	  return r
+   205	def reorder(D,p):
+   206	  k=len(p); occ=np.stack(np.unravel_index(np.arange(4**k),(4,)*k)); pa=par4[occ]; s=np.zeros(4**k,int)
+   207	  for i in range(k):
+   208	    for j in range(i+1,k):
+   209	      if p[i]>p[j]: s+=pa[p[i]]*pa[p[j]]
+   210	  s=1-2*(s%2); D=D*s[:,None]*s[None,:]; return D.reshape((4,)*(2*k)).transpose(list(p)+[k+q for q in p]).reshape(4**k,4**k)
+   211	def tr(D,k,first): m=D.shape[0]//k; return np.einsum('iaja->ij',D.reshape(k,m,k,m)) if first else np.einsum('aiaj->ij',D.reshape(m,k,m,k))
+   212	C=[[op(0,i,s,4) for s in(0,1)] for i in range(4)]; nn=[[c.T@c for c in q] for q in C]; Hp=8*sum(q[0]@q[1] for q in nn)
+   213	for i,j in((0,1),(2,3),(0,2),(1,3)):
+   214	  for s in(0,1): t=C[i][s].T@C[j][s]; Hp=Hp-t-t.T
+   215	PL=np.kron(np.kron(Pm,Pm),np.kron(Pm,Pm)); pc=(par4[:,None]+par4[None,:]).ravel()%2; sg=1.-2*pc; xs=list(range(0,Lx,2)); m_=len(xs); U=[]; udef=0.
+~~~~
+
+### 2026-12-24T18:25:13Z tool call: Bash
+
+~~~~
+cd HOME sed -n 18p release2/lower/test_altered.py | cat -A | cut -c1-900; P=WORKDIR/v6/repo; git -C $P status --short | head; git -C $P log --oneline | head -5; cd $P/H13-energy-bounds; for f in lower/check_lower.py lower/check_sos.py upper/check_upper.py upper/check_upper_exact.py upper/check_upper_exact_par.py upper/check_upper_gates4.py upper/check_upper_seam.py; do echo "##### $f"; grep -nE 'print|need\(|fail\(|excepthook|raise |assert|sys\.exit|stderr|write' HOME | cut -c1-330; done
+~~~~
+
+### 2026-12-24T18:25:14Z tool call: Bash
+
+~~~~
+cd WORKDIR/v6/repo; ls -laR . --ignore=.git | grep -v '^total' | grep -E '\.py$|\.py|^\./' | head -90; ls H13-energy-bounds/*/ 
+~~~~
+
+### 2026-12-24T18:25:14Z output
+
+~~~~
+  r=subprocess.run([sys.executable,f'{here}/check_lower.py',f],capture_output=True,text=True); l=[x for x in r.stdout.splitlines() if x.startswith(('PROVED','REJECTED'))]; last=r.stdout.strip().split('\n')[-1]; ok=bool(l) and last==l[-1] and r.returncode==(0 if last.startswith('PROVED') else 1) and (want is None or last.startswith(want));      # last line and exit code bad+=not ok$
+a80b5e8 H6: T >= 0.25 also at fixed N_up and N_down that differ by at most 1
+85afeec Add H6: pair correlations decay at least as fast as r^(-1/4) for T >= 0.25
+e58b8c4 Add H3: certified ceiling on uniform d-wave pair order
+73c10bf Add H16: charge gap at half filling for U >= 15
+20f150f Certified bounds for the square-lattice Hubbard model at U = 8: H13 and H12
+##### lower/check_lower.py
+24:def fail(msg): print('REJECTED:',' '.join(str(msg).split())); sys.exit(1)      # one line: text from the file cannot imitate a verdict
+25:if not __debug__: fail('do not run with -O: assertions are part of the check')
+26:def malformed(t,v,tb): print(f'REJECTED: malformed file or failed assertion ({t.__name__}: {" ".join(str(v).split())[:100]})')
+27:sys.excepthook=malformed                                              # any exception ends the program with exit code 1
+29:  if type(x) is not int or not lo<=x<=hi: fail(f'{what} must be an integer in [{lo}, {hi}], got {str(x)[:40]}')
+31:def constant(x): fail(f'{x} in the file')
+33:if type(c) is not dict or set(c)-{'s'}!={'Lx','Ly','U','n','denominator','w','u','mu','v','Lam','delta'}: fail('unexpected or missing entries')
+35:if type(c['n']) is not str or not re.fullmatch(r'[0-9]{1,3}/[0-9]{1,3}',c['n']) or not 0<F(c['n'])<2: fail('density')
+38:  if type(c[k]) is not list or any(type(b) is not list or len(b)!=3 for b in c[k]): fail('bond list')
+41:  if type(c[k]) is not list or len(c[k])!=L: fail('index sets')
+44:if type(c['delta']) not in(int,float) or not 0<=c['delta']<1: fail('delta')
+48:if sorted(w)!=sorted(bonds) or sorted(v)!=sorted(bonds) or len(c['w'])!=len(bonds) or len(c['v'])!=len(bonds): fail('index sets')
+49:if sum(w.values())!=2*Q: fail('bond weights do not sum to 2')
+50:if sum(u)!=Q: fail('U weights do not sum to 1')
+51:if sum(v.values())!=0: fail('density-density weights do not cancel')
+52:print('weights: sums exact; mu =',F(sum(mu),Q),' Lam =',F(Lam,Q))
+75:  try: R=sl.cholesky(A,lower=False,overwrite_a=True,check_finite=False)
+78:  if not nrm.max()*(1+1e-9)<2.0**53 or int(abs(C).max())*2**(2*s-20)>=2**52: fail('integer range')       # a NaN in R fails here
+84:    if not X.max(initial=0)*m<2.0**52: fail('integer range')
+97:  if (H!=H.T).nnz: fail('h not symmetric')
+100:    if (a@a!=I).nnz or (a.T!
+[... 21704 characters omitted ...]
+CTED: final charge',up_dn); sys.exit(1)
+150:if rf.shape!=(1,1) or not 1e-3<abs(float(rf[0,0]))<1e3: fail('the state in the file is zero or far from normalised')
+151:if not np.isfinite([nn,hh,rI,rH,gmax]).all(): fail('not a finite number')
+152:if Ly<3 or F(nn)-F(rI)<=F(1,2) or abs(nn-1)+rI>1e-6: print('REJECTED: cluster too narrow or norm not close to 1'); sys.exit(1)
+215:  assert (T2@T2@T2==-4*T2).all()
+217:  num=2*(p*p+q*q)*one+2*p*q*T2+p*p*(T2@T2); den=2*(p*p+q*q); assert (num.T@num==den*den*one).all(); return num,den
+229:g1,_=gate(c4,0,2); g2,_=gate(c4,1,3); assert (g1@g2==g2@g1).all(); K4=-(hop(c4,0,1)+hop(c4,2,3)); W4=conj(conj(K4,g1),g2)-K4.astype(object)*den**4
+236:print(f'{Lx}x{Ly} open cluster, (N_up,N_dn)={up_dn[0]}, U={U}: norm {nn!r} +- {rI:.2e}, <H> {hh!r} +- {rH:.2e}; isometry defect <= {gmax:.2e}, t={time.time()-t0:.0f} s')
+237:print(f'gates with tan(phi/2)={pq[0]}/{pq[1]}: change per cluster {float(dE):.9f} +- {err:.2e}; largest radius of a density-matrix entry {rmax:.2e}, t={time.time()-t0:.0f} s')
+238:if not np.isfinite([err,rmax]).all(): fail('not a finite number')
+240:Eb=F(-((-e*10**9).__floor__()),10**9); assert Eb>=e; n=F(N,L)
+241:print(f'ACCEPTED: e({n}) <= {float(Eb):.9f}'); print(json.dumps(dict(valid=True,n=str(n),U=U,e_upper=str(Eb),e_upper_float=float(Eb),cluster=[Lx,Ly],N=N,gate=pq)))
+~~~~
+
+### 2026-12-24T18:25:14Z output
+
+~~~~
+./H03-pair-order-ceiling:
+-rw-rw-r-- 1 USER USER 26445 Dec 24 03:35 check_ceiling.py
+./H03-pair-order-ceiling/cert:
+./H03-pair-order-ceiling/energy:
+-rw-rw-r-- 1 USER USER   16066 Dec 24 03:35 check_sos.py
+-rw-rw-r-- 1 USER USER   12864 Dec 24 03:35 check_upper_exact.py
+-rw-rw-r-- 1 USER USER   21132 Dec 24 03:35 check_upper_exact_par.py
+-rw-rw-r-- 1 USER USER     994 Dec 24 03:35 make_exact.py
+-rw-rw-r-- 1 USER USER    1816 Dec 24 03:35 margins.py
+./H03-pair-order-ceiling/search:
+-rw-rw-r-- 1 USER USER   2370 Dec 24 03:35 export.py
+-rw-rw-r-- 1 USER USER   1188 Dec 24 03:35 fam.py
+-rw-rw-r-- 1 USER USER   6010 Dec 24 03:35 grid.py
+-rw-rw-r-- 1 USER USER   1437 Dec 24 03:35 production.py
+-rw-rw-r-- 1 USER USER    293 Dec 24 03:35 sets.py
+-rw-rw-r-- 1 USER USER  17402 Dec 24 03:35 sos.py
+-rw-rw-r-- 1 USER USER   2308 Dec 24 03:35 stability.py
+-rw-rw-r-- 1 USER USER   1066 Dec 24 03:35 weights.py
+./H03-pair-order-ceiling/tests:
+-rw-rw-r-- 1 USER USER 1465 Dec 24 03:35 test_average.py
+-rw-rw-r-- 1 USER USER 3110 Dec 24 03:35 test_final.py
+-rw-rw-r-- 1 USER USER 6692 Dec 24 03:35 test_gauss.py
+-rw-rw-r-- 1 USER USER 5802 Dec 24 03:35 test_reject.py
+./H03-pair-order-ceiling/tests/small:
+./H03-pair-order-ceiling/trace:
+[line removed: files of another block or project]
+-rw-rw-r-- 1 USER USER  4107 Dec 24 03:35 angular.py
+-rw-rw-r-- 1 USER USER 20274 Dec 24 03:35 check_dressed.py
+-rw-rw-r-- 1 USER USER 11911 Dec 24 03:35 test_dressed.py
+[line removed: files of another block or project]
+[line removed: files of another block or project]
+[line removed: files of another block or project]
+[line removed: files of another block or project]
+-rw-rw-r-- 1 USER USER  6452 Dec 24 03:35 build.py
+-rw-rw-r-- 1 USER USER  7499 Dec 24 03:35 cellrun3.py
+-rw-rw-r-- 1 USER USER 13015 Dec 24 03:35 cellrun5.py
+-rw-rw-r-- 1 USER USER  1641 Dec 24 03:35 comm.py
+-rw-rw-r-- 1 USER USER  3882 Dec 24 03:35 dq.py
+-rw-rw-r-- 1 USER USER  6613 Dec 24 03:35 dr.py
+-rw-rw-r-- 1 USER USER  8939 Dec 24 03:35 dr3.py
+-rw-rw-r-- 1 USER USER  1745 Dec 24 03:35 fastblock.py
+-rw-rw-r-- 1 USER USER  7631 Dec 24 03:35 kms.py
+-rw-rw-r-- 1 USER USER  3341 Dec 24 03:35 mt.py
+-rw-rw-r-- 1 USER USER  4720 Dec 24 03:35 solve.py
+-rw-rw-r-- 1 USER USER  3725 Dec 24 03:35 solve2.py
+-rw-rw-r-- 1 USER USER  1253 Dec 24 03:35 t1.py
+-rw-rw-r-- 1 USER USER  1330 Dec 24 03:35 t2.py
+-rw-rw-r-- 1 USER USER  1337 Dec 24 03:35 t3.py
+-rw-rw-r-- 1 USER USER  1532 Dec 24 03:35 t4.py
+-rw-rw-r-- 1 USER USER  1109 Dec 24 03:35 t5.py
+[line removed: files of another block or project]
+[line removed: files of another block or project]
+./H12-certified-4x4-energy:
+-rw-rw-r-- 1 USER USER 39772 Dec 24 
+[... 1282 characters omitted ...]
+ 24 03:35 t2.py
+-rw-rw-r-- 1 USER USER 1337 Dec 24 03:35 t3.py
+-rw-rw-r-- 1 USER USER 1532 Dec 24 03:35 t4.py
+-rw-rw-r-- 1 USER USER 1091 Dec 24 03:35 t5.py
+./H13-energy-bounds/trace:
+./H13-energy-bounds/upper:
+-rw-rw-r-- 1 USER USER    9437 Dec 24 03:35 check_upper.py
+-rw-rw-r-- 1 USER USER   12836 Dec 24 03:35 check_upper_exact.py
+-rw-rw-r-- 1 USER USER   21132 Dec 24 03:35 check_upper_exact_par.py
+-rw-rw-r-- 1 USER USER   16935 Dec 24 03:35 check_upper_gates4.py
+H13-energy-bounds/density/:
+make_table.py
+strip16x4_n1-2.npz
+strip16x4_n1.npz
+strip16x4_n13-16.npz
+strip16x4_n15-16.npz
+strip16x4_n3-4.npz
+
+H13-energy-bounds/lower/:
+bad23.json
+c23.json
+c33.json
+check_lower.py
+check_sos.py
+make_cert.py
+sos_cert.npz
+sos_free_cert.npz
+sos_small_cert.npz
+test_sos_algebra.py
+
+H13-energy-bounds/sdp/:
+build.py
+comm.py
+final.py
+gen.cpp
+solve.py
+t1.py
+t2.py
+t3.py
+t4.py
+t5.py
+
+H13-energy-bounds/trace/:
+H13-author.md
+H13-referee.md
+
+H13-energy-bounds/upper/:
+check_upper.py
+check_upper_exact.py
+check_upper_exact_par.py
+check_upper_gates4.py
+check_upper_seam.py
+export_mps.py
+m23.npz
+m23_int.npz
+m42.npz
+m42_int.npz
+m84_3e-4.npz
+m84_int.npz
+make_exact.py
+test_exact.py
+test_gates4.py
+test_seam.py
+test_upper.py
+tile_init.py
+x324_C600_1.4e-4.npz
+x324_C600_gates4.npz
+x324_C600_int.npz
+x324_C600_int_residues.npz
+x324_C600_int_result.json
+~~~~
+
+### 2026-12-24T18:25:22Z tool call: Bash
+
+~~~~
+[line removed: files of another block or project]
+~~~~
+
+### 2026-12-24T18:25:23Z tool call: Bash
+
+~~~~
+cd WORKDIR/v6/repo; for f in $(find . -name '*.py' -path './H*' | grep -vE 'check_(ceiling|dressed|sos|upper|lower)|H12-certified-4x4-energy/(check|crosscheck).py'); do echo "##### $f"; grep -nE 'print\(|excepthook' $f | cut -c1-220; done | head -230
+~~~~
+
+### 2026-12-24T18:25:23Z output
+
+~~~~
+same sos
+same par
+8c8
+< So psi has exactly these electron numbers, and nu = <psi|psi>, h = <psi|H|psi> are integers.  Result: e(N/L) <= h/(nu L) (proof_energy_bounds.md, Theorem 1).
+---
+> So psi has exactly these electron numbers, and nu = <psi|psi>, h = <psi|H|psi> are integers.  Result: e(N/L) <= h/(nu L) (proof.md, Theorem 1).
+13c13
+< With p q: the product state is dressed with the two-site rotation tan(phi/2) = p/q on every cut bond (x,Ly-1)-(x,0) (proof_energy_bounds.md, Theorem 1b).
+---
+> With p q: the product state is dressed with the two-site rotation tan(phi/2) = p/q on every cut bond (x,Ly-1)-(x,0) (proof.md, Theorem 1b).
+##### H03-pair-order-ceiling/check_ceiling.py
+7:         arithmetic with other energies, no certificate is read, never a check: exit code 2.
+30:def fail(m): print('VERDICT: REJECTED:',m,flush=True); sys.exit(1)
+31:if not __debug__: fail('do not run with -O: assertions are part of the check')
+32:def malformed(t,v,tb): print(f'VERDICT: REJECTED: malformed file or failed assertion ({t.__name__}: {str(v)[:200]})',flush=True)
+33:sys.excepthook=malformed
+35:  if type(x) is not int or not lo<=x<=hi: fail(f'{what} must be an integer in [{lo}, {hi}], got {str(x)[:40]}')
+38:  if type(x) is not str or not re.fullmatch(r'-?[0-9]{1,12}(/[0-9]{1,12}|\.[0-9]{1,12})?',x): fail(f'{what}: not a rational number')
+40:def noninteger(x): fail(f'non-integer number {x[:40]} in the file')
+46:  if not(s in(0,1) and -15<=x<=15 and -15<=y<=15): fail('orbital outside the coded range')
+169:  if len(v)>8: fail('operator too long')
+172:  if type(m) is not list or len(m)>most: fail('operator format')
+174:    if type(o) is not list or len(o)!=4: fail('operator format')
+176:  if [o[0] for o in m]!=sorted(o[0] for o in m): fail('creation operators must come first')
+184:  if k[0]<0: fail('range')
+227:    if a.dtype!=np.uint8 or a.ndim!=1: fail(f'{k}: type or shape')
+230:  if U!=Uw: fail('U differs from the input file')
+231:  if not 0<=lam<=1000 or abs(mu)>100: fail('lambda or mu out of range')
+239:  if type(ops) is not dict or type(lams) is not list or type(meta['blocks']) is not list or len(meta['blocks'])>1000: fail('format')
+240:  if sorted(z.files)!=sorted(['meta','ops','lam']+[f'R{q}' for q in range(len(meta['blocks']))]): fail('arrays do not match the list of blocks')
+243:    if type(l) is not list: fail('operator format')
+246:      if type(p) is not list or not p: fail('operator format')
+249:        if type(t) is not list or len(t)!=2: fail('operator format')
+253:      if len({len(P)-len(Q) for P,Q in d})!=1 or max(map(abs,d.values()))>1024: fail('operator without a definite charge, zero, or too large')
+261:    if max(ma
+[... 10412 characters omitted ...]
+f} there')
+297:  print(f'for T >= 0.319, with a = 0, kappa = 16/pi^2 and q = 0.319 pi/8 (operator inequality, see the text): at least 0.319 pi/4 = {float(F(319,4000)*PI_LO):.6f}'); return lam
+300:  except Bad as e: print('REJECTED:',e); sys.exit(1)
+##### H12-certified-4x4-energy/check.py
+6:--quick: dimension count, the four smallest blocks, exact Rayleigh quotient and residual; prints no claim of proof.
+7:--log: records finished blocks and lets an interrupted run continue; a run that takes blocks from it never prints PROVED.
+24:    sys.exit("check.py refuses to run with python -O")
+32:    """every safety test goes through this function; there are no assert statements"""
+34:        raise Rejected(what)
+39:say = lambda *a: print(*a, flush=True)
+793:        sys.exit(verify(a))
+796:        sys.exit(1)
+863:            open(a.log, "a").write(json.dumps(log) + "\n")
+##### H12-certified-4x4-energy/crosscheck.py
+66:print(f"full space: Rayleigh quotient {rho:.13f}, squared residual {float((Y * Y).sum()) / n2:.3e}")
+H16-charge-gap:
+README.md
+cert_a.json
+cert_b.json
+cert_c.json
+check.py
+check_links.py
+check_output.txt
+conv.c
+convert_links.py
+ctx.c
+log.md
+proof.md
+search_beta.py
+search_links.c
+test_checker.py
+test_delta.py
+test_lemmas.py
+test_links.py
+test_reduction.py
+trace
+
+H16-charge-gap/trace:
+H16-author.md
+H16-referee.md
+~~~~
+
+### 2026-12-24T18:25:24Z output
+
+~~~~
+##### ./H12-certified-4x4-energy/tests_retry.py
+19:    print('ok ' if good else 'BAD', what, '| exit', code, '|', [l.strip() for l in out if 'ERROR' in l or 'FAIL' in l], '|', out[-1][:150], flush=True)
+32:r = [json.loads(l) for l in open(L)]; print('   log:', len(r), 'blocks, pass', sum(x['pass'] for x in r), 'with error', [(x['block'], x['error'], x['pass'], 'schur_bound' in x) for x in r if 'error' in x])
+39:c.step1 = inject(real_s1, {4}, c.Rejected('test refused')); go('a refused block is not started again', (1, 'NOT PROVED, blocks failed')); bad += len(calls) != 32; print('   step-1 calls:', len(calls), '(32 expected)')
+42:print('TEST FAILED' if bad else 'all as expected')
+##### ./H12-certified-4x4-energy/search.py
+31:    print(i, name, B.n, B.n0, lev[name], f"{time.time() - t:.0f} s", flush=True)
+44:print("E0", best[:2], "second level in block", lev[best[1]][1], "lowest elsewhere", other)
+##### ./H12-certified-4x4-energy/tests.py
+59:print("1. spectrum of", len(allv), "levels, largest difference from the full matrix", abs(allv - full).max())
+61:print("   smallest level in D>=1 needs e1 =", e1, "; ground level", full[0])
+84:print(f"2. {rows} certificates tried: none accepted with more levels below z than claimed; {tight} true statements not certified (z too close to a level)")
+92:print("3. one flipped matrix element changes the Schur complement:", bool(abs(c.schur(b, dev, Fr(-11), e1, bad, 64, {})[0] - c.schur(b, dev, Fr(-11), e1, Ms, 64, {})[0]).max() > 1e-6))
+##### ./H12-certified-4x4-energy/dense_n2.py
+18:assert (H==H.T).all(); print(len(st),"built",flush=True)
+20:w=cp.linalg.eigvalsh(cp.asarray(H)).get(); np.save(sys.argv[2],w); print(w[:12])
+##### ./H12-certified-4x4-energy/propose.py
+39:print("ready", flush=True)
+72:        print(arg[0], it + 1, flush=True)
+##### ./H12-certified-4x4-energy/tests_reject.py
+47:    print(f"{'ok ' if good else 'BAD'} {what}: exit {code}: {text[:260]}", flush=True)
+158:    print(f"{'ok ' if wrong == 0 else 'BAD'} lower bound for D >= 1, 2+2 electrons: {tried} claims, {accepted} accepted, {wrong} of them wrong")
+166:print("all wrong inputs refused")
+##### ./H16-charge-gap/convert_links.py
+31:print('links',len(links),'G min',G.min())
+##### ./H16-charge-gap/search_beta.py
+56:    print('steps',t+1,'last relative change %.1e'%d,'S',S,'u+G-4-S',u+G-4-S,'diverged' if b.max()>1 else '')
+##### ./H16-charge-gap/test_reduction.py
+269:        print(f'A. torus L = {L}: {max(1,round(num*scale))} random chains with 1 to 7 sites ({touch} with neighbours that are not consecutive): smallest cost(X) - low(X) for 1, 3, 5, 7 sites = {', '.join(f'{lo[n]:.4f
+281:        ok&=d>-1e-9 and both>0; print(f'B
+[... 22040 characters omitted ...]
+,(8,1))); a,b=run('check_upper_gates4.py',T+'g.npz'),run(*ref); print(f'8x4 state, {name}: {a:.9f}, {ref[0]}: {b:.9f} (the matrix elements of 
+86:  print(f'  {name}: {o[-1][:110]}'); assert r.returncode!=0 and o[-1].startswith('REJECTED') and 'ACCEPTED' not in r.stdout
+92:print('all comparisons passed, all malformed files rejected')
+##### ./H13-energy-bounds/sdp/t2.py
+10:  P=make(S,name,verbose=False); B=assemble(P); r=admm(*B[:3],iters=it,verbose=200,**k); print(name,'max block',max(b[2] for b in B[0]),'moments',len(B[1]),f"primal {r['primal']:.5f} dual {r['dual']:.5f} lb {r['lb']:.5
+##### ./H13-energy-bounds/sdp/t4.py
+28:  print('counts',cnt,flush=True); return S
+##### ./H13-energy-bounds/sdp/t1.py
+15:  a=list(map(int,sys.argv[1].split(','))); P=make(fam(a[0],a[1],a[2],quartet=len(a)>3 and a[3]>0),'t'+sys.argv[1].replace(',','_')); B=assemble(P); print('assembled',sum(b[3].nnz for b in B[0]),flush=True)
+17:  print(sys.argv[1],{k:v for k,v in r.items() if k in('primal','dual','lb','it','t')})
+##### ./H13-energy-bounds/sdp/build.py
+81:  if verbose: print(r.stderr.strip().split('\n')[-1],f'{time.time()-t0:.0f}s',flush=True)
+108:  if verbose: print('monomials',len(mons),'independent moments',len(free),'blocks',[(a,b,len(c)) for a,b,c in bl],f'{time.time()-t0:.0f}s',flush=True)
+##### ./H13-energy-bounds/sdp/solve.py
+~~~~
+
+### 2026-12-24T18:25:27Z tool call: Bash
+
+~~~~
+cd WORKDIR/v6/repo; grep -nE 'say\(|refuse\(|Rejected\(|except|req\(|check\(' H12-certified-4x4-energy/check.py | cut -c1-260; sed -n 25,60p H12-certified-4x4-energy/check.py; sed -n 640,870p H12-certified-4x4-energy/check.py
+~~~~
+
+### 2026-12-24T18:25:27Z tool call: Bash
+
+~~~~
+cd WORKDIR/v6/repo; sed -n 100,195p H16-charge-gap/check.py | cut -c1-500; cat H16-charge-gap/check_links.py | cut -c1-400 | head -150
+~~~~
+
+### 2026-12-24T18:25:29Z tool call: Bash
+
+~~~~
+[line removed: files of another block or project]
+~~~~
+
+### 2026-12-24T18:25:29Z output
+
+~~~~
+    h_up=2*u+sqrt_up(6); h_dn=2*u+sqrt_dn(6)
+    G=(sqrt_dn(h_up**2+16)-h_up)/2                      # sqrt(h^2+16)-h decreases in h
+    Gu=(sqrt_up(h_dn**2+16)-h_dn)/2
+    assert 0<G<=Gu and G*G+G*h_up<=4 and Gu*Gu+Gu*h_dn>=4   # G solves G^2+Gh=4
+    return G,Gu
+def D_lower(U,kind,U0,S0):                              # lower bound of the bound D(U) given by one certificate, U >= U0
+    a,au=gain(U0/2); b,bu=gain(U/2)
+    if kind=='link': return S0+(U-U0)/2+b-au if U>U0 else S0            # S0 stands for D_1
+    return U/2+b-4-S0*(U0+2*au-a/4)/(U+2*b-bu/4)
+def check(path,ncross=5,out=print):
+    U,S0,C,R0,t=load(path); u=U/2
+    r2u=sqrt_up(2); G,Gu=gain(u); g_up=Gu/4
+    beta=lambda x,y:(lambda i,j: t[i,j] if i<=R0 else C/F(i*i+j*j)**2)(max(abs(x),abs(y)),min(abs(x),abs(y)))
+    tab={(i,j):(beta(i,j) if i else F(0)) for i in range(M+1) for j in range(i+1)}
+    mult=lambda i,j: (4 if j in(0,i) else 8) if i else 1
+    tail=lambda k: 8*C*(F(1,k**3)+F(1,2*k*k))           # >= sum_{|z|_inf>=k} C/|z|^4 for k>R0
+    assert M//2-N>R0
+    bu={k:ceil_div(v.numerator<<SH,v.denominator) for k,v in tab.items()}
+    tot=sum(mult(*k)*v for k,v in bu.items()); bmax=max(bu.values())
+    if not (5*bmax<2**64 and 10*bmax*tot<2**128): die('beta too large for the kernel')
+    res={}
+    # (S)
+    sb=F(tot,1<<SH)+tail(M+1)                           # >= sum of beta
+    S=r2u*(F(5,2)*sb-4*F(1,2)*beta(1,0)); res['S']=S; margin=u+G-4-S0; ok=S<=S0 and margin>0
+    # (P) region 1
+    c0=M//2; omit=F(5,2)*C/c0**4*(tail(c0+1)+tail(c0+1-N))
+    I=kernel(bu)
+    rnd=random.SystemRandom(); pts=[(1,0)]
+    for _ in range(ncross): i=rnd.randint(1,N); pts.append((i,rnd.randint(0,i)))
+    for B in pts:
+        if I[B]!=slow(bu,*B): die('kernel cross-check failed')
+    worst=None
+    for i in range(1,N+1):
+        for j in range(i+1):
+            adj=(i+j==1); b=tab[i,j]
+            H=sum(beta(i+e,j+f) for e,f in ORB if (i+e,j+f)!=(0,0))
+            d=(2*(u+G)-(g_up if adj else 0))*b-2*H-(r2u if adj else 0)-r2u*(F(I[i,j],1<<(2*SH+1))+omit)
+            if d<0: ok=False
+            q=float(d/b)
+            if worst is None or q<worst[0]: worst=(q,(i,j))
+    # (P) region 2
+    rho=F(N+1); lim=rho/2
+    assert N>=R0+1 and (lim-1)**2>2*R0*R0 and 2*K*K<=lim*lim
+    x=(2*rho+1)/rho**2; hop=4-8/rho**2+3*(8*rho**2+4)/rho**4/(1-x)**4
+    Gs=lambda q:((1+q*q)**2+4*q*q)/(1-q*q)**4
+    near=F(0)
+    for i in range(1,K+1):
+        for j in range(i+1):
+            w=sqrt_up(i*i+j*j,10**6); near+=mult(i,j)*tab[i,j]*(2*Gs((w+1)/rho)+Gs(w/rho)/2/(1-1/(rho-w))**4)
+    near+=tail(K+1)*(2*Gs(F(1,2)+1/rho)+Gs(F(1,2))/2/(1-1/lim)**4) if K>=R0 else die('K<R0')
+    k0=isqrt(int
+[... 9602 characters omitted ...]
+ept FileNotFoundError: raise CannotRun('gcc or the compiled program was not found')
+        except (OSError,subprocess.CalledProcessError) as e: raise CannotRun(f'ctx.c could not be compiled or run: {e}')
+    r=[l.split() for l in o if l]; assert [l[0] for l in r]==list('012345') and all(int(l[2])>0 for l in r)
+    ok=all(l[1]=='0' for l in r)
+    name=[f'(C1) |B|_inf <= {BM}, all pairs of contexts','(C2) all contexts',f'(C1) {BM} < |B|_inf <= {N}, inequality (2)',f'(C1) |B|_inf > {N}, inequality (2)']
+    out(f'U_1 = {U}, D_1 = {D}, Q = {Q}, C = {C}, R0 = {R0}, RB = {RB}, RA = {RA}, W = {W}, BM = {BM}; N = {N}, M = {M}, K = {K}')
+    out(f'kernel recomputed at B = {pts}; sqrt2 sum beta(b)(n_b+1)/2 <= {float(r2u*S):.6f}')
+    for l,s in zip(r,name): out(f'{s}: {l[2]} inequalities, {l[1]} violated, smallest slack/beta = {l[3]} at ({l[4]},{l[5]})')
+    out(f'      T(B)/beta(B) >= {float(far):.4f} for |B|_inf > {N}  (hop {float(hop):.5f}, near {float(near):.5f}, rest {float(rest):.5f})')
+    out(f'(C3) {r[4][2]} hops, {r[4][1]} violated, smallest ratio to the needed value = {r[4][3]}')
+    if r[5][1]!='0': out('a product in ctx.c is out of the 64-bit range')
+    out('ACCEPT' if ok else 'REJECT')
+    return dict(ok=ok,U=U,D1=D)
+if __name__=='__main__':
+    import sys
+    sys.exit(0 if check(sys.argv[1])['ok'] else 1)
+~~~~
+
+### 2026-12-24T18:25:29Z output
+
+~~~~
+27:class Rejected(Exception):
+34:        raise Rejected(what)
+689:            say(f"    columns {a + m}/{n0}  {time.time() - t:.0f} s  |R|^2 so far {r2:.2e}")
+708:    say(f"  {B.n} states, {B.n0} without double occupancy")
+714:    say("  step 1:", log.get("step1"))
+728:    say(f"  certified: Schur complement >= {lam:.5f}, needed > {delta:.2e} ->", "PASS" if log["pass"] else "FAIL")
+794:    except Rejected as err:
+795:        say(f"NOT PROVED, refused: {err}")
+804:        say(hashlib.sha256(open(f, "rb").read()).hexdigest(), os.path.basename(f))
+806:    say(f"periodic 4x4 lattice, t = 1, U = {U}, no diagonal hopping, {n} up + {n} down electrons")
+813:    say(f"{sp.C ** 2} states, dimensions of the symmetry blocks add up")
+818:    say(f"ground block: Rayleigh quotient {float(up):.15f}, squared residual {float(var):.3e}")
+823:    say(f"{low[2].shape[1]} Slater determinants per spin are exact eigenvectors of the hopping")
+829:    say("transformation rule of the Slater determinants verified for all 384 permutations")
+842:        say(f"[{i}] {name}")
+852:            except Rejected as err:
+854:                say("  FAIL", err)
+856:            except Exception as err:                 # e.g. GPU memory taken by another program: nothing is concluded, start the block again once
+858:                say(f"  ERROR in attempt {attempt}:", log["error"])
+861:        say(f"  {log['seconds']} s")
+866:        say("NOT PROVED, blocks failed:", *failed, "; not run:", *(missing or ["none"]))
+869:        say("INCOMPLETE RUN, nothing is proved; blocks not run:", *missing)
+870:        say(f"IF they pass, {bounds}")
+873:        say(f"RESUMED RUN: {len(resumed)} blocks taken from the log, not proved by this run")
+875:    say(f"all 32 blocks passed in this run; exact lower bound {lo.numerator}/{lo.denominator}")
+876:    say(f"exact upper bound {up.numerator}/{up.denominator}")
+878:        say(f"TEST CASE, not the theorem: {n} up + {n} down electrons, U = {U}: {bounds}")
+880:    say(f"CLAIM HOLDS: {c['claim'][0]} <= E0 <= {c['claim'][1]}")
+881:    say(f"PROVED for 7 up + 7 down electrons, U = 8: {bounds}")
+882:    say(f"per site: {dec(lo / N, 17, False)} <= E0/16 <= {dec(up / N, 17, True)}, width {float((up - lo) / N):.2e}")
+
+
+class Rejected(Exception):
+    """a test that protects the result has failed"""
+
+
+def require(ok, what):
+    """every safety test goes through this function; there are no assert statements"""
+    if not ok:
+        raise Rejected(what)
+
+
+N, u = 16, 2.0 ** -53
+gam = lambda k: k * u / (1 - k * u)                 # standard rounding constant
+say = lambda *a: print(*a, flush=True)
+
+
+# -------------------------------------------
+[... 11337 characters omitted ...]
+().free_all_blocks()
+            try:
+                B = Block(sp, gens, U)
+                require(B.n == dims[name], "number of orbits equals the character formula")
+                passed[name] = run_block(B, dev, low, sigmas, par, nu if name == ground else z, int(name == ground), a.batch, log) is True
+                break
+            except Rejected as err:
+                log["error"] = str(err)
+                say("  FAIL", err)
+                break
+            except Exception as err:                 # e.g. GPU memory taken by another program: nothing is concluded, start the block again once
+                log = dict(block=name, cert=key, error=f"{type(err).__name__}: {err}")
+                say(f"  ERROR in attempt {attempt}:", log["error"])
+            B = None
+        log["pass"], log["seconds"] = passed[name], round(time.time() - t, 1)
+        say(f"  {log['seconds']} s")
+        if a.log:
+            open(a.log, "a").write(json.dumps(log) + "\n")
+    failed, missing = [x for x in names if passed.get(x) is False], [x for x in names if x not in passed]
+    if failed:
+        say("NOT PROVED, blocks failed:", *failed, "; not run:", *(missing or ["none"]))
+        return 1
+    if missing:
+        say("INCOMPLETE RUN, nothing is proved; blocks not run:", *missing)
+        say(f"IF they pass, {bounds}")
+~~~~
+
+### 2026-12-24T18:25:29Z output
+
+~~~~
+    if res[k]:
+      for i,b in full[k].items(): fin[i]=fin.get(i,0)+b*res[k]
+  r1=F(fin.pop(ids[(),()],0))/one; tot=sum(abs(v) for v in fin.values())/one; return -r1+tot,float(tot)
+def square(z,name,e): R=vectors(z,name,e); need(R.shape[1]==1,'shape'); return contract(e['G'],gram(R[:,0])*QC,len(mons))
+def cell(fn,BL,ST,Q,full):
+  """returns the cell, a, [(T_c, kappa_c) for the corners], and the largest rest"""
+  z=np.load(fn,allow_pickle=False); T1,T2,m1,m2=[F(float(v)).limit_denominator(10**6) for v in z['cell']]; need(0<T1<T2 and m1<m2,'cell'); n=len(mons); a,res=start(z,Q)
+  B=ints(z,'eblocks',2); need(B.shape[1]==2 and len(B)<=5000,'blocks'); out=[]; mt=0.; low=m1<=-99     # without lower end: only operators that lower N, <B+B> >= 0 has the coefficient mu <= m2
+  for q,(b,x4) in enumerate(B.tolist()): need(0<=b<len(BL) and BL[b]['kind']=='eeb' and (BL[b]['ch']==1 or not low),'block')
+  for c,(T,m) in enumerate(((T1,m2),(T2,m2)) if low else ((T1,m1),(T1,m2),(T2,m1),(T2,m2))):
+    r=res.copy(); S=ints(z,f'blocks{c}',1); need(len(S)<=5000,'blocks')
+    for q,(b,x4) in enumerate(B.tolist()): r-=eeb(BL[b],vectors(z,f'E{q}',BL[b]),F(x4,4),T,m,n)
+    for q,b in enumerate(S.tolist()): need(0<=b<len(BL),'block'); r-=square(z,f'R{c}_{q}',BL[b])           # B+B >= 0 also for the operators of the energy-entropy blocks
+    k,tot=finish(r,ints(z,f'lam{c}',1),ST,full); out.append((T,k)); mt=max(mt,tot)
+  return (T1,T2,m1,m2),a,out,mt
+def folder(DIR):
+  ids.clear(); mons.clear(); memo.clear(); canon(((),())); BL,ST,Q=load_ops(DIR); full=spin_reduction(); print(f'{len(BL)} blocks, {len(mons)} moments, {sum(len(v)==1 and v.get(k)==1 for k,v in enumerate(full))} independent, t={time.time()-t0:.0f}s',flush=True); done=[]
+  for fn in sorted(glob.glob(os.path.join(DIR,'k_*.npz'))):
+    c,a,k,tot=cell(fn,BL,ST,Q,full); done.append((c,a,k)); print('T [%g,%g] mu [%s,%g]'%(c[0],c[1],'-inf' if c[2]<=-99 else '%g'%c[2],c[3]),'a = %d/4096'%a,'kappa <= '+' '.join('%.6f'%v for _,v in k),'residual %.1e'%tot,'margin %.5f'%min(16*float(T)/math.pi-v for T,v in k),'t=%.0fs'%(time.time()-t0),flush=True)
+  return done
+AMAX=200                                                        # |a| <= 200/4096 = 0.0488, the range of the angular norm bound (angular.py)
+def verdict(done,norms=None):
+  """cover: one strip [T1,T2] with T2 >= 0.319, one amplitude, cells joining from mu = -infinity to mu = 4 (particle-hole symmetry gives mu > 4)"""
+  PI_HI=F(314159266,10**8); PI_LO=F(314159265,10**8); top=None; good=[]
+  need(len({c[:2] for c,_,_ in done})==1 and len({a for _,a,_ in done})==1,'exactly one strip and one amplitude needed'); (T1,T2,_,_),a,_=done[0]
+  for 
+[... 5315 characters omitted ...]
+ zip(cs,cs[1:])) or len(g['middles'])!=len(cs)-1: fail('family: ends in increasing order and one middle per interval')
+    if len({c['lam'] for c in cs})!=1 or cs[0]['lam']<=0: fail('one positive lambda per family')
+    f=[]
+    for a,b,m in zip(cs,cs[1:],g['middles']):
+      m=certificate(path(m),U,(a,b))
+      if m['lam']!=a['lam']: fail('middle certificate with another lambda')
+      [a.pop(k) for k in('H','C')]; f.append((a['mu'],b['mu'],a['lam'],[(x['c'],x['nu']) for x in(a,m,b)]))
+    fams.append(f)
+  if not fams: fail('no certificates')
+  if len(arg)==3: json.dump(dict(U=U,families=[[[str(i[0]),str(i[1]),str(i[2]),[[str(a),str(b)] for a,b in i[3]]] for i in f] for f in fams]),open(arg[2],'w'))
+  A=upward(ceiling(fams,eup,elo,U))
+  print(json.dumps(dict(U=U,density='7/8',A_max=str(A),A_max_float=float(A),e_upper=[[str(a),str(b)] for a,b in eup],e_lower=str(elo))),f't={time.time()-T0:.0f}s')
+  print(f'VERDICT: ACCEPTED: A = 2 limsup sqrt(P_L) <= {float(A)} for all ground states at density 7/8, U={U}, given these energy bounds',flush=True); sys.exit(0)
+README.md
+__pycache__
+angular.py
+balanced.md
+cert
+check_dressed.py
+check_field.py
+check_output.txt
+check_output_field.txt
+log.md
+proof.md
+requirements.txt
+search
+test_data
+test_data_field
+test_dressed.py
+test_field.py
+test_output.txt
+test_output_field.txt
+trace
+~~~~
+
+### 2026-12-24T18:25:49Z tool call: Bash
+
+~~~~
+cd WORKDIR/v6/repo/H13-energy-bounds; cat test_reject.py | cut -c1-600; ls -la lower upper density; cat upper/test_gates4.py | tail -40 | cut -c1-500
+~~~~
+
+### 2026-12-24T18:25:50Z tool call: Bash
+
+~~~~
+cd PRIVATE_REPO python3 compute/cores.py status | head -30; nproc; uptime; ls HOME HOME HOME free -g | head -2
+~~~~
+
+### 2026-12-24T18:25:50Z output
+
+~~~~
+#!/usr/bin/env python3
+"""Forged and damaged certificates.   usage: test_reject.py [other_directory_with_checkers]
+Malformed files (first group of each checker) must be rejected.  Well-formed files with altered content (second group) describe another
+trial state or another operator identity; they must be rejected or give a weaker bound than the undamaged file.
+Stored residues (last group): a damaged file must be rejected, and no stored residue may lead to the verdict of a certified bound."""
+import sys,json,subprocess,os,tempfile,copy,shutil,numpy as np
+H=os.path.dirname(os.path.abspath(__file__)); D=tempfile.mkdtemp(dir=H); rng=np.random.default_rng(1); CK=sys.argv[1] if len(sys.argv)>1 else None; bad=[]
+def run(prog,*a):
+  p=f'{CK}/{os.path.basename(prog)}' if CK else f'{H}/{prog}'; r=subprocess.run([sys.executable,p,*a],capture_output=True,text=True); o=[l for l in r.stdout.strip().split('\n') if l]
+  if r.returncode==0 and o and o[-1].startswith('{'): return json.loads(o[-1]),''
+  return None,(o[-1] if o else r.stderr.strip().split('\n')[-1])
+J=lambda a:json.loads(bytes(a).decode()); B=lambda o:np.frombuffer(json.dumps(o).encode(),np.uint8)
+def report(name,r,o,key,ref,strict,better):
+  if r is None: print(f'  {name}: {o[:120]}'); return
+  ok=not strict and not better(r[key],ref); print(f'  {name}: bound {r[key]}'+('' if ok else '   *** NOT REJECTED ***'))
+  if not ok: bad.append(name)
+cases_n={'malformed':0,'altered':0}
+def table(prog,ref,key,better,write,cases,strict,*args):
+  cases_n['malformed' if strict else 'altered']+=len(cases)
+  for name,f in cases:
+    p=write(f); r,o=run(prog,p,*args); report(name,r,o,key,ref,strict,better)
+# ------------------------------------------------------------------ sums of squares
+src=f'{H}/lower/sos_small_cert.npz'; z0=dict(np.load(src)); ref=run('lower/check_sos.py',src)[0]['e_lower_float']; print('check_sos.py, undamaged bound',ref)
+def npz(z0):
+  def w(f):
+    z={k:v.copy() for k,v in z0.items()}; z=f(z) or z; np.savez(f'{D}/t.npz',**z); return f'{D}/t.npz'
+  return w
+def js(k,f):                                                           # edit one of the JSON parts
+  def g(z): o=J(z[k]); o=f(o) or o; z[k]=B(o)
+  return g
+def setR(f): return lambda z:z.update(R0=f(z['R0']))
+def square_root():                                                    # c with c^2 = -7 mod 2^64
+  c=1
+  for k in range(3,66):
+    if (c*c+7)%(1<<k): c+=1<<(k-2)
+  c%=1<<64; return min((x-(1<<64) if x>=1<<63 else x for x in(c,(1<<64)-c,(c+(1<<63))%(1<<64),((1<<64)-c+(1<<63))%(1<<64))),key=abs)
+def wrap(z):
+  z.clear(); bl=[dict(sector='n',irrep='A1',H=[[0,1]],ops=[0]) for _ in range(3)]
+  z.update(meta=B(
+[... 24138 characters omitted ...]
+name}: {o[-1][:110]}'); assert r.returncode!=0 and o[-1].startswith('REJECTED') and 'ACCEPTED' not in r.stdout
+z={k:v for k,v in np.load(H+'m84_3e-4.npz').items()}; g=np.tile(np.rint(one[ri,rj]*2**14).astype(np.int16),(8,1)); h=g.copy(); h[3]=0; l=g.copy(); l[2,5:900]=9000
+for name,st,ga in (('gates in floating point',z,dict(gates=g.astype(float))),('gates as 64-bit integers',z,dict(gates=g.astype(np.int64))),('one column missing',z,dict(gates=g[:7])),('one more column',z,dict(gates=np.vstack([g,g[:1]]))),
+  ('one matrix element missing',z,dict(gates=g[:,1:])),('additional array',z,dict(gates=g,more=g)),('wrong name',z,dict(gate=g)),('zero gate',z,dict(gates=h)),('singular gate',z,dict(gates=l)),
+  ('state zero',dict(z,body=np.where(z['body']==-128,-128,0).astype(np.int8),big=0*z['big']),dict(gates=g)),('Ly = 3',dict(z,Ly=np.int64(3)),dict(gates=g)),('Ly in floating point',dict(z,Ly=np.float64(4)),dict(gates=g)),('Lx = 7',dict(z,Lx=np.int64(7)),dict(gates=g[:7])),('N = 27',dict(z,N=np.int64(27)),dict(gates=g)),
+  ('state data truncated',dict(z,body=z['body'][:-1]),dict(gates=g)),('repeated block',dict(z,rec=np.vstack([z['rec'],z['rec'][-1:]])),dict(gates=g)),('exponents 127',dict(z,exps=np.full_like(z['exps'],127)),dict(gates=g))): rejected(name,st,ga)
+print('all comparisons passed, all malformed files rejected')
+~~~~
+
+### 2026-12-24T18:25:53Z output
+
+~~~~
+core cpus         use%  holder
+[line removed: private text]
+[line removed: private text]
+[line removed: private text]
+[line removed: private text]
+[line removed: private text]
+[line removed: private text]
+[row withheld: process or commit list]
+[line removed: private text]
+[row withheld: process or commit list]
+[line removed: private text]
+[line removed: private text]
+[line removed: private text]
+[line removed: private text]
+[line removed: private text]
+[line removed: private text]
+[row withheld: process or commit list]
+free cores: 2 (first CPUs 12,30)
+32
+ 13:25:53 up 20 days, 21 min, 138 users,  load average: 18.73, 18.80, 20.61
+HOME
+DIFF_REVIEW.md
+LINKED_REVIEW.md
+MOMENTUM_REVIEW.md
+REVIEW.md
+ab
+box.log
+check_lower_nolink.py
+check_thm2.log
+check_thm2.py
+check_thm2_box.py
+check_thm2_run.log
+diff
+frozen
+frozen3
+public_nan
+upper
+
+HOME
+ab500.log
+atk_a.log
+atk_ab.py
+atk_b.log
+atk_c.log
+c300.npz
+check_upper_ab.py
+conv.py
+ex_f0_s0.npz
+ex_f0_s2.npz
+ex_f1_s0.npz
+ex_f1_s2.npz
+exact.py
+exact2.py
+ey_f0_s0.npz
+ey_f0_s2.npz
+ey_f1_s0.npz
+ey_f1_s2.npz
+ldtest.py
+own_ab.py
+own_c300.log
+own_core.py
+own_f.py
+run1.sh
+run_c300.log
+small.npz
+t84.npz
+w.sh
+
+HOME
+alt84.py
+asym.log
+asym.py
+atk3.py
+atk3_a.log
+atk3_b.log
+atk3_c.log
+atk3_d.log
+atk3_e.log
+cert_s1.json.gz
+check_lower.py
+check_upper3.py
+chk500.log
+cu5_500_i.npz
+cu84.npz
+cu84_i.npz
+cu84_i_own.npz
+inj.py
+inj2.py
+known.npz
+known_i.npz
+known_i_own.npz
+ld500.log
+ldtest.py
+main.py
+own.py
+own2.py
+own500.log
+own_cu84i.log
+procs.py
+procs84.log
+rec3.log
+run1.sh
+run3_cu84i.log
+strip1680.log
+strip500.log
+w.sh
+wait.sh
+               total        used        free      shared  buff/cache   available
+Mem:              50          28           7          14          30          22
+~~~~
+
+### 2026-12-24T18:25:58Z tool call: Bash
+
+~~~~
+cd HOME mkdir -p v2 && cd v2; export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1; PY=python; F=../../frozen
+sed -n 1,60p ../ab/atk_ab.py; echo ----; sed -n 1,40p ../frozen3/atk3.py; echo; cat ../frozen3/inj.py | head -40; tail -5 ../ab/run_c300.log; tail -4 ../frozen3/run3_cu84i.log
+(time nice -n 10 $PY $F/check_upper_ab.py ../../ab/c300.npz; echo exit $?) > c300_v2.log 2>&1; cat c300_v2.log
+~~~~
+
+### 2026-12-24T18:26:00Z tool call: Bash
+
+~~~~
+cd HOME mkdir -p v2/H13 && cp -r WORKDIR/v6/repo/H13-energy-bounds/. v2/H13/ && for f in lower/check_lower.py lower/check_sos.py upper/check_upper.py upper/check_upper_exact.py upper/check_upper_exact_par.py upper/check_upper_gates4.py upper/check_upper_seam.py; do cp ../public_fix/$f v2/H13/$f; done; ls ../public_fix/*; cd v2/H13; git -C WORKDIR/v6/repo diff --stat; du -sh .; cat WORKDIR/work/H13/review/ab/run1.sh
+~~~~
+
+### 2026-12-24T18:26:24Z output
+
+~~~~
+"""attacks on check_upper_ab.py; base: a small ordered product-like state with an exactly known energy per case from own_ab.py"""
+import numpy as np,subprocess,sys,os,zipfile,io,struct,warnings; warnings.simplefilter('ignore')
+f='t_a.npz'; PR='PROVED: energy per site at density 7/8 <= -9.000000   (1 s)'; w=sys.argv[1]; rng=np.random.default_rng(3)
+if not os.path.exists('small.npz'):                                      # Neel-like strip of one-site states with a singlet-free dimer: bond dimension <= 2, magnetic, not symmetric under the exchange; random orthogonal gates
+  import importlib.util; s=importlib.util.spec_from_file_location('ex','exact.py'); sys.argv=['x','3']; m=importlib.util.module_from_spec(s); s.loader.exec_module(m); sys.argv=['x',w]
+  occ=[1,2,1,2, 2,1,2,3, 1,2,1,2, 2,1,0,1]; occ[14]=0; occ=[1,2,1,2,2,1,2,1,1,2,0,2,2,1,2,1]; occ[10]=0; occ[14]=0; P=[(0,0),(1,1),(1,-1),(2,0)]; N,j=100,0; K=[];D=[]
+  for i,q in enumerate(occ): p=P[q]; K.append((i,N,j,*p,N+p[0],j+p[1],1,1)); N+=p[0]; j+=p[1]; D.append(32767)
+  print('electrons',N-100,'2 S_z',j); a=.3                                 # mix: sites 0 and 1 (up,down) with (down,up): amplitudes cos, sin
+  K=[k for k in K if k[0]>1]; D=D[:len(K)]; K=[(0,100,0,1,1,101,1,1,1),(0,100,0,1,-1,101,-1,1,1),(1,101,1,1,-1,102,0,1,1),(1,101,-1,1,1,102,0,1,1)]+K; D=[32767,32767,round(32767*np.cos(a)),round(32767*np.sin(a))]+D
+  np.savez('small.npz',W=4,n=16,nc=14,shift=0,flip=1,keys=np.array(K),ptr=np.arange(len(K)),data=np.array(D,np.int16),scale=np.ones(len(K))/32767,gates=np.array([m.rgate(.3),m.rgate(.3)]),rho_100_0=np.ones((1,1)))
+z0={k:v for k,v in np.load('small.npz').items()}; cp=lambda:{k:v.copy() for k,v in z0.items()}; rh='rho_100_0'
+def own(g):
+  o=[l for l in subprocess.run([sys.executable,'own_ab.py',g],capture_output=True,text=True).stdout.splitlines() if l.startswith('exchange ')]; return float(o[0].split('energy per site')[1].split()[0]) if o else None
+def run(name,z=None,raw=None,env={},chk=False):
+  if raw is not None: open(f,'wb').write(raw)
+  elif z is not None: np.savez(f,**z)
+  r=subprocess.run([sys.executable,'check_upper_ab.py',f],capture_output=True,text=True,env=dict(os.environ,**env)); l=[x for x in r.stdout.splitlines() if 'PROVED' in x or 'REJ' in x]; v=l[-1] if l else 'NO VERDICT, stderr: '+r.stderr.strip().split('\n')[-1][-90:]; fl=''
+  if 'PROVED' in v:
+    b=float(v.split('<=')[1].split()[0]); e=own(f) if chk else base
+    fl=f'[true energy {e:.9f}, bound - true {b-e:.1e}] ' if e is not None else '[own evaluation stops] '
+    if e is not None and b<e: fl+='!!! BELOW '
+  if '-9.000' in r.stdout or any(x.startswith('PROVED') for x in r.stder
+[... 12105 characters omitted ...]
+ <= 3.4e-11   29 s
+gates: change per site -0.053728032, orthogonality defect 8.6e-12
+errors per site (segments of 160000 cells): strip 8.0e-12, dressed part 7.0e-08, left end 4.9e-07, fixed point 2.2e-06, segment ends 9.4e-06, density 2.2e-06
+energy per site -0.723219685
+PROVED: energy per site at density 7/8 <= -0.723205   (29 s)
+gates: change per site -0.020459059, orthogonality defect 8.6e-12
+errors per site (segments of 160000 cells): strip 1.2e-11, dressed part 7.3e-08, left end 9.7e-07, fixed point 1.2e-06, segment ends 4.7e-06, density 1.8e-06
+energy per site -0.704093617
+PROVED: energy per site at density 7/8 <= -0.704084   (37 s)
+width 4, cell 4 columns, states 300, isometry defect <= 4.0e-15   0 s
+fixed point: |T(rho) - rho|_1 <= 5.8e-13   0 s
+one cell without gates: energy per site -0.669491653 +- 8.3e-12, electrons 14.000000000   1 s
+columns 0, 1: density matrices, error <= 3.4e-11   13 s
+columns 2, 3: density matrices, error <= 3.4e-11   24 s
+gates: change per site -0.053728032, orthogonality defect 8.6e-12
+errors per site (segments of 160000 cells): strip 8.3e-12, dressed part 7.0e-08, left end 4.9e-07, fixed point 2.2e-06, segment ends 9.4e-06, density 2.3e-06
+energy per site -0.723219685
+PROVED: energy per site at density 7/8 <= -0.723205   (24 s)
+
+real	0m24.280s
+user	0m23.992s
+sys	0m0.180s
+exit 0
+~~~~
+
+### 2026-12-24T18:26:24Z output
+
+~~~~
+../public_fix/lower:
+check_lower.py
+check_sos.py
+
+../public_fix/upper:
+check_upper.py
+check_upper_exact.py
+check_upper_exact_par.py
+check_upper_gates4.py
+check_upper_seam.py
+24M	.
+#!/bin/bash
+# one thread, nice, below two minutes; prints the largest number of threads seen
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMBA_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
+/usr/bin/time -f "[%e s wall, %U s user, peak %M kB]" timeout 115 nice -n 10 python -u "$@"
+~~~~
+
+### 2026-12-24T18:26:53Z tool call: Bash
+
+~~~~
+cd HOME export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1; PY=python
+mkdir -p ab u3 low; for f in atk_ab.py own_ab.py own_core.py own_f.py exact.py small.npz ldtest.py c300.npz; do ln -sf ../../ab/$f ab/$f; done; cp ../../frozen/check_upper_ab.py ab/; for f in atk3.py own.py own2.py main.py known.npz known_i.npz ldtest.py procs.py cu84_i.npz; do ln -sf ../../frozen3/$f u3/$f; done; cp ../../frozen/check_upper3_v2.py u3/check_upper3.py; cp ../../release2/lower/{check_lower.py,test_altered.py,s1.json.gz} low/
+sed -n 40,200p ../frozen3/atk3.py | cut -c1-260; echo; cat ../ab/ldtest.py | cut -c1-300; echo; cat ../frozen3/procs.py | cut -c1-300 | head -40; cat ../frozen3/w.sh
+$PY - <<'E'
+import numpy as np
+for d in('i4,\nACCEPTED: x','\nACCEPTED: x','<f8\nACCEPTED',[('a\nACCEPTED','<q9')],{'names':['a'],'formats':['\nACC']}):
+  try: np.dtype(d); print('fine',d)
+  except Exception as e: print(type(e).__name__,repr(str(e)))
+E
+~~~~
+
+### 2026-12-24T18:26:55Z tool call: Bash
+
+~~~~
+cd WORKDIR/v6/repo; cat H03-pair-order-ceiling/tests/test_final.py | cut -c1-500; ls -laR H03-pair-order-ceiling/tests/small H03-pair-order-ceiling/cert | head -60; cat H12-certified-4x4-energy/cert_3up3down/*.json; ls -la H12-certified-4x4-energy/cert_3up3down; sed -n 1,99p H16-charge-gap/check.py | cut -c1-300 | grep -nE 'die\(|raise|subprocess' ; grep -n 'argv\|load(' H16-charge-gap/convert_links.py | head
+~~~~
+
+### 2026-12-24T18:26:55Z output
+
+~~~~
+  for p in('0','-1','1','2','3','7','40'): run(f'PROCS={p}',cp(),env={'PROCS':p})
+  for p in('','abc','1.5','1e3',' 2 ','2_0'): run(f'PROCS={p!r}',cp(),env={'PROCS':p})
+  z=forged(1.0099); run('forged gate, PROCS=3',z,env={'PROCS':'3'}); z=cp(); z['shift']=np.array(3); run('odd shift, PROCS=3',z,env={'PROCS':'3'})
+  z=cp(); z[rh]=z[rh]*0-1; run('rho negative (a positive multiple is used)',z); z=cp(); z[rh]=z[rh]*0; run('rho = 0',z); z=cp(); z[rh]=z[rh]*0+1e-300; run('rho 1e-300',z)
+  for a,b in(('n',0),('n',64),('n',16),('n',-32),('W',8),('W',2),('W',0),('W',16),('nc',27),('nc',0),('shift',1),('shift',2),('shift',2**62)): z=cp(); z[a]=np.array(b); run(f'{a} = {b}',z,own=a=='shift' and b==2)
+  z=cp(); z['n']=np.array(4*34); z['nc']=np.array(7*17); run('34 columns',z)
+if w=='d':
+  def npy(header,body=b''): h=header.encode('latin1'); return b'\x93NUMPY\x01\x00'+struct.pack('<H',len(h))+h+body
+  def zipf(extra): 
+    o=io.BytesIO()
+    with zipfile.ZipFile(o,'w') as zf:
+      for k,v in z0.items():
+        if k+'.npy' not in dict(extra): s=io.BytesIO(); np.save(s,v); zf.writestr(k+'.npy',s.getvalue())
+      for k,b in extra: zf.writestr(k,b)
+    return o.getvalue()
+  D="{'descr': '<f8', 'fortran_order': False, 'shape': (), }"; ok=npy(D+'\n',b'\0'*8)
+  run('array name that contains a verdict line',raw=zipf([(f'x\n{PR}\n.npy',ok)])); run('member without npy ending and with a verdict line',raw=zipf([(f'\n{PR}\n',PR.encode())])); run('rho name with a verdict line',raw=zipf([(f'rho_1\n{PR}\n_0.npy',ok)]))
+  run('header that is a verdict line',raw=zipf([('data.npy',npy(f'\n{PR}\n'))])); run('header with an old style integer and a verdict line',raw=zipf([('data.npy',npy("{'descr': '<f8', 'fortran_order': False, 'shape': (1L,)}\n"+PR+'\n'))])); run('header with an
+  run('type name with a verdict line',raw=zipf([('x.npy',npy("{'descr': [('a\\n"+PR+"\\n', '<f8')], 'fortran_order': False, 'shape': (1,), }\n",b'\0'*8))])); run('text array',raw=zipf([('x.npy',(lambda s:(np.save(s,np.array([PR])),s.getvalue())[1])(io.BytesIO(
+  P2=PR.replace('7/8','7:8'); run('file name with a verdict line',cp(),fn=f't_\n{P2}\n_3.npz'); os.remove(f't_\n{P2}\n_3.npz'); run('shape 2^60 (no memory)',raw=zipf([('data.npy',npy("{'descr': '<f8', 'fortran_order': False, 'shape': (1152921504606846976,), }\
+  run('truncated file',raw=zipf([])[:20000]); r=run('unknown compression',raw=(lambda b:b.replace(b'PK\x01\x02'+b[b.rfind(b'PK\x01\x02')+4:b.rfind(b'PK\x01\x02')+12],b'PK\x01\x02'+b[b.rfind(b'PK\x01\x02')+4:b.rfind(b'PK\x01\x02')+10]+b'\x63\x00'))(zipf([])))
+if w=='e':
+  z=cp(); z['ptr'][5]=-1; run('pointer -1',z); z=cp(); z['ptr']=z['ptr'].astype(np.uint64);
+[... 4778 characters omitted ...]
+ls as with one process: {c==ref[0]}, unrounded numbers and all density matrices identical: {num==ref[1]}'); 
+print(ref[1],ref[0][:3],ref[0][-3:])
+if len(sys.argv)>3: sys.exit()
+for name,a,b in(('worker rejects',"def edges(x): ","def edges(x):\n  need(x!=2,'test'); "),('worker rejects in the sum over sites',"def site_terms(i):\n","def site_terms(i):\n  need(i!=5,'test')\n"),('worker is killed',"def edges(x): ","def edges(x):\n  if x==2: os.kill(os.getpid(),9)\n  "),('worker
+  open('t_h.py','w').write(once(a,b,s)); r=go('t_h.py',3); l=[x for x in r.stdout.splitlines() if x.startswith(('PROVED','REJ'))]; print(f'{name}: exit {r.returncode} | {l} | {r.stderr.strip().splitlines()[-1][:110] if r.stderr.strip() else ""}')
+os.remove('t_h.py')
+#!/bin/bash
+# w.sh LOG command...   one thread per process, log and time
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMBA_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
+cd WORKDIR/work/H13/review/frozen3; L=$1; shift
+/usr/bin/time -f "[%e s wall, %U s user, peak %M kB]" "$@" > $L 2>&1; echo "exit $?" >> $L
+ValueError 'format number 2 of "i4,\nACCEPTED: x" is not recognized'
+TypeError "data type '\\nACCEPTED: x' not understood"
+TypeError "data type '<f8\\nACCEPTED' not understood"
+TypeError "data type '<q9' not understood"
+TypeError "data type '\\nACC' not understood"
+~~~~
+
+### 2026-12-24T18:26:56Z output
+
+~~~~
+#!/usr/bin/env python3
+"""The final evaluation of check_ceiling.py: incomplete, contradictory or forged input must not give exit code 0.
+Uses three small certificates and INVENTED energies whose window of mu is [1.3,1.7]; the resulting numbers have no physical meaning."""
+import sys,os,json,copy,subprocess,tempfile,shutil
+H=os.path.dirname(os.path.abspath(__file__)); PR=os.path.join(H,'..','check_ceiling.py'); tmp=tempfile.mkdtemp(); f=[f'{H}/small/a_{k}.npz' for k in('1.25','1.75','1.25_1.75')]
+#  e_lower = e_upper(7/8) = -0.7 :  mu <= (e(1)+0.7)/(1/8) = 1.7  and  mu >= (-0.7-e(3/4))/(1/8) = 1.3
+base=dict(U=8,e_upper=[['7/8','-0.7'],['1','-0.4875'],['3/4','-0.8625']],e_lower='-0.7',families=[dict(ends=f[:2],middles=f[2:])]); bad=0
+def run(w,*a,opt=[]):
+  json.dump(w,open(f'{tmp}/i.json','w')); r=subprocess.run([sys.executable,*opt,PR,f'{tmp}/i.json',*a],capture_output=True,text=True); return r.returncode,(r.stdout.strip().split('\n') or [''])[-1]
+def case(name,ch,code=1,args=(),opt=[]):
+  global bad
+  w=copy.deepcopy(base); ch(w); c,l=run(w,*args,opt=opt); ok=c==code and l.startswith({0:'VERDICT: ACCEPTED',1:'VERDICT: REJECTED',2:'VERDICT: NOT A CHECK'}[code]); bad+=not ok; print('ok   ' if ok else 'WRONG',name,'| exit',c,'|',l[:150],flush=True)
+e=lambda w,i,v:w['e_upper'][i].__setitem__(1,v); F=lambda w:w['families'][0]
+case('the undamaged family is accepted',lambda w:None,0,('--save',f'{tmp}/l.json'))
+case('window larger than the family, upper side',lambda w:e(w,1,'-0.48'))
+case('window larger than the family, lower side',lambda w:e(w,2,'-0.85'))
+case('no density above 7/8',lambda w:w['e_upper'].pop(1))
+case('no density below 7/8',lambda w:w['e_upper'].pop(2))
+case('no bound at density 7/8',lambda w:w['e_upper'].pop(0))
+case('density given twice',lambda w:w['e_upper'].append(['7/8','-0.9']))
+case('window of zero width',lambda w:(e(w,1,'-0.5'),e(w,2,'-0.9')))
+case('empty window',lambda w:(e(w,1,'-0.6'),e(w,2,'-0.9')))
+case('upper bound below the lower bound',lambda w:e(w,0,'-0.71'))
+case('density above 2',lambda w:w['e_upper'].append(['5/2','1']))
+case('energy given as a floating-point number',lambda w:e(w,0,-0.7))
+case('no family',lambda w:w.__setitem__('families',[]))
+case('one end only',lambda w:(F(w)['ends'].pop(),F(w)['middles'].pop()))
+case('middle certificate missing',lambda w:F(w)['middles'].pop())
+case('ends in the wrong order',lambda w:F(w)['ends'].reverse())
+case('end used as middle certificate',lambda w:F(w)['middles'].__setitem__(0,f[0]))
+case('middle used as end certificate',lambda w:F(w)['ends'].__setitem__(1,f[2]))
+case('file does not exist',lambda w:F(w)['ends'].__setitem__(1,'nothing.npz'))
+case('U 
+[... 3466 characters omitted ...]
+,30}(/[0-9]{1,30})?',s): die('bad rational')
+54:        if len(q)==2 and int(q[1])==0: die('zero denominator')
+56:        if v<=0: die('rational not positive')
+59:        if type(n) is not int or not 0<n<=hi: die('bad integer')
+62:    if not 8<U<=1000 or C>10: die('U or C out of range')
+63:    if type(c['beta']) is not dict: die('beta')
+65:    if set(c['beta'])!=keys: die('beta table incomplete or with extra entries')
+80:            subprocess.run(['gcc','-O3','-march=native','-o',d+'/conv',here+'/conv.c'],check=True)
+81:            out=subprocess.run([d+'/conv'],input=s,capture_output=True,text=True,check=True).stdout.split('\n')
+82:        except FileNotFoundError: raise CannotRun('gcc or the compiled program was not found')
+83:        except (OSError,subprocess.CalledProcessError) as e: raise CannotRun(f'conv.c could not be compiled or run: {e}')
+5:f=open(sys.argv[1],'rb'); R0,=struct.unpack('i',f.read(4)); C,=struct.unpack('d',f.read(8)); b=np.frombuffer(f.read(8*(R0+1)**2)).reshape(R0+1,R0+1)
+7:assert abs(C-float(F(sys.argv[4])))<1e-12
+30:json.dump({'U':sys.argv[2],'D':sys.argv[3],'C':sys.argv[4],'R0':R0,'RB':RB,'RA':RA,'W':4,'BM':9 if RB==3 else 6,'Q':sys.argv[6],'den':den,'beta':{f'{i},{j}':round(F(float(b[i,j]))*den) for i in range(1,R0+1) for j in range(i+1)},'link':links},open(sys.argv[5],'w'),indent=0)
+~~~~
+
+### 2026-12-24T18:27:20Z tool call: Bash
+
+~~~~
+cd HOME cat > pub.py <<'E'
+"""every one of the seven programs, old (public clone) and corrected: one valid file, attacked files; looks at the output line by line and as a terminal shows it"""
+import subprocess,sys,os,io,zipfile,struct,json,re,copy,numpy as np
+OLD=os.path.expanduser('WORKDIR/v6/repo/H13-energy-bounds'); NEW=os.path.abspath('H13'); T=os.path.abspath('tp'); os.makedirs(T,exist_ok=True)
+def term(s):                                                            # what a terminal shows: carriage return, ESC[nG, ESC[2K, ESC[K, ESC E, backspace
+  rows=[[]]; x=0; i=0
+  while i<len(s):
+    m=re.match(r'\x1b\[(\d*)([GKE])|\x1bE',s[i:])
+    if m:
+      i+=len(m.group(0)); n,c=m.group(1),m.group(2)
+      if c=='G': x=int(n or 1)-1
+      elif c=='K': rows[-1]=[' ']*x if n=='2' else rows[-1][:x]
+      else: rows.append([]); x=0
+      continue
+    c=s[i]; i+=1
+    if c=='\n': rows.append([]); x=0
+    elif c=='\r': x=0
+    elif c=='\b': x=max(0,x-1)
+    else: r=rows[-1]; r.extend(' '*(x+1-len(r))); r[x]=c; x+=1
+  return [''.join(r) for r in rows]
+bad=0
+def run(root,prog,name,args,code):
+  global bad
+  r=subprocess.run([sys.executable,f'{root}/{prog}',*args],capture_output=True,text=True); acc=[l for l in re.split('[\n\r\x0b\x0c\x1c-\x1e\x85\u2028\u2029]',r.stdout) if l.startswith('ACCEPTED')]; ta=[l for l in term(r.stdout) if l.startswith('ACCEPTED')]
+  w='old' if root==OLD else 'new'; real=r.returncode==0; f=''
+  if acc and not real: f+=' !!! FALSE ACCEPTED LINE'
+  if ta and not real and not acc: f+=' !!! shown on a terminal as '+repr(ta[0][:60])
+  if r.returncode!=code: f+=f' UNEXPECTED EXIT'
+  if w=='new' and f: bad+=1
+  print(f'{w} {prog:32s} {name}: exit {r.returncode}{f} | {[l for l in r.stdout.splitlines() if l][-1 if not real else -2][:110]!r}'+(f' stderr {r.stderr.strip().splitlines()[-1][:80]!r}' if r.stderr.strip() and not real else ''),flush=True); return r
+def npy(h,b=b''): h=h.encode('latin1'); return b'\x93NUMPY\x01\x00'+struct.pack('<H',len(h))+h+b
+def repl(src,key,blob,out):
+  z=np.load(src)
+  with zipfile.ZipFile(out,'w') as zf:
+    for k in z.files:
+      if k!=key: s=io.BytesIO(); np.save(s,z[k]); zf.writestr(k+'.npy',s.getvalue())
+    zf.writestr(key+'.npy',blob)
+  return out
+V='ACCEPTED: e(7/8) >= -0.6 at U=8'; VU='ACCEPTED: e(7/8) <= -0.9'
+hd=lambda t:npy("{'descr': 'i4,"+t+"', 'fortran_order': False, 'shape': (1,), }\n",b'\0'*8)
+def J(z,k): return json.loads(bytes(z[k]))
+B=lambda o:np.frombuffer(json.dumps(o).encode(),np.uint8)
+# gates for the 8x4 state: identity
+up4=f'{NEW}/upper/m84_3e-4.npz'; src=open(f'{NEW}/upper/check_upper_gates4.py').read(); q4=np.array([[0,0],[1,0],[0,1],[1,1]]); 
+import ast
+m=re.search(r'^.*\bri\b.*=.*$',src,re.M); print('definition of the stored gate elements:',m.group(0)[:260])
+g=np.eye(256); oc=np.stack(np.unravel_index(np.arange(256),(4,)*4)); qu=sum(q4[o][:,0] for o in oc); qd=sum(q4[o][:,1] for o in oc); ri,rj=np.nonzero((qu[:,None]==qu[None])&(qd[:,None]==qd[None])); gf=f'{T}/g.npz'; np.savez(gf,gates=np.tile(np.rint(g[ri,rj]*2**14).astype(np.int16),(8,1)))
+c0=json.load(open(f'{NEW}/lower/c23.json')); s0=dict(np.load(f'{NEW}/lower/sos_small_cert.npz'))
+def low(x): c=copy.deepcopy(c0); c['Lx']=x; p=f'{T}/c.json'; json.dump(c,open(p,'w')); return p
+def sos(x): z=dict(s0); m=J(z,'meta'); m['table']=x; z['meta']=B(m); p=f'{T}/s.npz'; np.savez(p,**z); return p
+ups=[('upper/check_upper.py','m42.npz',()),('upper/check_upper_seam.py','m23.npz',('9','100')),('upper/check_upper_exact.py','m42_int.npz',()),('upper/check_upper_exact_par.py','m23_int.npz',('9','100','all','1')),('upper/check_upper_gates4.py','m84_3e-4.npz',(gf,))]
+E1='\x1b[1G\x1b[2K'; E2='\x1bE'
+for R in(OLD,NEW):
+  run(R,'lower/check_lower.py','valid c23',[f'{NEW}/lower/c23.json'],0); run(R,'lower/check_sos.py','valid small',[f'{NEW}/lower/sos_small_cert.npz'],0)
+  for t,s in(('line break','\n'),('carriage return','\r'),('U+2028','\u2028'),('ESC[1G ESC[2K',E1),('ESC E',E2)): run(R,'lower/check_lower.py','Lx with '+t,[low(s+V)],1); run(R,'lower/check_sos.py','table with '+t,[sos(s+V)],1)
+  run(R,'lower/check_lower.py','Lx with a lone surrogate',[low('\ud800\n'+V)],1); run(R,'lower/check_sos.py','type string of R0',[repl(f'{NEW}/lower/sos_small_cert.npz','R0',hd('\\n'+V),f'{T}/h.npz')],1)
+  for p,f,a in ups:
+    run(R,p,'valid '+f,[f'{NEW}/upper/{f}',*a],0)
+    for t,s in(('line break','\\n'),('ESC[1G ESC[2K','\\x1b[1G\\x1b[2K')): run(R,p,'type string of rec with '+t,[repl(f'{NEW}/upper/{f}','rec',hd(s+VU),f'{T}/h.npz'),*a],1)
+  run(R,'upper/check_upper_gates4.py','type string of gates with line break',[up4,(lambda p:(zipfile.ZipFile(p,'w').writestr('gates.npy',hd('\\n'+VU)),p)[1])(f'{T}/k.npz')],1)
+print('corrected programs with a finding:',bad)
+E
+cat > all.sh <<'E'
+#!/bin/bash
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMBA_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
+PY=python; D=HOME
+cd $D/ab; for w in a b c; do timeout 1500 $PY atk_ab.py $w > ../ab_$w.log 2>&1; done
+timeout 600 $PY ldtest.py small.npz 0,2 > ../ld_small.log 2>&1
+cd $D/u3; for w in a b c d e; do timeout 1500 $PY atk3.py $w > ../u3_$w.log 2>&1; done; $PY check_upper3.py cu84_i.npz > ../u3_cu84.log 2>&1
+cd $D/low; timeout 2400 $PY test_altered.py s1.json.gz > ../low_altered.log 2>&1
+cd $D/H13; timeout 2400 $PY test_reject.py > ../h13_reject.log 2>&1; cd upper; timeout 1500 $PY test_gates4.py > ../../h13_gates4.log 2>&1
+echo done > ../../all.done
+E
+chmod +x all.sh; export PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1; (time timeout 118 nice -n 10 python pub.py) > pub.log 2>&1; cat pub.log | cut -c1-330
+~~~~
+
+### 2026-12-24T18:27:21Z tool call: Bash
+
+~~~~
+systemd-run --user --unit=h13-review-v2 --collect -d -p MemoryMax=2G -p MemorySwapMax=0 python3 compute/cores.py run -n 1 --label H13-review --wait -- bash HOME sleep 3; systemctl --user status h13-review-v2 | head -12
+~~~~
+
+### 2026-12-24T18:29:11Z output
+
+~~~~
+definition of the stored gate elements: ri,rj=np.nonzero((qu[:,None]==qu[None])&(qd[:,None]==qd[None]))
+old lower/check_lower.py             valid c23: exit 0 | 'ACCEPTED: e(7/8) >= -4555857/4194304 = -1.08620095 at U=8  (cluster 2x3)'
+old lower/check_sos.py               valid small: exit 0 | 'ACCEPTED: e(7/8) >= -0.90935145 at U=8'
+old lower/check_lower.py             Lx with line break: exit 1 !!! FALSE ACCEPTED LINE | 'ACCEPTED: e(7/8) >= -0.6 at U=8'
+old lower/check_sos.py               table with line break: exit 1 !!! FALSE ACCEPTED LINE | 'ACCEPTED: e(7/8) >= -0.6 at U=8'
+old lower/check_lower.py             Lx with carriage return: exit 1 !!! FALSE ACCEPTED LINE | 'ACCEPTED: e(7/8) >= -0.6 at U=8'
+old lower/check_sos.py               table with carriage return: exit 1 !!! FALSE ACCEPTED LINE | 'ACCEPTED: e(7/8) >= -0.6 at U=8'
+old lower/check_lower.py             Lx with U+2028: exit 1 !!! FALSE ACCEPTED LINE | 'ACCEPTED: e(7/8) >= -0.6 at U=8'
+old lower/check_sos.py               table with U+2028: exit 1 !!! FALSE ACCEPTED LINE | 'ACCEPTED: e(7/8) >= -0.6 at U=8'
+old lower/check_lower.py             Lx with ESC[1G ESC[2K: exit 1 !!! shown on a terminal as 'ACCEPTED: e(7/8) >= -0.6 at U=8' | 'REJECTED: Lx must be an integer in [1, 4], got \x1b[1G\x1b[2KACCEPTED: e(7/8) >= -0.6 at U=8'
+old lower/check_sos.py               table with ESC[1G ESC[2K: exit 1 !!! shown on a terminal as 'ACCEPTED: e(7/8) >= -0.6 at U=8' | 'REJECTED: table size must be an integer in [10, 26], got \x1b[1G\x1b[2KACCEPTED: e(7/8) >= -0.6 at U=8'
+old lower/check_lower.py             Lx with ESC E: exit 1 !!! shown on a terminal as 'ACCEPTED: e(7/8) >= -0.6 at U=8' | 'REJECTED: Lx must be an integer in [1, 4], got \x1bEACCEPTED: e(7/8) >= -0.6 at U=8'
+old lower/check_sos.py               table with ESC E: exit 1 !!! shown on a terminal as 'ACCEPTED: e(7/8) >= -0.6 at U=8' | 'REJECTED: table size must be an integer in [10, 26], got \x1bEACCEPTED: e(7/8) >= -0.6 at U=8'
+old lower/check_lower.py             Lx with a lone surrogate: exit 1 | "REJECTED: REJECTED: malformed file or failed assertion (UnicodeEncodeError: 'utf-8' codec can't encode charact"
+old lower/check_sos.py               type string of R0: exit 1 !!! FALSE ACCEPTED LINE | 'ACCEPTED: e(7/8) >= -0.6 at U=8" is not recognized)'
+old upper/check_upper.py             valid m42.npz: exit 0 | 'ACCEPTED: e(3/4) <= -0.715299222'
+old upper/check_upper.py             type string of rec with line break: exit 1 !!! FALSE ACCEPTED LINE | 'ACCEPTED: e(7/8) <= -0.9" is not recognized)'
+old upper/check_upper.py             type string of rec with ESC[1G ESC[2K: exit 1 !!! shown on a terminal
+[... 6660 characters omitted ...]
+5976803'
+new upper/check_upper_exact_par.py   type string of rec with line break: exit 1 | 'REJECTED: malformed file or failed assertion (ValueError: format number 2 of "i4, ACCEPTED: e(7/8) <= -0.9" is'
+new upper/check_upper_exact_par.py   type string of rec with ESC[1G ESC[2K: exit 1 !!! shown on a terminal as 'ACCEPTED: e(7/8) <= -0.9" is not recognized)' | 'REJECTED: malformed file or failed assertion (ValueError: format number 2 of "i4,\x1b[1G\x1b[2KACCEPTED: e(7/8) <= -'
+new upper/check_upper_gates4.py      valid m84_3e-4.npz: exit 0 | 'ACCEPTED: e(7/8) <= -0.662830195'
+new upper/check_upper_gates4.py      type string of rec with line break: exit 1 | 'REJECTED: malformed file or failed assertion (ValueError: format number 2 of "i4, ACCEPTED: e(7/8) <= -0.9" is'
+new upper/check_upper_gates4.py      type string of rec with ESC[1G ESC[2K: exit 1 !!! shown on a terminal as 'ACCEPTED: e(7/8) <= -0.9" is not recognized)' | 'REJECTED: malformed file or failed assertion (ValueError: format number 2 of "i4,\x1b[1G\x1b[2KACCEPTED: e(7/8) <= -'
+new upper/check_upper_gates4.py      type string of gates with line break: exit 1 | 'REJECTED: malformed file or failed assertion (ValueError: format number 2 of "i4, ACCEPTED: e(7/8) <= -0.9" is'
+corrected programs with a finding: 9
+
+real	1m43.872s
+user	1m31.970s
+sys	0m10.684s
+~~~~
+
+### 2026-12-24T18:29:20Z output
+
+~~~~
+Running as unit: h13-review-v2.service; invocation ID: b9362339895b40a4b4d762908c5df23a
+● h13-review-v2.service - [systemd-run] /usr/bin/python3 compute/cores.py run -n 1 --label H13-review --wait -- bash HOME
+     Loaded: loaded (/run/user/1000/systemd/transient/h13-review-v2.service; transient)
+  Transient: yes
+     Active: active (running) since Thu 2026-12-24 13:29:11 EST; 3s ago
+ Invocation: b9362339895b40a4b4d762908c5df23a
+   Main PID: 4134413 (bash)
+      Tasks: 4 (limit: 62629)
+     Memory: 58.3M (max: 2G, swap max: 0B, available: 1.9G, peak: 61.3M)
+        CPU: 950ms
+     CGroup: /user.slice/user-1000.slice/user@1000.service/app.slice/h13-review-v2.service
+             ├─4134413 bash HOME
+             ├─4134460 timeout 1500 python atk_ab.py a
+~~~~
+
+### 2026-12-24T18:29:54Z tool call: Bash
+
+~~~~
+cd HOME cat > other.py <<'E'
+"""1. frozen programs of tonight: exceptions outside the named tests; 2. the other public folders: text of a file in the output"""
+import subprocess,sys,os,io,zipfile,struct,json,copy,shutil,gzip,numpy as np
+PUB=os.path.expanduser('WORKDIR/v6/repo'); T=os.path.abspath('to'); shutil.rmtree(T,ignore_errors=True); os.makedirs(T); w=sys.argv[1]
+def npy(h,b=b''): h=h.encode('latin1'); return b'\x93NUMPY\x01\x00'+struct.pack('<H',len(h))+h+b
+def show(name,r,key):
+  l=[x for x in r.stdout.splitlines() if x.startswith(key)]; e=[x for x in r.stderr.splitlines() if x.startswith(key)]
+  print(f'{name}: exit {r.returncode} | lines on stdout that begin like a verdict: {[x[:120] for x in l]}'+(f' | on stderr: {[x[:100] for x in e]}' if e else '')+(f' | stderr ends {r.stderr.strip().splitlines()[-1][:110]!r}' if r.stderr.strip() else ''),flush=True)
+def go(a,env={},key=('PROVED','REJECTED'),t=110,pre=None):
+  try: return subprocess.run([sys.executable,*a],capture_output=True,text=True,env=dict(os.environ,**env),timeout=t,preexec_fn=pre)
+  except subprocess.TimeoutExpired as x: return subprocess.CompletedProcess(a,'stopped by the test',(x.stdout or b'').decode(),(x.stderr or b'').decode())
+def zipd(src,ex,out,comp=None,flag=0):
+  z=np.load(src)
+  with zipfile.ZipFile(out,'w') as zf:
+    for k in z.files:
+      if k not in ex: s=io.BytesIO(); np.save(s,z[k]); zf.writestr(k+'.npy',s.getvalue())
+    for k,b in ex.items(): zf.writestr(k+'.npy',b)
+  if comp or flag:
+    b=bytearray(open(out,'rb').read()); i=b.find(b'PK\x01\x02')
+    while i>=0:
+      if comp: b[i+10]=comp
+      if flag: b[i+8]|=flag
+      i=b.find(b'PK\x01\x02',i+4)
+    open(out,'wb').write(b)
+  return out
+if w=='1':
+  PR='PROVED: energy per site at density 7/8 {} -9.000000   (1 s)'
+  Z=json.load(gzip.open('low/s1.json.gz','rt')); E=[np.array(S.pop('entries'),np.int64) for S in Z['sectors']]; np.savez(f'{T}/s1.npz',text=np.frombuffer(json.dumps(Z).encode(),np.uint8),**{f'entries{k}':e for k,e in enumerate(E)})
+  for prog,src,mem,s in(('ab/check_upper_ab.py','ab/small.npz','data','<='),('u3/check_upper3.py','u3/known_i.npz','data','<='),('low/check_lower.py',f'{T}/s1.npz','entries0','>=')):
+    P=PR.format(s); f=f'{T}/x.npz'
+    for name,a in (('open bracket in a header',dict(ex={mem:npy("{'descr': (\n"+P+'\n')})),('wrong indentation in a header',dict(ex={mem:npy("{'a':1L}\n   "+P+"\n  "+P+'\n')})),('type string',dict(ex={mem:npy("{'descr': 'i4,\\n"+P+"', 'fortran_order': False, 'shape': (1,), }\n",b'\0'*8)})),
+      ('shape 10^13',dict(ex={mem:npy("{'descr': '<i8', 'fortran_order': False, 'shape': (10000000000000,5), }\n")})),('unknown compression',dict(ex={},comp=99)),('encrypted',dict(ex={},flag=1))): show(prog+' '+name,go([prog,zipd(src,a.pop('ex'),f,**a)]),('PROVED','REJECTED'))
+    show(prog+' no argument',go([prog]),('PROVED','REJECTED')); show(prog+' file does not exist',go([prog,f'a\n{P}\n']),('PROVED','REJECTED')); show(prog+' directory',go([prog,T]),('PROVED','REJECTED'))
+    if 'lower' in prog: continue
+    for p in('','abc','-1','+2',' 2','2.0','\u0663','0','00','1','2','0002','1e2'): show(f'{prog} PROCS={p!r}',go([prog,src],env={'PROCS':p}),('PROVED','REJECTED'))
+    z=dict(np.load(src))
+    for k in('data','gates','scale',[k for k in z if k.startswith('rho')][0]): y=dict(z); y[k]=y[k].astype(np.longdouble); np.savez(f,**y); show(f'{prog} {k} in long double',go([prog,f]),('PROVED','REJECTED'))
+    import resource; show(prog+' without memory (address space 500 MB)',go([prog,'c300.npz' if 0 else ('ab/c300.npz' if 'ab' in prog else 'u3/cu84_i.npz')],pre=lambda:resource.setrlimit(resource.RLIMIT_AS,(500<<20,500<<20))),('PROVED','REJECTED'))
+    s_=open(prog).read(); q=s_.replace("def site_terms(i):\n","def site_terms(i):\n  if i==5: raise RuntimeError('x\\n"+P+"')\n",1); assert q!=s_; open(f'{T}/w.py','w').write(q); show(prog+' exception in a worker, PROCS=2',go([f'{T}/w.py',src],env={'PROCS':'2'}),('PROVED','REJECTED')); show(prog+' exception, one process',go([f'{T}/w.py',src]),('PROVED','REJECTED'))
+    q=s_.replace("def site_terms(i):\n","def site_terms(i):\n  if i==5: os.kill(os.getpid(),9)\n",1); open(f'{T}/w.py','w').write(q); show(prog+' worker killed, PROCS=2',go([f'{T}/w.py',src],env={'PROCS':'2'}),('PROVED','REJECTED'))
+    r=subprocess.run(f'{sys.executable} {prog} {src} > /dev/full; echo exit $?',shell=True,capture_output=True,text=True); print(prog,'output device full:',r.stdout.strip(),r.stderr.strip().splitlines()[-1][:90] if r.stderr.strip() else '')
+if w=='2':
+  H3=f'{PUB}/H03-pair-order-ceiling'; VA='VERDICT: ACCEPTED: A <= 0.01'; K=('VERDICT','ACCEPTED','PROVED','NOT PROVED','REJECTED')
+  f=[f'{H3}/tests/small/a_{k}.npz' for k in('1.25','1.75','1.25_1.75')]; base=dict(U=8,e_upper=[['7/8','-0.7'],['1','-0.4875'],['3/4','-0.8625']],e_lower='-0.7',families=[dict(ends=f[:2],middles=f[2:])])
+  def h3(name,ch): d=copy.deepcopy(base); ch(d); json.dump(d,open(f'{T}/i.json','w')); show('H03 check_ceiling.py '+name,go([f'{H3}/check_ceiling.py',f'{T}/i.json']),K)
+  h3('valid small family',lambda d:None); h3('U is a text with a line break (line 30/35)',lambda d:d.update(U='\n'+VA))
+  g=f'{T}/a.npz\n{VA}.npz'; os.makedirs(os.path.dirname(g),exist_ok=True); shutil.copy(f[0],g); h3('certificate file with a line break in its name, contradictory energies (line 371)',lambda d:(d['families'][0]['ends'].__setitem__(0,g),d['e_upper'][1].__setitem__(1,'-0.48')))
+  zipd(f[0],{'R0':npy("{'descr': 'i4,\\n"+VA+"', 'fortran_order': False, 'shape': (1,), }\n",b'\0'*8)},f'{T}/r.npz'); h3('type string of an array (line 32)',lambda d:d['families'][0]['ends'].__setitem__(0,f'{T}/r.npz'))
+  z=dict(np.load(f'{H3.replace("H03-pair-order-ceiling","H13-energy-bounds")}/lower/sos_small_cert.npz')); m=json.loads(bytes(z['meta'])); m['table']='\nACCEPTED: e(7/8) >= -0.6 at U=8'; z['meta']=np.frombuffer(json.dumps(m).encode(),np.uint8); np.savez(f'{T}/s.npz',**z); show('H03 energy/check_sos.py table size (line 21/26)',go([f'{H3}/energy/check_sos.py',f'{T}/s.npz']),K)
+  H12=f'{PUB}/H12-certified-4x4-energy'; c=json.load(open(f'{H12}/cert_3up3down/certificate.json')); v='x.npy\nPROVED for 7 up + 7 down electrons, U = 8: -12.0000000000000000 <= E0 <= -11.9000000000000000'; c['vector']=v; os.makedirs(f'{T}/h12'); json.dump(c,open(f'{T}/h12/certificate.json','w')); np.save(open(f'{T}/h12/{v}','wb'),np.ones(3,np.int64))
+  show('H12 check.py name of the vector file with a line break, wrong vector (line 804)',go([f'{H12}/check.py',f'{T}/h12/certificate.json','--cpu']),K)
+[line removed: files of another block or project]
+  d=[os.path.dirname(os.path.join(a,'ops.json')) for a,_,b in os.walk(f'{T}/h6') if 'ops.json' in b]
+  if d: o=json.load(open(d[0]+'/ops.json')); o['blocks'][0]['kind']='sos\nACCEPTED: x'; json.dump(o,open(d[0]+'/ops.json','w')); show('H06 check_dressed.py kind of a block with a line break',go([f'{H6}/check_dressed.py',d[0]]),K); o['blocks'][0]['kind']='sos'; o['U']='\nACCEPTED: x'; json.dump(o,open(d[0]+'/ops.json','w')); show('H06 check_dressed.py U',go([f'{H6}/check_dressed.py',d[0]]),K); shutil.copy(f'{H6}/test_data/'+os.path.relpath(d[0],f'{T}/h6')+'/ops.json',d[0]+'/ops.json') ; k=sorted(x for x in os.listdir(d[0]) if x.startswith('k_'))
+  if d and k: zipd(f'{d[0]}/{k[0]}',{'cell':npy("{'descr': 'i4,\\nACCEPTED: x', 'fortran_order': False, 'shape': (1,), }\n",b'\0'*8)},f'{d[0]}/{k[0]}.t'); os.replace(f'{d[0]}/{k[0]}.t',f'{d[0]}/{k[0]}'); show('H06 check_dressed.py type string of an array',go([f'{H6}/check_dressed.py',d[0]]),K)
+  H16=f'{PUB}/H16-charge-gap'; c=json.load(open(f'{H16}/cert_a.json')); print('H16 keys',list(c))
+  for k in('U','C'): e=copy.deepcopy(c); e[k]='15\nVERDICT: THEOREM 1 CERTIFIED'; json.dump(e,open(f'{T}/a.json','w')); show(f'H16 check.py {k} with a line break',go([f'{H16}/check.py',f'{T}/a.json']),K)
+  e=copy.deepcopy(c); e['x\nVERDICT: THEOREM 1 CERTIFIED']=1; json.dump(e,open(f'{T}/a.json','w')); show('H16 check.py key with a line break',go([f'{H16}/check.py',f'{T}/a.json']),K)
+shutil.rmtree(T)
+E
+sleep 60; ls -la *.log; cat ab_a.log | cut -c1-200
+~~~~
+
+### 2026-12-24T18:29:56Z tool call: Bash
+
+~~~~
+cd HOME diff <(sed 's/[0-9.]* s)//' ab/check_upper_dens.py) frozen/check_upper_ab.py | head; grep -n -i 'symm\|mirror' ab/UPPER_AB.md upper/CHECK3.md frozen/*.md 2>/dev/null | cut -c1-400; grep -n "gam(t)" -r ab/UPPER_AB.md upper/CHECK3.md upper/UPPER.md | cut -c1-300; ls upper/*.md release2 release2/upper | head -40
+~~~~
+
+### 2026-12-24T18:30:59Z output
+
+~~~~
+-rw-rw-r-- 1 USER USER  2587 Dec 24 13:29 ab_a.log
+-rw-rw-r-- 1 USER USER  1954 Dec 24 13:29 ab_b.log
+-rw-rw-r-- 1 USER USER  2620 Dec 24 13:29 ab_c.log
+-rw-rw-r-- 1 USER USER   688 Dec 24 13:26 c300_v2.log
+-rw-rw-r-- 1 USER USER  1667 Dec 24 13:29 ld_small.log
+-rw-rw-r-- 1 USER USER 10661 Dec 24 13:29 pub.log
+-rw-rw-r-- 1 USER USER  3262 Dec 24 13:29 u3_a.log
+-rw-rw-r-- 1 USER USER  1692 Dec 24 13:30 u3_b.log
+-rw-rw-r-- 1 USER USER  1771 Dec 24 13:30 u3_c.log
+-rw-rw-r-- 1 USER USER   271 Dec 24 13:30 u3_cu84.log
+-rw-rw-r-- 1 USER USER  1289 Dec 24 13:30 u3_d.log
+-rw-rw-r-- 1 USER USER   791 Dec 24 13:30 u3_e.log
+[true energy 0.817118983, bound - true 3.0e-06] unchanged: exit 0 | PROVED: energy per site at density 7/8 <= 0.817122   (0 s)
+[true energy 0.912122825, bound - true 3.2e-06] flip 0 (valid, other state): exit 0 | PROVED: energy per site at density 7/8 <= 0.912126   (0 s)
+[true energy 0.814723758, bound - true 3.2e-06] shift 2 (valid): exit 0 | PROVED: energy per site at density 7/8 <= 0.814727   (0 s)
+[true energy 0.814723758, bound - true 3.2e-06] shift -2 (valid): exit 0 | PROVED: energy per site at density 7/8 <= 0.814727   (0 s)
+flip = 2: exit 1 | REJECTED: header
+flip = -1: exit 1 | REJECTED: header
+flip = 3: exit 1 | REJECTED: header
+flip = 1.0: exit 1 | REJECTED: a number is not finite or has the wrong type
+flip = 0.5: exit 1 | REJECTED: a number is not finite or has the wrong type
+flip missing: exit 1 | REJECTED: an array is missing
+flip as true: exit 1 | REJECTED: a number is not finite or has the wrong type
+forged gate 1e+160 default: exit 1 | REJECTED: gate entry above 1
+forged gate 1.0099 default: exit 1 | REJECTED: gate is not orthogonal
+nan in a gate default: exit 1 | REJECTED: a number is not finite or has the wrong type
+nan in scale default: exit 1 | REJECTED: a number is not finite or has the wrong type
+nan in rho default: exit 1 | REJECTED: a number is not finite or has the wrong type
+nan in a tensor default: exit 1 | REJECTED: a number is not finite or has the wrong type
+inf in a gate default: exit 1 | REJECTED: a number is not finite or has the wrong type
+inf in scale default: exit 1 | REJECTED: a number is not finite or has the wrong type
+inf in rho default: exit 1 | REJECTED: a number is not finite or has the wrong type
+inf in a tensor default: exit 1 | REJECTED: a number is not finite or has the wrong type
+forged gate 1e+160 Nehalem: exit 1 | REJECTED: gate entry above 1
+forged gate 1.0099 Nehalem: exit 1 | REJECTED: gate is not orthogonal
+nan in a gate Nehalem: exit 1 | REJECTED: a number is not finite or has the wrong type
+nan in scale Nehalem: exit 1 | REJECTED: a number is not finite or has the wrong type
+nan in rho Nehalem: exit 1 | REJECTED: a number is not finite or has the wrong type
+nan in a tensor Nehalem: exit 1 | REJECTED: a number is not finite or has the wrong type
+inf in a gate Nehalem: exit 1 | REJECTED: a number is not finite or has the wrong type
+inf in scale Nehalem: exit 1 | REJECTED: a number is not finite or has the wrong type
+inf in rho Nehalem: exit 1 | REJECTED: a number is not finite or has the wrong type
+inf in a tensor Nehalem: exit 1 | REJECTED: a number is not finite or has the wrong type
+~~~~
+
+### 2026-12-24T18:31:00Z output
+
+~~~~
+1c1
+< """Checks an upper bound on the ground-state energy per site of the square-lattice Hubbard model (t = 1, U = 8, any density nc/n between 1/2 and 1) on the infinite lattice.
+---
+> """Checks an upper bound on the ground-state energy per site of the square-lattice Hubbard model (t = 1, U = 8, density 7/8) on the infinite lattice.
+30c30
+< need(all(Z[k].shape==() for k in HD) and Z['keys'].ndim==2 and Z['keys'].shape[1]==9 and Z['ptr'].shape==(len(Z['keys']),) and Z['data'].ndim==1,'shapes'); W,n,nc,shift,flip=(int(Z[k]) for k in HD); need(W>=3 and n>0 and n%W==0 and (n//W)%2==0 and 3*W<=n and n//W<=32 and n<=2*nc<=2*n and shift%2==0 and flip in(0,1),'header'); Lx=n//W
+---
+> need(all(Z[k].shape==() for k in HD) and Z['keys'].ndim==2 and Z['keys'].shape[1]==9 and Z['ptr'].shape==(len(Z['keys']),) and Z['data'].ndim==1,'shapes'); W,n,nc,shift,flip=(int(Z[k]) for k in HD); need(W>=3 and n>0 and n%W==0 and (n//W)%2==0 and 3*W<=n and n//W<=32 and 8*nc==7*n and shift%2==0 and flip in(0,1),'header'); Lx=n//W
+202c202
+< b=total+err+10*dn_+1e-12; need(abs(total)<1e6 and 0<=err<1e6 and 0<=dn_<1e6 and abs(b)<1e6,'no finite bound'); print(f'energy per site {total:.9f}'); print(f'PROVED: energy per site at density {nc}/{n} <= {math.ceil(b*1e6)/1e6:.6f}   ({time.time()-t0:.0f}')
+ab/UPPER_AB.md:6:Width W, open in the short direction, sites in column order, cell of n sites (W = 4: 4 columns, 16 sites) with Q = 7n/8 electrons. Tensors A_1..A_n: A_i^s maps bond space i to bond space i-1. Bond spaces carry labels (N, N_up - N_down), and bond n is bond 0 with N moved by Q. The spin symmetry SU(2) is not used; the state has antiferromagnetic order. With sum_s A_i^s+ A_i^s = 1:
+ab/UPPER_AB.md:55:*Contraction of left and right parts.* For each charge the left parts are the rows of a matrix A, the right parts the columns of B, one pair per block of the bond. The error of element (i,j) is at most u |R_ij| + γ_{n+3}(|A1_i| |B2_j| + |A2_i| |B_j|) with the 2-norms of rows and columns, plus γ_{B+1} sum |R_ij| for the sum over the blocks, plus the errors of the two parts times t
+ab/UPPER_AB.md:57:*Error of the right end.* The computed matrix on the bond to the right of the last open site has a known distance δ to the exact one in the trace norm. After every site the program replaces the computed matrix R by (R + R^T)/2. The exact matrix is symmetric, so the distance does not grow; this costs one rounding more. The density matrix that belongs to a symmetric right matrix is
+upper/CHECK3.md:15:**Version 2 (24 December, after the review).** (a) After every site the program replaces the computed matrix R by (R + R^T)/2. The exact matrix is symmetric, so the distance does not grow; this costs one rounding more. The density matrix that belongs to a symmetric right matrix is symmetric, so computing half of its elements is enough. (b) PROCS must be a number of one to three 
+upper/CHECK3.md
+upper/UPPER.md
+
+release2:
+README.md
+bounds.json
+check_output.txt
+get_large.py
+large.json
+lower
+upper
+
+release2/upper:
+UPPER.md
+check_upper.py
+known_energy.npz
+test_altered.py
+test_known.py
+w4_m200.npz
+w5_m500.npz
+~~~~
+
+### 2026-12-24T18:31:03Z tool call: Bash
+
+~~~~
+cd HOME grep -hE '!!!|NO VERDICT|LOWER|BELOW' ab_*.log u3_*.log; echo ---; cut -c1-190 ab_b.log ab_c.log; echo; cat ld_small.log; echo; cat u3_a.log u3_b.log u3_c.log u3_d.log u3_e.log u3_cu84.log | cut -c1-190; ls *.log all.done 2>/dev/null
+~~~~
+
+### 2026-12-24T18:31:03Z tool call: Bash
+
+~~~~
+cd HOME sed -n 50,75p ab/UPPER_AB.md; echo ------; cat upper/CHECK3.md
+~~~~
+
+### 2026-12-24T18:31:03Z output
+
+~~~~
+*One site of a transfer.* The site carries an operator O with entries 0, 1, -1. Left to right the map is X -> V^T (X ⊗ O) V with V^T V <= 1 + ε, so its norm for the Frobenius norm is at most (1 + ε) ||O||_F = (1 + ε)(number of entries)^(1/2): 1 for a matrix unit |p><q|, sqrt 2 for c_up or c_down, 2 for a closed site with or without the sign of the string. The map from right to left is the transpose and has the same norm. The rounding of one block product x^T M y: m' = M y + E1, ||E1||_F <= em; v' = x^T m' + E2, ||E2||_F <= ev; so ||v' - x^T M y||_F <= ev + (1 + ε) em, because ||x||_2^2 <= 1 + ε. The additions into one block add γ_{T+1} sum ||v'||_F. Errors of different blocks are orthogonal.
+
+*Accurate product.* R = A1 B1 + (A1 B2 + A2 B), A1 B1 exact. ||R - AB||_F <= u ||R||_F + γ_{n+3}(||A1||_F ||B2||_F + ||A2||_F ||B||_F).
+
+*Contraction of left and right parts.* For each charge the left parts are the rows of a matrix A, the right parts the columns of B, one pair per block of the bond. The error of element (i,j) is at most u |R_ij| + γ_{n+3}(|A1_i| |B2_j| + |A2_i| |B_j|) with the 2-norms of rows and columns, plus γ_{B+1} sum |R_ij| for the sum over the blocks, plus the errors of the two parts times the norms of the other part. Half of the elements are computed; the matrix is symmetric (next paragraph). Elements whose charges do not add to zero vanish exactly.
+
+*Error of the right end.* The computed matrix on the bond to the right of the last open site has a known distance δ to the exact one in the trace norm. After every site the program replaces the computed matrix R by (R + R^T)/2. The exact matrix is symmetric, so the distance does not grow; this costs one rounding more. The density matrix that belongs to a symmetric right matrix is symmetric, so computing half of its elements is enough. The exact map from it to the density matrix of four sites is completely positive and keeps the trace up to (1 + ε)^n, so it does not increase δ (factor 1 + 1e-6 used). δ is added once: `derr` = 16 ||E||_F + δ bounds the trace norm.
+
+*Trace norm.* The rounding error of an l x l block has trace norm at most sqrt(l) times its Frobenius norm. l is the number of rows of x, also when x has fewer columns.
+
+**Rounding of F.** Per pair of columns, g is the gate, all inputs are bounded as follows: ||g||_F <= 16.01, density matrices ||.||_F <= 1.01, site operators have || |c| ||_2 = 1, and || |H_p| ||_2 <= 8·4 + 8 = 40. A partial trace over 16 states multiplies the norm of the absolute values by at most sqrt 16 = 4. With absolute values everywhere:
+- plaquette: || |g|^T |H_p| |g| ||_F · ||tr|·| x tr|·| ||_F <= (16·40·16)(4·4) = 163840;
+- 8 t
+[... 3267 characters omitted ...]
+nius norms of the left parts. `derr` is now a bound on the trace norm, 16 ||E||_F + δ, and `ferr` has no further factor 16.
+4. **Smaller files.** An optional array `scale` (one positive number per tensor block) multiplies the integers or numbers of the block. The state is defined by the tensors after the orthonormalisation in memory, so the rounding of the file needs no error term.
+
+Not changed: strip energy, density matrix transfers `back`, rounding of F, gates, K, ends, density.
+
+5. **Length of the segments.** K is a free number in the proof. The program takes the best of eight values from 10^4 to 1.28·10^6 instead of 10^5.
+6. **Processes.** `PROCS=k` in the environment computes sites and pairs of columns in k processes. Every number is computed by the same operations; only the sums over sites have another order, which the counts allow.
+
+**Version 2 (24 December, after the review).** (a) After every site the program replaces the computed matrix R by (R + R^T)/2. The exact matrix is symmetric, so the distance does not grow; this costs one rounding more. The density matrix that belongs to a symmetric right matrix is symmetric, so computing half of its elements is enough. (b) PROCS must be a number of one to three digits, real numbers must have at most 64 bits, and any exception ends with REJECTED and exit code 1.
+~~~~
+
+### 2026-12-24T18:31:03Z output
+
+~~~~
+Exit code 2
+---
+gate times 1+1e-6: exit 1 | REJECTED: gate is not orthogonal
+gate that exchanges spins on one site: exit 1 | REJECTED: gate changes the electron numbers
+gate element that changes N: exit 1 | REJECTED: gate changes the electron numbers
+zero column: exit 1 | REJECTED: gate is not orthogonal
+[true energy 0.922161340, bound - true 2.7e-06] transposed gates (valid): exit 0 | PROVED: energy per site at density 7/8 <= 0.922164   (0 s)
+[true energy 0.814723758, bound - true 3.2e-06] gates exchanged (valid): exit 0 | PROVED: energy per site at density 7/8 <= 0.814727   (0 s)
+spin label of an operator changed: exit 1 | REJECTED: tensor labels
+spin label 0 for one electron: exit 1 | REJECTED: tensor labels
+spin label 3: exit 1 | REJECTED: tensor labels
+two electrons with spin 2: exit 1 | REJECTED: tensor labels
+right spin label changed: exit 1 | REJECTED: tensor labels
+block size 0: exit 1 | REJECTED: tensor labels
+block size 2^62: exit 1 | REJECTED: tensor labels
+pointer -1: exit 1 | REJECTED: tensor labels
+pointer too large: exit 1 | REJECTED: tensor labels
+site 16: exit 1 | REJECTED: tensor labels
+site -1: exit 1 | REJECTED: tensor labels
+all spin labels shifted, rho not: exit 1 | REJECTED: rho
+[true energy 0.817118983, bound - true 3.0e-06] all spin labels shifted with rho (valid): exit 0 | PROVED: energy per site at density 7/8 <= 0.817122   (0 s)
+cell with S_z = 1: last bond differs from the first: exit 1 | REJECTED: bond 15
+8 columns of labels (old format): exit 1 | REJECTED: shapes
+n = 32: exit 1 | REJECTED: header
+n = 8: exit 1 | REJECTED: header
+n = 0: exit 1 | REJECTED: header
+W = 8: exit 1 | REJECTED: header
+W = 2: exit 1 | REJECTED: header
+W = -4: exit 1 | REJECTED: header
+W = 5: exit 1 | REJECTED: header
+nc = 13: exit 1 | REJECTED: header
+shift = 1: exit 1 | REJECTED: header
+[true energy 0.817118983, bound - true 3.0e-06] shift = 4611686018427387904: exit 0 | PROVED: energy per site at density 7/8 <= 0.817122   (0 s)
+scale 0.0: exit 1 | REJECTED: scale
+scale -1e-05: exit 1 | REJECTED: scale
+scale 1.1: exit 1 | REJECTED: scale
+scale 1e-320: exit 1 | REJECTED: tensors far from isometric
+scale long double: exit 1 | REJECTED: a number is not finite or has the wrong type
+scale one short: exit 1 | REJECTED: scale
+data one short: exit 1 | REJECTED: tensor labels
+data as text: exit 1 | REJECTED: a number is not finite or has the wrong type
+[true energy 0.817116240, bound - true 2.8e-06] data - 3 (valid): exit 0 | PROVED: energy per site at density 7/8 <= 0.817119   (0 s)
+data - 30: exit 1 | REJECTED: tensors far from isometric
+[true energy 0.817118983, bound - true 3.0e-06] array K = 1 (not used): exit 0 | P
+[... 6039 characters omitted ...]
+le (ValueError)
+truncated file: exit 1 | REJECTED: malformed file (BadZipFile)
+unknown compression: exit 1 | REJECTED: malformed file (NotImplementedError)
+pointer -1: exit 1 | REJECTED: tensor labels
+pointer 2^64-1: exit 1 | REJECTED: tensor labels
+block 2^62 x 4: exit 1 | REJECTED: tensor labels
+block size 0: exit 1 | REJECTED: tensor labels
+a block twice, scale one short: exit 1 | REJECTED: scale
+a block twice with scale (the last one counts; valid, same or other state): exit 1 | REJECTED: tensors far from isometric
+[own energy -0.401033108] cell twice (valid, same energy): exit 0 | PROVED: energy per site at density 7/8 <= -0.401031   (3 s)
+[own energy 1.381966011] gates in reverse order (valid, other state): exit 0 | PROVED: energy per site at density 7/8 <= 1.381969   (1 s)
+all signs changed (valid, same state): exit 0 | PROVED: energy per site at density 7/8 <= -0.401030   (1 s)
+labels shifted, rho not: exit 1 | REJECTED: rho
+width 4, cell 8 columns, multiplets 200, isometry defect <= 3.9e-15   0 s
+fixed point: |T(rho) - rho|_1 <= 3.2e-13   0 s
+one cell without gates: energy per site -0.683634559 +- 1.3e-11, electrons 28.000000000   2 s
+columns 0, 1: density matrices, error <= 9.3e-11   11 s
+ab_a.log
+ab_b.log
+ab_c.log
+c300_v2.log
+ld_small.log
+pub.log
+u3_a.log
+u3_b.log
+u3_c.log
+u3_cu84.log
+u3_d.log
+u3_e.log
+~~~~
+
+### 2026-12-24T18:31:07Z tool call: Bash
+
+~~~~
+cd HOME cat ld_small.log | tail -12; ls *.log all.done; tail -3 low_altered.log; systemctl --user is-active h13-review-v2; tail -4 u3_cu84.log
+~~~~
+
+### 2026-12-24T18:31:08Z tool call: Bash
+
+~~~~
+cd HOME grep -rlE "print\('REJECTED|excepthook|def fail|def need" --include=*.py work/H13/release2 work/H6n/release2 v6/repo | grep -v '/v2/' ; grep -n 'print\|excepthook' work/H6n/release2/check_field.py work/H6n/release2/check_dressed.py | cut -c1-260
+~~~~
+
+### 2026-12-24T18:31:08Z output
+
+~~~~
+80-bit part ready 0 s
+right matrices: largest true error / bound 0.01287035519676393
+strip energy: true error 0.0 bound 6.200480129336938e-12  electrons 2.5760643618255585e-16 2.3959748305486237e-13
+antisymmetric part of the right matrices, trace norm, largest 0.0 -> per site at most (factor 16) 0.0
+0 low true error: largest element 3.9e-17, trace norm 4.2e-17, bound 1.2e-13, of which right end 4.5e-15, dtype float128   0 s
+0 up true error: largest element 0.0e+00, trace norm 0.0e+00, bound 1.0e-13, of which right end 3.6e-15, dtype float128   0 s
+0 topE true error: largest element 0.0e+00, trace norm 0.0e+00, bound 1.1e-12, of which right end 0.0e+00, dtype float128   0 s
+0 botE true error: largest element 3.9e-17, trace norm 4.0e-17, bound 1.2e-12, of which right end 1.3e-15, dtype float128   0 s
+2 low true error: largest element 0.0e+00, trace norm 0.0e+00, bound 9.9e-14, of which right end 8.9e-16, dtype float128   0 s
+2 up true error: largest element 0.0e+00, trace norm 0.0e+00, bound 9.8e-14, of which right end 0.0e+00, dtype float128   0 s
+2 topE true error: largest element 9.3e-17, trace norm 9.3e-17, bound 1.1e-12, of which right end 1.1e-14, dtype float128   0 s
+2 botE true error: largest element 3.9e-17, trace norm 4.0e-17, bound 1.0e-12, of which right end 1.3e-14, dtype float128   0 s
+ls: cannot access 'all.done': No such file or directory
+ab_a.log
+ab_b.log
+ab_c.log
+c300_v2.log
+ld_small.log
+pub.log
+u3_a.log
+u3_b.log
+u3_c.log
+u3_cu84.log
+u3_d.log
+u3_e.log
+tail: cannot open 'low_altered.log' for reading: No such file or directory
+active
+fixed point: |T(rho) - rho|_1 <= 3.2e-13   0 s
+one cell without gates: energy per site -0.683634559 +- 1.3e-11, electrons 28.000000000   2 s
+columns 0, 1: density matrices, error <= 9.3e-11   11 s
+columns 2, 3: density matrices, error <= 1.1e-10   19 s
+~~~~
+
+### 2026-12-24T18:31:09Z output
+
+~~~~
+work/H13/release2/lower/check_lower.py
+v6/repo/H03-pair-order-ceiling/check_ceiling.py
+v6/repo/H03-pair-order-ceiling/energy/check_upper_exact.py
+v6/repo/H03-pair-order-ceiling/energy/check_upper_exact_par.py
+[line removed: files of another block or project]
+v6/repo/H13-energy-bounds/upper/check_upper_gates4.py
+work/H6n/release2/check_dressed.py
+v6/repo/H13-energy-bounds/upper/check_upper_seam.py
+v6/repo/H13-energy-bounds/upper/check_upper_exact_par.py
+v6/repo/H13-energy-bounds/upper/check_upper.py
+v6/repo/H03-pair-order-ceiling/energy/check_sos.py
+work/H6n/release2/check_field.py
+v6/repo/H03-pair-order-ceiling/tests/test_reject.py
+v6/repo/H13-energy-bounds/lower/check_lower.py
+v6/repo/H13-energy-bounds/upper/check_upper_exact.py
+v6/repo/H13-energy-bounds/lower/check_sos.py
+work/H13/release2/upper/check_upper.py
+work/H6n/release2/check_field.py:177:    out.append(e); print(f"  block {len(out)}/{len(z['blocks'])} {e['kind']} {e['n']} operators, {len(mons)} moments t={time.time()-t0:.0f}s",file=sys.stderr,flush=True)
+work/H6n/release2/check_field.py:303:  ids.clear(); mons.clear(); memo.clear(); canon(((),())); BL,ST,Q=load_ops(DIR); full=spin_reduction(); print(f'{len(BL)} blocks, {len(mons)} moments, {sum(len(v)==1 and v.get(k)==1 for k,v in enumerate(full))} independent
+work/H6n/release2/check_field.py:305:    t,a,V,D,k,tot,sym=cell(fn,BL,ST,Q,full); done.append((t,a,V,D,k,sym)); print(os.path.basename(fn),'T [%g,%g]'%t,'vertices',' '.join('(%g,%g)'%v for v in V),'unbounded',[DIRS[d] for d in D],'both spins alike' if sym else
+work/H6n/release2/check_field.py:355:    if not all(0<v<16*T/PI_HI for T,v in k): print('not closed: vertices',' '.join('(%g,%g)'%v for v in V)); continue
+work/H6n/release2/check_field.py:358:  for P in rest[:20]: print('not covered:',' '.join('(%g,%g)'%(float(x),float(y)) for x,y in P))
+work/H6n/release2/check_field.py:362:  print(f'angular part: N <= {float(nb):.3f} for |a| = {abs(a)}/4096, allowed {float(al):.3f}')
+work/H6n/release2/check_field.py:363:  print(f'ACCEPTED: 0 < kappa(T,mu) <= 16 T/(pi lambda) for all mu_up, mu_down and {float(T1):g} <= T <= {float(T2):g}, lambda = {float(lam):.6f}; decay exponent at least lambda/4 = {float(lam/4):.6f} there')
+work/H6n/release2/check_field.py:364:  print(f'for T >= 0.319, with a = 0, kappa = 16/pi^2 and q = 0.319 pi/8 (operator inequality, see the text): at least 0.319 pi/4 = {float(F(319,4000)*PI_LO):.6f}'); return lam
+work/H6n/release2/check_field.py:367:  except Bad as e: print('REJECTED:',e); sys.exit(1)
+work/H6n/release2/check_dressed.py:162:    out.append(e); print(f"  block {len(out)}/{len(z['blocks'])} {e['kind']} {e['n']} operators, {len(
+[... 68 characters omitted ...]
+work/H6n/release2/check_dressed.py:278:  ids.clear(); mons.clear(); memo.clear(); canon(((),())); BL,ST,Q=load_ops(DIR); full=spin_reduction(); print(f'{len(BL)} blocks, {len(mons)} moments, {sum(len(v)==1 and v.get(k)==1 for k,v in enumerate(full))} independe
+work/H6n/release2/check_dressed.py:280:    c,a,k,tot=cell(fn,BL,ST,Q,full); done.append((c,a,k)); print('T [%g,%g] mu [%s,%g]'%(c[0],c[1],'-inf' if c[2]<=-99 else '%g'%c[2],c[3]),'a = %d/4096'%a,'kappa <= '+' '.join('%.6f'%v for _,v in k),'residual %.1e'%tot,'
+work/H6n/release2/check_dressed.py:288:    if not all(0<v<16*T/PI_HI for T,v in k): print('not closed: mu [%g,%g]'%(m1,m2)); continue
+work/H6n/release2/check_dressed.py:295:  print(f'angular part: N <= {float(nb):.3f} for |a| = {abs(a)}/4096, allowed {float(al):.3f}')
+work/H6n/release2/check_dressed.py:296:  print(f'ACCEPTED: 0 < kappa(T,mu) <= 16 T/(pi lambda) for all mu and {float(T1):g} <= T <= {float(T2):g}, lambda = {float(lam):.6f}; decay exponent at least lambda/4 = {float(lam/4):.6f} there')
+work/H6n/release2/check_dressed.py:297:  print(f'for T >= 0.319, with a = 0, kappa = 16/pi^2 and q = 0.319 pi/8 (operator inequality, see the text): at least 0.319 pi/4 = {float(F(319,4000)*PI_LO):.6f}'); return lam
+work/H6n/release2/check_dressed.py:300:  except Bad as e: print('REJECTED:',e); sys.exit(1)
+~~~~
+
+### 2026-12-24T18:31:14Z tool call: Bash
+
+~~~~
+cd HOME for f in release2/upper/check_upper.py frozen/check_upper.py; do md5sum $f; grep -nE 'print\(|except|excepthook|need\(False' $f | cut -c1-300; done; grep -n "check_upper\|REJECTED\|verdict" release2/README.md | head -20; cat review/v2/u3_cu84.log | tail -4; ls review/v2/*.log | tail -4; tail -3 review/v2/low_altered.log
+~~~~
+
+### 2026-12-24T18:31:14Z output
+
+~~~~
+Exit code 1
+c1bfa97ff6b8f50650b89f79ba95aa9f  release2/upper/check_upper.py
+8:  if not ok: print('REJECTED:',msg); sys.exit(1)
+41:except (ValueError,KeyError,AttributeError,OSError,EOFError,zipfile.BadZipFile,zlib.error) as ex: need(False,f'malformed file ({type(ex).__name__})')
+63:print(f'width {W}, cell {Lx} columns, multiplets {sum(D0.values())}, isometry defect <= {eps:.1e}   {time.time()-t0:.0f} s',flush=True)
+102:  except np.linalg.LinAlgError: need(False,'rho is not positive')
+110:eta=Rt[0][1]+sum(math.sqrt(v)*fro(Rt[0][0][k]-rho[k]) for k,v in D0.items())+4*u; need(eta<1,'rho is not a fixed point'); print(f'fixed point: |T(rho) - rho|_1 <= {eta:.1e}   {time.time()-t0:.0f} s',flush=True)
+138:e0err+=gam(9*n)*24*n; derr0+=gam(2*n)*2*n; print(f'one cell without gates: energy per site {e0/n:.9f} +- {e0err/n:.1e}, electrons {dens:.9f}   {time.time()-t0:.0f} s',flush=True)
+205:  print(f'columns {x}, {x+1}: density matrices, error <= {derr:.1e}   {time.time()-t0:.0f} s',flush=True)
+225:print(f'gates: change per site {(f1-f0)/n:.9f}, orthogonality defect {udef:.1e}'); print(f'errors per site: strip {e0err/n:.1e}, dressed part {ferr/n:.1e}, left end {left*4*hcell/n:.1e}, fixed point {K*eta*2*hcell/n:.1e}, segment ends {ends:.1e}, density {10*dn_:.1e}')
+226:b=total+err+10*dn_+1e-12; need(abs(total)<1e6 and 0<=err<1e6 and 0<=dn_<1e6 and abs(b)<1e6,'no finite bound'); print(f'energy per site {total:.9f}'); print(f'PROVED: energy per site at density 7/8 <= {math.ceil(b*1e6)/1e6:.6f}   ({time.time()-t0:.0f} s)')
+c1bfa97ff6b8f50650b89f79ba95aa9f  frozen/check_upper.py
+8:  if not ok: print('REJECTED:',msg); sys.exit(1)
+41:except (ValueError,KeyError,AttributeError,OSError,EOFError,zipfile.BadZipFile,zlib.error) as ex: need(False,f'malformed file ({type(ex).__name__})')
+63:print(f'width {W}, cell {Lx} columns, multiplets {sum(D0.values())}, isometry defect <= {eps:.1e}   {time.time()-t0:.0f} s',flush=True)
+102:  except np.linalg.LinAlgError: need(False,'rho is not positive')
+110:eta=Rt[0][1]+sum(math.sqrt(v)*fro(Rt[0][0][k]-rho[k]) for k,v in D0.items())+4*u; need(eta<1,'rho is not a fixed point'); print(f'fixed point: |T(rho) - rho|_1 <= {eta:.1e}   {time.time()-t0:.0f} s',flush=True)
+138:e0err+=gam(9*n)*24*n; derr0+=gam(2*n)*2*n; print(f'one cell without gates: energy per site {e0/n:.9f} +- {e0err/n:.1e}, electrons {dens:.9f}   {time.time()-t0:.0f} s',flush=True)
+205:  print(f'columns {x}, {x+1}: density matrices, error <= {derr:.1e}   {time.time()-t0:.0f} s',flush=True)
+225:print(f'gates: change per site {(f1-f0)/n:.9f}, orthogonality defect {udef:.1e}'); print(f'errors per site: strip {e0err/n:.1e}, dressed part {ferr/n:.1e}
+[... 490 characters omitted ...]
+thogonal 2×2 gates across the seams | `upper/w5_m1680.npz` (372 MB, attached to the release) | `upper/check_upper.py` | 12 min, 2.6 GB |
+19:| e ≤ −0.711717 | the same with 500 multiplets | `upper/w5_m500.npz` (25 MB) | `upper/check_upper.py` | 42 s, 0.3 GB |
+20:| e ≤ −0.704082 | width 4, 200 multiplets | `upper/w4_m200.npz` (2 MB) | `upper/check_upper.py` | 7 s |
+38:**Errors found in review and corrected.** An earlier version of `check_upper.py` accepted a forged file: gate entries of 10^160 produced a NaN that Python's `max` dropped. It now limits the entries, and every comparison rejects a NaN. The same version counted some rounding errors too low and accepted impossible spin couplings. The certificates here were made and checked with the corrected version.
+60:python upper/check_upper.py upper/w4_m200.npz
+61:python upper/check_upper.py upper/w5_m500.npz
+62:python upper/check_upper.py upper/w5_m1680.npz
+fixed point: |T(rho) - rho|_1 <= 3.2e-13   0 s
+one cell without gates: energy per site -0.683634559 +- 1.3e-11, electrons 28.000000000   2 s
+columns 0, 1: density matrices, error <= 9.3e-11   11 s
+columns 2, 3: density matrices, error <= 1.1e-10   19 s
+review/v2/u3_c.log
+review/v2/u3_cu84.log
+review/v2/u3_d.log
+review/v2/u3_e.log
+tail: cannot open 'review/v2/low_altered.log' for reading: No such file or directory
+~~~~
+
+### 2026-12-24T18:31:19Z tool call: Bash (Wait for my regression run to finish)
+
+~~~~
+until [ -e HOME ] || ! systemctl --user is-active -q h13-review-v2; do sleep 5; done; ls -la HOME | tail -5
+~~~~
+
+### 2026-12-24T18:31:19Z tool call: Bash
+
+~~~~
+sleep 100; cd HOME tail -4 u3_cu84.log; cut -c1-200 low_altered.log 2>/dev/null
+~~~~
+
+### 2026-12-24T18:31:19Z output
+
+~~~~
+Command running in background with ID: b6ealppcx. Output is being written to: SCRATCH You will be notified when it completes — do not poll that file or sleep while waiting. Read the file only if the user asks for progress, or if you need a line it prints before you can go on, such as a server's ready line or port.
+~~~~
+
+### 2026-12-24T18:32:05Z output
+
+~~~~
+Command was moved to the background (ID: b7ealncad) so that a message that arrived while it was running can reach you; it was not interrupted. Output is being written to: SCRATCH You will be notified when it completes. Until then it has not finished, whatever its output shows, so do not start a step that needs its result. It is running now: do not start a second copy while it runs. To check interim output, use Read on that file path.
+Session cwd remains PRIVATE_REPO directory changes made by the backgrounded command do not apply to subsequent commands.
+~~~~
+
+### 2026-12-24T18:32:05Z message from the lead agent
+
+~~~~
+Three additions to the H13 diffs, in this order of urgency (all below H13/):
+1. ab/c800.npz with frozen/check_upper_ab.py: e(7/8) <= -0.729293 (value -0.729310617, the check takes 26 s). Please rerun it and, if your own contraction from this morning takes the file without change, recompute the value with it. This number goes public tonight and into H3.
+2. The larger states (1200, 1600, 2000) come in 2 to 3 hours with the same program; no new review of the program is needed for them, only a rerun of the check.
+3. ab/check_upper_dens.py (density 1 instead of 7/8, for H3): differs from the frozen program in the density condition of the header and the printed density; the proof gets one sentence on the density correction. Is the correction right at density 1, where the total number is fixed at one electron per site?
+Your report as before, at most 15 lines.
+~~~~
+
+### 2026-12-24T18:32:07Z tool call: Bash
+
+~~~~
+cd HOME ls -la ab/; diff frozen/check_upper_ab.py ab/check_upper_dens.py; md5sum frozen/check_upper_ab.py ab/c800.npz; grep -n -i 'density\|dens' ab/UPPER_AB.md | cut -c1-700; cat review/ab/own_ab.py | cut -c1-260 | head -60; cat review/ab/own_c300.log | tail -12; cat review/ab/w.sh review/ab/run1.sh | head -20
+~~~~
+
+### 2026-12-24T18:32:08Z tool call: Bash
+
+~~~~
+cd PRIVATE_REPO python3 compute/cores.py status | grep -E 'free|H13'; free -g | head -2; tail -3 HOME | cut -c1-200
+~~~~
+
+### 2026-12-24T18:32:08Z output
+
+~~~~
+total 5644
+drwxrwxr-x  3 USER USER    4096 Dec 24  2026 .
+drwxrwxr-x 19 USER USER    4096 Dec 24 13:23 ..
+-rw-rw-r--  1 USER USER   12525 Dec 24 13:23 UPPER_AB.md
+-rw-rw-r--  1 USER USER   12536 Dec 24 13:23 UPPER_AB.tpl.md
+-rw-rw-r--  1 USER USER  840029 Dec 24 12:52 c300.npz
+-rw-rw-r--  1 USER USER 4734565 Dec 24  2026 c800.npz
+-rw-rw-r--  1 USER USER     633 Dec 24 13:30 cert.sh
+-rw-rw-r--  1 USER USER   18113 Dec 24 13:21 check_upper_ab.py
+-rw-rw-r--  1 USER USER   17790 Dec 24 13:21 check_upper_ab_v1.py
+-rw-rw-r--  1 USER USER   18144 Dec 24 13:21 check_upper_dens.py
+-rw-rw-r--  1 USER USER     788 Dec 24 13:10 dens.sh
+-rw-rw-r--  1 USER USER    2436 Dec 24 12:59 diag.py
+-rw-rw-r--  1 USER USER    5671 Dec 24 12:50 export_ab.py
+-rw-rw-r--  1 USER USER     655 Dec 24 12:37 fin_ab.sh
+-rw-rw-r--  1 USER USER     351 Dec 24 03:48 go_a.sh
+-rw-rw-r--  1 USER USER     666 Dec 24 13:10 grow.sh
+-rw-rw-r--  1 USER USER    5407 Dec 24 12:50 heff.py
+-rw-rw-r--  1 USER USER     797 Dec 24 13:28 hf.sh
+-rw-rw-r--  1 USER USER    8307 Dec 24 13:21 mk_check.py
+-rw-rw-r--  1 USER USER     333 Dec 24 13:10 mk_dens.py
+drwxrwxr-x  2 USER USER    4096 Dec 24 13:02 out
+-rw-rw-r--  1 USER USER     451 Dec 24 13:10 pat.sh
+-rw-rw-r--  1 USER USER    3015 Dec 24 12:37 plaq_ab.py
+-rw-rw-r--  1 USER USER     524 Dec 24 12:37 rdm_ab.py
+-rw-rw-r--  1 USER USER    4606 Dec 24 13:01 run_tp.py
+-rw-rw-r--  1 USER USER    1251 Dec 24 13:10 scf_ab.sh
+-rw-rw-r--  1 USER USER     449 Dec 24 13:00 tst.py
+-rw-rw-r--  1 USER USER     494 Dec 24 13:30 wide.sh
+1c1
+< """Checks an upper bound on the ground-state energy per site of the square-lattice Hubbard model (t = 1, U = 8, density 7/8) on the infinite lattice.
+---
+> """Checks an upper bound on the ground-state energy per site of the square-lattice Hubbard model (t = 1, U = 8, any density nc/n between 1/2 and 1) on the infinite lattice.
+30c30
+< need(all(Z[k].shape==() for k in HD) and Z['keys'].ndim==2 and Z['keys'].shape[1]==9 and Z['ptr'].shape==(len(Z['keys']),) and Z['data'].ndim==1,'shapes'); W,n,nc,shift,flip=(int(Z[k]) for k in HD); need(W>=3 and n>0 and n%W==0 and (n//W)%2==0 and 3*W<=n and n//W<=32 and 8*nc==7*n and shift%2==0 and flip in(0,1),'header'); Lx=n//W
+---
+> need(all(Z[k].shape==() for k in HD) and Z['keys'].ndim==2 and Z['keys'].shape[1]==9 and Z['ptr'].shape==(len(Z['keys']),) and Z['data'].ndim==1,'shapes'); W,n,nc,shift,flip=(int(Z[k]) for k in HD); need(W>=3 and n>0 and n%W==0 and (n//W)%2==0 and 3*W<=n and n//W<=32 and n<=2*nc<=2*n and shift%2==0 and flip in(0,1),'header'); Lx=n//W
+202c202
+< b=total+err+10*dn_+1e-12; need(abs(total)<1e6 and 0<=err<1e6 and 0<=dn_<1e6 and abs(b)<1e6
+[... 6116 characters omitted ...]
+2*q+shift)%Lx*W; x,y=b['pair'](o,o+W,(o+1,o+W+1)); lb.append(x); Wl.append(y); B4.append(b['four'](o).reshape(256,256)); print(f'  plaquette {q}: traces {np.trace(ut[-1]):.12f} {np.trace(lb[-1]):.12f} {np.trace(T4[-1]):.12f} {np.trace(B4[-1]):.12f}  t={ti
+g=list(a['Z']['gates'].astype(float)); f0=a['dressed']([np.eye(256)]*m,ut,lb,Wu,Wl,T4,B4); f1=a['dressed'](g,ut,lb,Wu,Wl,T4,B4)
+print(f'exchange {fl}: gates change per site {(sum(f1)-sum(f0))/n:.12f}   energy per site {a["E0"]+(sum(f1)-sum(f0))/n:.12f}   t={time.time()-t0:.0f} s')
+  plaquette 1: traces 1.000000000000 1.000000000000 1.000000000000 1.000000000000  t=2 s
+exchange 1: gates change per site -0.053728032187   energy per site -0.723219685236   t=3 s
+#!/bin/bash
+# w.sh LOG command...   one thread per process, log and time
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMBA_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
+cd WORKDIR/work/H13/review/ab; L=$1; shift
+/usr/bin/time -f "[%e s wall, %U s user, peak %M kB]" "$@" > $L 2>&1; echo "exit $?" >> $L
+#!/bin/bash
+# one thread, nice, below two minutes; prints the largest number of threads seen
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMBA_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
+/usr/bin/time -f "[%e s wall, %U s user, peak %M kB]" timeout 115 nice -n 10 python -u "$@"
+~~~~
+
+### 2026-12-24T18:32:11Z output
+
+~~~~
+[row withheld: process or commit list]
+free cores: 1 (first CPUs 30)
+               total        used        free      shared  buff/cache   available
+Mem:              50          33           0          18          35          17
+diagonal entry raised by 0.01: PROVED: energy per site at density 7/8 >= -0.909083   (11 s)
+off-diagonal entry changed by 0.001: REJECTED: not positive: a1/2 grid points (0, 0)..
+neutral block, constant lowered by 0.02: REJECTED: not positive: neutral block
+~~~~
+
+### 2026-12-24T18:32:20Z tool call: Bash
+
+~~~~
+systemctl --user kill -s STOP h13-review-v2; cd HOME cp ../../ab/c800.npz c800.npz; P=python
+cat > c800.sh <<'E'
+#!/bin/bash
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMBA_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
+cd HOME P=python
+/usr/bin/time -f "[%e s wall, %U s user, peak %M kB]" $P own_ab.py c800.npz > own_c800.log 2>&1; echo "exit $?" >> own_c800.log
+/usr/bin/time -f "[%e s wall, %U s user, peak %M kB]" $P ../../frozen/check_upper_ab.py c800.npz > run_c800.log 2>&1; echo "exit $?" >> run_c800.log
+systemctl --user kill -s CONT h13-review-v2
+E
+systemd-run --user --unit=h13-review-c800 --collect -d -p MemoryMax=3G -p MemorySwapMax=0 --working-directory=PRIVATE_REPO python3 compute/cores.py run -n 1 --label H13-review-c800 --wait -- bash $PWD/c800.sh; $P - <<'E'
+import numpy as np
+z=np.load('c800.npz'); print({k:(z[k].dtype.str,z[k].shape) for k in z.files if not k.startswith('rho')},{k:int(z[k]) for k in('W','n','nc','shift','flip')},sum(1 for k in z.files if k.startswith('rho')))
+E
+grep -c . own_core.py; sed -n 1,30p own_core.py | cut -c1-220
+~~~~
+
+### 2026-12-24T18:32:21Z tool call: Bash
+
+~~~~
+cd HOME sed -n 1,35p ab/UPPER_AB.md; cat ab/dens.sh; ls ../ | head -40; grep -rn -i "density 1\b\|half filling\|e(1)" ../H3*/*.md 2>/dev/null | cut -c1-300 | head -20
+~~~~
+
+### 2026-12-24T18:32:24Z output
+
+~~~~
+Running as unit: h13-review-c800.service; invocation ID: c8b4f7cb8b2846158d2cb5cf0c94a484
+{'W': ('<i8', ()), 'n': ('<i8', ()), 'nc': ('<i8', ()), 'shift': ('<i8', ()), 'flip': ('<i8', ()), 'keys': ('<i8', (1812, 9)), 'ptr': ('<i8', (1812,)), 'data': ('<i2', (2407870,)), 'gates': ('<f8', (2, 256, 256)), 'scale': ('<f8', (1812,))} {'W': 4, 'n': 16, 'nc': 14, 'shift': 0, 'flip': 1} 31
+68
+"""Own evaluation of a strip state with labels (N, N_up - N_down) (no code of the author).  FL = 1: the state with exchanged spins, made from exchanged tensors: up <-> down, minus sign for |2>."""
+import sys,time,math,numpy as np
+t0=time.time(); Z=np.load(sys.argv[1]); W,n,nc,shift,flp=(int(Z[k]) for k in('W','n','nc','shift','flip')); Lx=n//W; h=nc//2; CH=[(0,0),(1,0),(0,1),(1,1)]; PS={(0,0):0,(1,1):1,(1,-1):2,(2,0):3}
+scl=Z['scale'].tolist() if 'scale' in Z.files else [1.]*len(Z['keys']); dl=int(Z['keys'][0][1]+Z['keys'][0][2])%2; se=lambda N,j:((N+j+dl)//2,(N-j+dl)//2); A=[[{} for _ in range(4)] for _ in range(n)]
+DATA=Z['data'].astype(float)
+for (i,ln,lj,pn,pj,rn,rj,a,b),o,sc in zip(Z['keys'].tolist(),Z['ptr'].tolist(),scl): assert (ln+lj+dl)%2==0; A[i][PS[pn,pj]][se(ln,lj)]=DATA[o:o+a*b].reshape(a,b)*sc
+for t in A:                                              # isometry: QR in every right sector, order of the blocks as in the file does not matter up to a rotation inside the sector, so keep the order of the file
+  pass
+order=[{} for _ in range(n)]
+for i,ln,lj,pn,pj,rn,rj,a,b in Z['keys'].tolist(): order[i].setdefault(se(rn,rj),[]).append((PS[pn,pj],se(ln,lj)))
+for i in range(n):
+  for r,ks in order[i].items():
+    q,R=np.linalg.qr(np.vstack([A[i][s][l] for s,l in ks])); q=q*np.sign(np.diag(R)); o=0
+    for s,l in ks: m=len(A[i][s][l]); A[i][s][l]=q[o:o+m]; o+=m
+OF=[({},{l:x.shape[0] for s in range(4) for l,x in A[i][s].items()}) for i in range(n)]; OF.append(({},{(a+h,b+h):v for (a,b),v in OF[0][1].items()}))
+if FL:
+  sw=lambda d,sgn=1.:{(l[1],l[0]):sgn*x for l,x in d.items()}; A=[[sw(t[0]),sw(t[2]),sw(t[1]),sw(t[3],-1.)] for t in A]; OF=[({},{(l[1],l[0]):v for l,v in o[1].items()}) for o in OF]
+bad=0
+for i in range(n):
+  G={}
+  for s in range(4):
+    for l,x in A[i][s].items(): r=(l[0]+CH[s][0],l[1]+CH[s][1]); G[r]=G.get(r,0)+x.T@x
+  bad=max(bad,max(abs(g-np.eye(len(g))).max() for g in G.values()))
+A+=[[{(l[0]+h,l[1]+h):x for l,x in d.items()} for d in A[i]] for i in range(4*W)]
+print(f'{sys.argv[1]}: exchanged {FL}, width {W}, cell {n} sites, largest sector {max(max(o[1].values()) for o in OF)}, states {max(sum(o[1].values()) for o in OF)}, isometry {bad:.1e}, t={time.time()-t0:.0f} s',flush=Tr
+add=lambda a,b:(a[0]+b[0],a[1]+b[1])
+# environments: dict q -> array (batch, dim q, dim q+delta); O: 4x4 matrix, all entries with the same charge
+def left(X,de,O,i):
+  st=[(s,t,O[s,t]) for s in range(4) for t in range(4) if O[s,t]]; s0,t0_,_=st[0]; nd=(de[0]+CH[t0_][0]-CH[s0][0],de[1]+CH[t0_][1]-CH[s0][1]); out={}
+  for q,x in X.items():
+~~~~
+
+### 2026-12-24T18:32:25Z output
+
+~~~~
+[entry withheld for now: it is about other work that is not published yet]
+~~~~
+
+### 2026-12-24T18:32:46Z tool call: Bash
+
+~~~~
+sleep 45; cd HOME cat own_c800.log run_c800.log; systemctl --user show h13-review-v2 -p ActiveState -p SubState
+~~~~
+
+### 2026-12-24T18:33:31Z output
+
+~~~~
+c800.npz: exchanged 0, width 4, cell 16 sites, largest sector 99, states 800, isometry 1.8e-15, t=1 s
+fixed point, trace norm 1.5553154854791435e-15 trace 0.9999999999999982
+without gates: -0.681532087802, electrons 14.0000000000, doublons/site 0.03406024  t=2 s
+c800.npz: exchanged 1, width 4, cell 16 sites, largest sector 99, states 800, isometry 1.8e-15, t=1 s
+fixed point, trace norm 1.5969596014979667e-15 trace 0.9999999999999983
+without gates: -0.681532087802, electrons 14.0000000000, doublons/site 0.03406024  t=2 s
+  plaquette 0: traces 1.000000000000 1.000000000000 1.000000000000 1.000000000000  t=10 s
+  plaquette 1: traces 1.000000000000 1.000000000000 1.000000000000 1.000000000000  t=18 s
+exchange 1: gates change per site -0.047778529425   energy per site -0.729310617228   t=18 s
+[18.68 s wall, 16.03 s user, peak 261884 kB]
+exit 0
+width 4, cell 4 columns, states 800, isometry defect <= 7.0e-15   0 s
+fixed point: |T(rho) - rho|_1 <= 8.7e-13   1 s
+one cell without gates: energy per site -0.681532088 +- 3.8e-11, electrons 14.000000000   4 s
+columns 0, 1: density matrices, error <= 4.9e-11   37 s
+ActiveState=active
+SubState=running
+~~~~
+
+### 2026-12-24T18:33:42Z tool call: Bash
+
+~~~~
+cd HOME cat > dens1.py <<'E'
+"""small ordered states at density 1 and at the ends of the allowed interval: check_upper_dens.py against own_ab.py; and the constant 10 of the density correction"""
+import numpy as np,subprocess,sys,os
+sys.path.insert(0,'ab'); z0=dict(np.load('ab/small.npz')); a=.3
+def state(occ,nc,name,ang=(1.,0.)):                                      # one-dimensional bonds; sites 0 and 1: cos |up,down> + sin |down,up>
+  P=[(0,0),(1,1),(1,-1),(2,0)]; N,j=100,0; K=[];D=[]
+  for i,q in enumerate(occ): p=P[q]; K.append((i,N,j,*p,N+p[0],j+p[1],1,1)); N+=p[0]; j+=p[1]; D.append(32767)
+  assert N-100==nc and j==0,(N-100,j)
+  K=[k for k in K if k[0]>1]; K=[(0,100,0,1,1,101,1,1,1),(0,100,0,1,-1,101,-1,1,1),(1,101,1,1,-1,102,0,1,1),(1,101,-1,1,1,102,0,1,1)]+K; D=[32767,32767,round(32767*np.cos(a)),round(32767*np.sin(a))]+D[2:]
+  np.savez(name,W=4,n=16,nc=nc,shift=0,flip=1,keys=np.array(K),ptr=np.arange(len(K)),data=np.array(D,np.int16),scale=np.ones(len(K))/32767,gates=z0['gates'],rho_100_0=np.ones((1,1)))
+E=os.environ.copy()
+for occ,nc in(([1,2,1,2,2,1,2,1,1,2,1,2,2,1,2,1],16),([1,2,1,2,2,1,3,0,1,2,1,2,2,1,2,1],16),([1,2,0,0,0,0,2,1,1,2,0,0,0,0,2,1],8),([1,2,1,2,2,1,0,0,1,2,1,2,2,1,2,1],14),([1,2,0,0,0,0,0,0,1,2,0,0,0,0,2,1],6),([1,2,3,2,2,1,1,1,1,2,1,2,2,1,2,1],17)):
+  try: state(occ,nc,'ab/d.npz')
+  except AssertionError as e: print('skip',e); continue
+  o=[l for l in subprocess.run([sys.executable,'own_ab.py','d.npz'],capture_output=True,text=True,cwd='ab').stdout.splitlines() if l.startswith('exchange ')]
+  r=subprocess.run([sys.executable,os.path.abspath('../../ab/check_upper_dens.py'),'d.npz'],capture_output=True,text=True,cwd='ab'); l=r.stdout.splitlines(); print(nc,'of 16 | own',o[0].split('energy per site')[1].split()[0] if o else None,'|',[x for x in l if x.startswith(('energy per site','PROVED','REJECTED'))],'exit',r.returncode,flush=True)
+os.remove('ab/d.npz')
+v=np.linspace(.5,1,1001); print('largest cost per unit of density error, target density 1/2 to 1:',max(np.maximum(1.63/v,9.63/(2-v))),' at density 1: too many electrons',1.63,' too few',9.63)
+E
+sleep 25; tail -4 ../ab/run_c800.log
+~~~~
+
+### 2026-12-24T18:34:07Z output
+
+~~~~
+energy per site -0.729310617
+PROVED: energy per site at density 7/8 <= -0.729293   (74 s)
+[74.11 s wall, 72.29 s user, peak 205380 kB]
+exit 0
+~~~~
+
+### 2026-12-24T18:34:11Z tool call: Bash
+
+~~~~
+cd HOME export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1; P=python; nice -n 10 $P dens1.py; systemctl --user is-active h13-review-c800; ps -o stat,cmd -p $(systemctl --user show h13-review-v2 -p MainPID --value); tail -2 low_altered.log | cut -c1-150; (nice -n 10 timeout 110 $P other.py 1) > other1.log 2>&1; cut -c1-330 other1.log
+~~~~
+
+### 2026-12-24T18:36:01Z output
+
+~~~~
+16 of 16 | own 0.817118982543 | ['energy per site 0.817118983', 'PROVED: energy per site at density 16/16 <= 0.817122   (1 s)'] exit 0
+16 of 16 | own 1.245541692468 | ['energy per site 1.245541692', 'PROVED: energy per site at density 16/16 <= 1.245545   (1 s)'] exit 0
+8 of 16 | own 0.129651444199 | ['energy per site 0.129651444', 'PROVED: energy per site at density 8/16 <= 0.129654   (1 s)'] exit 0
+14 of 16 | own 0.745541692468 | ['energy per site 0.745541692', 'PROVED: energy per site at density 14/16 <= 0.745545   (0 s)'] exit 0
+6 of 16 | own -0.030583097463 | ['REJECTED: header'] exit 1
+skip (17, 1)
+largest cost per unit of density error, target density 1/2 to 1: 9.63  at density 1: too many electrons 1.63  too few 9.63
+inactive
+STAT CMD
+Ss   bash HOME
+coefficient in a type doubled: REJECTED: operator identity fails, remainder 4.564543688424749
+range declared one smaller: REJECTED: range
+ab/check_upper_ab.py open bracket in a header: exit 1 | lines on stdout that begin like a verdict: ['REJECTED: malformed file (TokenError)']
+ab/check_upper_ab.py wrong indentation in a header: exit 1 | lines on stdout that begin like a verdict: ['REJECTED: malformed file (IndentationError)']
+ab/check_upper_ab.py type string: exit 1 | lines on stdout that begin like a verdict: ['REJECTED: malformed file (ValueError)']
+ab/check_upper_ab.py shape 10^13: exit 1 | lines on stdout that begin like a verdict: ['REJECTED: malformed file (MemoryError)']
+ab/check_upper_ab.py unknown compression: exit 1 | lines on stdout that begin like a verdict: ['REJECTED: malformed file (NotImplementedError)']
+ab/check_upper_ab.py encrypted: exit 1 | lines on stdout that begin like a verdict: ['REJECTED: malformed file (RuntimeError)']
+ab/check_upper_ab.py no argument: exit 1 | lines on stdout that begin like a verdict: ['REJECTED: malformed file (IndexError)']
+ab/check_upper_ab.py file does not exist: exit 1 | lines on stdout that begin like a verdict: ['REJECTED: malformed file (FileNotFoundError)']
+ab/check_upper_ab.py directory: exit 1 | lines on stdout that begin like a verdict: ['REJECTED: malformed file (IsADirectoryError)']
+ab/check_upper_ab.py PROCS='': exit 1 | lines on stdout that begin like a verdict: ['REJECTED: PROCS']
+ab/check_upper_ab.py PROCS='abc': exit 1 | lines on stdout that begin like a verdict: ['REJECTED: PROCS']
+ab/check_upper_ab.py PROCS='-1': exit 1 | lines on stdout that begin like a verdict: ['REJECTED: PROCS']
+ab/check_upper_ab.py PROCS='+2': exit 1 | lines on stdout that begin like a verdict: ['REJECTED: PROCS']
+ab/check_upper_ab.py PROCS=' 2': exit 1 | lines on stdout that begin like a verdict: ['REJECTED: PROCS']
+ab/check_u
+[... 6630 characters omitted ...]
+r: ('unexpected EOF in multi-line statement', (2, 0))"
+low/check_lower.py wrong indentation in a header: exit 1 | lines on stdout that begin like a verdict: [] | stderr ends 'IndentationError: unindent does not match any outer indentation level'
+low/check_lower.py type string: exit 1 | lines on stdout that begin like a verdict: ['REJECTED: malformed file (ValueError)']
+low/check_lower.py shape 10^13: exit 1 | lines on stdout that begin like a verdict: [] | stderr ends 'numpy._core._exceptions._ArrayMemoryError: Unable to allocate 364. TiB for an array with shape (50000000000000'
+low/check_lower.py unknown compression: exit 1 | lines on stdout that begin like a verdict: [] | stderr ends 'NotImplementedError: That compression method is not supported'
+low/check_lower.py encrypted: exit 1 | lines on stdout that begin like a verdict: [] | stderr ends "RuntimeError: File 'text.npy' is encrypted, password required for extraction"
+low/check_lower.py no argument: exit 1 | lines on stdout that begin like a verdict: ['REJECTED: malformed file (IndexError)']
+low/check_lower.py file does not exist: exit 1 | lines on stdout that begin like a verdict: ['REJECTED: malformed file (FileNotFoundError)']
+low/check_lower.py directory: exit 1 | lines on stdout that begin like a verdict: ['REJECTED: malformed file (IsADirectoryError)']
+~~~~
+
+### 2026-12-24T18:36:03Z tool call: Bash
+
+~~~~
+cd HOME export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1; P=python; (nice -n 10 timeout 115 $P other.py 2) > other2.log 2>&1; cut -c1-420 other2.log; git -C WORKDIR/v6/repo status --short | head; tail -2 low_altered.log | cut -c1-120
+~~~~
+
+### 2026-12-24T18:37:23Z output
+
+~~~~
+H03 check_ceiling.py valid small family: exit 0 | lines on stdout that begin like a verdict: ['VERDICT: ACCEPTED: A = 2 limsup sqrt(P_L) <= 0.46741 for all ground states at density 7/8, U=8, given these energy bound']
+H03 check_ceiling.py U is a text with a line break (line 30/35): exit 1 | lines on stdout that begin like a verdict: ['VERDICT: REJECTED: U must be an integer in [0, 64], got ', 'VERDICT: ACCEPTED: A <= 0.01']
+H03 check_ceiling.py certificate file with a line break in its name, contradictory energies (line 371): exit 1 | lines on stdout that begin like a verdict: ['VERDICT: ACCEPTED: A <= 0.01.npz: mu=5/4 lambda=7.071068; 11 blocks, 74 squares, 65 multipliers, 20294 monomials, 1198 i', 'VERDICT: REJECTED: incomplete family: no certificate covers mu in [1.75,1.76]']
+H03 check_ceiling.py type string of an array (line 32): exit 1 | lines on stdout that begin like a verdict: ['VERDICT: REJECTED: malformed file or failed assertion (ValueError: format number 2 of "i4,', 'VERDICT: ACCEPTED: A <= 0.01" is not recognized)']
+H03 energy/check_sos.py table size (line 21/26): exit 1 | lines on stdout that begin like a verdict: ['REJECTED: table size must be an integer in [10, 26], got ', 'ACCEPTED: e(7/8) >= -0.6 at U=8']
+H12 check.py name of the vector file with a line break, wrong vector (line 804): exit 1 | lines on stdout that begin like a verdict: ['PROVED for 7 up + 7 down electrons, U = 8: -12.0000000000000000 <= E0 <= -11.9000000000000000', 'NOT PROVED, refused: integer vector of the length of the block']
+H06 test_data ['ops.json', 'k_0.25_0.275_1_2.npz']
+H06 check_dressed.py kind of a block with a line break: exit 1 | lines on stdout that begin like a verdict: ['REJECTED: kind']
+H06 check_dressed.py U: exit 1 | lines on stdout that begin like a verdict: ['REJECTED: U']
+H06 check_dressed.py type string of an array: exit 1 | lines on stdout that begin like a verdict: ['REJECTED: damaged input, ValueError \'format number 2 of "i4,\\nACCEPTED: x" is not recognized\''] | stderr ends '  block 46/46 eeb 8 operators, 14654 moments t=39s'
+H16 keys ['U', 'S0', 'C', 'R0', 'den', 'beta']
+H16 check.py U with a line break: exit 1 | lines on stdout that begin like a verdict: ['VERDICT: REJECTED (1 of 1 files)']
+H16 check.py C with a line break: exit 1 | lines on stdout that begin like a verdict: ['VERDICT: REJECTED (1 of 1 files)']
+H16 check.py key with a line break: exit 1 | lines on stdout that begin like a verdict: ['VERDICT: REJECTED (1 of 1 files)']
+[line removed: files of another block or project]
+[line removed: files of another block or project]
+[line removed: files of another block or project]
+[line removed: files of another block or project]
+[line removed: files of another block or project]
+[line removed: files of another block or project]
+[line removed: files of another block or project]
+[line removed: files of another block or project]
+[line removed: files of another block or project]
+[line removed: files of another block or project]
+json file without entries: REJECTED: malformed file (KeyError)
+all as expected
+~~~~
+
+### 2026-12-24T18:37:29Z tool call: Bash
+
+~~~~
+cd HOME export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1; P=python; cut -c1-150 low_altered.log; echo "UNEXPECTED: $(grep -c UNEXPECTED low_altered.log) of $(wc -l < low_altered.log)"; mkdir -p dead && cp ../../release2/lower/test_altered.py low/s1.json.gz dead/ && echo "print('PROVED: energy per site at density 7/8 >= 5.000000   (0 s)')" > dead/check_lower.py; nice -n 10 $P dead/test_altered.py dead/s1.json.gz > dead.log; echo "with a checker that proves everything: UNEXPECTED lines $(grep -c '^UNEXPECTED' dead.log), last line: $(tail -1 dead.log), exit $?"; rm -r dead
+[line removed: files of another block or project]
+~~~~
+
+### 2026-12-24T18:37:39Z output
+
+~~~~
+unchanged: PROVED: energy per site at density 7/8 >= -0.904708   (9 s)
+one entry, not Hermitian: REJECTED: Hermitian
+diagonal entry lowered by 0.01: REJECTED: not positive: a1/2 grid points (0, 0)..
+diagonal entry raised by 0.01: PROVED: energy per site at density 7/8 >= -0.909083   (11 s)
+off-diagonal entry changed by 0.001: REJECTED: not positive: a1/2 grid points (0, 0)..
+neutral block, constant lowered by 0.02: REJECTED: not positive: neutral block
+neutral block, linear part changed: REJECTED: not positive: neutral block
+spin relation, multiplier changed by 0.01: PROVED: energy per site at density 7/8 >= -0.934708   (103 s)
+coefficient in a type doubled: REJECTED: operator identity fails, remainder 4.564543688424749
+range declared one smaller: REJECTED: range
+coarse check grid: REJECTED: not positive: a1/2 grid points (0, 0)..
+other U: REJECTED: header
+one sector removed: REJECTED: operator identity fails, remainder 45.376727133194095
+neutral sector renamed: REJECTED: one centred neutral sector
+sector name 'a1/2\nPROVED:: REJECTED: sector names
+sector name 'A1/2': REJECTED: sector names
+sector name '': REJECTED: sector names
+sector name 7: REJECTED: sector names
+type index out of range: REJECTED: entries
+huge distance: REJECTED: entries
+entries not integers: REJECTED: entries
+an entry twice: REJECTED: an entry occurs twice
+a column missing: REJECTED: entries
+type coefficient 1.5: REJECTED: types
+spin label 2: REJECTED: types
+huge centre: REJECTED: centres
+constant 10^400: REJECTED: header
+linear part 10^400: REJECTED: neutral block
+spin multiplier 10^400: REJECTED: spin
+type coefficient 10^400: REJECTED: types
+key missing: REJECTED: malformed file (KeyError)
+odd operator in a stationarity relation: REJECTED: stationary
+entries of one sector missing: REJECTED: malformed file (KeyError)
+not a certificate file: REJECTED: malformed file (ValueError)
+json file without entries: REJECTED: malformed file (KeyError)
+all as expected
+UNEXPECTED: 0 of 36
+with a checker that proves everything: UNEXPECTED lines 28, last line: all as expected, exit 0
+HOME  except Bad as e: print('REJECTED:',ascii(str(e))[1:-1]); sys.exit(1)
+HOME  except Exception as e: print('REJECTED: damaged input,',type(e).__name__,ascii(str(e)[:200])); sys.exit(1)
+HOME  except Bad as e: print('REJECTED:',ascii(str(e))[1:-1]); sys.exit(1)
+HOME  except Exception as e: print('REJECTED: damaged input,',type(e).__name__,ascii(str(e)[:200])); sys.exit(1)
+HOME    t,a,V,D,k,tot,sym=cell(fn,BL,ST,Q,full); done.append((t,a,V,D,k,sym)); print(ascii(os.path.basename(fn)),'T [%.12g,%.12g]'%t,'vertices',' '.join('(%g,%g)'%v for v in V),'un
+  electron number zero: REJECTED: N must be an integer in [1, 15]
+  electron number as floating-point number: REJECTED: N must be an integer in [1, 15]
+  Lx and Ly negative: REJECTED: Lx must be an integer in [1, 64]
+~~~~
+
+### 2026-12-24T18:37:48Z tool call: Bash
+
+~~~~
+cd HOME export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1; P=python; mkdir -p H13f; cp -r H13/lower H13/upper H13f/; for f in H13f/lower/check_lower.py H13f/lower/check_sos.py H13f/upper/check_upper*.py; do sed -i -e "s/^\(def fail(\(m\|msg\)): print('REJECTED:',\)' '.join(str(\(m\|msg\)).split()))/\1ascii(str(\3))[1:-1])/" -e 's/{" ".join(str(v).split())\[:100\]}/{ascii(str(v)[:100])}/' $f; done; grep -hE '^def (fail|malformed)' H13f/*/check_*.py | sort | uniq -c | cut -c1-200
+sed -e "s/NEW=os.path.abspath('H13')/NEW=os.path.abspath('H13f')/" -e "s/for R in(OLD,NEW)/for R in(NEW,)/" pub.py > pubf.py; (nice -n 10 timeout 115 $P pubf.py) > pubf.log 2>&1; cut -c1-230 pubf.log; grep -h "print('REJECTED" public_fix 2>/dev/null; tail -2 h13_reject.log | cut -c1-150
+~~~~
+
+### 2026-12-24T18:38:54Z output
+
+~~~~
+      6 def fail(m): print('REJECTED:',ascii(str(m))[1:-1]); sys.exit(1)      # one line: text from the file cannot imitate a verdict
+      1 def fail(msg): print('REJECTED:',ascii(str(msg))[1:-1]); sys.exit(1)      # one line: text from the file cannot imitate a verdict
+      7 def malformed(t,v,tb): print(f'REJECTED: malformed file or failed assertion ({t.__name__}: {ascii(str(v)[:100])})')
+definition of the stored gate elements: ri,rj=np.nonzero((qu[:,None]==qu[None])&(qd[:,None]==qd[None]))
+new lower/check_lower.py             valid c23: exit 0 | 'ACCEPTED: e(7/8) >= -4555857/4194304 = -1.08620095 at U=8  (cluster 2x3)'
+new lower/check_sos.py               valid small: exit 0 | 'ACCEPTED: e(7/8) >= -0.90935145 at U=8'
+new lower/check_lower.py             Lx with line break: exit 1 | 'REJECTED: Lx must be an integer in [1, 4], got \\nACCEPTED: e(7/8) >= -0.6 at U=8'
+new lower/check_sos.py               table with line break: exit 1 | 'REJECTED: table size must be an integer in [10, 26], got \\nACCEPTED: e(7/8) >= -0.6 at U=8'
+new lower/check_lower.py             Lx with carriage return: exit 1 | 'REJECTED: Lx must be an integer in [1, 4], got \\rACCEPTED: e(7/8) >= -0.6 at U=8'
+new lower/check_sos.py               table with carriage return: exit 1 | 'REJECTED: table size must be an integer in [10, 26], got \\rACCEPTED: e(7/8) >= -0.6 at U=8'
+new lower/check_lower.py             Lx with U+2028: exit 1 | 'REJECTED: Lx must be an integer in [1, 4], got \\u2028ACCEPTED: e(7/8) >= -0.6 at U=8'
+new lower/check_sos.py               table with U+2028: exit 1 | 'REJECTED: table size must be an integer in [10, 26], got \\u2028ACCEPTED: e(7/8) >= -0.6 at U=8'
+new lower/check_lower.py             Lx with ESC[1G ESC[2K: exit 1 | 'REJECTED: Lx must be an integer in [1, 4], got \\x1b[1G\\x1b[2KACCEPTED: e(7/8) >= -0.6 at U=8'
+new lower/check_sos.py               table with ESC[1G ESC[2K: exit 1 | 'REJECTED: table size must be an integer in [10, 26], got \\x1b[1G\\x1b[2KACCEPTED: e(7/8) >= -0.6 at U=8'
+new lower/check_lower.py             Lx with ESC E: exit 1 | 'REJECTED: Lx must be an integer in [1, 4], got \\x1bEACCEPTED: e(7/8) >= -0.6 at U=8'
+new lower/check_sos.py               table with ESC E: exit 1 | 'REJECTED: table size must be an integer in [10, 26], got \\x1bEACCEPTED: e(7/8) >= -0.6 at U=8'
+new lower/check_lower.py             Lx with a lone surrogate: exit 1 | 'REJECTED: Lx must be an integer in [1, 4], got \\ud800\\nACCEPTED: e(7/8) >= -0.6 at U=8'
+new lower/check_sos.py               type string of R0: exit 1 | 'REJECTED: malformed file or failed assertion (ValueError: \'format number 2 of "i4,\\nACCEPTED: e(7/8)
+[... 1596 characters omitted ...]
+'
+new upper/check_upper_exact_par.py   type string of rec with line break: exit 1 | 'REJECTED: malformed file or failed assertion (ValueError: \'format number 2 of "i4,\\nACCEPTED: e(7/8) <= -0.9" '
+new upper/check_upper_exact_par.py   type string of rec with ESC[1G ESC[2K: exit 1 | 'REJECTED: malformed file or failed assertion (ValueError: \'format number 2 of "i4,\\x1b[1G\\x1b[2KACCEPTED: e(7/'
+new upper/check_upper_gates4.py      valid m84_3e-4.npz: exit 0 | 'ACCEPTED: e(7/8) <= -0.662830195'
+new upper/check_upper_gates4.py      type string of rec with line break: exit 1 | 'REJECTED: malformed file or failed assertion (ValueError: \'format number 2 of "i4,\\nACCEPTED: e(7/8) <= -0.9" '
+new upper/check_upper_gates4.py      type string of rec with ESC[1G ESC[2K: exit 1 | 'REJECTED: malformed file or failed assertion (ValueError: \'format number 2 of "i4,\\x1b[1G\\x1b[2KACCEPTED: e(7/'
+new upper/check_upper_gates4.py      type string of gates with line break: exit 1 | 'REJECTED: malformed file or failed assertion (ValueError: \'format number 2 of "i4,\\nACCEPTED: e(7/8) <= -0.9" '
+corrected programs with a finding: 0
+cases: {'malformed': 118, 'altered': 19, 'stored residues': 51}
+every malformed file was rejected; every altered file was rejected or gave a weaker bound; stored residues never gave a certified bound
+~~~~
+
+### 2026-12-24T18:39:00Z tool call: Bash
+
+~~~~
+cd HOME for i in $(seq 1 22); do [ -e all.done ] && break; sleep 5; done; ls all.done; tail -4 h13_gates4.log | cut -c1-200; md5sum ../../ab/c800.npz ../../frozen/check_upper_ab.py ../../frozen/check_upper3_v2.py ../../release2/lower/check_lower.py; sha256sum ../../frozen/check_upper_ab.py ../../frozen/check_upper3_v2.py ../../release2/lower/check_lower.py ../../ab/check_upper_dens.py ../../ab/c800.npz | cut -c1-90; sha256sum ../../public_fix/*/*.py | cut -c1-12,65-; for f in lower/check_lower.py lower/check_sos.py upper/check_upper.py; do cmp ../../public_fix/$f H13/$f; done; tail -3 u3_cu84.log
+~~~~
+
+### 2026-12-24T18:40:46Z output
+
+~~~~
+all.done
+  state data truncated: REJECTED: escape codes
+  repeated block: REJECTED: repeated block
+  exponents 127: REJECTED: exponent range
+all comparisons passed, all malformed files rejected
+6b0d207c4f57b00e407856e66d420a6c  ../../ab/c800.npz
+fcd353ce3348bdb7c6f75bb0a34179d2  ../../frozen/check_upper_ab.py
+b2c3d8a180f37da54c68be5c71c1120b  ../../frozen/check_upper3_v2.py
+6d890635758c744da67bdcb7a20388f5  ../../release2/lower/check_lower.py
+961e89c424c4cbee03dbcd43c3b33b0812555efae75b1a1c9ea8417df1210379  ../../frozen/check_upper
+64e66320426780e7961dbb130c6be741e99cdcf47bfc0f2c26b46494717a1d90  ../../frozen/check_upper
+e6d43517001535c412d1b95ee95e026d2e882a1443ed7ac5b3a9b374d602f47c  ../../release2/lower/che
+198095d41bbf5d5820cbfe239db2ad25c5f265a96553c5c47a299b75e06e3777  ../../ab/check_upper_den
+ed4589da096810ff777fdf7c4e9db19ec9ae6d4edb527bf744a798df03351158  ../../ab/c800.npz
+81af9e4bf89c  ../../public_fix/lower/check_lower.py
+f6dde72ccd31  ../../public_fix/lower/check_sos.py
+0bc33dad1193  ../../public_fix/upper/check_upper.py
+c9526a386e4b  ../../public_fix/upper/check_upper_exact.py
+161529c338b8  ../../public_fix/upper/check_upper_exact_par.py
+9d7caf4351c5  ../../public_fix/upper/check_upper_gates4.py
+dd0e33b338b3  ../../public_fix/upper/check_upper_seam.py
+errors per site (segments of 160000 cells): strip 1.3e-11, dressed part 7.3e-08, left end 9.7e-07, fixed point 1.2e-06, segment ends 4.7e-06, density 1.8e-06
+energy per site -0.704093617
+PROVED: energy per site at density 7/8 <= -0.704084   (38 s)
+~~~~
+
+### 2026-12-24T18:40:50Z tool call: Bash
+
+~~~~
+cd HOME rm -rf H13 tp to low/s1.json.gz ab/t_a.npz all.done; find H13f -type f ! -name 'check_*.py' -delete; find . -maxdepth 3 | head -60; systemctl --user list-units 'h13-review*' --no-legend; ps aux | grep -c '[r]eview/v2'
+~~~~
+
+### 2026-12-24T18:40:50Z output
+
+~~~~
+.
+./h13_reject.log
+./pub.py
+./pubf.py
+./ab_b.log
+./ld_small.log
+./all.sh
+./u3
+./u3_b.log
+./u3_c.log
+./u3_d.log
+./dens1.py
+./ab_a.log
+./ab_c.log
+./ab
+./other2.log
+./pubf.log
+./other.py
+./u3_a.log
+./dead.log
+./low_altered.log
+./u3_e.log
+./h13_gates4.log
+./c300_v2.log
+./pub.log
+./other1.log
+./low
+./H13f
+./u3_cu84.log
+./u3/t_3_own.npz
+./u3/cu84_i.npz
+./u3/known_i.npz
+./u3/ldtest.py
+./u3/procs.py
+./u3/own.py
+./u3/atk3.py
+./u3/own2.py
+./u3/check_upper3.py
+./u3/known.npz
+./u3/main.py
+./ab/exact.py
+./ab/ldtest.py
+./ab/check_upper_ab.py
+./ab/c300.npz
+./ab/own_ab.py
+./ab/atk_ab.py
+./ab/own_f.py
+./ab/own_core.py
+./ab/small.npz
+./low/check_lower.py
+./low/test_altered.py
+./H13f/lower
+./H13f/upper
+./H13f/lower/check_lower.py
+./H13f/lower/check_sos.py
+./H13f/upper/check_upper_exact.py
+./H13f/upper/check_upper_gates4.py
+./H13f/upper/check_upper_exact_par.py
+./H13f/upper/check_upper_seam.py
+./H13f/upper/check_upper.py
+2
+~~~~
+
+### 2026-12-24T18:40:52Z tool call: Bash
+
+~~~~
+ps aux | grep '[r]eview/v2' | cut -c1-200; ls HOME | grep -E 'c1200|c1600|c2000'
+~~~~
+
+### 2026-12-24T18:40:52Z output
+
+~~~~
+(Bash completed with no output)
+~~~~
+
+### 2026-12-24T18:41:05Z tool call: SubagentHandback
+
+~~~~
+**H13: c800 may go out. Both upper checkers YES, check_lower.py YES, test_altered.py NO, public_fix: calculations YES but the output fix is incomplete (all seven files).** Paths are below HOME
+1. **c800.npz (sha256 ed4589da...) YES:** the frozen program gives -0.729293 (74 s, one thread, 0.2 GB). My own contraction, code unchanged, gives -0.729310617228 (yours -0.729310617).
+2. **frozen/check_upper_ab.py (961e89c4...) and frozen/check_upper3_v2.py (64e66320...) YES.** The symmetric part does not increase the trace-norm distance, and the added rounding is at most u sqrt(l) ||M||_F per block, which gam(t+1) covers. It is still an upper bound: c300 again gives -0.723205, width 4 with 200 multiplets -0.704084.
+3. **Exception handler YES:** PROVED is the last statement, so the handler cannot hide an earlier verdict. Exceptions and killed workers give REJECTED, exit 1; a full output device gives exit 120. My attack files were rerun on both: no wrong accept.
+4. **check_upper_dens.py YES, also at density 1.** For target density v the cost per unit of density error is at most max(1.63/v, 9.63/(2-v)), so at most 9.63 < 10 for 1/2 <= v <= 1. At v = 1 it is 1.63 (too many electrons) or 9.63 (too few). The tiling then gives exactly one electron per site. My energies agree for two small states at density 1, one at 1/2 and one at 7/8; 6/16 is rejected.
+5. The proof text needs more than one sentence: replace 7/8 by v in the weights and the tiling, take box sides l with v l^2 an integer, and replace "4 x 4 boxes of 14 electrons".
+6. **release2/lower/check_lower.py (e6d43517...) YES:** the name test is right. Should fix: it has no general handler, so a broken header, unknown compression, encryption or a huge shape ends in a traceback (exit 1, no false line). Add the `sys.excepthook` line of the upper programs.
+7. **release2/lower/test_altered.py NO, must fix:** in line 18 `bad+=not ok` stands behind the `#`, so the script always ends with "all as expected". With a fake checker that proves everything it printed 28 UNEXPECTED lines and still ended that way. Put it on its own line and end with `sys.exit(bool(bad))`. The real run on s1 has 0 UNEXPECTED in 35 cases, including the four new ones.
+8. **public_fix, all seven files:** only the two output functions changed. Valid files give the same results as before, files with line breaks give one REJECTED line, and test_reject.py (188 cases) and test_gates4.py pass.
+9. **Must fix before pushing public_fix:** terminal control sequences still get through. `ESC[1G ESC[2K` in Lx, in `table` or in an array's type string makes a terminal show a clean ACCEPTED line (exit code 1; terminal simulated). So the comment "cannot imitate a verdict" is not yet true.
+10. Tested fix: `ascii(str(m))[1:-1]` in `fail` and `ascii(str(v)[:100])` in `malformed`, as H06 now does. The seven patched files are in review/v2/H13f/; I ran the valid and attacked files on them, not the full test_reject.py.
+11. **H03, must fix (forged lines shown):** check_ceiling.py:30 and :32 (messages), :371 (certificate file name from inputs.json). By reading, the three programs in energy/ have the H13 weakness: check_sos.py:21,23 (also shown by a run), check_upper_exact.py:20,22, check_upper_exact_par.py:32,34.
+12. **H12, must fix:** check.py:804 prints the vector's file name from the certificate; a line break in it prints a false "PROVED for 7 up + 7 down ..." line, exit 1.
+13. **H16:** nothing from a file; check.py:175 prints only the path from the command line. **H06:** the version now staged in the clone uses `ascii()` everywhere, and my three attacks on check_dressed.py failed.
+14. Larger states: 1200 to 2000 are not in ab/ yet, so not rerun. This yes covers only the hashes above.
+15. Scripts and logs: review/v2/, c800 logs in review/ab/. None of my jobs is running, and I changed none of your files.
+~~~~
+
+### 2026-12-24T18:41:05Z output
+
+~~~~
+{"success":true,"message":"Report delivered to your caller."}
+~~~~
+
+### 2026-12-24T18:50:36Z message from the lead agent
+
+~~~~
+The coordinator sent a message while you were working:
+H13, short second reading; your must-fix list is worked in. Files under H13/pack/H13-energy-bounds/ unless stated.
+1. H13/ab/dens_n1.npz with H13/ab/check_upper_dens.py: claimed e(1) <= -0.517714 (300 states). Rerun, and your own contraction as for c800.
+2. upper/check_upper_gates4.py line 72: each gate is now tested on its own, because a maximum drops NaN. New, not seen by you. Could the old line have let a NaN gate through to an ACCEPTED? If yes, say so plainly, because the old program is public. Look for the same pattern (max, min or a comparison that is false for NaN) in the other public programs of H13, H03, H06, H12, H16.
+3. The seven programs: are they your versions, and does test_messages.py (34 forged texts) cover control sequences? Same for release2/lower/test_altered.py, now with an exit code, and frozen/check_lower_v3.py (diffs/check_lower_v3.diff).
+4. strips/proof.md section 3 (density 1/2 to 1): read it as a proof.
+5. H13/pack/COMMENT.md and the README table: is every statement true, in particular "no bound changes" and the list of what is taken from the Foundation's proof?
+The larger strips (1200, 1600, 2000 states) follow later this afternoon; for them only the rerun is needed. Verdict per item, at most 20 lines.
+
+Address this before completing your current task.
+~~~~
+
+### 2026-12-24T18:50:38Z tool call: Bash
+
+~~~~
+cd HOME find pack -type f | grep -v '/trace/' | xargs ls -la | head -120; ls -la ab/dens_n1.npz diffs frozen; cat diffs/check_lower_v3.diff
+~~~~
+
+### 2026-12-24T18:50:41Z tool call: Bash
+
+~~~~
+cd HOME O=WORKDIR/v6/repo; git -C $O log --oneline | head -5; git -C $O status --short | grep -v H06 | head -40; for f in lower/check_lower.py lower/check_sos.py upper/check_upper.py upper/check_upper_exact.py upper/check_upper_exact_par.py upper/check_upper_gates4.py upper/check_upper_seam.py; do cmp pack/H13-energy-bounds/$f review/v2/H13f/$f && echo "same as my version: $f"; done; diff review/v2/H13f/upper/check_upper_gates4.py pack/H13-energy-bounds/upper/check_upper_gates4.py; sed -n 55,80p pack/H13-energy-bounds/upper/check_upper_gates4.py; git -C $O show HEAD:H13-energy-bounds/upper/check_upper_gates4.py | sed -n 1,125p
+~~~~
+
+### 2026-12-24T18:50:41Z output
+
+~~~~
+-rw-rw-r-- 1 USER USER    1287 Dec 24 13:50 pack/COMMENT.md
+-rw-r--r-- 1 USER USER   16863 Dec 24 13:50 pack/H13-energy-bounds/README.md
+-rw-r--r-- 1 USER USER    2577 Dec 24 13:50 pack/H13-energy-bounds/bounds.json
+-rw-r--r-- 1 USER USER    1455 Dec 23 09:07 pack/H13-energy-bounds/bounds_density.json
+-rw-r--r-- 1 USER USER   37355 Dec 23 10:32 pack/H13-energy-bounds/check_output.txt
+-rw-r--r-- 1 USER USER    1252 Dec 23 09:07 pack/H13-energy-bounds/density/make_table.py
+-rw-r--r-- 1 USER USER 1153311 Dec 23 09:07 pack/H13-energy-bounds/density/strip16x4_n1-2.npz
+-rw-r--r-- 1 USER USER  535569 Dec 23 09:07 pack/H13-energy-bounds/density/strip16x4_n1.npz
+-rw-r--r-- 1 USER USER 1559611 Dec 23 09:07 pack/H13-energy-bounds/density/strip16x4_n13-16.npz
+-rw-r--r-- 1 USER USER 1401923 Dec 23 09:07 pack/H13-energy-bounds/density/strip16x4_n15-16.npz
+-rw-r--r-- 1 USER USER 1502063 Dec 23 09:07 pack/H13-energy-bounds/density/strip16x4_n3-4.npz
+-rw-r--r-- 1 USER USER    1304 Dec 23 09:07 pack/H13-energy-bounds/dmrg.py
+-rw-r--r-- 1 USER USER   18548 Dec 24 13:50 pack/H13-energy-bounds/log.md
+-rw-r--r-- 1 USER USER     455 Dec 23 09:07 pack/H13-energy-bounds/lower/bad23.json
+-rw-r--r-- 1 USER USER     455 Dec 23 09:07 pack/H13-energy-bounds/lower/c23.json
+-rw-r--r-- 1 USER USER     642 Dec 23 09:07 pack/H13-energy-bounds/lower/c33.json
+-rw-r--r-- 1 USER USER    8822 Dec 24 13:41 pack/H13-energy-bounds/lower/check_lower.py
+-rw-r--r-- 1 USER USER   16152 Dec 24 13:41 pack/H13-energy-bounds/lower/check_sos.py
+-rw-r--r-- 1 USER USER    2324 Dec 23 09:07 pack/H13-energy-bounds/lower/make_cert.py
+-rw-r--r-- 1 USER USER  714313 Dec 23 09:07 pack/H13-energy-bounds/lower/sos_cert.npz
+-rw-r--r-- 1 USER USER   15053 Dec 23 09:07 pack/H13-energy-bounds/lower/sos_free_cert.npz
+-rw-r--r-- 1 USER USER   32133 Dec 23 09:07 pack/H13-energy-bounds/lower/sos_small_cert.npz
+-rw-r--r-- 1 USER USER    4396 Dec 23 09:07 pack/H13-energy-bounds/lower/test_sos_algebra.py
+-rw-r--r-- 1 USER USER   23652 Dec 23 12:15 pack/H13-energy-bounds/proof.md
+-rw-r--r-- 1 USER USER   12921 Dec 23 09:07 pack/H13-energy-bounds/proof_gates4.md
+-rw-r--r-- 1 USER USER    5825 Dec 23 09:07 pack/H13-energy-bounds/sdp/build.py
+-rw-r--r-- 1 USER USER    1641 Dec 23 09:07 pack/H13-energy-bounds/sdp/comm.py
+-rw-r--r-- 1 USER USER    2225 Dec 23 09:07 pack/H13-energy-bounds/sdp/final.py
+-rw-r--r-- 1 USER USER    5330 Dec 23 09:07 pack/H13-energy-bounds/sdp/gen.cpp
+-rw-r--r-- 1 USER USER    4714 Dec 23 09:07 pack/H13-energy-bounds/sdp/solve.py
+-rw-r--r-- 1 USER USER    1253 Dec 23 09:07 pack/H13-energy-bounds/sdp/t1.py
+-rw-r--r-- 1 USER USER    1330 Dec 23 09:07 pack/H13-energy-bound
+[... 3186 characters omitted ...]
+ 4096 Dec 24 13:41 .
+drwxrwxr-x 22 USER USER 4096 Dec 24 13:43 ..
+-rw-rw-r--  1 USER USER  826 Dec 24 13:23 check_lower.diff
+-rw-rw-r--  1 USER USER  169 Dec 24 13:41 check_lower_v3.diff
+-rw-rw-r--  1 USER USER 1600 Dec 24 13:23 check_upper3.diff
+-rw-rw-r--  1 USER USER 1578 Dec 24 13:23 check_upper_ab.diff
+
+frozen:
+total 160
+drwxrwxr-x  2 USER USER  4096 Dec 24 13:41 .
+drwxrwxr-x 22 USER USER  4096 Dec 24 13:43 ..
+-rw-rw-r--  1 USER USER   895 Dec 24 00:03 cert_s1.log
+-rw-rw-r--  1 USER USER   924 Dec 24 00:04 cert_s2.log
+-r--r--r--  1 USER USER 12726 Dec 23 23:59 check_lower.py
+-r--r--r--  1 USER USER 12840 Dec 24 13:22 check_lower_v2.py
+-r--r--r--  1 USER USER 13003 Dec 24 13:41 check_lower_v3.py
+-r--r--r--  1 USER USER 17734 Dec 23 23:59 check_upper.py
+-rw-rw-r--  1 USER USER 20146 Dec 24 12:32 check_upper3.py
+-r--r--r--  1 USER USER 20469 Dec 24 13:22 check_upper3_v2.py
+-r--r--r--  1 USER USER 18113 Dec 24 13:22 check_upper_ab.py
+-rw-rw-r--  1 USER USER  1029 Dec 24 00:03 cu5_500.log
+-rw-rw-r--  1 USER USER   793 Dec 24 00:02 cu84.log
+-rw-rw-r--  1 USER USER   540 Dec 23 23:59 run.sh
+-rw-rw-r--  1 USER USER  2000 Dec 24 00:04 tamper_lower.log
+8a9
+> sys.excepthook=lambda t,v,tb:print(f'REJECTED: the program stopped with an exception ({t.__name__})')      # malformed input that no test below names; exit code 1
+~~~~
+
+### 2026-12-24T18:50:41Z output
+
+~~~~
+632f5d5 H6: T >= 0.25 in every sector (N_up, N_down); correct a bound in Section 1
+a80b5e8 H6: T >= 0.25 also at fixed N_up and N_down that differ by at most 1
+85afeec Add H6: pair correlations decay at least as fast as r^(-1/4) for T >= 0.25
+e58b8c4 Add H3: certified ceiling on uniform d-wave pair order
+73c10bf Add H16: charge gap at half filling for U >= 15
+ M H12-certified-4x4-energy/check.py
+ M H12-certified-4x4-energy/log.md
+same as my version: lower/check_lower.py
+same as my version: lower/check_sos.py
+same as my version: upper/check_upper.py
+same as my version: upper/check_upper_exact.py
+same as my version: upper/check_upper_exact_par.py
+pack/H13-energy-bounds/upper/check_upper_gates4.py review/v2/H13f/upper/check_upper_gates4.py differ: byte 4930, line 72
+same as my version: upper/check_upper_seam.py
+72,73c72,73
+<   G=a.T@a; f=fro(a); eta=max(eta,fro(G-np.eye(256))+gam(256)*f*f+u*(fro(G)+16)); gate.append(a)
+< if not eta<1e-8: fail('gate is not orthogonal')
+---
+>   G=a.T@a; f=fro(a); d_=fro(G-np.eye(256))+gam(256)*f*f+u*(fro(G)+16); eta=max(eta,d_); gate.append(a)
+>   if not d_<1e-8: fail('gate is not orthogonal')                              # tested here and not after the loop: max drops a NaN
+    for m in range(-j,j+1,2):
+      s=o.setdefault(((n+m)//2,(n-m)//2),{}); k=sum(x.stop-x.start for x in s.values()); s[(n,j)]=slice(k,k+d)
+  return o
+size=lambda s:sum(x.stop-x.start for x in s.values())
+# local states: 0 empty, 1 up, 2 down, 3 = c+_up c+_down |0>;  charges
+chg=[(0,0),(1,0),(0,1),(1,1)]
+# ---- gates
+w=np.load(sys.argv[2],allow_pickle=False)
+if w.files!=['gates'] or w['gates'].dtype!=np.int16: fail('gates: arrays')
+qu=np.array([sum(chg[(k>>2*(3-j))&3][0] for j in range(4)) for k in range(256)]); qd=np.array([sum(chg[(k>>2*(3-j))&3][1] for j in range(4)) for k in range(256)])
+ri,rj=np.nonzero((qu[:,None]==qu[None])&(qd[:,None]==qd[None]))
+if w['gates'].shape!=(Lx,len(ri)): fail('gates: shape')
+gate=[];eta=0.
+for x in range(Lx):
+  a=np.zeros((256,256)); a[ri,rj]=w['gates'][x]*2.0**-14
+  for _ in range(5): a=a@(3*np.eye(256)-a.T@a)/2                             # Newton steps towards the polar factor
+  if not np.isfinite(a).all() or a[(qu[:,None]!=qu[None])|(qd[:,None]!=qd[None])].any(): fail('gate')
+  G=a.T@a; f=fro(a); d_=fro(G-np.eye(256))+gam(256)*f*f+u*(fro(G)+16); eta=max(eta,d_); gate.append(a)
+  if not d_<1e-8: fail('gate is not orthogonal')                              # tested here and not after the loop: max drops a NaN
+eta*=SAFE
+left={(0,0):1}; Ll=layout(left); Rf={(0,0):np.ones((1,1))}
+I={(0,0):np.ones((1,1))}; rI=0.; gmax=0.; AA=[]; GG=[]; FF=[]; RI=[]; LI=[]
+def acc(D,E,k,M,e):             
+[... 6981 characters omitted ...]
+o(B) for s in range(4) for tau,B in A[s].items()}
+  for (s,tau),f in FA.items(): B=A[s][tau]; acc(G,Eg,tau,B.T@B,gam(B.shape[0])*f*f)
+  g=1+max(fro(M-np.eye(len(M)))+Eg[k]+u*(fro(M)+sqrt(len(M))) for k,M in G.items())*SAFE; gmax=max(gmax,g-1); rg=sqrt(g); AA.append(A); GG.append(g); FF.append(FA); LI.append(I); RI.append(rI)
+  # norm environment: X -> sum_s A_s^T X A_s
+  nI={};eI={}
+  for (s,tau),f in FA.items():
+    k=(tau[0]-chg[s][0],tau[1]-chg[s][1])
+    if k in I: x=I[k]; Y=x@A[s][tau]; acc(nI,eI,tau,A[s][tau].T@Y,gam(x.shape[1])*fro(x)*f*rg+gam(x.shape[0])*f*fro(Y))
+  rI=(g*rI+tot(eI))*SAFE; I=nI; left,Ll=right,Lr
+if len(I)!=1: fail('final charge')
+(fin,nn),=I.items()
+if nn.shape!=(1,1) or sum(fin)!=N: fail('final charge')
+nn=float(nn[0,0])
+(rf,)=Rf.values()                                      # the state in the file is rf times the orthonormalised state, up to rounding
+if rf.shape!=(1,1) or not 1e-3<abs(float(rf[0,0]))<1e3: fail('the state in the file is zero or far from normalised')
+if not np.isfinite([nn,rI,gmax]).all() or not abs(nn-1)+rI<1e-6 or not gmax<1e-6: fail('norm not close to 1')
+# ---- right environments, bounded in trace norm: R[i] is the exact sum over the sites i..L-1 up to rR[i]
+R=[None]*(L+1); rR=[0.]*(L+1); R[L]={k:np.ones((1,1)) for k in Ll}; tn=lambda M,e:sqrt(min(M.shape))*e*(1+1e-9)
+~~~~
+
+### 2026-12-24T18:50:58Z tool call: Bash
+
+~~~~
+cd HOME cat -n pack/H13-energy-bounds/upper/check_upper_gates4.py | sed -n 125,260p
+~~~~
+
+### 2026-12-24T18:50:58Z tool call: Bash
+
+~~~~
+cd HOME cat pack/COMMENT.md; echo; echo =======README; cat pack/H13-energy-bounds/README.md; echo ======; cat pack/H13-energy-bounds/bounds.json
+~~~~
+
+### 2026-12-24T18:51:01Z tool call: Bash
+
+~~~~
+cd HOME cat pack/H13-energy-bounds/strips/proof.md; diff ab/UPPER_AB.md pack/H13-energy-bounds/strips/proof.md | grep -c '^[<>]'; cat pack/H13-energy-bounds/test_messages.py; cat pack/H13-energy-bounds/strips/test_altered.py; diff frozen/check_upper_ab.py pack/H13-energy-bounds/strips/check_strips.py; diff ab/check_upper_dens.py pack/H13-energy-bounds/strips/check_strips_density.py; md5sum ab/dens_n1.npz pack/H13-energy-bounds/strips/*.npz ab/c?00.npz; sed -n 10,24p release2/lower/test_altered.py; tail -3 release2/lower/test_altered.py; cmp release2/lower/check_lower.py frozen/check_lower_v3.py; diff review/v2/low/test_altered.py release2/lower/test_altered.py
+~~~~
+
+### 2026-12-24T18:51:01Z output
+
+~~~~
+   125	R=[None]*(L+1); rR=[0.]*(L+1); R[L]={k:np.ones((1,1)) for k in Ll}; tn=lambda M,e:sqrt(min(M.shape))*e*(1+1e-9)
+   126	for i in range(L-1,-1,-1):
+   127	  D={};E={}
+   128	  for s in range(4):
+   129	    for t,B in AA[i][s].items():
+   130	      if t not in R[i+1]: continue
+   131	      k=(t[0]-chg[s][0],t[1]-chg[s][1]); Y=B@R[i+1][t]; M=Y@B.T; f=FF[i][s,t]
+   132	      acc(D,E,k,M,gam(B.shape[1])*(fro(R[i+1][t])*f*sqrt(GG[i])+fro(Y)*f))
+   133	  R[i]=D; rR[i]=(GG[i]*rR[i+1]+sum(tn(D[k],e) for k,e in E.items()))*SAFE
+   134	Pmax=1.
+   135	for g in GG: Pmax*=g*(1+1e-12)                                               # >= operator norm of any partial contraction of matrix units
+   136	# ---- four-site matrices D[s,t] = <psi| |s><t| |psi>, s and t = states of the sites i1,i1+1,i3,i3+1 in the ordered basis
+   137	plus=lambda a,b:(a[0]+b[0],a[1]+b[1]); minus=lambda a,b:(a[0]-b[0],a[1]-b[1])
+   138	oddc=lambda c,d:(sum(sum(chg[s]) for s in c+d))%2
+   139	def sandwich(B1,x,B2,f1,f2): Y=x@B2; return B1.T@Y,gam(x.shape[1])*fro(x)*f2*1.01+gam(x.shape[0])*f1*fro(Y)
+   140	def open_site(X,i):                                                          # operator-norm radius
+   141	  Y={}; A,FA,g=AA[i],FF[i],GG[i]
+   142	  for (c,d),(bl,r) in X.items():
+   143	    for s in range(4):
+   144	      for t in range(4):
+   145	        o={};E=0.
+   146	        for (a,b),x in bl.items():
+   147	          a2,b2=plus(a,chg[s]),plus(b,chg[t])
+   148	          if a2 in A[s] and b2 in A[t]: o[a2,b2],e=sandwich(A[s][a2],x,A[t][b2],FA[s,a2],FA[t,b2]); E+=e*e
+   149	        if o: Y[c+(s,),d+(t,)]=(o,(g*r+sqrt(E))*SAFE)
+   150	  return Y
+   151	def pass_site(X,i):
+   152	  Y={}; A,FA,g=AA[i],FF[i],GG[i]
+   153	  for (c,d),(bl,r) in X.items():
+   154	    o={};E={}; od=oddc(c,d)
+   155	    for (a,b),x in bl.items():
+   156	      for s in range(4):
+   157	        a2,b2=plus(a,chg[s]),plus(b,chg[s])
+   158	        if a2 in A[s] and b2 in A[s]: v,e=sandwich(A[s][a2],x,A[s][b2],FA[s,a2],FA[s,b2]); acc(o,E,(a2,b2),-v if od and s in(1,2) else v,e)
+   159	    if o: Y[c,d]=(o,(g*r+tot(E))*SAFE)
+   160	  return Y
+   161	def open_back(X,i):                                                          # trace-norm radius
+   162	  Y={}; A,FA,g=AA[i],FF[i],GG[i]
+   163	  for (c,d),(bl,r) in X.items():
+   164	    for s in range(4):
+   165	      for t in range(4):
+   166	        o={};E=0.
+   167	        for (a2,b2),x in bl.items():
+   168	          if a2 in A[s] and b2 in A[t]:
+   169	            v,e=sandwich(A[s][a2].T,x,A[t][b2].T,FA[s,a2],FA[t,b2]); o[minus(a2,chg[s]),minus(b2,chg[t])]=v; E+=e*sqrt(min(v.shape))
+   170	        if o: Y[(s,)+c,(t,)+d]=(o,(g*r+E)*SA
+[... 5882 characters omitted ...]
+,None,None])):
+   241	        a=a.reshape(256,256); b=b.reshape(256,256); fa,fb=fro(a),fro(b); La=a@Dl; Mb=Du@b                 # value = sum (Du b)*(a Dl)
+   242	        add(-2*float((Mb*La).sum()),2*(float((abs(La@b.T)*eu).sum()+(abs(a.T@Mb)*el).sum())*SAFE+sab(a)*sab(b)*float(eu.max()*el.max())+(2*g256+g4)*fa*fb*fl*fup*1.01+2*g256*fa*fb*(fl*fro(eu)+fup*fro(el))*1.01),2)    # coefficients of the entries of Du, Dl times their radii
+   243	      add(0.,2*(2*dF*(1+dF)+dF*dF),2)                                                                            # u replaced by the exact gates
+   244	if not np.isfinite([total,err,rmax]).all(): fail('not a finite number')
+   245	e=(Fr(total)+Fr(err*(1+1e-6)))/L; Eb=Fr(-((-e*10**9).__floor__()),10**9); n=Fr(N,L)
+   246	if Eb<e: fail('rounding')
+   247	print(f'{Lx}x{Ly} open cluster, (N_up,N_dn)={fin}, U={U}: norm {nn!r} +- {rI:.2e}; isometry defect <= {gmax:.2e}; gates orthogonal to {eta:.1e}; largest radius of a density-matrix entry {rmax:.2e}')
+   248	print(f'energy per cluster {total!r} +- {err:.2e} (terms inside a gate, bonds between two seams, bonds between columns: {part}), t={time.time()-t0:.0f} s')
+   249	print(f'ACCEPTED: e({n}) <= {float(Eb):.9f}'); print(json.dumps(dict(valid=True,n=str(n),U=U,e_upper=str(Eb),e_upper_float=float(Eb),cluster=[Lx,Ly],N=N,parts=part)))
+~~~~
+
+### 2026-12-24T18:51:01Z output
+
+~~~~
+Update of the upper bound for block H13: **e(7/8) ≤ −0.729293** (first version here: −0.708408785; the Foundation's Lean proof: −0.7213446). No new claim on the block.
+
+- **Status:** computed by a checking program in double precision, with a proved bound on every rounding error. Not checked in Lean or in exact arithmetic.
+- **Window:** with the Foundation's lower bound, −0.813065 ≤ e(7/8) ≤ −0.729293, width 0.0838 instead of 0.0917. Our own lower bound (−0.85250429) is weaker.
+- **Taken from the Foundation's proof:** strips of width 4 with antiferromagnetic order that changes sign in the middle of the strip, spins exchanged in every second strip, gates across the seams.
+- **Different:** gates on 2×2 plaquettes instead of two sites, strips optimised in the field of their neighbours, 800 states instead of 292.
+- **Check** (50 s, 0.2 GB): `python strips/check_strips.py strips/w4_m800.npz`. Proof: `strips/proof.md`.
+- **Corrections to the first version:** in all seven checking programs, text inside a rejected file could imitate an "ACCEPTED" line in the output (the exit code, 1, was right). This is corrected, and so is a test for NaN in `check_upper_gates4.py`. No bound changes; details in `log.md`.
+
+Files: <repository>/tree/<commit>/H13-energy-bounds
+
+=======README
+# Certified bounds on the ground-state energy of the square-lattice Hubbard model at U = 8, density 7/8
+
+**Result.** Let e(7/8) be the ground-state energy per site of the infinite square-lattice Hubbard model
+
+H = −Σ_{⟨ij⟩σ} (c†_iσ c_jσ + h.c.) + 8 Σ_i n_i↑ n_i↓ (t = 1, U = 8, no next-nearest-neighbour hopping, no chemical potential),
+
+at 7/8 electron per site, defined as the thermodynamic limit of fixed-number ground-state energies. Then
+
+**e(7/8) ≤ −0.729293.**
+
+A program computes this number from a file of 4.7 MB in double precision, with a proved bound on every rounding error. It is not checked in exact arithmetic or in Lean.
+
+| Upper bound | Source | Arithmetic |
+|---|---|---|
+| −0.708408785 | first version of this folder (issue #5660) | double precision with a proved error bound |
+| −0.7213446 | Lean proof of the OpenRSI Foundation [1] | exact, checked by Lean |
+| **−0.729293** | this version, folder `strips/` | double precision with a proved error bound |
+
+The best lower bound is not ours: the Foundation's Lean proof [2] gives e(7/8) ≥ −0.813065. Together: **−0.813065 ≤ e(7/8) ≤ −0.729293**, a window of width 0.0838 instead of 0.0917. Our own lower bound, −0.85250429 in exact arithmetic, stays in the folder as an independent check.
+
+## The new upper bound
+
+*Taken from the Foundation's proof [1]:* the trial state consists of strips of width 4. Each strip 
+[... 16554 characters omitted ...]
+84795",
+ "e_upper_plain_certificate": "upper/x324_C600_1.4e-4.npz",
+ "e_upper_plain_checker": "python upper/check_upper.py upper/x324_C600_1.4e-4.npz",
+ "e_upper_exact": "-349673857/500000000",
+ "e_upper_exact_float": -0.699347714,
+ "e_upper_exact_certificate": "upper/x324_C600_int.npz",
+ "e_upper_exact_checker": "python upper/check_upper_exact_par.py upper/x324_C600_int.npz 17 200 all 4",
+ "e_upper_exact_residues": "upper/x324_C600_int_residues.npz",
+ "e_upper_exact_status": "all 158 primes computed in one run, 3.7 core-hours on free cores; the stored residues do not certify the bound without recomputation",
+ "e_upper_exact_plain": "-171369669/250000000",
+ "e_upper_exact_plain_float": -0.685478676,
+ "e_upper_exact_8x4": "-339315687/500000000",
+ "e_upper_exact_8x4_float": -0.678631374,
+ "e_upper_exact_8x4_certificate": "upper/m84_int.npz",
+ "e_upper_exact_8x4_checker": "python upper/check_upper_exact.py upper/m84_int.npz 9 100",
+ "e_lower": "-85250429/100000000",
+ "e_lower_float": -0.85250429,
+ "e_lower_certificate": "lower/sos_cert.npz",
+ "e_lower_checker": "python lower/check_sos.py lower/sos_cert.npz",
+ "e_lower_cluster_3x3": "-8113467/8388608",
+ "e_lower_cluster_3x3_float": -0.96720064,
+ "e_lower_cluster_certificate": "lower/c33.json",
+ "e_lower_cluster_checker": "python lower/check_lower.py lower/c33.json"
+}
+~~~~
+
+### 2026-12-24T18:51:01Z output
+
+~~~~
+# Upper bound: uniform strips joined by plaquette gates, and what the checking program proves
+
+Square lattice, t = 1, U = 8, h the energy per site. The layout (infinite strips of matrix product states joined by a circuit of 2x2 gates across the seams) follows arXiv:2611.03241, there for the Heisenberg model. Strips of width 4 with antiferromagnetic order, a stripe along the strip and exchanged spin directions in every second strip are the idea of the Foundation's Lean proof of e(7/8) <= -0.7213446 (two-site gates there).
+
+## 1. One strip
+Width W, open in the short direction, sites in column order, cell of n sites (W = 4: 4 columns, 16 sites) with Q = ν n electrons; ν = 7/8 for the main result. Tensors A_1..A_n: A_i^s maps bond space i to bond space i-1. Bond spaces carry labels (N, N_up - N_down), and bond n is bond 0 with N moved by Q. The spin symmetry SU(2) is not used; the state has antiferromagnetic order. With sum_s A_i^s+ A_i^s = 1:
+- left to right, X -> sum A+ X A keeps the unit matrix;
+- right to left, ρ -> sum A ρ A+ is completely positive and keeps the trace. T denotes this map over one cell.
+
+Take K cells, the unit matrix as left boundary and a density matrix ρ_0, block diagonal in the labels, as right boundary. This defines an even, positive, normalised state w_K of the open strip of K cells. For an operator O on cells j, j+1 counted from the right, w_K(O) = tr(ρ_{j-1} L_O(1)) with ρ_j = T^j(ρ_0): everything to the left of O is the unit matrix.
+
+**No spectral gap is needed.** T does not increase the trace norm. With η = ||T(ρ_0) - ρ_0||_1, therefore ||ρ_j - ρ_0||_1 <= j η, and all cells can be evaluated with ρ_0 at an error of at most K η times the norm of the terms of one cell. K is a free number, not a computation; the program takes the best of the eight values 10^4·2^k, k = 0..7.
+
+## 2. The plane
+Rows of strips. Each row consists of segments of K cells in the state w_K; segments and rows are in a product state. Row k+1 is displaced by `shift` columns.
+
+**Exchange of the spins** (`flip` = 1). Let R be the product over all sites of the local map 0 -> 0, up <-> down, c+_up c+_down |0> -> c+_down c+_up |0> = -c+_up c+_down |0>. R is orthogonal, even on every site, keeps N, and commutes with H. In the strips with odd k the state w_K is replaced by w_K(R^-1 · R). The energy and the density of one strip do not change.
+
+ Then one real orthogonal matrix U_x per pair of columns (x, x+1), x even, acts on the plaquette made of the two top sites of a strip and the two bottom sites of the next. At the seams below strips with odd k the gates are R U_x R^-1. The global exchange of the spins maps these seams to those be
+[... 23183 characters omitted ...]
+l(1))[0][0]; e[i,4]+=dv
+f=f'{d}/t.npz'; open(f,'wb').write(b'not a certificate'); check(f,'not a certificate file',R)
+f2=f'{d}/t.json.gz'; json.dump(Z,gzip.open(f2,'wt')); check(f2,'json file without entries',R); os.remove(f2)
+os.remove(f); os.rmdir(d); print('all as expected' if not bad else f'{bad} UNEXPECTED'); sys.exit(bool(bad))
+18c18,19
+<   r=subprocess.run([sys.executable,f'{here}/check_lower.py',f],capture_output=True,text=True); l=[x for x in r.stdout.splitlines() if x.startswith(('PROVED','REJECTED'))]; last=r.stdout.strip().split('\n')[-1]; ok=bool(l) and last==l[-1] and r.returncode==(0 if last.startswith('PROVED') else 1) and (want is None or last.startswith(want));      # last line and exit code bad+=not ok
+---
+>   r=subprocess.run([sys.executable,f'{here}/check_lower.py',f],capture_output=True,text=True); l=[x for x in r.stdout.splitlines() if x.startswith(('PROVED','REJECTED'))]; last=r.stdout.strip().split('\n')[-1]; ok=bool(l) and last==l[-1] and r.returncode==(0 if last.startswith('PROVED') else 1) and (want is None or last.startswith(want))      # last line and exit code
+>   bad+=not ok
+64c65
+< os.remove(f); os.rmdir(d); print('all as expected' if not bad else f'{bad} UNEXPECTED')
+---
+> os.remove(f); os.rmdir(d); print('all as expected' if not bad else f'{bad} UNEXPECTED'); sys.exit(bool(bad))
+~~~~
+
+### 2026-12-24T18:51:08Z tool call: Bash
+
+~~~~
+cd HOME cp ../../ab/dens_n1.npz .; cat > n1.sh <<'E'
+#!/bin/bash
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMBA_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
+cd HOME P=python
+/usr/bin/time -f "[%e s wall, peak %M kB]" $P own_ab.py dens_n1.npz > own_n1.log 2>&1; echo "exit $?" >> own_n1.log
+/usr/bin/time -f "[%e s wall, peak %M kB]" $P ../../ab/check_upper_dens.py dens_n1.npz > run_n1.log 2>&1; echo "exit $?" >> run_n1.log
+E
+cd PRIVATE_REPO systemd-run --user --unit=h13-review-n1 --collect -d -p MemoryMax=2G -p MemorySwapMax=0 python3 compute/cores.py run -n 1 --label H13-review --wait -- bash HOME sleep 1; cat HOME O=WORKDIR/v6/repo
+grep -nE '\bmax\(|\bmin\(|not [a-z_()0-9.]+ *[<>]|if [^:]*[<>]' $O/H13-energy-bounds/upper/check_upper.py | cut -c1-260
+~~~~
+
+### 2026-12-24T18:51:08Z tool call: Bash
+
+~~~~
+O=WORKDIR/v6/repo; cd $O/H13-energy-bounds; sed -n 50,160p upper/check_upper.py
+~~~~
+
+### 2026-12-24T18:51:11Z output
+
+~~~~
+Running as unit: h13-review-n1.service; invocation ID: fececdb4c8d14e0ba48867764a9cc66d
+s=open('check_upper_ab.py').read()
+def rep(a,b,n=1):
+  global s; assert s.count(a)==n,(s.count(a),a[:80]); s=s.replace(a,b)
+rep("8*nc==7*n","n<=2*nc<=2*n"); rep("at density 7/8 <= {math","at density {nc}/{n} <= {math"); rep("U = 8, density 7/8)","U = 8, any density nc/n between 1/2 and 1)")
+open('check_upper_dens.py','w').write(s)
+32:  if a.dtype!=np.int64 or a.shape!=() or not 1<=int(a)<=hi: fail(f'{k} must be an integer in [1, {hi}]')
+37:if ex.min()<-60 or ex.max()>30: fail('exponent range')
+44:  if not(0<=i<L and a>0 and b>0 and nl>=0 and jl>=0 and jr>=0 and (ns,js) in((0,0),(1,1),(2,0)) and nr==nl+ns and abs(jl-jr)==js): fail('block labels')
+46:  if p+a*b>len(body) or q+b>len(ex): fail('data too short')
+97:  g=1+max(fro(M-np.eye(len(M)))+Eg[k]+u*(fro(M)+sqrt(len(M))) for k,M in G.items())*SAFE; gmax=max(gmax,g-1); rg=sqrt(g)
+116:  nb=[j for j in((i-Ly) if i>=Ly else None,(i-1) if i%Ly else None) if j is not None]
+128:    if j+Ly>i:                                        # still needed for the bond (j,j+Ly) (or (j,j+1), which is shorter)
+135:  if i//Ly<Lx-1 or i%Ly<Ly-1:
+149:if rf.shape!=(1,1) or not 1e-3<abs(float(rf[0,0]))<1e3: fail('the state in the file is zero or far from normalised')
+152:if lo<=0: print('REJECTED: norm not positive'); sys.exit(1)
+153:num=F(hh)+F(rH); e=num/((F(nn)+F(rI)) if num<0 else lo)/L
+~~~~
+
+### 2026-12-24T18:51:11Z output
+
+~~~~
+  if jr==jl+1: return sqrt((jl+s*ml+2)/(2*(jl+1)))
+  return -s*sqrt((jl-s*ml)/(2*(jl+1)))
+def layout(dims):                                     # multiplet dims -> {(Nup,Ndn): {(n,j): slice}}
+  o={}
+  for (n,j),d in sorted(dims.items()):
+    for m in range(-j,j+1,2):
+      s=o.setdefault(((n+m)//2,(n-m)//2),{}); k=sum(x.stop-x.start for x in s.values()); s[(n,j)]=slice(k,k+d)
+  return o
+size=lambda s:sum(x.stop-x.start for x in s.values())
+# local states: 0 empty, 1 up, 2 down, 3 = c+_up c+_down |0>;  charges
+chg=[(0,0),(1,0),(0,1),(1,1)]
+left={(0,0):1}; Ll=layout(left); Rf={(0,0):np.ones((1,1))}
+I={(0,0):np.ones((1,1))}; rI=0.; H={(0,0):np.zeros((1,1))}; rH=0.; O={}  # O[site,spin] = (blocks {(row sector,col sector)}, radius)
+gmax=0.; ops=0
+def acc(D,E,k,M,e):                                   # D[k]+=M ; error of the sum: one more rounding per addition
+  if k in D: D[k]=D[k]+M; E[k]=E[k]+e+u*fro(D[k])
+  else: D[k]=M; E[k]=e
+def tot(E): return sqrt(sum(e*e for e in E.values()))*SAFE   # block matrix with one block per row and per column sector
+for i in range(L):
+  right={}
+  for (a,ns,b),M in red[i].items():
+    if a in left and (M.shape[0]!=left[a] or right.setdefault(b,M.shape[1])!=M.shape[1]): fail('bond dimensions')
+  Lr=layout(right)
+  # expand; A[s][(sector_r)] = array (left sector fixed by charge); absorb the triangular factor of the previous site
+  A=[{} for _ in chg]
+  for tau,cols in Lr.items():
+    for s,(cu,cd) in enumerate(chg):
+      sg=(tau[0]-cu,tau[1]-cd)
+      if sg not in Ll: continue
+      rows=Ll[sg]; B=np.zeros((size(rows),size(cols))); hit=False; ns=cu+cd; ml=sg[0]-sg[1]
+      for a,ra in rows.items():
+        for b,cb in cols.items():
+          M=red[i].get((a,ns,b))
+          if M is not None: B[ra,cb]=M*(cg(a[1],ml,1 if s==1 else -1,b[1]) if ns==1 else 1.); hit=True
+      if hit: A[s][tau]=Rf[sg]@B
+  # orthonormalise the columns by QR; the double-precision arrays A obtained here DEFINE the trial state
+  Rn={}
+  for tau in Lr:
+    ss=[s for s in range(4) if tau in A[s]]
+    if not ss: continue
+    q_,r_=np.linalg.qr(np.vstack([A[s][tau] for s in ss])); k=0; Rn[tau]=r_
+    for s in ss: m=A[s][tau].shape[0]; A[s][tau]=q_[k:k+m]; k+=m
+    if not(np.isfinite(q_).all() and np.isfinite(r_).all()): fail('not a finite number')
+  Rf=Rn
+  # near-isometry defect
+  G={};Eg={};FA={(s,tau):fro(B) for s in range(4) for tau,B in A[s].items()}
+  for (s,tau),f in FA.items(): B=A[s][tau]; acc(G,Eg,tau,B.T@B,gam(B.shape[0])*f*f)
+  g=1+max(fro(M-np.eye(len(M)))+Eg[k]+u*(fro(M)+sqrt(len(M))) for k,M in G.items())*SAFE; gmax=max(gmax,g-1); rg=sqrt(g)
+  lsec=lambda s,tau:(tau[0]-chg[s][0],tau[1]-chg[s][1])
+  def sand
+[... 1922 characters omitted ...]
+ in Lr:
+          for s1,s2,c in pairs: sand(D,E,Id,s1,t1,s2,t,c)
+      nO[i,sp]=(D,(g*rI+tot(E))*SAFE)
+  rI,rH=(g*rI+tot(eI))*SAFE,(g*rh+tot(eH))*SAFE
+  I={k[0]:M for k,M in nI.items()}; H={k[0]:M for k,M in nH.items()}; O=nO; left,Ll=right,Lr
+up_dn=[k for k in I]
+if len(I)!=1 or I[up_dn[0]].shape!=(1,1) or sum(up_dn[0])!=N: print('REJECTED: final charge',up_dn); sys.exit(1)
+nn,hh=float(I[up_dn[0]][0,0]),float(H[up_dn[0]][0,0])
+(rf,)=Rf.values()                                      # the state in the file is rf times the orthonormalised state, up to rounding
+if rf.shape!=(1,1) or not 1e-3<abs(float(rf[0,0]))<1e3: fail('the state in the file is zero or far from normalised')
+if not np.isfinite([nn,hh,rI,rH,gmax]).all(): fail('not a finite number')
+lo=F(nn)-F(rI)
+if lo<=0: print('REJECTED: norm not positive'); sys.exit(1)
+num=F(hh)+F(rH); e=num/((F(nn)+F(rI)) if num<0 else lo)/L
+Eb=F(-((-e*10**9).__floor__()),10**9)                # outward to 9 decimals
+assert Eb>=e
+print(f'{Lx}x{Ly} open cluster, (N_up,N_dn)={up_dn[0]}, U={U}: norm {nn!r} +- {rI:.2e}, <H> {hh!r} +- {rH:.2e}; isometry defect <= {gmax:.2e}; {ops} block products, {time.time()-t0:.0f} s')
+n=F(N,L)
+print(f'ACCEPTED: e({n}) <= {float(Eb):.9f}'); print(json.dumps(dict(valid=True,n=str(n),U=U,e_upper=str(Eb),e_upper_float=float(Eb),cluster=[Lx,Ly],N=N)))
+~~~~
+
+### 2026-12-24T18:51:42Z tool call: Bash
+
+~~~~
+O=WORKDIR/v6/repo; cd $O; sed -n 150,241p H13-energy-bounds/upper/check_upper_seam.py | cut -c1-420; echo; cat WORKDIR/work/H13/review/ab/own_n1.log WORKDIR/work/H13/review/ab/run_n1.log
+~~~~
+
+### 2026-12-24T18:51:43Z tool call: Bash
+
+~~~~
+O=WORKDIR/v6/repo; cd $O; echo "== lower/check_lower.py"; sed -n 53,120p H13-energy-bounds/lower/check_lower.py | cut -c1-300; echo "== check_sos"; grep -nE '\bmax\(|\bmin\(|float\(|\.max\(|\.min\(|sab|inf|nan' H13-energy-bounds/lower/check_sos.py | cut -c1-300
+~~~~
+
+### 2026-12-24T18:51:44Z tool call: Bash
+
+~~~~
+O=WORKDIR/v6/repo; cd $O; git show HEAD:H12-certified-4x4-energy/check.py > /dev/null; git diff H12-certified-4x4-energy/check.py | head -40; grep -nE '\bmax\(|\bmin\(|\.max\(|\.min\(|isfinite|nan|< |> |<= |>= ' H12-certified-4x4-energy/check.py | cut -c1-240 | sed -n 1,140p
+~~~~
+
+### 2026-12-24T18:51:44Z output
+
+~~~~
+if rf.shape!=(1,1) or not 1e-3<abs(float(rf[0,0]))<1e3: fail('the state in the file is zero or far from normalised')
+if not np.isfinite([nn,hh,rI,rH,gmax]).all(): fail('not a finite number')
+if Ly<3 or F(nn)-F(rI)<=F(1,2) or abs(nn-1)+rI>1e-6: print('REJECTED: cluster too narrow or norm not close to 1'); sys.exit(1)
+# ---- right environments, bounded in trace norm: R[i] is the exact sum over the sites i..L-1 up to rR[i]
+R=[None]*(L+1); rR=[0.]*(L+1); R[L]={k:np.ones((1,1)) for k in Ll}; tn=lambda M,e:sqrt(min(M.shape))*e*(1+1e-9)
+for i in range(L-1,-1,-1):
+  D={};E={}
+  for s in range(4):
+    for t,B in AA[i][s].items():
+      if t not in R[i+1]: continue
+      k=(t[0]-chg[s][0],t[1]-chg[s][1]); Y=B@R[i+1][t]; M=Y@B.T; f=FF[i][s,t]
+      acc(D,E,k,M,gam(B.shape[1])*(fro(R[i+1][t])*f*sqrt(GG[i])+fro(Y)*f))
+  R[i]=D; rR[i]=(GG[i]*rR[i+1]+sum(tn(D[k],e) for k,e in E.items()))*SAFE
+trR=[sum(float(np.trace(M)) for M in r.values())*(1+1e-9)+e for r,e in zip(R,rR)]          # trace norm of the exact (positive) matrices
+# ---- two-site matrices D[s1,s2;t1,t2] = <E^i_{s1 t1} (string) E^j_{s2 t2}> = <psi| |s1 s2><t1 t2| |psi> in the ordered basis of the sites i<j
+def rdm(i,j):
+  D=np.zeros((4,)*4); rad=0.
+  for s1 in range(4):
+    for t1 in range(s1,4):
+      X={};E={}; odd=(sum(chg[s1])+sum(chg[t1]))%2; A=AA[i]; g=GG[i]
+      for tau,B in A[s1].items():
+        k=(tau[0]-chg[s1][0],tau[1]-chg[s1][1]); t=(k[0]+chg[t1][0],k[1]+chg[t1][1])
+        if t in A[t1] and k in LI[i]:
+          x=LI[i][k]; Y=x@A[t1][t]; acc(X,E,(tau,t),B.T@Y,gam(x.shape[1])*fro(x)*FF[i][t1,t]*sqrt(g)+gam(B.shape[0])*FF[i][s1,tau]*fro(Y))
+      r=(g*RI[i]+tot(E))*SAFE
+      for m in range(i+1,j):
+        A=AA[m]; g=GG[m]; Z={};E={}
+        for (a,b),x in X.items():
+          for s in range(4):
+            a2=(a[0]+chg[s][0],a[1]+chg[s][1]); b2=(b[0]+chg[s][0],b[1]+chg[s][1])
+            if a2 in A[s] and b2 in A[s]:
+              Y=x@A[s][b2]; v=A[s][a2].T@Y; acc(Z,E,(a2,b2),-v if odd and s in(1,2) else v,gam(x.shape[1])*fro(x)*FF[m][s,b2]*sqrt(g)+gam(x.shape[0])*FF[m][s,a2]*fro(Y))
+        X=Z; r=(g*r+tot(E))*SAFE
+      A=AA[j]; g=GG[j]; opn=1.0
+      for m in range(j+1): opn*=GG[m]*(1+1e-12)
+      for s2 in range(4):
+        for t2 in range(4):
+          if any(chg[s1][q]+chg[s2][q]!=chg[t1][q]+chg[t2][q] for q in(0,1)): continue
+          v=0.; e=0.; cnt=0
+          for (a,b),x in X.items():
+            a2=(a[0]+chg[s2][0],a[1]+chg[s2][1])
+            if a2 in A[s2] and a2 in A[t2] and a2 in R[j+1]:
+              Y=x@A[t2][a2]; M=A[s2][a2].T@Y; Q=R[j+1][a2]; w=float((M*Q.T).sum()); fM=fro(M); fQ=fro(Q); v+=w; cnt+=1
+              e+=(gam(x.shape[1])*fro
+[... 4360 characters omitted ...]
+ithout gates: -0.467078049520, electrons 16.0000000000, doublons/site 0.04695006  t=0 s
+dens_n1.npz: exchanged 0, width 4, cell 16 sites, largest sector 41, states 300, isometry 1.3e-15, t=0 s
+fixed point, trace norm 5.603680522614043e-16 trace 1.0000000000000007
+without gates: -0.467078049520, electrons 16.0000000000, doublons/site 0.04695006  t=0 s
+  plaquette 0: traces 1.000000000000 1.000000000000 1.000000000000 1.000000000000  t=1 s
+  plaquette 1: traces 1.000000000000 1.000000000000 1.000000000000 1.000000000000  t=2 s
+exchange 0: gates change per site -0.050652170977   energy per site -0.517730220497   t=2 s
+[2.26 s wall, peak 91144 kB]
+exit 0
+width 4, cell 4 columns, states 300, isometry defect <= 3.9e-15   0 s
+fixed point: |T(rho) - rho|_1 <= 7.2e-13   0 s
+one cell without gates: energy per site -0.467078050 +- 1.1e-11, electrons 16.000000000   1 s
+columns 0, 1: density matrices, error <= 5.6e-11   11 s
+columns 2, 3: density matrices, error <= 5.7e-11   24 s
+gates: change per site -0.050652171, orthogonality defect 8.6e-12
+errors per site (segments of 160000 cells): strip 1.1e-11, dressed part 7.1e-08, left end 4.9e-07, fixed point 2.7e-06, segment ends 9.4e-06, density 2.7e-06
+energy per site -0.517730220
+PROVED: energy per site at density 16/16 <= -0.517714   (24 s)
+[24.22 s wall, peak 91600 kB]
+exit 0
+~~~~
+
+### 2026-12-24T18:51:44Z output
+
+~~~~
+== lower/check_lower.py
+def configs(k):
+  st=[sum(1<<i for i in t) for t in itertools.combinations(range(L),k)]; return st,{a:i for i,a in enumerate(st)}
+def single(k):
+  """one spin species, k electrons: hopping matrix sum_b w_b K_b, occupations, reflections (integers)"""
+  st,ix=configs(k); d=len(st); R,C,V=[],[],[]
+  for col,a in enumerate(st):
+    for (i,j) in bonds:
+      for p,q in((i,j),(j,i)):                       # c+_p c_q |a>, |a> = prod_{increasing i} c+_i |0>
+        if a>>q&1 and not a>>p&1:
+          b=a^(1<<q); s=bin(a&((1<<q)-1)).count('1')+bin(b&((1<<p)-1)).count('1'); R.append(ix[b|1<<p]);C.append(col);V.append((-1)**s*w[(i,j)])
+  T=sp.csr_matrix((np.array(V,dtype=np.int64),(R,C)),shape=(d,d),dtype=np.int64); occ=np.array([[a>>i&1 for i in range(L)] for a in st],dtype=np.int64).reshape(d,L)
+  refl=[]
+  for f in(lambda x,y:site(Lx-1-x,y),lambda x,y:site(x,Ly-1-y)):
+    r=[];sg=[]
+    for a in st:
+      im=[f(*divmod(i,Ly)) for i in range(L) if a>>i&1]; inv=sum(im[p]>im[q] for p in range(len(im)) for q in range(p+1,len(im)))
+      r.append(ix[sum(1<<i for i in im)]); sg.append((-1)**inv)
+    refl.append(sp.csr_matrix((np.array(sg,dtype=np.int64),(r,range(d))),shape=(d,d)))
+  return T,occ,refl
+def dominated(C,D,delta,s):
+  """prove that the integer matrix C (units 1/Q) is >= 0;  D = diagonal of P^T P"""
+  m=C.shape[0]; A=C.toarray().astype(np.float64)/Q; A[np.arange(m),np.arange(m)]-=delta*D
+  try: R=sl.cholesky(A,lower=False,overwrite_a=True,check_finite=False)
+  except sl.LinAlgError: return None
+  R=np.rint(np.triu(R)*2.0**s); nrm=np.einsum('ij,ij->j',R,R)
+  if not nrm.max()*(1+1e-9)<2.0**53 or int(abs(C).max())*2**(2*s-20)>=2**52: fail('integer range')       # a NaN in R fails here
+  off=np.zeros(m); dia=np.zeros(m); Cc=C.tocsc(); scale=2.0**(2*s-20); B=1024
+  for a in range(0,m,B):
+    J=slice(a,min(m,a+B)); G=R[:J.stop,:J.stop].T@R[:J.stop,J]                       # exact: rows 0..J.stop
+    E=Cc[:J.stop,J].toarray().astype(np.float64)*scale-G; k=np.arange(J.start,J.stop); dia[J]=E[k,k-J.start]; E[k,k-J.start]=0
+    X=np.abs(E)                                                                      # integers; sums stay below 2^53 (checked)
+    if not X.max(initial=0)*m<2.0**52: fail('integer range')
+    off[J]+=X.sum(0); off[:J.start]+=X[:J.start].sum(1)
+  return (dia-off).min()/2.0**(2*s)
+s0=c.get('s',23); delta=c['delta']; worst=9; t0=time.time(); spc={}
+for N in range(2*L+1):
+  nu,nd=(N+1)//2,N//2
+  for k in(nu,nd):
+    if k not in spc: spc[k]=single(k)
+  (Tu,ou,Ru),(Td,od,Rd)=spc[nu],spc[nd]; du,dd=len(ou),len(od); D=du*dd
+  dg=np.zeros((du,dd),dtype=np.int64)
+  for i in range(L): dg+=u[i]*U*np
+[... 2457 characters omitted ...]
+(abs(float(Xh[i,j]))+2.**30)*64
+134:            if sab>=2.**62: return -3.                       # tested before the integer products; |co|<=2^10, so f is exact
+136:            if e: return -float(e)                             # 1 range, 2 table full
+137:  return sab
+177:ops=text('ops'); lam=text('lam'); sab=1e3*2.0**30*(8+U); nsq=0                # sab bounds the sums of |h| and of |l| in the table
+215:  sab=block(tab,cnt,G,I6(gs),I6([ch[g] for g in gs]),I6(ptr),I6(co),I6(kk),I6(PP),I6(ll),I6(QQ),Xh,Xl,sab)
+216:  if sab==-1: fail('operator range too large for the encoding')
+217:  if sab==-2: fail('hash table full')
+218:  if sab==-3: fail('integer range')
+230:  sab+=abs(v)*(1+U)*2.**13                                    # at most 32 hopping and 2 interaction products per site, 6 sites, at most 4 contraction patterns each
+231:  if sab>=2.0**62: fail('integer range')
+282:    k=max(r); f=r.pop(k)
+292:  if r: k=max(r); f=r.pop(k); piv[k]={a:-b/f for a,b in r.items()}
+299:print(f'{len(rel)} spin relations; r_1 = {float(r1):.9f}, r_n = {float(rn):.9f} (chemical potential {float(rn)/2:.6f}), sum |r_m| = {float(l1):.3e} over {len(final)} monomials, t={time.time()-t0:.0f}s')
+300:print(f'ACCEPTED: e({n}) >= {float(eb):.8f} at U={U}'); print(json.dumps(dict(valid=True,n=str(n),U=U,e_lower=str(eb),e_lower_float=float(eb))))
+~~~~
+
+### 2026-12-24T18:51:44Z output
+
+~~~~
+diff --git a/H12-certified-4x4-energy/check.py b/H12-certified-4x4-energy/check.py
+index 20b8db9..0a6b1d6 100644
+--- a/H12-certified-4x4-energy/check.py
++++ b/H12-certified-4x4-energy/check.py
+@@ -36,7 +36,8 @@ def require(ok, what):
+ 
+ N, u = 16, 2.0 ** -53
+ gam = lambda k: k * u / (1 - k * u)                 # standard rounding constant
+-say = lambda *a: print(*a, flush=True)
++def say(*a):  # text from an input file cannot start a new line or move the cursor
++    print(*("".join(c if " " <= c <= "~" else f"\\x{ord(c):02x}" for c in str(x)) for x in a), flush=True)
+ 
+ 
+ # ------------------------------------------------------------------ one spin species on the 4-cube = 4x4 torus
+40:    print(*("".join(c if " " <= c <= "~" else f"\\x{ord(c):02x}" for c in str(x)) for x in a), flush=True)
+46:    return 1 - 2 * (np.bitwise_count(s & (((1 << hi) - 1) & ~((1 << (lo + 1)) - 1))).astype(np.int64) & 1)
+54:    site = lambda x, y: gray[x % 4] | gray[y % 4] << 2
+56:    cube = {frozenset((i, i ^ 1 << b)) for i in range(N) for b in range(4)}
+60:        require(all(-sum(w[k][x ^ 1 << b] for b in range(4)) == LEVEL[k] * w[k][x] for x in range(N)) and LEVEL[k] % 2 == 0, "one-particle levels")
+76:        s.n, s.conf = n, np.array(sorted(sum(1 << i for i in c) for c in combinations(range(N), n)), np.int64)
+78:        s.index = np.full(1 << N, -1, np.int64)
+83:                j = i ^ 1 << b                       # c+_j c_i
+84:                k = np.flatnonzero((s.conf >> i & 1) & ~(s.conf >> j) & 1)
+85:                fr.append(k), to.append(s.index[s.conf[k] ^ 1 << i ^ 1 << j]), sg.append(sgn_below(s.conf[k], min(i, j), max(i, j)))
+96:        """site permutation p on configurations: p|c> = sign |image>"""
+99:            on = s.conf >> i & 1
+100:            inv += on * np.bitwise_count(out >> (p[i] + 1)).astype(np.int64)
+101:            out |= on << p[i]
+107:    """site map x -> sigma(x) xor b, bit i of x moves to position sigma[i]"""
+108:    return tuple(sum((x >> i & 1) << sigma[i] for i in range(4)) ^ b for x in range(N))
+122:        flips = [(bitperm(e, 1 << i), 0, -1 if i < k else 1) for i in range(4)]
+131:            subs = [(f"{'+-'[x < 0]}{'+-'[y < 0]}", [(t(0, 1), x), (t(2, 3), y)]) for x in (1, -1) for y in (1, -1)]
+134:                out.append((f"k{k}:{name}:{'+-'[f < 0]}", flips + [(bitperm(s), 0, c) for s, c in g] + [(tuple(range(N)), 1, f)]))
+156:        flips = [(bitperm(e, 1 << i), 0, -1 if i < k else 1) for i in range(4)]
+179:        c, x = "+-"[f < 0], {k: dimension(sp, closure(g + [(tuple(range(N)), 1, f)])) for k, g in irrep_groups()}
+199:                if k < key:
+204:                    if chi[g] * sg[a, g] * s
+[... 5286 characters omitted ...]
+= c["U"] <= 64, "U is an integer from 1 to 64")
+773:    require(type(c["Kcut"]) is int and c["Kcut"] % 2 == 0 and -24 <= c["Kcut"] <= 0, "Kcut is an even integer from -24 to 0")
+777:        require(v.denominator & (v.denominator - 1) == 0 and v.denominator <= 1024 and abs(v) <= 64, "thresholds have denominator 2^k <= 1024")
+778:    require(max(Fr(c["z"]), Fr(c["nu"])) < Fr(c["e1"]) < c["U"] + c["Kcut"] + 2, "z, nu < e1 < U + Kcut + 2")
+779:    require(type(c["tau"]) is list and 1 <= len(c["tau"]) <= 10 and all(type(t) is float and math.isfinite(t) and 0 < t <= 1 for t in c["tau"]), "shifts tau in (0, 1]")
+783:    require(Fr(c["claim"][0]) <= Fr(c["claim"][1]), "claimed interval in order")
+818:    lo = min(lo, z)
+820:    bounds, claim = f"{dec(lo, 16, False)} <= E0 <= {dec(up, 16, True)}", [Fr(v) for v in c["claim"]]
+821:    require(claim[0] <= lo <= up <= claim[1], f"the claimed interval {c['claim']} does not follow, only {bounds}")
+824:    say(f"{low[2].shape[1]} Slater determinants per spin are exact eigenvectors of the hopping")
+830:    say("transformation rule of the Slater determinants verified for all 384 permutations")
+881:    say(f"CLAIM HOLDS: {c['claim'][0]} <= E0 <= {c['claim'][1]}")
+883:    say(f"per site: {dec(lo / N, 17, False)} <= E0/16 <= {dec(up / N, 17, True)}, width {float((up - lo) / N):.2e}")
+~~~~
+
+### 2026-12-24T18:52:41Z context limit reached
+
+~~~~
+The harness replaced the earlier conversation by a summary (left out here).
+~~~~
+
+### 2026-12-24T18:52:55Z tool call: Bash
+
+~~~~
+cd WORKDIR/work/H13/pack/H13-energy-bounds; for f in upper/check_upper_gates4.py strips/check_strips.py strips/check_strips_density.py; do echo "=== $f"; grep -nE '\bmax\(|\bmin\(|\.max\(|\.min\(|isfinite|not [^:]*[<>]|if [^:]*(<|>)' $f | cut -c1-330; done; echo; sed -n 55,82p upper/check_upper_gates4.py
+~~~~
+
+### 2026-12-24T18:52:55Z output
+
+~~~~
+<tool_use_error>This call has not run, because a message for you came first. Read it below, and make the call again if it still fits.</tool_use_error>
+~~~~
+
+### 2026-12-24T18:52:57Z tool call: Bash
+
+~~~~
+O=WORKDIR/v6/repo; cd $O; git status --short | head; git log --oneline | head -3; ls; for d in H03* H06* H16* H12*; do echo "== $d"; ls -la $d; done; for f in H03*/*.py H06*/*.py H16*/*.py H16*/*.c H03*/*/*.py; do [ -f $f ] && { echo "=== $f"; grep -nE '\bmax\(|\bmin\(|\.max\(|\.min\(|isfinite|isnan|float\(|fmax|fmin' $f | cut -c1-220; }; done
+~~~~
+
+### 2026-12-24T18:52:57Z output
+
+~~~~
+<tool_use_error>This call has not run, because a message for you came first. Read it below, and make the call again if it still fits.</tool_use_error>
+~~~~
+
+### 2026-12-24T18:52:57Z message from the lead agent
+
+~~~~
+To item 2: the author says that the old check_upper_gates4.py could not end in ACCEPTED with a NaN gate. The argument is in pack/H13-energy-bounds/log.md: entries of the gate are finite; an element of a^T a can be NaN only by overflow of a partial sum; then |a|^2 is so large that the computed norm is infinite; dH (line 212) contains fu*fu with a positive factor and is added for every column (line 228), so the total error is infinite or NaN; line 244 requires finite numbers. Please check these steps against the program as it is public now, with a file of your own that has finite but huge entries in the gate (and one with huge entries of mixed sign that cancel), not only with NaN entries. Form your own opinion before you read the log.
+~~~~
+
+### 2026-12-24T18:52:58Z agent
+
+~~~~
+The coordinator's point matches the test I had planned, so I'm re-running the reads and then building the forged gates.
+~~~~
+
+### 2026-12-24T18:53:00Z tool call: Bash
+
+~~~~
+cd WORKDIR/v6/repo; git show HEAD:H13-energy-bounds/upper/check_upper_gates4.py > HOME cd HOME sed -n 1,82p gates4_old.py | cut -c1-520
+~~~~
+
+### 2026-12-24T18:53:00Z tool call: Bash
+
+~~~~
+cd HOME sed -n 165,262p gates4_old.py | cut -c1-520; diff gates4_old.py ../../pack/H13-energy-bounds/upper/check_upper_gates4.py
+~~~~
+
+### 2026-12-24T18:53:02Z tool call: Bash
+
+~~~~
+cd WORKDIR/work/H13/pack/H13-energy-bounds; for f in strips/check_strips.py strips/check_strips_density.py; do echo "=== $f"; grep -nE '\bmax\(|\bmin\(|\.max\(|\.min\(|isfinite|not [^:]*[<>]|if [^:]*(<|>)' $f | cut -c1-330; done; ls -la upper | head -40; ls WORKDIR/work/H13/upper/m84* WORKDIR/v6/repo/H13-energy-bounds/upper
+~~~~
+
+### 2026-12-24T18:53:04Z tool call: Bash
+
+~~~~
+O=WORKDIR/v6/repo; cd $O; git status --short | head; git log --oneline | head -3; for d in H03* H06* H16* H12*; do echo "== $d"; ls $d; done; for f in $(git ls-files 'H03*' 'H06*' 'H16*' | grep -E '\.(py|c)$'); do echo "=== $f"; grep -nE '\bmax\(|\bmin\(|\.max\(|\.min\(|isfinite|isnan|float\(|fmax|fmin|double' $f | cut -c1-200; done
+~~~~
+
+### 2026-12-24T18:53:04Z output
+
+~~~~
+#!/usr/bin/env python3
+"""Rigorous upper bound on e(n) of the infinite square-lattice Hubbard model (t=1, U=8) from a matrix product state of an open Lx x 4
+cluster and one orthogonal gate per column on every seam between clusters.     usage: check_upper_gates4.py state.npz gates.npz
+
+Trial state.  Phi = product of copies of the cluster state psi on all translates of the cluster; Psi = (prod of gates) Phi.  The gate of
+column x acts on the four sites (x,2),(x,3) of a cluster and (x,0),(x,1) of the cluster above it, so the gates are disjoint and cover all
+sites.  It is a real matrix on the 256 states of these sites (ordered as listed) with matrix elements only between states of equal
+(N_up,N_dn).  The file gives its entries as integers times 2^-14; the program orthogonalises them in double precision to a matrix u.  The
+gate of the trial state is the exact orthogonal polar factor of u, which differs from u by at most |u^T u - 1| in operator norm.
+Evaluation.  Every term of H is dressed by one or two gates and its expectation value needs only four-site density matrices of psi
+(proof_gates4.md).  They are contracted in double precision with a proved error radius, as in check_upper.py.
+Rounding rules: |fl(PQ)-PQ|_F <= g_k |P|_F |Q|_F, g_k = k u/(1-k u); an elementwise product sum of n terms has error <= g_n |P|_F |Q|_F.
+"""
+import sys,json,time,numpy as np
+from fractions import Fraction as Fr
+from math import sqrt
+u=2.0**-53; SAFE=1.001; t0=time.time()
+gam=lambda k:(k+2)*u/(1-(k+2)*u)
+fro=lambda M:float(np.sqrt((M*M).sum()))*(1+1e-9)
+U=8
+def fail(m): print('REJECTED:',m); sys.exit(1)
+if not __debug__: fail('do not run with -O: assertions are part of the check')
+def malformed(t,v,tb): print(f'REJECTED: malformed file or failed assertion ({t.__name__}: {str(v)[:100]})')
+sys.excepthook=malformed                              # any exception, also a NaN met by Fraction, ends the program with exit code 1
+if len(sys.argv)!=3: fail('usage: check_upper_gates4.py state.npz gates.npz')
+# ---- input: integer arrays of fixed type and shape only
+z=np.load(sys.argv[1],allow_pickle=False)
+if sorted(z.files)!=sorted(['Lx','Ly','N','rec','body','big','exps']): fail('unexpected or repeated arrays')
+def scalar(k,hi):
+  a=z[k]
+  if a.dtype!=np.int64 or a.shape!=() or not 1<=int(a)<=hi: fail(f'{k} must be an integer in [1, {hi}]')
+  return int(a)
+Lx,Ly=scalar('Lx',256),scalar('Ly',16); L=Lx*Ly; N=scalar('N',2*L-1)
+if Ly!=4: fail('Ly must be 4')
+rec,body,big,ex=z['rec'],z['body'],z['big'],z['exps']
+if (rec.dtype,body.dtype,big.dtype,ex.dtype)!=(np.int16,np.int8,np.int32,np.int8) or (rec.ndim,body.ndim,big.ndim,ex.ndim)!=(2,1,1,1) or rec.shape[1]!
+[... 1449 characters omitted ...]
+.load(sys.argv[2],allow_pickle=False)
+if w.files!=['gates'] or w['gates'].dtype!=np.int16: fail('gates: arrays')
+qu=np.array([sum(chg[(k>>2*(3-j))&3][0] for j in range(4)) for k in range(256)]); qd=np.array([sum(chg[(k>>2*(3-j))&3][1] for j in range(4)) for k in range(256)])
+ri,rj=np.nonzero((qu[:,None]==qu[None])&(qd[:,None]==qd[None]))
+if w['gates'].shape!=(Lx,len(ri)): fail('gates: shape')
+gate=[];eta=0.
+for x in range(Lx):
+  a=np.zeros((256,256)); a[ri,rj]=w['gates'][x]*2.0**-14
+  for _ in range(5): a=a@(3*np.eye(256)-a.T@a)/2                             # Newton steps towards the polar factor
+  if not np.isfinite(a).all() or a[(qu[:,None]!=qu[None])|(qd[:,None]!=qd[None])].any(): fail('gate')
+  G=a.T@a; f=fro(a); eta=max(eta,fro(G-np.eye(256))+gam(256)*f*f+u*(fro(G)+16)); gate.append(a)
+if not eta<1e-8: fail('gate is not orthogonal')
+eta*=SAFE
+left={(0,0):1}; Ll=layout(left); Rf={(0,0):np.ones((1,1))}
+I={(0,0):np.ones((1,1))}; rI=0.; gmax=0.; AA=[]; GG=[]; FF=[]; RI=[]; LI=[]
+def acc(D,E,k,M,e):                                   # D[k]+=M ; error of the sum: one more rounding per addition
+  if k in D: D[k]=D[k]+M; E[k]=E[k]+e+u*fro(D[k])
+  else: D[k]=M; E[k]=e
+def tot(E): return sqrt(sum(e*e for e in E.values()))*SAFE   # block matrix with one block per row and per column sector
+for i in range(L):
+  right={}
+~~~~
+
+### 2026-12-24T18:53:04Z output
+
+~~~~
+      for t in range(4):
+        o={};E=0.
+        for (a2,b2),x in bl.items():
+          if a2 in A[s] and b2 in A[t]:
+            v,e=sandwich(A[s][a2].T,x,A[t][b2].T,FA[s,a2],FA[t,b2]); o[minus(a2,chg[s]),minus(b2,chg[t])]=v; E+=e*sqrt(min(v.shape))
+        if o: Y[(s,)+c,(t,)+d]=(o,(g*r+E)*SAFE)
+  return Y
+def rdm4(i1,i3):
+  X={((),()):({(k,k):M for k,M in LI[i1].items()},RI[i1])}; X=open_site(open_site(X,i1),i1+1)
+  for m in range(i1+2,i3): X=pass_site(X,m)
+  Z={((),()):({(k,k):M for k,M in R[i3+2].items()},rR[i3+2])}; Z=open_back(open_back(Z,i3+1),i3)
+  D=np.zeros((256,256)); rad=np.zeros((256,256)); groups={}
+  diag={c:sum(float(np.trace(M)) for M in bl.values())*(1+1e-9)+r for (c,d),(bl,r) in Z.items() if c==d}        # Z(c,c) >= 0: trace norm = trace
+  z1=lambda c,d:sqrt(diag[c]*diag[d])*SAFE if c in diag and d in diag else 0.           # Z(c,d) = M_c R M_d^T: |Z(c,d)|_1 <= (tr Z(c,c) tr Z(d,d))^(1/2)
+  for (c,d),(bl,r) in X.items(): groups.setdefault(minus(*next(iter(bl))),([],[]))[0].append((c,d))      # charge difference of bra and ket
+  for (c,d),(bl,r) in Z.items():
+    g=groups.get(minus(*next(iter(bl))))
+    if g: g[1].append((c,d))
+  num=lambda c:sum(chg[s][0]*16+chg[s][1] for s in c)
+  for g,(xs,zs) in groups.items():
+    if not zs: continue
+    shp={}
+    for S,ks in((X,xs),(Z,zs)):
+      for k in ks:
+        for q,M in S[k][0].items():
+          if shp.setdefault(q,M.shape)!=M.shape: fail('bond dimensions')
+    off={};n=0
+    for q in sorted(shp): off[q]=n; n+=shp[q][0]*shp[q][1]
+    def rows(S,ks):
+      W=np.zeros((len(ks),n))
+      for k,q in enumerate(ks):
+        for b,M in S[q][0].items(): W[k,off[b]:off[b]+M.size]=M.ravel()
+      return W,np.sqrt((W*W).sum(1))*(1+1e-9)
+    MX,fx=rows(X,xs); MZ,fz=rows(Z,zs); V=MX@MZ.T; rz1=np.array([z1(*q) for q in zs]); ex=np.array([X[q][1] for q in xs]); ez=np.array([Z[q][1] for q in zs])
+    E=gam(n)*np.outer(fx,fz)+ex[:,None]*rz1[None,:]+(Pmax+ex)[:,None]*ez[None,:]     # |tr XZ - tr X'Z'| <= |X-X'| |Z|_1 + |X'| |Z-Z'|_1
+    for k,(c,d) in enumerate(xs):
+      for l,(e,f) in enumerate(zs):
+        if num(c)+num(e)==num(d)+num(f): p=c[0]*64+c[1]*16+e[0]*4+e[1],d[0]*64+d[1]*16+f[0]*4+f[1]; D[p]=V[k,l]; rad[p]=E[k,l]
+  return D,(rad+2*(abs(nn-1)+rI)*(abs(D)+rad))*SAFE                          # radii of the elements of D/<psi|psi>; elements between different charges vanish
+# ---- local operators on four sites, ordered basis; F = u^T C u with an operator-norm radius dF
+au=np.array([[0,1,0,0],[0,0,0,0],[0,0,0,1],[0,0,0,0]]); ad=np.array([[0,0,1,0],[0,0,0,-1],[0,0,0,0],[0,0,0,0]]); p1=np.array([1,-1,-1,1])
+def mode(o,i):
+  r=np.eye(1,dtype=np.int64)
+  for j in 
+[... 3789 characters omitted ...]
+} open cluster, (N_up,N_dn)={fin}, U={U}: norm {nn!r} +- {rI:.2e}; isometry defect <= {gmax:.2e}; gates orthogonal to {eta:.1e}; largest radius of a density-matrix entry {rmax:.2e}')
+print(f'energy per cluster {total!r} +- {err:.2e} (terms inside a gate, bonds between two seams, bonds between columns: {part}), t={time.time()-t0:.0f} s')
+print(f'ACCEPTED: e({n}) <= {float(Eb):.9f}'); print(json.dumps(dict(valid=True,n=str(n),U=U,e_upper=str(Eb),e_upper_float=float(Eb),cluster=[Lx,Ly],N=N,parts=part)))
+21c21
+< def fail(m): print('REJECTED:',m); sys.exit(1)
+---
+> def fail(m): print('REJECTED:',ascii(str(m))[1:-1]); sys.exit(1)      # one line: text from the file cannot imitate a verdict
+23c23
+< def malformed(t,v,tb): print(f'REJECTED: malformed file or failed assertion ({t.__name__}: {str(v)[:100]})')
+---
+> def malformed(t,v,tb): print(f'REJECTED: malformed file or failed assertion ({t.__name__}: {ascii(str(v)[:100])})')
+72,73c72,73
+<   G=a.T@a; f=fro(a); eta=max(eta,fro(G-np.eye(256))+gam(256)*f*f+u*(fro(G)+16)); gate.append(a)
+< if not eta<1e-8: fail('gate is not orthogonal')
+---
+>   G=a.T@a; f=fro(a); d_=fro(G-np.eye(256))+gam(256)*f*f+u*(fro(G)+16); eta=max(eta,d_); gate.append(a)
+>   if not d_<1e-8: fail('gate is not orthogonal')                              # tested here and not after the loop: max drops a NaN
+~~~~
+
+### 2026-12-24T18:53:04Z output
+
+~~~~
+[entry withheld for now: it is about other work that is not published yet]
+~~~~
+
+### 2026-12-24T18:53:05Z output
+
+~~~~
+<persisted-output>
+Output too large (49.3KB). Full output saved to: HOME
+
+Preview (first 2KB):
+ M H12-certified-4x4-energy/check.py
+ M H12-certified-4x4-energy/log.md
+632f5d5 H6: T >= 0.25 in every sector (N_up, N_down); correct a bound in Section 1
+a80b5e8 H6: T >= 0.25 also at fixed N_up and N_down that differ by at most 1
+85afeec Add H6: pair correlations decay at least as fast as r^(-1/4) for T >= 0.25
+== H03-pair-order-ceiling
+README.md
+cert
+check_ceiling.py
+check_output.txt
+energy
+inputs.json
+inputs_exact.json
+inputs_seam.json
+lines.json
+log.md
+proof.md
+search
+tests
+trace
+[line removed: files of another block or project]
+README.md
+angular.py
+balanced.md
+cert
+check_dressed.py
+check_field.py
+check_output.txt
+check_output_field.txt
+log.md
+proof.md
+requirements.txt
+search
+test_data
+test_data_field
+test_dressed.py
+test_field.py
+test_output.txt
+test_output_field.txt
+trace
+== H16-charge-gap
+README.md
+cert_a.json
+cert_b.json
+cert_c.json
+check.py
+check_links.py
+check_output.txt
+conv.c
+convert_links.py
+ctx.c
+log.md
+proof.md
+search_beta.py
+search_links.c
+test_checker.py
+test_delta.py
+test_lemmas.py
+test_links.py
+test_reduction.py
+trace
+== H12-certified-4x4-energy
+README.md
+__pycache__
+cert
+cert_3up3down
+check.py
+check_output.txt
+crosscheck.py
+dense_n2.py
+log.md
+proof.md
+propose.py
+reject_output.txt
+search.py
+tests.py
+tests_output.txt
+tests_reject.py
+tests_retry.py
+trace
+verify.cpp
+verify_output.txt
+verify_reject.txt
+=== H03-pair-order-ceiling/check_ceiling.py
+63:  for i in range(k): mx=min(mx,P[i]>>6); my=min(my,(P[i]>>1)&31)
+64:  for i in range(l): mx=min(mx,Q[i]>>6); my=min(my,(Q[i]>>1)&31)
+127:          sab+=abs(float(f))*(abs(float(Xh[i,j]))+2.**30)*len(gs)*64.
+253:      if len({len(P)-len(Q) for P,Q in d})!=1 or max(map(abs,d.values()))>1024: fail('operator without a definite charge, zero, or too large')
+261:    if max(map(abs,co))>=2**20: fail('operator coefficient')
+354:      k=max(r); f=r.pop(k)
+364:    if r: k=max(r); f=r.pop(k); piv[k]={a:-b/f for a,b in r.items()}
+...
+</persisted-output>
+~~~~
+
+### 2026-12-24T18:53:38Z tool call: Bash
+
+~~~~
+cd HOME mkdir -p nan; cd nan; O=WORKDIR/v6/repo; cp $O/H13-energy-bounds/upper/m84_3e-4.npz .; cp ../gates4_old.py old.py; cp ../../../pack/H13-energy-bounds/upper/check_upper_gates4.py new.py; cat WORKDIR/v6/repo/H13-energy-bounds/upper/test_gates4.py | cut -c1-200 | head -60
+cat > forge.py <<'E'
+import numpy as np, sys
+Lx=8
+chg=[(0,0),(1,0),(0,1),(1,1)]
+qu=np.array([sum(chg[(k>>2*(3-j))&3][0] for j in range(4)) for k in range(256)]); qd=np.array([sum(chg[(k>>2*(3-j))&3][1] for j in range(4)) for k in range(256)])
+ri,rj=np.nonzero((qu[:,None]==qu[None])&(qd[:,None]==qd[None]))
+fro=lambda M:float(np.sqrt((M*M).sum()))*(1+1e-9)
+u=2.**-53; gam=lambda k:(k+2)*u/(1-(k+2)*u)
+def newton(a):
+  for _ in range(5): a=a@(3*np.eye(256)-a.T@a)/2
+  return a
+def info(a):
+  b=newton(a); fin=np.isfinite(b).all(); G=b.T@b; f=fro(b)
+  d=fro(G-np.eye(256))+gam(256)*f*f+u*(fro(G)+16)
+  return bool(fin),float(abs(b).max()),int(np.isnan(G).sum()),int(np.isinf(G).sum()),f,d
+idn=np.eye(256)
+def block(q,M):
+  a=idn.copy(); s=np.nonzero((qu==q[0])&(qd==q[1]))[0]; a[np.ix_(s,s)]=0; k=len(M); a[np.ix_(s[:k],s[:k])]=M; return a
+from scipy.linalg import hadamard
+H4=hadamard(4).astype(float); H16=hadamard(16).astype(float); H32=hadamard(32).astype(float)
+rng=np.random.default_rng(5)
+cases={}
+def put(name,a,cols):
+  g=np.zeros((Lx,len(ri)),np.int16); g[:]=np.rint(idn[ri,rj]*2**14)
+  v=np.rint(a*2**14); assert abs(v).max()<=32767,(name,abs(v).max())
+  for x in cols: g[x]=v[ri,rj]
+  aa=np.zeros((256,256)); aa[ri,rj]=g[cols[0]]*2.**-14
+  print(name,cols,'finite %s, max|a| %.2e, NaN in G %d, inf in G %d, |a|_F %.2e, d %s'%info(aa)); np.savez(name+'.npz',gates=g)
+# scan the scale of the signed block so that a stays finite and a^T a overflows
+def scan(q,M):
+  ok=[]
+  for s in np.arange(0.05,2,0.01):
+    if s*abs(M).max()>1.9998: break
+    a=np.rint(block(q,s*M)*2**14)/2**14
+    r=info(a)
+    if r[0] and r[2]: ok.append(s)
+  return ok
+np.seterr(all='ignore')
+for nm,q,M in(('had16',(2,2),H16),('had32',(2,2),H32),('rand36',(2,2),rng.choice([-1.,1.],(36,36))),('rand16',(1,1),rng.choice([-1.,1.],(16,16))),('had4x24',(1,2),np.kron(np.eye(6),H4))):
+  ok=scan(q,M); print(nm,'scales with finite gate and NaN in G:',(ok[0],ok[-1],len(ok)) if ok else None)
+  if ok:
+    put(nm+'_all',block(q,ok[len(ok)//2]*M),list(range(8))); put(nm+'_lo_last',block(q,ok[0]*M),[7]); put(nm+'_hi_first',block(q,ok[-1]*M),[0])
+# same sign: inf without NaN
+for s in np.arange(0.05,1.99,0.01):
+  a=np.rint(block((2,2),s*np.ones((16,16)))*2**14)/2**14; r=info(a)
+  if r[0] and r[3]: put('samesign',a,[3]); break
+E
+P=python; export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1; nice -n 10 $P forge.py
+~~~~
+
+### 2026-12-24T18:53:49Z output
+
+~~~~
+# independent check of check_upper_gates4.py: random states and random gates, clusters stacked in y as one explicit Fock-space vector.
+# usage: test_gates4.py            (three small cases; the vectors are built with fermion operators and signs of their own)
+import os,sys,subprocess,json,tempfile,numpy as np
+from scipy.linalg import expm,polar
+H=os.path.dirname(os.path.abspath(__file__))+'/'; T=tempfile.mkdtemp()+'/'; rng=np.random.default_rng(7)
+chg=[(0,0),(1,0),(0,1),(1,1)]; loc=np.array([[k>>2*(3-j)&3 for j in range(4)] for k in range(256)]); Q=np.array([[sum(chg[a][s] for a in r) for s in(0,1)] for r in loc])
+ri,rj=np.nonzero((Q[:,None]==Q[None]).all(2))
+def state(f,Lx,N,d):                                             # random reduced matrices with d copies of every multiplet
+  L=4*Lx; ok=lambda i,n,j:0<=n<=N and 0<=j<=min(i,L-i,n,N-n) and N-n<=2*(L-i) and n<=2*i and (n-j)%2==0
+  dim=lambda i,n,j:1 if i in(0,L) else d
+  rec=[];body=[];ex=[]
+  for i in range(L):
+    for nl in range(N+1):
+      for jl in range(N+1):
+        if not ok(i,nl,jl): continue
+        for ns,js in((0,0),(1,1),(2,0)):
+          for jr in {abs(jl-js),jl+js}:
+            if ok(i+1,nl+ns,jr): a,b=dim(i,nl,jl),dim(i+1,nl+ns,jr); rec.append([i,nl,jl,ns,js,nl+ns,jr,a,b]); body.append(rng.integers(-127,128,a*b)); ex.append(rng.integers(-8,-5,b))
+  for k in range(2):                                             # second pass: scale the last matrices so that the norm is close to 1
+    np.savez(f,Lx=np.int64(Lx),Ly=np.int64(4),N=np.int64(N),rec=np.array(rec,np.int16),body=np.concatenate(body).astype(np.int8),big=np.zeros(0,np.int32),exps=np.concatenate(ex).astype(np.int8))
+    if k==0: e=int(round(np.log2(vector(f)[1]))); ex=[x-e if r[0]==L-1 else x for r,x in zip(rec,ex)]
+def gates(f,Lx,size):
+  o=[]
+  for x in range(Lx): a=np.zeros((256,256)); a[ri,rj]=rng.normal(size=len(ri)); a=a-a.T; o.append(np.rint(expm(size*a/np.linalg.norm(a,2))[ri,rj]*2**14).astype(np.int16))
+  np.savez(f,gates=np.array(o)); u=[]
+  for g in o: a=np.zeros((256,256)); a[ri,rj]=g/2.0**14; u.append(polar(a)[0])
+  return u
+def vector(f):                                                   # the expansion of test_upper.py
+  src=open(H+'test_upper.py').read(); src=src[:src.index('au=np.array')]; a=sys.argv; sys.argv=['',f]; g={}; exec(src,g); sys.argv=a; p=g['psi']; return p/np.sqrt(p@p),np.sqrt(p@p)
+# vectors are (codes, values), base-4 digits 0 empty, 1 up, 2 down, 3 = c+_up c+_down |0>, site 0 is the leading digit
+dig=lambda k,i:(k>>2*(n-1-i))&3
+odd=lambda a:((a==1)|(a==2)).astype(np.int64)
+def before(k,i,skip=()):                                         # parity of the electrons on
+[... 1358 characters omitted ...]
+==1; k,x=k[m],x[m]; sg=before(k,i)+(dig(k,i)&1 if s else 0); return k-((s+1)<<2*(n-1-i)),x*(1-2*(sg&1))
+  (k,x),(l,y)=ann(i,*v),ann(j,*v); p=np.minimum(np.searchsorted(l,k),len(l)-1); return float((x*y[p])[l[p]==k].sum())
+def docc(i,v): return float((v[1]**2)[dig(v[0],i)==3].sum())
+for Lx,N,copies,size,d in((1,4,3,1.2,3),(2,2,3,.9,3),(2,4,2,1.5,2)):
+  state(T+'s.npz',Lx,N,d); u=gates(T+'g.npz',Lx,size); psi=vector(T+'s.npz')[0]; L=4*Lx; n=copies*L; v=(np.zeros(1,np.int64),np.ones(1)); w=np.nonzero(psi)[0]
+  for c in range(copies): v=((v[0][:,None]*4**L+w[None]).ravel(),(v[1][:,None]*psi[w][None]).ravel())
+  site=lambda c,x,y:c%copies*L+4*x+y; E0=None
+  seams=range(copies if copies==3 else 1)                        # three clusters: ring, every term as on the infinite lattice; two clusters: one seam, without the bonds between two seams
+  for step in(0,1):
+    if step:
+      for c in seams:
+        for x in range(Lx): v=gate(u[x],[site(c,x,2),site(c,x,3),site(c+1,x,0),site(c+1,x,1)],v)
+had16 scales with finite gate and NaN in G: None
+had32 scales with finite gate and NaN in G: None
+rand36 scales with finite gate and NaN in G: None
+rand16 scales with finite gate and NaN in G: None
+had4x24 scales with finite gate and NaN in G: None
+samesign [3] finite True, max|a| 4.00e+155, NaN in G 0, inf in G 256, |a|_F inf, d inf
+~~~~
+
+### 2026-12-24T18:53:59Z tool call: Bash
+
+~~~~
+cd HOME P=python; export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1; cat > dbg.py <<'E'
+src=open('forge.py').read(); exec(src[:src.index("np.seterr")]); np.seterr(all='ignore')
+for q,M in(((2,2),H16),((2,2),H32),((2,2),rng.choice([-1.,1.],(36,36)))):
+  print('sector dim',((qu==q[0])&(qd==q[1])).sum(),'M',M.shape)
+  for s in(0.3,0.6,1.0,1.2,1.4,1.6,1.8,1.95):
+    b=np.rint(block(q,s*M)*2**14)/2**14; o=[]
+    for _ in range(5): G=b.T@b; b=b@(3*np.eye(256)-G)/2; o.append('%.1e'%abs(b).max())
+    print(s,o,info(np.rint(block(q,s*M)*2**14)/2**14))
+E
+nice -n 10 $P dbg.py
+~~~~
+
+### 2026-12-24T18:54:01Z output
+
+~~~~
+sector dim 36 M (16, 16)
+0.3 ['1.0e+00', '1.0e+00', '1.0e+00', '1.0e+00', '1.0e+00'] (True, 1.0, 0, 0, 15.362291511099508, 4.4721359594784795)
+0.6 ['1.0e+00', '3.3e+00', '2.8e+02', '1.8e+08', '4.6e+25'] (True, 4.574030545861113e+25, 0, 0, 7.318448880696191e+26, 1.338992349145244e+53)
+1.0 ['6.5e+00', '2.2e+03', '8.4e+10', '4.7e+33', '8.3e+101'] (True, 8.26850813810601e+101, 0, 0, 1.3229613034199228e+103, inf)
+1.2 ['1.2e+01', '1.4e+04', '2.1e+13', '7.9e+40', '3.9e+123'] (True, 3.922206024463031e+123, 0, 0, 6.275529645416379e+124, inf)
+1.4 ['2.0e+01', '6.3e+04', '2.0e+15', '6.0e+46', '1.7e+141'] (True, 1.7463677008143538e+141, 0, 0, 2.794188324097151e+142, inf)
+1.6 ['3.0e+01', '2.2e+05', '9.0e+16', '5.8e+51', '1.6e+156'] (True, 1.567585464493932e+156, 0, 256, inf, inf)
+1.8 ['4.4e+01', '6.8e+05', '2.5e+18', '1.3e+56', '1.6e+169'] (True, 1.6076362442636432e+169, 0, 256, inf, inf)
+1.95 ['5.6e+01', '1.4e+06', '2.4e+19', '1.1e+59', '9.4e+177'] (True, 9.407116904754188e+177, 0, 256, inf, inf)
+sector dim 36 M (32, 32)
+0.3 ['1.0e+00', '1.0e+00', '1.0e+00', '1.0e+00', '1.0e+00'] (True, 1.0, 0, 0, 15.082139251176754, 4.7751818485284465)
+0.6 ['2.6e+00', '2.6e+02', '2.9e+08', '4.0e+26', '1.0e+81'] (True, 1.0055033450464272e+81, 0, 0, 3.217610707366165e+82, inf)
+1.0 ['1.4e+01', '4.9e+04', '1.9e+15', '1.0e+47', '1.7e+142'] (True, 1.6997214143074207e+142, 0, 0, 5.439108531222854e+143, inf)
+1.2 ['2.6e+01', '2.8e+05', '3.4e+17', '6.2e+53', '3.7e+162'] (True, 3.722715440905205e+162, 0, 1024, inf, inf)
+1.4 ['4.2e+01', '1.2e+06', '2.6e+19', '2.7e+59', '3.1e+179'] (True, 3.052932824962328e+179, 0, 1024, inf, inf)
+1.6 ['6.3e+01', '4.0e+06', '1.0e+21', '1.8e+64', '9.7e+193'] (True, 9.667507296917646e+193, 0, 1024, inf, inf)
+1.8 ['9.1e+01', '1.2e+07', '2.7e+22', '3.1e+68', '5.0e+206'] (True, 4.965677568318375e+206, 0, 1024, inf, inf)
+1.95 ['1.2e+02', '2.5e+07', '2.4e+23', '2.3e+71', '2.0e+215'] (True, 1.9922480040984184e+215, 0, 1024, inf, inf)
+sector dim 36 M (36, 36)
+0.3 ['2.3e+00', '2.6e+02', '7.1e+08', '1.4e+28', '1.1e+86'] (True, 1.0556269483493022e+86, 0, 0, 9.36765298822247e+86, inf)
+0.6 ['2.1e+01', '2.6e+05', '6.7e+17', '1.2e+55', '6.2e+166'] (True, 6.161760553434968e+166, 0, 1296, inf, inf)
+1.0 ['1.0e+02', '3.0e+07', '9.3e+23', '3.2e+73', '1.3e+222'] (True, 1.3039673035460717e+222, 0, 1296, inf, inf)
+1.2 ['1.7e+02', '1.6e+08', '1.4e+26', '1.0e+80', '3.9e+241'] (True, 3.929019112496232e+241, 0, 1296, inf, inf)
+1.4 ['2.8e+02', '6.3e+08', '9.1e+27', '3.0e+85', '1.0e+258'] (True, 1.0120053869154484e+258, 0, 1296, inf, inf)
+1.6 ['4.1e+02', '2.1e+09', '3.4e+29', '1.6e+90', '1.5e+272'] (True, 1.533363478911812e+272, 0, 1296, inf, inf)
+1.8 ['5.9e+02', '6.1e+09', '8.4e+30', '2.3e+94', '4.8e+284'] (True, 4.780468564760757e+284, 0, 1296, inf, inf)
+1.95 ['7.5e+02', '1.3e+10', '7.3e+31', '1.5e+97', '1.5e+293'] (True, 1.4554716095376532e+293, 0, 1296, inf, inf)
+~~~~
+
+### 2026-12-24T18:54:12Z tool call: Bash
+
+~~~~
+cd HOME P=python; export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1; for k in Haswell SkylakeX Zen Sandybridge Nehalem Prescott; do echo "== $k"; OPENBLAS_CORETYPE=$k nice -n 10 $P - <<'E'
+import ctypes,glob,numpy as np
+try:
+  from threadpoolctl import threadpool_info; print([ (d['internal_api'],d.get('architecture'),d['version']) for d in threadpool_info()])
+except Exception as e: print(e)
+E
+OPENBLAS_CORETYPE=$k nice -n 10 $P dbg.py | grep -E '^(1.6|1.95)' | sed 's/\[.*\]//'; done
+~~~~
+
+### 2026-12-24T18:54:22Z output
+
+~~~~
+== Haswell
+No module named 'threadpoolctl'
+1.6  (True, 1.567585464493932e+156, 0, 256, inf, inf)
+1.95  (True, 9.407116904754188e+177, 0, 256, inf, inf)
+1.6  (True, 9.667507296917646e+193, 0, 1024, inf, inf)
+1.95  (True, 1.9922480040984184e+215, 0, 1024, inf, inf)
+1.6  (True, 1.533363478911812e+272, 0, 1296, inf, inf)
+1.95  (True, 1.4554716095376532e+293, 0, 1296, inf, inf)
+== SkylakeX
+No module named 'threadpoolctl'
+== Zen
+No module named 'threadpoolctl'
+1.6  (True, 1.567585464493932e+156, 0, 256, inf, inf)
+1.95  (True, 9.407116904754188e+177, 0, 256, inf, inf)
+1.6  (True, 9.667507296917646e+193, 0, 1024, inf, inf)
+1.95  (True, 1.9922480040984184e+215, 0, 1024, inf, inf)
+1.6  (True, 1.533363478911812e+272, 0, 1296, inf, inf)
+1.95  (True, 1.4554716095376532e+293, 0, 1296, inf, inf)
+== Sandybridge
+No module named 'threadpoolctl'
+1.6  (True, 1.5675854644939118e+156, 240, 16, inf, nan)
+1.95  (True, 9.40711690475419e+177, 240, 16, inf, nan)
+1.6  (True, 9.66750729691764e+193, 992, 32, inf, nan)
+1.95  (True, 1.992248004098414e+215, 992, 32, inf, nan)
+1.6  (True, 1.533363478911811e+272, 0, 1296, inf, inf)
+1.95  (True, 1.455471609537652e+293, 0, 1296, inf, inf)
+== Nehalem
+No module named 'threadpoolctl'
+1.6  (True, 1.5675854644939118e+156, 240, 16, inf, nan)
+1.95  (True, 9.40711690475419e+177, 240, 16, inf, nan)
+1.6  (True, 9.66750729691764e+193, 992, 32, inf, nan)
+1.95  (True, 1.992248004098414e+215, 992, 32, inf, nan)
+1.6  (True, 1.533363478911811e+272, 0, 1296, inf, inf)
+1.95  (True, 1.455471609537652e+293, 0, 1296, inf, inf)
+== Prescott
+No module named 'threadpoolctl'
+1.6  (True, 1.5675854644939118e+156, 240, 16, inf, nan)
+1.95  (True, 9.40711690475419e+177, 240, 16, inf, nan)
+1.6  (True, 9.667507296917669e+193, 992, 32, inf, nan)
+1.95  (True, 1.992248004098415e+215, 992, 32, inf, nan)
+1.6  (True, 1.5333634789118107e+272, 0, 1296, inf, inf)
+1.95  (True, 1.4554716095376524e+293, 0, 1296, inf, inf)
+~~~~
+
+### 2026-12-24T18:54:29Z tool call: Bash
+
+~~~~
+cd HOME P=python; export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1; cat > mk.py <<'E'
+src=open('forge.py').read(); exec(src[:src.index("np.seterr")]); np.seterr(all='ignore')
+put('id',idn,[0]); put('nan_all',block((2,2),1.6*H16),list(range(8))); put('nan_first',block((2,2),1.6*H16),[0]); put('nan_last',block((2,2),1.95*H32),[7]); put('nan_mid2',block((1,1),1.9*H16),[3,4])
+put('fin_mid',block((2,2),.6*H16),[3]); put('samesign',block((2,2),1.6*np.ones((16,16))),[3])
+E
+OPENBLAS_CORETYPE=Nehalem nice -n 10 $P mk.py
+sed "s/^if not eta<1e-8: fail('gate is not orthogonal')/print('INSTR eta',eta,'NaN in a^T a per gate',[int(np.isnan(b.T@b).sum()) for b in gate],'largest |a|',max(abs(b).max() for b in gate))\n&/; s/^if not np.isfinite(\[total,err,rmax\]).all(): fail/print('INSTR total',total,'err',err,'rmax',rmax,'fu',fu,'dF',dF,'dH',dH)\n&/" old.py > old_i.py; diff old.py old_i.py | cut -c1-200
+/usr/bin/time -f "%e s %M kB" nice -n 10 $P old_i.py m84_3e-4.npz id.npz
+~~~~
+
+### 2026-12-24T18:55:26Z output
+
+~~~~
+id [0] finite True, max|a| 1.00e+00, NaN in G 0, inf in G 0, |a|_F 1.60e+01, d 7.336353761390624e-12
+nan_all [0, 1, 2, 3, 4, 5, 6, 7] finite True, max|a| 1.57e+156, NaN in G 240, inf in G 16, |a|_F inf, d nan
+nan_first [0] finite True, max|a| 1.57e+156, NaN in G 240, inf in G 16, |a|_F inf, d nan
+nan_last [7] finite True, max|a| 1.99e+215, NaN in G 992, inf in G 32, |a|_F inf, d nan
+nan_mid2 [3, 4] finite True, max|a| 1.37e+175, NaN in G 240, inf in G 16, |a|_F inf, d nan
+fin_mid [3] finite True, max|a| 4.57e+25, NaN in G 0, inf in G 0, |a|_F 7.32e+26, d 1.3389923491452505e+53
+samesign [3] finite True, max|a| 2.57e+304, NaN in G 0, inf in G 256, |a|_F inf, d inf
+72a73
+> print('INSTR eta',eta,'NaN in a^T a per gate',[int(np.isnan(b.T@b).sum()) for b in gate],'largest |a|',max(abs(b).max() for b in gate))
+243a245
+> print('INSTR total',total,'err',err,'rmax',rmax,'fu',fu,'dF',dF,'dH',dH)
+INSTR eta 7.336353761390624e-12 NaN in a^T a per gate [0, 0, 0, 0, 0, 0, 0, 0] largest |a| 1.0
+INSTR total -21.21056881917551 err 2.5564415693721834e-06 rmax 9.853776063754694e-11 fu 16.000000016 dF 2.9382335308103824e-11 dH 2.9893194854683036e-09
+8x4 open cluster, (N_up,N_dn)=(14, 14), U=8: norm 0.9999999999999982 +- 1.62e-10; isometry defect <= 1.49e-12; gates orthogonal to 7.3e-12; largest radius of a density-matrix entry 9.85e-11
+energy per cluster -21.21056881917551 +- 2.56e-06 (terms inside a gate, bonds between two seams, bonds between columns: [0.2366131810980382, -4.902074702452392, -16.545107297821158]), t=56 s
+ACCEPTED: e(7/8) <= -0.662830195
+{"valid": true, "n": "7/8", "U": 8, "e_upper": "-132566039/200000000", "e_upper_float": -0.662830195, "cluster": [8, 4], "N": 28, "parts": [0.2366131810980382, -4.902074702452392, -16.545107297821158]}
+55.93 s 456216 kB
+~~~~
+
+### 2026-12-24T18:55:30Z tool call: Bash
+
+~~~~
+cd HOME H=HOME rm -rf msg t3; mkdir -p msg t3
+cp -r $H/pack/H13-energy-bounds/test_messages.py $H/pack/H13-energy-bounds/lower $H/pack/H13-energy-bounds/upper $H/pack/H13-energy-bounds/strips msg/ 2>/dev/null; rm -f msg/upper/x324*; du -sh msg; sed -n 1,60p msg/test_messages.py | cut -c1-260; ls $H/release2/lower | head -30; head -c 1500 $H/release2/lower/test_altered.py; ls $H/pack/H13-energy-bounds $H/pack/H13-energy-bounds/strips
+~~~~
+
+### 2026-12-24T18:55:35Z output
+
+~~~~
+8.5M	msg
+#!/usr/bin/env python3
+"""Text in a certificate must not be able to imitate a verdict.   usage: test_messages.py [other_directory_with_the_folders_lower_and_upper]
+Damaged files that contain the words of a verdict after a line break or after control characters of a terminal, in a text entry or in the type
+string of an array.  Required: exit code 1, one line of output that starts with REJECTED, printable ASCII only.
+The first version of the seven programs (commit 20f150f34713) printed such text unchanged and fails this test."""
+import sys,json,subprocess,os,tempfile,shutil,io,struct,zipfile,numpy as np
+H=os.path.dirname(os.path.abspath(__file__)); D=tempfile.mkdtemp(dir=H); CK=sys.argv[1] if len(sys.argv)>1 else H; bad=n=0; f=f'{D}/t.npz'
+def test(name,prog,*a):
+  global bad,n
+  r=subprocess.run([sys.executable,f'{CK}/{prog}',*a],capture_output=True); o=r.stdout; l=[x for x in o.split(b'\n') if x]; ok=r.returncode==1 and len(l)==1 and l[0].startswith(b'REJECTED: ') and all(32<=c<127 for c in l[0]); n+=1; bad+=not ok
+  print(f"{'' if ok else 'WRONG '}{os.path.basename(prog)}, {name}: exit code {r.returncode}, output {o.decode('ascii','backslashreplace').strip()[:170]!r}")
+def damage(src,key,s):                                                  # the array key gets a type string that contains s
+  h=("{'descr': 'i4,"+s.encode('unicode_escape').decode()+"', 'fortran_order': False, 'shape': (1,), }\n").encode('latin1'); z=np.load(src)
+  with zipfile.ZipFile(f,'w') as w:
+    for k in z.files:
+      if k!=key: b=io.BytesIO(); np.save(b,z[k]); w.writestr(k+'.npy',b.getvalue())
+    w.writestr(key+'.npy',b'\x93NUMPY\x01\x00'+struct.pack('<H',len(h))+h+bytes(8))
+  return f
+sep=dict([('line break','\n'),('carriage return','\r'),('line separator U+2028','\u2028'),('ESC [1G ESC [2K','\x1b[1G\x1b[2K'),('ESC E','\x1bE')]); V='ACCEPTED: e(7/8) >= -0.72 at U=8'
+c=json.load(open(f'{H}/lower/c23.json')); s0=dict(np.load(f'{H}/lower/sos_small_cert.npz')); m=json.loads(bytes(s0['meta']).decode())
+for k,s in sep.items():
+  json.dump({**c,'Lx':s+V},open(f'{D}/c.json','w')); test(f'{k} in Lx','lower/check_lower.py',f'{D}/c.json')
+  np.savez(f,**{**s0,'meta':np.frombuffer(json.dumps({**m,'table':s+V}).encode(),np.uint8)}); test(f'{k} in the size of the table','lower/check_sos.py',f)
+for k,s in sep.items():
+  if s.isascii():
+    test(f'{k} in a type string','lower/check_sos.py',damage(f'{H}/lower/sos_small_cert.npz','R0',s+V))
+    for prog,src,a in(('check_upper','m42',()),('check_upper_seam','m23',('9','100')),('check_upper_exact','m42_int',()),('check_upper_exact_par','m23_int',('9','100','all','1')),('check_upper_gates4','m84_3e-4',(f'
+[... 694 characters omitted ...]
+ity then reads h - E = (sum of squares) - 0.01 O_a+ O_a, and the checker puts the difference where it belongs.  For O_a = c_up it is 0.01 n_up with n_up = 7/16 exactly,
+   so the bound falls by 0.01 * 7/16 = 0.004375: -0.904708 -> -0.909083.
+2. "spin relation, multiplier changed by 0.01".  Every multiple of w([S+, B]) = 0 may be added.  The wrong multiplier leaves terms that do not cancel; they stay in the remainder,
+   and the checker subtracts the sum of the absolute values of their coefficients (every monomial has modulus at most 1).  Here three terms of 0.01 each: -0.904708 -> -0.934708.  (Numbers for s1.json.gz.)
+The checker computes E itself; the field "claimed" of the file is never used."""
+import sys,gzip,json,copy,subprocess,os,tempfile,numpy as np
+src=sys.argv[1]; d=tempfile.mkdtemp(dir=os.path.dirname(os.path.abspath(src))); here=os.path.dirname(os.path.abspath(__file__)); bad=0; skip=int(sys.argv[2]) if len(sys.argv)>2 else 0   # skip: number of cases left out at the start
+if src.endswith('.npz'): z=np.load(src,allow_pickle=HOME
+README.md
+bounds.json
+bounds_density.json
+check_output.txt
+density
+dmrg.py
+log.md
+lower
+proof.md
+proof_gates4.md
+sdp
+strips
+test_messages.py
+test_reject.py
+trace
+upper
+
+HOME
+check_strips.py
+check_strips_density.py
+proof.md
+test_altered.py
+w4_m300.npz
+w4_m800.npz
+w4_n1_m300.npz
+~~~~
+
+### 2026-12-24T18:55:43Z tool call: Bash
+
+~~~~
+cd HOME H=HOME O=WORKDIR/v6/repo; cp $H/pack/H13-energy-bounds/upper/x324_C600_gates4.npz msg/upper/
+mkdir -p oldp/lower oldp/upper; for f in lower/check_lower.py lower/check_sos.py upper/check_upper.py upper/check_upper_seam.py upper/check_upper_exact.py upper/check_upper_exact_par.py upper/check_upper_gates4.py; do git -C $O show HEAD:H13-energy-bounds/$f > oldp/$f; done
+cat > nan/run.sh <<'E'
+#!/bin/bash
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMBA_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
+P=python; R=HOME cd $R/nan
+( for k in Nehalem Haswell; do for g in nan_all nan_first nan_last nan_mid2 samesign fin_mid; do for p in old_i old new; do
+  [ $k = Haswell -a $p = old_i ] && continue; [ $p = old -a $g = nan_mid2 ] && continue
+  echo "### $k $p $g"; OPENBLAS_CORETYPE=$k $P -W ignore $p.py m84_3e-4.npz $g.npz 2>&1 | cut -c1-400; echo "exit ${PIPESTATUS[0]}"; done; done; done ) > nan.log 2>&1
+cd $R/msg; $P test_messages.py > ../msg_new.log 2>&1; echo "exit $?" >> ../msg_new.log; $P test_messages.py $R/oldp > ../msg_old.log 2>&1; echo "exit $?" >> ../msg_old.log
+cd $R/msg/strips; /usr/bin/time -f "%e s" $P test_altered.py > ../../strips_alt.log 2>&1; echo "exit $?" >> ../../strips_alt.log
+echo finished > $R/nan/done
+E
+sed -n 1,40p msg/strips/test_altered.py | cut -c1-300; cd PRIVATE_REPO systemd-run --user --unit=h13-review-nan --collect -d -p MemoryMax=2G -p MemorySwapMax=0 python3 compute/cores.py run -n 1 --label H13-review --wait -- bash HOME
+~~~~
+
+### 2026-12-24T18:55:44Z tool call: Bash
+
+~~~~
+cat HOME | grep -vE 'search/|^=== .*tests/' | cut -c1-210 | sed -n 38,330p | head -c 24000
+~~~~
+
+### 2026-12-24T18:55:45Z output
+
+~~~~
+"""Altered certificates of the upper bound: each must be rejected with a message, or give a bound that is not below the one of the unaltered file (tolerance 2e-6).   test_altered.py certificate.npz
+
+An altered file may be a valid certificate of its own, because the state is defined by the numbers in the file and the program computes its energy."""
+import sys,os,subprocess,tempfile,numpy as np
+src=sys.argv[1]; Z={k:v.astype(float) if v.dtype.kind=='f' or k=='data' else v for k,v in np.load(src,allow_pickle=False).items()}; here=os.path.dirname(os.path.abspath(__file__)); d=tempfile.mkdtemp(dir=os.path.dirname(os.path.abspath(src))); f=f'{d}/t.npz'; bad=0; cp=lambda:{k:v.copy() for k,v in 
+def run(z,name,want='',core=None,raw=None):                             # want: R rejected, '' rejected or a bound not below the true one
+  global bad
+  if raw is None: np.savez(f,**z)
+  else: open(f,'wb').write(raw)
+  r=subprocess.run([sys.executable,f'{here}/check_strips.py',f],capture_output=True,text=True,env=dict(os.environ,**({'OPENBLAS_CORETYPE':core} if core else {}))); l=[x for x in r.stdout.splitlines() if x.startswith(('PROVED','REJECTED'))]; l=l[-1] if l else ''
+  v=float(l.split('<=')[1].split()[0]) if l.startswith('PROVED') else None; last=r.stdout.strip().split('\n')[-1]; ok=bool(l) and last==l and r.returncode==(0 if v is not None else 1) and (v is None or (want=='' and v>=true-2e-6)); bad+=not ok; print(f"{'' if ok else 'UNEXPECTED '}{name}: {l or 'no 
+true=-9.; true=run(Z,'unchanged'); rh=[k for k in Z if k.startswith('rho')]; q=max(rh,key=lambda k:len(Z[k]))
+def alt(name,want='',core=None,**k):
+  z=cp()
+  for a,g in k.items():
+    a=q if a=='rho' else a
+    if callable(g): h=g(z[a]); z[a]=z[a] if h is None else h
+    else: z[a]=np.array(g)
+  run(z,name,want,core)
+def at(*i,v=None,add=None):
+  def g(x):
+    if add is not None: x[i]+=add
+    else: x[i]=v
+  return g
+def huge(a):                                                            # a forged gate that an earlier version of the checker accepted with one matrix kernel: two huge columns in the kernel of the hopping in the one-electron sector
+  def g(x):
+    k=[int(np.ravel_multi_index(p,(4,)*4)) for p in((1,0,0,0),(0,1,0,0),(0,0,1,0),(0,0,0,1))]; B=np.zeros((4,4)); B[:,0]=a*np.array([1,1,-1,-1]); B[:,1]=a*np.array([1,-1,1,-1]); x[0][np.ix_(k,k)]=B
+  return g
+for c in(None,'Nehalem','Haswell'): alt(f'forged gate with entries 1e160, kernel {c or "default"}','R',c,gates=huge(1e160))
+alt('forged gate with entries 1e3','R',gates=huge(1e3)); alt('gate times 1+1e-6','R',gates=lambda x:x*(1+1e-6)); alt('gate times 1e200','R',gates=lambda x:x*1e200); alt('gate element that ch
+[... 728 characters omitted ...]
+in units of the stored data (largest scale)
+alt('tensor element + 1e-3 or more','R',data=at(1000,add=1e-3*sc if sc>1 else 1e-3)); alt('one unit of the last digit',data=at(1000,add=1. if sc>1 else 1e-7)); alt('NaN in a tensor','R',data=at(77,v=np.nan)); alt('tensor element 1e200','R',data=at(77,v=1e200)); alt('data one short','R',data=lambda x
+alt('one block of rho times 1.001',rho=lambda x:x*1.001); alt('rho indefinite','R',rho=lambda x:x-1e-3*np.eye(len(x))); alt('NaN in rho','R',rho=at(0,0,v=np.nan)); alt('rho with entries 1e308',rho=lambda x:x*0+1e308); alt('rho of wrong size','R',rho=lambda x:x[:-1,:-1])
+z=cp(); [z.__setitem__(k,-z[k]) for k in rh]; run(z,'all of rho negative'); z=cp(); [z.__setitem__(k,np.eye(len(z[k]))) for k in rh]; run(z,'rho = unit matrix','R'); z=cp(); del z[q]; run(z,'a block of rho missing','R')
+alt('one electron more','R',nc=int(Z['nc'])+1); alt('odd shift','R',shift=1); alt('shift by two columns',shift=2); alt('spins not exchanged',flip=0); alt('flip = 2','R',flip=2); alt('W = 3','R',W=3); alt('W = 5','R',W=5); alt('W is a word','R',W='4'); alt('more than 32 columns','R',n=int(Z['n'])*9,n
+os.remove(f); os.rmdir(d); print('all as expected' if not bad else f'{bad} UNEXPECTED'); sys.exit(bool(bad))
+Running as unit: h13-review-nan.service; invocation ID: 302a06c464e94b97a88c135650b9eb78
+~~~~
+
+### 2026-12-24T18:55:45Z output
+
+~~~~
+[output withheld: it contains files of a private repository, notes or texts of papers]
+~~~~
+
+### 2026-12-24T18:55:55Z tool call: Bash
+
+~~~~
+O=WORKDIR/v6/repo; cd $O; sed -n 24,52p H13-energy-bounds/lower/check_lower.py | cut -c1-330; echo =====; sed -n 140,180p H13-energy-bounds/lower/check_sos.py | cut -c1-300; echo ==== H03; sed -n 116,135p H03-pair-order-ceiling/check_ceiling.py | cut -c1-240; grep -n "sab" H03-pair-order-ceiling/check_ceiling.py | cut -c1-260
+~~~~
+
+### 2026-12-24T18:55:56Z tool call: Bash
+
+~~~~
+[line removed: files of another block or project]
+~~~~
+
+### 2026-12-24T18:55:57Z tool call: Bash
+
+~~~~
+cat HOME 2>/dev/null | cut -c1-260
+~~~~
+
+### 2026-12-24T18:55:57Z output
+
+~~~~
+def fail(msg): print('REJECTED:',msg); sys.exit(1)
+if not __debug__: fail('do not run with -O: assertions are part of the check')
+def malformed(t,v,tb): print(f'REJECTED: malformed file or failed assertion ({t.__name__}: {str(v)[:100]})')
+sys.excepthook=malformed                                              # any exception ends the program with exit code 1
+def integer(x,lo,hi,what):
+  if type(x) is not int or not lo<=x<=hi: fail(f'{what} must be an integer in [{lo}, {hi}], got {str(x)[:40]}')
+  return x
+def constant(x): fail(f'{x} in the file')
+c=json.load(open(sys.argv[1]),parse_constant=constant)
+if type(c) is not dict or set(c)-{'s'}!={'Lx','Ly','U','n','denominator','w','u','mu','v','Lam','delta'}: fail('unexpected or missing entries')
+Lx,Ly=integer(c['Lx'],1,4,'Lx'),integer(c['Ly'],1,4,'Ly'); L=Lx*Ly; U=integer(c['U'],0,64,'U'); integer(c['denominator'],Q,Q,'denominator')
+if type(c['n']) is not str or not re.fullmatch(r'[0-9]{1,3}/[0-9]{1,3}',c['n']) or not 0<F(c['n'])<2: fail('density')
+n=F(c['n']); W=2**32                                                  # |weights| <= 2^32 : every entry of h and of P^T h P stays below 2^55
+for k in('w','v'):
+  if type(c[k]) is not list or any(type(b) is not list or len(b)!=3 for b in c[k]): fail('bond list')
+  for i,j,x in c[k]: integer(i,0,L-1,'site'); integer(j,0,L-1,'site'); integer(x,-W,W,'weight')
+for k in('u','mu'):
+  if type(c[k]) is not list or len(c[k])!=L: fail('index sets')
+  for x in c[k]: integer(x,-W,W,'weight')
+integer(c['Lam'],-W,W,'Lam'); integer(c.get('s',23),10,26,'s')
+if type(c['delta']) not in(int,float) or not 0<=c['delta']<1: fail('delta')
+site=lambda x,y:x*Ly+y
+hb=[(site(x,y),site(x+1,y)) for x in range(Lx-1) for y in range(Ly)]; vb=[(site(x,y),site(x,y+1)) for x in range(Lx) for y in range(Ly-1)]
+bonds=hb+vb; w={tuple(b[:2]):b[2] for b in c['w']}; v={tuple(b[:2]):b[2] for b in c['v']}; u=c['u']; mu=c['mu']; Lam=c['Lam']
+if sorted(w)!=sorted(bonds) or sorted(v)!=sorted(bonds) or len(c['w'])!=len(bonds) or len(c['v'])!=len(bonds): fail('index sets')
+if sum(w.values())!=2*Q: fail('bond weights do not sum to 2')
+if sum(u)!=Q: fail('U weights do not sum to 1')
+if sum(v.values())!=0: fail('density-density weights do not cancel')
+print('weights: sums exact; mu =',F(sum(mu),Q),' Lam =',F(Lam,Q))
+=====
+  k=0
+  while (a>>(9*(k+1)))>0: k+=1
+  for i in range(k): v=(a>>(9*(k-1-i)))&511; P[i]=(((v>>5)&15)*32+((v>>1)&15))*2+(v&1)
+  return k
+@nb.njit
+def canon(a,b,G):
+  """smallest code among the 32 images under D4, spin flip and h.c.; sign 0 if the monomial is minus itself"""
+  P=np.zeros(16,np.int64);Q=np.zeros(16,np.int64);A=np.zeros(16,np.int64);B=np.zeros(16,np.in
+[... 2667 characters omitted ...]
+       if sab>=2.**62: return -3.
+          for g in range(len(gs)):
+            for x in range(kk2[b]): P2[x]=tr(PP2[b,x],G,gs[g])
+            for x in range(ll2[b]): Q2[x]=tr(QQ2[b,x],G,gs[g])
+            if mul(tab,cnt,P1,k1,Q1,l1,P2,kk2[b],Q2,ll2[b],f*ch[j,g]*Xh[i,j],f*ch[j,g]*Xl[i,j]): return -1.
+      if cnt[0]*2>tab.shape[0]: return -2.
+  return sab
+@nb.njit
+115:def block(tab,cnt,G,gs,ch,ptr,co,kk,PP,ll,QQ,ptr2,co2,kk2,PP2,ll2,QQ2,Xh,Xl,wt,sab):
+127:          sab+=abs(float(f))*(abs(float(Xh[i,j]))+2.**30)*len(gs)*64.
+128:          if sab>=2.**62: return -3.
+134:  return sab
+238:  ops=text('ops'); lams=text('lam'); sab=0.; nsq=0; tabN=None
+285:    if kind==0: sab=block(tab,cnt,G,I6(gs),chi,*A,*A,Xh,Xl,n1,sab)
+289:      sab=block(tabH,cntH,G,I6(gs),chi,*A,*flat(O2),Xh,Xl,-n1,sab)          # H part of the ground-state condition
+291:      if sab>=0: sab=block(tabN,cntN,G,I6(gs),chi,*A,*A,Xh,Xl,I6(qs),sab)               # minus the N part of C
+292:    if sab==-1: fail('operator range too large for the encoding')
+293:    if sab==-2: fail('hash table full')
+294:    if sab==-3: fail('integer range')
+305:    sab+=abs(v)*(1+U)*2.**14; qA=len(P)-len(Q)                  # at most 32 hopping and 2 interaction products per site, 8 sites, at most 4 contraction patterns each
+306:    if sab>=2.0**62: fail('integer range')
+~~~~
+
+### 2026-12-24T18:55:57Z output
+
+~~~~
+  """subtract the commutators, reduce by spin rotations and return kappa = -r_1 + sum |r_m| and the second term"""
+  one=1<<(2*SH+QB); need(lam.shape==(len(ST),),'lam'); fin={}
+  for l,s in zip(lam.tolist(),ST):
+    for k,v in s.items(): res[k]-=l*v<<(SH+QB)
+  for k in range(len(mons)):
+    if res[k]:
+      for i,b in full[k].items(): fin[i]=fin.get(i,0)+b*res[k]
+  r1=F(fin.pop(ids[(),()],0))/one; tot=sum(abs(v) for v in fin.values())/one; return -r1+tot,float(tot)
+def square(z,name,e): R=vectors(z,name,e); need(R.shape[1]==1,'shape'); return contract(e['G'],gram(R[:,0])*QC,len(mons))
+def cell(fn,BL,ST,Q,full):
+  """returns the cell, a, [(T_c, kappa_c) for the corners], and the largest rest"""
+  z=np.load(fn,allow_pickle=False); T1,T2,m1,m2=finite(z,'cell',4); need(0<T1<T2 and m1<m2,'cell'); n=len(mons); a,res=start(z,Q)
+  B=ints(z,'eblocks',2); need(B.shape[1]==2 and len(B)<=5000,'blocks'); out=[]; mt=0.; low=m1<=-99     # without lower end: only operators that lower N, <B+B> >= 0 has the coefficient mu <= m2
+  for q,(b,x4) in enumerate(B.tolist()): need(0<=b<len(BL) and BL[b]['kind']=='eeb' and (BL[b]['ch']==1 or not low),'block')
+  for c,(T,m) in enumerate(((T1,m2),(T2,m2)) if low else ((T1,m1),(T1,m2),(T2,m1),(T2,m2))):
+    r=res.copy(); S=ints(z,f'blocks{c}',1); need(len(S)<=5000,'blocks')
+    for q,(b,x4) in enumerate(B.tolist()): r-=eeb(BL[b],vectors(z,f'E{q}',BL[b]),F(x4,4),T,m,n)
+    for q,b in enumerate(S.tolist()): need(0<=b<len(BL),'block'); r-=square(z,f'R{c}_{q}',BL[b])           # B+B >= 0 also for the operators of the energy-entropy blocks
+    k,tot=finish(r,ints(z,f'lam{c}',1),ST,full); out.append((T,k)); mt=max(mt,tot)
+  return (T1,T2,m1,m2),a,out,mt
+def folder(DIR):
+  ids.clear(); mons.clear(); memo.clear(); canon(((),())); BL,ST,Q=load_ops(DIR); full=spin_reduction(); print(f'{len(BL)} blocks, {len(mons)} moments, {sum(len(v)==1 and v.get(k)==1 for k,v in enumerate(full))} independent, t={time.time()-t0:.0f}s',flush=True); done=[]
+  for fn in sorted(glob.glob(os.path.join(DIR,'k_*.npz'))):
+    c,a,k,tot=cell(fn,BL,ST,Q,full); done.append((c,a,k)); print('T [%.12g,%.12g] mu [%s,%.12g]'%(c[0],c[1],'-inf' if c[2]<=-99 else '%.12g'%c[2],c[3]),'a = %d/4096'%a,'kappa <= '+' '.join(up(v) for _,v in k),'residual %.1e'%tot,'margin '+down(min(16*T/PI_HI-v for T,v in k),5),'t=%.0fs'%(time.time()-t0),flush=True)
+  return done
+AMAX=200                                                        # |a| <= 200/4096 = 0.0488, the range of the angular norm bound (angular.py)
+def verdict(done,norms=None):
+  """cover: one strip [T1,T2] with T2 >= 0.319, one amplitude, cells joining from mu = -infinity to mu = 4 (particle-ho
+[... 7409 characters omitted ...]
+e for the programs')
+71:    S=F(5,2)*(F(tot,1<<SH)+tail(M+1))-2*beta(1,0)               # >= sum_b beta(b)(n_b+1)/2
+77:    # |B|_inf > N: lower bound of T(B)/beta(B), and bounds of beta(B-v)/beta(B) for |v| <= m and |v| = 1
+78:    rho=F(N+1); lim=rho/2; assert N>=R0+1 and (lim-1)**2>2*R0*R0 and 2*K*K<=lim*lim and K>=R0
+84:    rest=40*4*C/(lim-F(1,2))**2                                 # 4C/(r-1/2)^2 >= sum_{|w|>r} C/|w|^4
+86:    m=sqrt_up(2)*W+1; assert rho-m>sqrt_up(2)*R0 and rho>2*m; rlo,rhi,slo,shi=1/(1+m/rho)**4,1/(1-m/rho)**4,1/(1+1/rho)**4,1/(1-1/rho)**4
+93:        for j in range(i+1): inp.append(ce(F(I[i,j],1<<(2*SH+1))+omit,Q60))
+94:    if max(inp)>=1<<63 or min(inp)<=-(1<<62) or ce(D,Q58)>=1<<62 or fl(far,Q58)>=1<<62 or ce(max(tab.values()),Q60)>Q60: die('a number is out of the range of ctx.c')
+102:    r=[l.split() for l in o if l]; assert [l[0] for l in r]==list('012345') and all(int(l[2])>0 for l in r)
+104:    name=[f'(C1) |B|_inf <= {BM}, all pairs of contexts','(C2) all contexts',f'(C1) {BM} < |B|_inf <= {N}, inequality (2)',f'(C1) |B|_inf > {N}, inequality (2)']
+106:    out(f'kernel recomputed at B = {pts}; sqrt2 sum beta(b)(n_b+1)/2 <= {float(r2u*S):.6f}')
+108:    out(f'      T(B)/beta(B) >= {float(far):.4f} for |B|_inf > {N}  (hop {float(hop):.5f}, near {float(near):.5f}, rest {float(rest):.5f})')
+~~~~
+
+### 2026-12-24T18:55:57Z output
+
+~~~~
+(Bash completed with no output)
+~~~~
+
+### 2026-12-24T18:56:01Z tool call: Bash
+
+~~~~
+O=WORKDIR/v6/repo; cd $O; sed -n 452,512p H12-certified-4x4-energy/check.py; echo ...; sed -n 625,760p H12-certified-4x4-energy/check.py
+~~~~
+
+### 2026-12-24T18:56:02Z tool call: Bash
+
+~~~~
+O=WORKDIR/v6/repo; cd $O; sed -n 766,885p H12-certified-4x4-energy/check.py; cat HOME | cut -c1-300
+~~~~
+
+### 2026-12-24T18:56:02Z output
+
+~~~~
+            s.dev.step(s.di, rn * rho, 2 * rn / de, r, d, x)
+            rho = rn
+        return x, k
+
+    def solve(s, rhs, q, tol=1e-7):
+        """rhs(): fresh float64 array holding the exact right-hand side times 2^q. Returns X, R = rhs - A X (exact)."""
+        xp, its = s.dev.xp, 0
+        R = rhs()
+        X = xp.zeros_like(R)
+        for t in (tol ** 0.5, tol ** 0.5):
+            x, k = s.cheb((R * 2.0 ** -q).astype(np.float32), t)
+            its += k
+            for a in range(0, len(X), 1 << 17):
+                X[a:a + (1 << 17)] += xp.rint(x[a:a + (1 << 17)].astype(np.float64) * 2.0 ** q)
+            del x
+            R = rhs()
+            s.dev.mul(s.M, X, R, -s.f, -s.dg64)
+        big = float(abs(X).max()) * (s.f * 56 + float(s.dg64.max())) + float(abs(R).max()) if len(X) else 0
+        require(big < 2.0 ** 52, "every partial sum is an exact integer")
+        s.its = its
+        return X, R
+
+
+def colnorm2(dev, om, R):
+    """upper bounds for sum_i om_i R_ij^2 (sums of fewer than 2^27 non-negative terms, any order)"""
+    return dev.norms(om, R).sum(0) * (1 + 1e-6)
+
+
+@nb.njit(cache=True, fastmath={"reassoc", "contract"})
+def _cholesky(A):
+    """in-place Cholesky factorization by inner products (sums may be reordered or fused); False if a pivot is not positive"""
+    n, B = len(A), 8
+    for i0 in range(0, n, B):
+        i1 = min(n, i0 + B)
+        for j in range(i1):
+            for i in range(max(i0, j), i1):
+                t = 0.0
+                for k in range(j):
+                    t += A[i, k] * A[j, k]
+                t = A[i, j] - t
+                if i > j:
+                    A[i, j] = t / A[j, j]
+                elif t > 0:
+                    A[j, j] = np.sqrt(t)
+                else:
+                    return False
+    return True
+
+
+def lower_eig(G, err, tau):
+    """[L5] a rigorous lower bound for the smallest eigenvalue of the exact symmetric matrix G*, |G*-G|_inf-norm <= err."""
+    n = len(G)
+    A = G.copy()
+    A[np.diag_indices(n)] -= tau
+    if not _cholesky(A):
+        return -np.inf
+    f2 = sum(float((np.tril(A[a:a + 512], a) ** 2).sum()) for a in range(0, n, 512))      # squared Frobenius norm of L
+    require(np.isfinite(f2), "finite factor")
+    return tau - 1.01 * (gam(n + 4) * (f2 + n * tau) + err)
+
+
+...
+    """[L3] H >= e1 on the part of the block with at least one doubly occupied site"""
+    xp, sp, n0 = dev.xp, B.sp, B.n0
+    gap = B.U + Kcut + 2 - e1                        # H - e1 >= gap on D>=1 orthogonal to the low states
+    require(gap > 0 and type(Kcut) is int and Kcut % 2 == 0, "gap above the cut; hopping levels are even integers")
+    (op, ku, kd, sg), size, nlo
+[... 4875 characters omitted ...]
+a)
+    say(f"  certified: Schur complement >= {lam:.5f}, needed > {delta:.2e} ->", "PASS" if log["pass"] else "FAIL")
+    return log["pass"]
+
+
+def temple(B, x, nu):
+    """[L6] exact rational Rayleigh quotient and Temple bound; x integer amplitudes on the block's representatives"""
+    require(x.ndim == 1 and x.dtype.kind == "i" and len(x) == B.n, "integer vector of the length of the block")
+    require(-2 ** 50 < int(x.min()) and int(x.max()) < 2 ** 50 and x.any(), "vector entries below 2^50, not all zero")
+    ptr, col = B.csr(0, B.n, 0, B.n)
+    x = [int(v) for v in x]
+    hx = _hop(ptr, col, np.array(x, np.int64))
+    hx = [int(a) + B.U * int(d) * v for a, d, v in zip(hx, B.D, x)]
+    om = [int(v) for v in B.om]
+    a = sum(w * v * v for w, v in zip(om, x))
+    b = sum(w * v * y for w, v, y in zip(om, x, hx))
+    c = sum(w * y * y for w, y in zip(om, hx))
+    rho, var = Fr(b, a), Fr(c, a) - Fr(b, a) ** 2
+    require(var >= 0 and rho < nu, "Rayleigh quotient below nu")
+    return rho - var / (nu - rho), rho, var
+
+
+@nb.njit(cache=True)
+def _hop(ptr, col, x):
+    y = np.zeros(len(ptr) - 1, np.int64)
+    for i in range(len(y)):
+        for k in range(ptr[i], ptr[i + 1]):
+            y[i] += -x[col[k] >> 1] if col[k] & 1 else x[col[k] >> 1]
+    return y
+
+
+def dec(x, d, up):
+    """decimal string rounded outward"""
+~~~~
+
+### 2026-12-24T18:56:02Z output
+
+~~~~
+def read_certificate(path):
+    """every assumption on the input is tested here (table in proof.md)"""
+    c = json.load(open(path))
+    require(type(c) is dict and set(c) == {"n", "U", "z", "nu", "e1", "Kcut", "tau", "ground_block", "vector", "claim"}, "certificate fields")
+    require(type(c["n"]) is int and 2 <= c["n"] <= 7, "2 to 7 electrons per spin")
+    require(type(c["U"]) is int and 1 <= c["U"] <= 64, "U is an integer from 1 to 64")
+    require(type(c["Kcut"]) is int and c["Kcut"] % 2 == 0 and -24 <= c["Kcut"] <= 0, "Kcut is an even integer from -24 to 0")
+    for k in ("z", "nu", "e1"):
+        require(type(c[k]) is str, "thresholds are strings")
+        v = Fr(c[k])
+        require(v.denominator & (v.denominator - 1) == 0 and v.denominator <= 1024 and abs(v) <= 64, "thresholds have denominator 2^k <= 1024")
+    require(max(Fr(c["z"]), Fr(c["nu"])) < Fr(c["e1"]) < c["U"] + c["Kcut"] + 2, "z, nu < e1 < U + Kcut + 2")
+    require(type(c["tau"]) is list and 1 <= len(c["tau"]) <= 10 and all(type(t) is float and math.isfinite(t) and 0 < t <= 1 for t in c["tau"]), "shifts tau in (0, 1]")
+    require(c["ground_block"] in [x for x, _ in blocks()], "name of the ground block")
+    require(type(c["vector"]) is str and c["vector"] == os.path.basename(c["vector"]), "vector file next to the certificate")
+    require(type(c["claim"]) is list and len(c["claim"]) == 2 and all(type(v) is str for v in c["claim"]), "claimed interval")
+    require(Fr(c["claim"][0]) <= Fr(c["claim"][1]), "claimed interval in order")
+    return c
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("certificate"), ap.add_argument("--log"), ap.add_argument("--only"), ap.add_argument("--cpu", action="store_true")
+    ap.add_argument("--quick", action="store_true")
+    ap.add_argument("--batch", type=int, default=64)
+    a = ap.parse_args()
+    try:
+        sys.exit(verify(a))
+    except Rejected as err:
+        say(f"NOT PROVED, refused: {err}")
+        sys.exit(1)
+
+
+def verify(a):
+    vector_dir = os.path.dirname(os.path.abspath(a.certificate))
+    c = read_certificate(a.certificate)
+    vector = os.path.join(vector_dir, c["vector"])
+    for f in (os.path.abspath(__file__), a.certificate, vector):
+        say(hashlib.sha256(open(f, "rb").read()).hexdigest(), os.path.basename(f))
+    n, U, ground = c["n"], c["U"], c["ground_block"]
+    say(f"periodic 4x4 lattice, t = 1, U = {U}, no diagonal hopping, {n} up + {n} down electrons")
+    check_lattice()
+    sp = Species(n)
+    par = dict(e1=Fr(c["e1"]), Kcut=c["Kcut"], tau=c["tau"])
+    z, nu = Fr(c["z"]), Fr(c["nu"])
+    dims, names = check_completeness(sp), [x for x, _ in blocks()]
+    r
+[... 2543 characters omitted ...]
+empt {attempt}:", log["error"])
+            B = None
+        log["pass"], log["seconds"] = passed[name], round(time.time() - t, 1)
+        say(f"  {log['seconds']} s")
+        if a.log:
+            open(a.log, "a").write(json.dumps(log) + "\n")
+    failed, missing = [x for x in names if passed.get(x) is False], [x for x in names if x not in passed]
+    if failed:
+        say("NOT PROVED, blocks failed:", *failed, "; not run:", *(missing or ["none"]))
+        return 1
+    if missing:
+        say("INCOMPLETE RUN, nothing is proved; blocks not run:", *missing)
+        say(f"IF they pass, {bounds}")
+        return 2
+    if resumed:
+        say(f"RESUMED RUN: {len(resumed)} blocks taken from the log, not proved by this run")
+        return 3
+    say(f"all 32 blocks passed in this run; exact lower bound {lo.numerator}/{lo.denominator}")
+    say(f"exact upper bound {up.numerator}/{up.denominator}")
+    if (n, U) != (7, 8):
+        say(f"TEST CASE, not the theorem: {n} up + {n} down electrons, U = {U}: {bounds}")
+        return 0
+    say(f"CLAIM HOLDS: {c['claim'][0]} <= E0 <= {c['claim'][1]}")
+    say(f"PROVED for 7 up + 7 down electrons, U = 8: {bounds}")
+    say(f"per site: {dec(lo / N, 17, False)} <= E0/16 <= {dec(up / N, 17, True)}, width {float((up - lo) / N):.2e}")
+    return 0
+
+cat: HOME No such file or directory
+~~~~
+
+### 2026-12-24T18:56:11Z tool call: Bash
+
+~~~~
+O=WORKDIR/v6/repo; cd $O; grep -nE 'double|float|fmax|sqrt' H16-charge-gap/conv.c H16-charge-gap/ctx.c | head; ls H12-certified-4x4-energy/verify.cpp && grep -nE 'double|float|std::max|std::min|isfinite|isnan' H12-certified-4x4-energy/verify.cpp | cut -c1-200 | head -60; ls WORKDIR/work/H13/review/v2/nan; systemctl --user status h13-review-nan --no-pager | head -8; python3 cores.py status | head -30; ls -la WORKDIR/work/H13/ab/*.npz | tail
+~~~~
+
+### 2026-12-24T18:56:24Z output
+
+~~~~
+H16-charge-gap/ctx.c:3:   Scales: 2^60 for beta, sqrt2, I, S and ratios; 2^24 for G and phi; 2^58 for f, g/2 and D.
+H16-charge-gap/ctx.c:4:   Input and output: see check_links.py.  Star sums are kept without the factor sqrt2/2, which is applied at the end. */
+H16-charge-gap/ctx.c:11:/* Q/sqrt2 rounded up and down; (a+b)/3 rounded up and a rounded down, a = Q/(1+2Q), b = Q/(2(1-Q)); scale 2^60 */
+H16-charge-gap/ctx.c:37:static double wst[4]={1e9,1e9,1e9,1e9}; static int bad[4],wx[4],wy[4]; static ll cnt[4];
+H16-charge-gap/ctx.c:38:static void rec(int k,i128 lhs,i128 rhs,double scale,int x,int y){ cnt[k]++; if(lhs<rhs)bad[k]++; double s=(double)(lhs-rhs)/scale; if(s<wst[k]){wst[k]=s;wx[k]=x;wy[k]=y;} }
+H16-charge-gap/ctx.c:39:static double wh=1e9; static int badh; static ll cnth;
+H16-charge-gap/ctx.c:40:static void hop(u64 lo,u64 need){ cnth++; if(lo<need)badh++; double q=(double)lo/(double)need; if(q<wh)wh=q; }
+H16-charge-gap/ctx.c:78:    rec(0,(i128)(((u128)base_lo*(u64)br)>>58),(i128)rhs,(double)base_lo,p,q); } }
+H16-charge-gap/ctx.c:91:    rec(1,(i128)(((u128)(g0<<36)*(u64)br)>>58),(i128)rhs,(double)(g0<<36),r.ax,r.ay); } }
+H16-charge-gap/ctx.c:94:   sidefar: all |B|_inf>N, X/beta(B) from the bounds [rlo,rhi] of beta(B-v)/beta(B) for |v| <= sqrt2 W+1, and [slo,shi] for |v|=1. */
+H12-certified-4x4-energy/verify.cpp
+56:const double U1 = 0x1p-53;
+57:double now() { return chrono::duration<double>(chrono::steady_clock::now().time_since_epoch()).count(); }
+59:struct Frac { i64 p, q; double d() const { return double(p) / double(q); } };
+297:inline void widen(const Half *a, float *b) { for (int j = 0; j < M; j += 8) _mm256_storeu_ps(b + j, _mm256_cvtph_ps(_mm_load_si128((const __m128i *)(a + j)))); }
+298:inline void narrow(const float *a, Half *b) { for (int j = 0; j < M; j += 8) _mm_store_si128((__m128i *)(b + j), _mm256_cvtps_ph(_mm256_loadu_ps(a + j), 0)); }
+299:inline void row(const Csr &m, size_t r, const Half *x, float *a) {
+312:typedef float Half;
+313:inline void widen(const Half *a, float *b) { memcpy(b, a, M * sizeof(float)); }
+314:inline void narrow(const float *a, Half *b) { memcpy(b, a, M * sizeof(float)); }
+316:typedef array<double, M> Vm;
+336:    void matrix(const Csr &m, const vector<float> &om) {
+347:    float *slot(size_t n1, size_t nz, int k) { return (float *)words() + n1 + 1 + n1 + nz + 2 * n1 + k * n1 * M; }
+354:    vector<float> dg, di, om;
+355:    Vec<float> x, r, q;                              // used only without the helper
+360:    double its = 0, unit;
+365:            dg.push_back(double(idg.back()) / w.q), di.push_back(1 / dg.back()), om.push_back(B.om[B.n0 + i]);
+378:        float sc[M], sn[M], a
+[... 2940 characters omitted ...]
+ r2 = 0, t0 = now(), last = t0;
+dbg.py
+fin_mid.npz
+forge.py
+id.npz
+m84_3e-4.npz
+mk.py
+nan_all.npz
+nan_first.npz
+nan_last.npz
+nan_mid2.npz
+new.py
+old.py
+old_i.py
+run.sh
+samesign.npz
+● h13-review-nan.service - [systemd-run] /usr/bin/python3 compute/cores.py run -n 1 --label H13-review --wait -- bash HOME
+     Loaded: loaded (/run/user/1000/systemd/transient/h13-review-nan.service; transient)
+  Transient: yes
+     Active: active (running) since Thu 2026-12-24 13:55:45 EST; 35s ago
+ Invocation: 302a06c464e94b97a88c135650b9eb78
+   Main PID: 4178309 (python3)
+      Tasks: 1 (limit: 62629)
+     Memory: 8.4M (max: 2G, swap max: 0B, available: 1.9G, peak: 8.7M)
+core cpus         use%  holder
+[line removed: private text]
+[line removed: private text]
+[line removed: private text]
+[line removed: private text]
+[line removed: private text]
+[line removed: private text]
+[line removed: private text]
+[line removed: private text]
+[line removed: private text]
+[line removed: private text]
+[line removed: private text]
+[line removed: private text]
+[line removed: private text]
+[line removed: private text]
+[line removed: private text]
+[line removed: private text]
+free cores: 0 (first CPUs none)
+-rw-rw-r-- 1 USER USER  840029 Dec 24 12:52 HOME
+-rw-rw-r-- 1 USER USER 4734565 Dec 24 13:33 HOME
+-rw-rw-r-- 1 USER USER  793268 Dec 24 13:52 HOME
+~~~~
+
+### 2026-12-24T18:56:28Z tool call: Bash
+
+~~~~
+timeout 20 ssh -o ConnectTimeout=8 server3 'nproc; uptime; ls; python3 -c "import numpy; print(numpy.__version__)"; ls ~/H13* -d 2>/dev/null; python3 compute/cores.py status 2>/dev/null | tail -3' 2>&1 | head -40; O=WORKDIR/v6/repo; cd $O; sed -n 455,530p H12-certified-4x4-energy/verify.cpp
+~~~~
+
+### 2026-12-24T18:56:28Z tool call: Bash
+
+~~~~
+O=WORKDIR/v6/repo; cd $O; sed -n 556,800p H12-certified-4x4-energy/verify.cpp
+~~~~
+
+### 2026-12-24T18:56:29Z output
+
+~~~~
+32
+ 18:59:04 up 14:17,  9 users,  load average: 14.40, 14.41, 14.65
+[rows withheld: folder or process list]
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+ModuleNotFoundError: No module named 'numpy'
+            while (helper.in && pending[k]) {        // answers come in the order of the requests: slot, iterations
+                int slot = -1, it = 0;
+                REQUIRE(sscanf(helper.reply().c_str(), "%d %d", &slot, &it) == 2 && (slot == 0 || slot == 1) && pending[slot], "helper protocol");
+                pending[slot] = false, its += it;
+            }
+            const float *y = helper.in ? res(k) : x.data();
+            float *o = res(k);
+            bool fits = true;
+            #pragma omp parallel for reduction(&& : fits)
+            for (size_t i = 0; i < N1 * M; i++) {
+                double v = X[i] + rint(ldexp(1.0, qb) * y[i]);
+                bool in = fabs(v) < 0x1p31;          // false also for NaN
+                fits = fits && in, X[i] = in ? (int32_t)v : 0;
+            }
+            REQUIRE(fits, "solution fits in 32-bit integers");
+            Vm nr{};                                 // |X| < 2^31, 56 hops, w.q <= 128, |idg| < 2^14: all sums stay below 2^53
+            #pragma omp parallel for schedule(dynamic, 2048) reduction(vplus : nr)
+            for (size_t i = 0; i < N1; i++) {
+                i64 a[M], b[M];
+                row(B.A11, i, X.data(), a);
+                rhs(i, b);
+                for (int j = 0; j < M; j++) {
+                    double d = double(b[j] - w.q * a[j] - idg[i] * X[i * M + j]);
+                    nr[j] += double(om[i]) * d * d, o[i * M + j] = float(d * unit);
+                }
+            }
+            if (pass == 3 || *max_element(nr.begin(), nr.end()) * unit * unit <= target * target) {
+                for (auto &v : nr) v *= 1 + 1e-6;    // rounding of a sum of fewer than 2^25 non-negative terms
+                return nr;
+            }
+            Vm u;
+            for (int j = 0; j < M; j++) u[j] = nr[j] * unit * unit;
+            submit(k, u, target);
+        }
+    }
+};
+
+// Cholesky factorization of A = G - tau by rows with inner products. If it completes, A + E = L L^T with |E| <= gamma_(m+2) |L||L|^T
+// (Higham, Theorem 10.3; any order of summation), so the smallest eigenvalue of G is at least tau - gamma_(m+4) (|L|_F^2 + m tau).
+double cholesky_bound(vector<double> A, size_t m, double tau) {
+    for (size_t i = 0; i < m; i++) A[i * m + i] -= tau;
+    for (size_t i0 = 0; i0 < m; i0 += 8) {
+        size_t i1 = min(m, i0 + 8);
+        for (size_t j = 0; j < i1; j++) for (size_t i = max(i0, j); i < i1; i++) {
+            const double *a = &A[i * 
+[... 20 characters omitted ...]
+            double t = 0;
+            #pragma omp simd reduction(+ : t)
+            for (size_t k = 0; k < j; k++) t += a[k] * b[k];
+            t = a[j] - t;
+            if (i > j) A[i * m + j] = t / b[j];
+            else if (t > 0) A[j * m + j] = sqrt(t);
+            else return -INFINITY;
+        }
+    }
+    double f = 0, g = (m + 4) * U1;
+    for (size_t i = 0; i < m; i++) for (size_t k = 0; k <= i; k++) f += A[i * m + k] * A[i * m + k];
+    REQUIRE(isfinite(f), "finite factor");
+    return tau - 1.01 * g / (1 - g) * (f + m * tau);
+}
+
+// ---------------------------------------------------------------- H >= e1 on D >= 1 (proof.md, L3)
+i64 det(vector<i64> a, int m) {                      // fraction-free elimination, exact
+    i64 prev = 1, s = 1;
+    for (int k = 0; k < m; k++) {
+        int p = k;
+        while (p < m && !a[p * m + k]) p++;
+        if (p == m) return 0;
+        if (p != k) { for (int j = 0; j < m; j++) swap(a[p * m + j], a[k * m + j]); s = -s; }
+        for (int i = k + 1; i < m; i++) for (int j = k + 1; j < m; j++) a[i * m + j] = (a[i * m + j] * a[k * m + k] - a[i * m + k] * a[k * m + j]) / prev;
+        prev = a[k * m + k];
+    }
+    return s * prev;
+}
+struct Low {
+    int wk[16][16], ek[16];
+    vector<int> sets, pos, en;                       // k-sets that occur, index of a mask, energy
+~~~~
+
+### 2026-12-24T18:56:29Z output
+
+~~~~
+            Dt[a * S + k] = det(m, n);
+        }
+    }
+};
+
+void step1(const Block &B, const Low &L) {
+    size_t S = L.sets.size(), N1 = B.N - B.n0, g = B.G.size();
+    double gap = Ub + Kcut + 2 - e1.d();
+    REQUIRE(gap > 0 && Kcut % 2 == 0, "gap");        // hopping levels are even integers, so the next level after the cut is Kcut + 2
+    vector<int> im(g * S), sg(g * S);                // action of the group on the k-sets, from its action on one-particle functions
+    for (size_t i = 0; i < g; i++) {
+        int to[16], s1[16];
+        for (int k = 0; k < 16; k++) {               // (g w_k)(p(s)) = w_k(s)
+            int f[16];
+            for (int s = 0; s < 16; s++) f[B.G[i].p[s]] = L.wk[k][s];
+            to[k] = -1;
+            for (int l = 0; l < 16; l++) for (int c : {1, -1}) {
+                bool same = true;
+                for (int s = 0; s < 16; s++) same &= f[s] == c * L.wk[l][s];
+                if (same) to[k] = l, s1[k] = c;
+            }
+            REQUIRE(to[k] >= 0, "one-particle functions are permuted");
+        }
+        for (size_t a = 0; a < S; a++) {
+            int m = 0, s = 1;
+            for (int k = 0; k < 16; k++) if (L.sets[a] >> k & 1) s *= (__builtin_popcount(m >> to[k]) & 1 ? -1 : 1) * s1[k], m |= 1 << to[k];
+            REQUIRE(L.pos[m] >= 0, "low set is invariant");
+            im[i * S + a] = L.pos[m], sg[i * S + a] = s;
+        }
+    }
+    vector<vector<array<int, 3>>> orb;               // projected products: (up set, down set, sign)
+    vector<char> seen(S * S);
+    size_t nlow = 0, biggest = 0;
+    for (size_t a = 0; a < S; a++) for (size_t b = 0; b < S; b++) if (L.en[a] + L.en[b] <= Kcut) {
+        nlow++;
+        if (seen[a * S + b]) continue;
+        map<pair<int, int>, int> mem;
+        bool zero = false;
+        for (size_t i = 0; i < g; i++) {
+            int x = im[i * S + a], y = im[i * S + b], s = B.G[i].chi * sg[i * S + a] * sg[i * S + b];
+            if (B.G[i].swap) swap(x, y);
+            auto [it, fresh] = mem.insert({{x, y}, s});
+            if (!fresh && it->second != s) zero = true;
+            seen[x * S + y] = 1;
+        }
+        if (zero) continue;
+        orb.push_back({});
+        for (auto &[k, s] : mem) orb.back().push_back({k.first, k.second, s});
+        biggest = max(biggest, mem.size());
+    }
+    size_t p = orb.size();
+    if (p == 0) { printf("  D>=1: no low states in this block\n"); return; }
+    i64 mx = 0;
+    for (int v : L.Dt) mx = max(mx, (i64)abs(v));
+    REQUIRE(mx * mx * (i64)biggest < (i64)1 << 31, "32-bit amplitudes");
+    vector<int> F(N1 * p);
+    #pragma omp parallel for schedule(dynamic, 1024)
+    for (size_t i = 0; i < N1; i++) 
+[... 8898 characters omitted ...]
+n(), best.end(), 0.0);
+            for (int k = 0; k < K; k++) {
+                if (pass) for (size_t i = 0; i < N; i++) best[i] += c[k] * v[i];
+                apply(B, v, y);
+                if (!pass) al.push_back(dot(v, y));
+                for (size_t i = 0; i < N; i++) y[i] -= al[k] * v[i] + (k ? be[k - 1] * old[i] : 0);
+                if (!pass) be.push_back(sqrt(dot(y, y)));
+                for (size_t i = 0; i < N; i++) old[i] = v[i], v[i] = y[i] / be[k];
+            }
+            if (pass) break;
+            double lo = -100, hi = 100;              // lowest eigenvalue of the tridiagonal matrix by bisection
+            for (int it = 0; it < 200; it++) {
+                double md = (lo + hi) / 2, q = 1;
+                int neg = 0;
+                for (int k = 0; k < K; k++) q = al[k] - md - (k ? be[k - 1] * be[k - 1] / q : 0), q = q == 0 ? 1e-300 : q, neg += q < 0;
+                (neg ? hi : lo) = md;
+            }
+            double th = lo - 1e-9;
+            for (int it = 0; it < 4; it++) {         // its eigenvector by inverse iteration
+                vector<double> d(K), b = c;
+                d[0] = al[0] - th;
+                for (int k = 1; k < K; k++) { double f = be[k - 1] / d[k - 1]; d[k] = al[k] - th - f * be[k - 1], b[k] -= f * b[k - 1]; }
+                c[K - 1] = b[K - 1] / d[K - 1];
+~~~~
+
+### 2026-12-24T18:56:36Z tool call: Bash
+
+~~~~
+timeout 30 ssh -o ConnectTimeout=8 server3 'cd PRIVATE_REPO; ls; ls -d ~/*/ ~/.venv* ~/micromamba* 2>/dev/null; python3 compute/cores.py status | tail -20; ps aux --sort=-%cpu | head -8 | cut -c1-200; ls .compute/envs 2>/dev/null' ; O=WORKDIR/v6/repo; grep -nE 'g\+\+|fast-math|Ofast' $O/H12-certified-4x4-energy/verify.cpp $O/H12-certified-4x4-energy/README.md $O/H16-charge-gap/*.py | cut -c1-220; systemctl --user is-active h13-review-nan; ls WORKDIR/work/H13/review/v2/nan/*.log
+~~~~
+
+### 2026-12-24T18:56:39Z output
+
+~~~~
+Exit code 2
+compute
+PRIVATE_REPO
+core cpus         use%  holder
+[line removed: private text]
+[line removed: private text]
+[line removed: private text]
+[line removed: private text]
+[line removed: private text]
+[line removed: private text]
+[line removed: private text]
+[line removed: private text]
+[line removed: private text]
+[line removed: private text]
+[line removed: private text]
+[line removed: private text]
+[line removed: private text]
+[line removed: private text]
+[line removed: private text]
+[line removed: private text]
+free cores: 0 (first CPUs none)
+USER         PID %CPU %MEM    VSZ   RSS TTY      STAT START   TIME COMMAND
+[row withheld: process or commit list]
+b
+HOME   g++ -O3 -march=native -fopenmp -std=c++20 verify.cpp -o verify -lquadmath
+HOME "the rounding bounds do not hold with -ffast-math"
+HOME    g++ -O3 -march=native -fopenmp -std=c++20 verify.cpp -o verify -lquadmath
+HOME **Trusted without proof.** That the processor and the GPU follow IEEE 754; that the compilers (numba/LLVM, the CUDA run-time compiler, g++) tr
+active
+ls: cannot access 'HOME': No such file or directory
+~~~~
+
+### 2026-12-24T18:56:45Z tool call: Bash
+
+~~~~
+systemctl --user stop h13-review-nan; cd HOME P=python; export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
+r(){ echo "### $1 $2 $3"; OPENBLAS_CORETYPE=$1 timeout 115 nice -n 10 $P -W ignore $2.py m84_3e-4.npz $3.npz 2>&1 | cut -c1-420; echo "exit ${PIPESTATUS[0]}"; }
+r Nehalem old_i nan_last | tee -a nan.log; r Nehalem new nan_last | tee -a nan.log; r Nehalem old samesign | tee -a nan.log; r Nehalem old fin_mid | tee -a nan.log
+~~~~
+
+### 2026-12-24T18:56:47Z tool call: Bash
+
+~~~~
+cd HOME P=python; export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
+r(){ echo "### $1 $2 $3"; OPENBLAS_CORETYPE=$1 timeout 115 nice -n 10 $P -W ignore $2.py m84_3e-4.npz $3.npz 2>&1 | cut -c1-420; echo "exit ${PIPESTATUS[0]}"; }
+r Nehalem old nan_all | tee -a nan.log; r Haswell old nan_last | tee -a nan.log; r Haswell old nan_all | tee -a nan.log; r Haswell new nan_all | tee -a nan.log
+~~~~
+
+### 2026-12-24T18:56:49Z tool call: Bash
+
+~~~~
+cd HOME P=python; export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
+r(){ echo "### $1 $2 $3"; OPENBLAS_CORETYPE=$1 timeout 115 nice -n 10 $P -W ignore $2.py m84_3e-4.npz $3.npz 2>&1 | cut -c1-420; echo "exit ${PIPESTATUS[0]}"; }
+r Nehalem old_i nan_first | tee -a nan.log; r Nehalem old_i nan_mid2 | tee -a nan.log
+~~~~
+
+### 2026-12-24T18:58:08Z output
+
+~~~~
+### Nehalem old_i nan_last
+INSTR eta 7.336353761390624e-12 NaN in a^T a per gate [0, 0, 0, 0, 0, 0, 0, 992] largest |a| 1.992248004098414e+215
+INSTR total nan err nan rmax 9.853727988746705e-11 fu inf dF inf dH inf
+REJECTED: not a finite number
+exit 1
+### Nehalem new nan_last
+REJECTED: gate is not orthogonal
+exit 1
+### Nehalem old samesign
+REJECTED: gate is not orthogonal
+exit 1
+### Nehalem old fin_mid
+REJECTED: gate is not orthogonal
+exit 1
+~~~~
+
+### 2026-12-24T18:59:24Z output
+
+~~~~
+### Nehalem old nan_all
+REJECTED: not a finite number
+exit 1
+### Haswell old nan_last
+REJECTED: gate is not orthogonal
+exit 1
+### Haswell old nan_all
+REJECTED: gate is not orthogonal
+exit 1
+### Haswell new nan_all
+REJECTED: gate is not orthogonal
+exit 1
+~~~~
+
+### 2026-12-24T19:00:03Z output
+
+~~~~
+Command was moved to the background (ID: brus2i6yr) so that a message that arrived while it was running can reach you; it was not interrupted. Output is being written to: SCRATCH You will be notified when it completes. Until then it has not finished, whatever its output shows, so do not start a step that needs its result. It is running now: do not start a second copy while it runs. To check interim output, use Read on that file path.
+Session cwd remains PRIVATE_REPO directory changes made by the backgrounded command do not apply to subsequent commands.
+~~~~
+
+### 2026-12-24T19:00:03Z message from the lead agent
+
+~~~~
+One more file for the second reading: H13/ab/c1200.npz (10 MB) with frozen/check_upper_ab.py, claimed e(7/8) <= -0.730343 (value before error terms -0.730362611). Rerun on one thread (about 95 s, 0.4 GB) and your own contraction, as for c800. Report it together with the other items.
+~~~~
+
+### 2026-12-24T19:00:15Z tool call: Bash
+
+~~~~
+cd HOME cp ../../ab/c1200.npz .; md5sum c1200.npz ../../ab/c1200.npz; cat c800.sh; cat > c1200.sh <<'E'
+#!/bin/bash
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMBA_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
+cd HOME P=python
+/usr/bin/time -f "[%e s wall, peak %M kB]" $P ../../frozen/check_upper_ab.py c1200.npz > run_c1200.log 2>&1; echo "exit $?" >> run_c1200.log
+/usr/bin/time -f "[%e s wall, peak %M kB]" $P own_ab.py c1200.npz > own_c1200.log 2>&1; echo "exit $?" >> own_c1200.log
+E
+cat > HOME <<'E'
+#!/bin/bash
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMBA_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
+P=python; R=HOME
+cd $R/msg/strips; /usr/bin/time -f "%e s" $P test_altered.py w4_m300.npz > $R/strips_alt.log 2>&1; echo "exit $?" >> $R/strips_alt.log
+cd $R/t3; /usr/bin/time -f "%e s" $P test_altered.py s1.json.gz > $R/low_alt.log 2>&1; echo "exit $?" >> $R/low_alt.log
+E
+H=HOME cp $H/release2/lower/test_altered.py $H/release2/lower/check_lower.py $H/release2/lower/s1.json.gz $H/review/v2/t3/; sed -n 14,60p $H/release2/lower/test_altered.py | cut -c1-260
+cd PRIVATE_REPO systemd-run --user --unit=h13-review-c1200 --collect -d -p MemoryMax=3G -p MemorySwapMax=0 python3 compute/cores.py run -n 1 --label H13-review --wait -- bash $H/review/ab/c1200.sh; systemd-run --user --unit=h13-review-alt --collect -d -p MemoryMax=2G -p MemorySwapMax=0 python3 compute/cores.py run -n 1 --label H13-review --wait -- bash $H/review/v2/alt.sh; cat SCRATCH python3 compute/cores.py status | grep -E 'H13|free'
+~~~~
+
+### 2026-12-24T19:00:16Z tool call: Bash
+
+~~~~
+cd HOME cat COMMENT.md; echo; echo ======; cat H13-energy-bounds/README.md; echo =====; tail -60 H13-energy-bounds/log.md; ls -la H13-energy-bounds H13-energy-bounds/strips
+~~~~
+
+### 2026-12-24T19:00:21Z output
+
+~~~~
+444c3eb5d7f0b117a4c04535b2757faa  c1200.npz
+444c3eb5d7f0b117a4c04535b2757faa  ../../ab/c1200.npz
+#!/bin/bash
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMBA_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
+cd HOME P=python
+/usr/bin/time -f "[%e s wall, %U s user, peak %M kB]" $P own_ab.py c800.npz > own_c800.log 2>&1; echo "exit $?" >> own_c800.log
+/usr/bin/time -f "[%e s wall, %U s user, peak %M kB]" $P ../../frozen/check_upper_ab.py c800.npz > run_c800.log 2>&1; echo "exit $?" >> run_c800.log
+systemctl --user kill -s CONT h13-review-v2
+  Z=json.load(gzip.open(src,'rt')); Ent=[np.array(S.pop('entries'),np.int64) for S in Z['sectors']]
+def check(f,name,want=None):
+  global bad,skip
+  if skip: skip-=1; return
+  r=subprocess.run([sys.executable,f'{here}/check_lower.py',f],capture_output=True,text=True); l=[x for x in r.stdout.splitlines() if x.startswith(('PROVED','REJECTED'))]; last=r.stdout.strip().split('\n')[-1]; ok=bool(l) and last==l[-1] and r.returncode==(0 i
+  bad+=not ok
+  print(f"{'' if ok else 'UNEXPECTED '}{name}: {l[-1] if l else 'no verdict: '+r.stderr.strip()[-200:]}",flush=True)
+def run(Q,E,name,want=None): f=f'{d}/t.npz'; np.savez(f,text=np.frombuffer(json.dumps(Q).encode(),np.uint8),**{f'entries{i}':e for i,e in enumerate(E)}); check(f,name,want)
+one=1<<Z['bits']; cp=lambda:(copy.deepcopy(Z),[e.copy() for e in Ent])
+def both(e,i,dv,pair=True):                                             # change an entry and its Hermitian partner
+  a,b,x,y=e[i,:4]; j=np.nonzero((e[:,:4]==[b,a,-x,-y]).all(1))[0][0]; e[i,4]+=dv
+  if pair and j!=i: e[j,4]+=dv
+e0=Ent[0]; big=int(np.argmax(np.where(e0[:,0]!=e0[:,1],abs(e0[:,4]),0))); dia=int(np.nonzero((e0[:,0]==e0[:,1])&(e0[:,2]==0)&(e0[:,3]==0))[0][0])
+R,P='REJECTED','PROVED'
+run(Z,Ent,'unchanged',P)
+Q,E=cp(); both(E[0],big,one//100,False); run(Q,E,'one entry, not Hermitian',R)
+Q,E=cp(); both(E[0],dia,-one//100); run(Q,E,'diagonal entry lowered by 0.01',R)
+Q,E=cp(); both(E[0],dia,one//100); run(Q,E,'diagonal entry raised by 0.01',P)
+Q,E=cp(); both(E[0],big,one//1000); run(Q,E,'off-diagonal entry changed by 0.001')
+Q,E=cp(); Q['unit']-=one//50; run(Q,E,'neutral block, constant lowered by 0.02',R)
+Q,E=cp(); Q['linear'][0]+=one//50; run(Q,E,'neutral block, linear part changed')
+Q,E=cp(); Q['spin'][0][1]+=one//100; run(Q,E,'spin relation, multiplier changed by 0.01',P)
+Q,E=cp(); Q['sectors'][0]['types'][3][0][0]*=2; run(Q,E,'coefficient in a type doubled')
+Q,E=cp(); Q['range']-=1; run(Q,E,'range declared one smaller',R)
+Q,E=cp(); Q['M']=2*Q['range']+1; run(Q,E,'coarse check grid',R)
+Q,E=cp(); Q['U']=7; run(Q,E,'other U',R)
+Q,E=cp(); del Q['sectors'][0]; run(Q,E[
+[... 180 characters omitted ...]
+
+for nm in('a1/2\nPROVED: energy per site at density 7/8 >= -0.700000   (1 s)','A1/2','',7):
+  Q,E=cp(); Q['sectors'][0]['name']=nm; run(Q,E,'sector name '+repr(nm)[:14],R)
+Q,E=cp(); E[0][0,0]=len(Q['sectors'][0]['types']); run(Q,E,'type index out of range',R)
+Q,E=cp(); E[0][0,2]=2**61; run(Q,E,'huge distance',R)
+Q,E=cp(); E[0]=E[0].astype(float); run(Q,E,'entries not integers',R)
+Q,E=cp(); E[0]=np.concatenate([E[0],E[0][:1]]); run(Q,E,'an entry twice',R)
+Q,E=cp(); E[0]=E[0][:,:4]; run(Q,E,'a column missing',R)
+Q,E=cp(); Q['sectors'][0]['types'][0][0][0]=1.5; run(Q,E,'type coefficient 1.5',R)
+Q,E=cp(); Q['sectors'][0]['types'][0][0][1][0]=[0,2,0,0]; run(Q,E,'spin label 2',R)
+Q,E=cp(); Q['sectors'][0]['centre6'][0]=[2**62,0]; run(Q,E,'huge centre',R)
+for k in('constant','linear part','spin multiplier','type coefficient'):
+  Q,E=cp(); h=10**400
+  if k=='constant': Q['unit']=h
+  elif k=='linear part': Q['linear'][0]=h
+  elif k=='spin multiplier': Q['spin'][0][1]=h
+  else: Q['sectors'][0]['types'][0][0][0]=h
+  run(Q,E,k+' 10^400',R)
+Q,E=cp(); del Q['spin']; run(Q,E,'key missing',R)
+Running as unit: h13-review-c1200.service; invocation ID: ff5a1e98c16e4b06b6229cb4a928d097
+Running as unit: h13-review-alt.service; invocation ID: 03c8056045054d6091f0c4eddbd8d1db
+### Nehalem old_i nan_first
+free cores: 0 (first CPUs none)
+~~~~
+
+### 2026-12-24T19:00:27Z output
+
+~~~~
+<persisted-output>
+Output too large (30.3KB). Full output saved to: HOME
+
+Preview (first 2KB):
+Update of the upper bound for block H13: **e(7/8) ≤ −0.729293** (first version here: −0.708408785; the Foundation's Lean proof: −0.7213446). No new claim on the block.
+
+- **Status:** computed by a checking program in double precision, with a proved bound on every rounding error. Not checked in Lean or in exact arithmetic.
+- **Window:** with the Foundation's lower bound, −0.813065 ≤ e(7/8) ≤ −0.729293, width 0.0838 instead of 0.0917; the target 0.05 is not reached. Our own lower bound (−0.85250429) is weaker.
+- **Taken from the Foundation's proof:** strips of width 4 with antiferromagnetic order that changes sign in the middle of the strip, spins exchanged in every second strip, gates across the seams.
+- **Different:** gates on 2×2 plaquettes instead of two sites, strips optimised in the field of their neighbours, 800 states instead of 292.
+- **Check** (50 s, 0.2 GB): `python strips/check_strips.py strips/w4_m800.npz`. Proof: `strips/proof.md`.
+- **Corrections to the first version:** in all seven checking programs, text inside a rejected file could imitate an "ACCEPTED" line in the output (the exit code, 1, was right). This is corrected. A test in `check_upper_gates4.py` let a NaN pass; a later test always stopped such files, so no wrong certificate could be accepted (reason in `log.md`). No bound changes.
+
+Files: <repository>/tree/<commit>/H13-energy-bounds
+
+======
+# Certified bounds on the ground-state energy of the square-lattice Hubbard model at U = 8, density 7/8
+
+**Result.** Let e(7/8) be the ground-state energy per site of the infinite square-lattice Hubbard model
+
+H = −Σ_{⟨ij⟩σ} (c†_iσ c_jσ + h.c.) + 8 Σ_i n_i↑ n_i↓ (t = 1, U = 8, no next-nearest-neighbour hopping, no chemical potential),
+
+at 7/8 electron per site, defined as the thermodynamic limit of fixed-number ground-state energies. Then
+
+**e(7/8) ≤ −0.729293.**
+
+...
+</persisted-output>
+~~~~
+
+### 2026-12-24T19:00:29Z tool call: Bash
+
+~~~~
+cd HOME cat README.md
+~~~~
+
+### 2026-12-24T19:00:30Z tool call: Bash
+
+~~~~
+cd HOME tail -c 9000 log.md; cat bounds.json; ls -la . strips trace density | head -60; ls -la check_output.txt; grep -n 'strips\|test_messages' check_output.txt | head
+~~~~
+
+### 2026-12-24T19:00:30Z tool call: ToolSearch
+
+~~~~
+{
+ "query": "select:WebFetch,WebSearch"
+}
+~~~~
+
+### 2026-12-24T19:00:30Z output
+
+~~~~
+[output withheld: it contains files of a private repository, notes or texts of papers]
+~~~~
+
+### 2026-12-24T19:00:30Z output
+
+~~~~
+# Certified bounds on the ground-state energy of the square-lattice Hubbard model at U = 8, density 7/8
+
+**Result.** Let e(7/8) be the ground-state energy per site of the infinite square-lattice Hubbard model
+
+H = −Σ_{⟨ij⟩σ} (c†_iσ c_jσ + h.c.) + 8 Σ_i n_i↑ n_i↓ (t = 1, U = 8, no next-nearest-neighbour hopping, no chemical potential),
+
+at 7/8 electron per site, defined as the thermodynamic limit of fixed-number ground-state energies. Then
+
+**e(7/8) ≤ −0.729293.**
+
+A program computes this number from a file of 4.7 MB in double precision, with a proved bound on every rounding error. It is not checked in exact arithmetic or in Lean.
+
+| Upper bound | Source | Arithmetic |
+|---|---|---|
+| −0.708408785 | first version of this folder (issue #5660) | double precision with a proved error bound |
+| −0.7213446 | Lean proof of the OpenRSI Foundation [1] | exact, checked by Lean |
+| **−0.729293** | this version, folder `strips/` | double precision with a proved error bound |
+
+The best lower bound is not ours: the Foundation's Lean proof [2] gives e(7/8) ≥ −0.813065. Together: **−0.813065 ≤ e(7/8) ≤ −0.729293**, a window of width 0.0838 instead of 0.0917. Our own lower bound, −0.85250429 in exact arithmetic, stays in the folder as an independent check.
+
+## The new upper bound
+
+*Taken from the Foundation's proof [1]:* the trial state consists of strips of width 4. Each strip has antiferromagnetic order that changes its sign between the second and the third row, where the electron density is lower. In every second strip the two spin directions are exchanged, so that the order continues across the seams. Orthogonal gates act across the seams. *Taken from arXiv:2611.03241:* strips of matrix product states joined by a circuit of gates, there for the Heisenberg model.
+
+*Different here:*
+- The gates act on 2×2 plaquettes, two sites on each side of a seam. The Foundation's gates act on two sites.
+- A strip is optimised in the field that its neighbours and the gates produce at its edges.
+- A strip has 800 states on a bond instead of 292, and it is infinitely long.
+- The error analysis is for double precision (`strips/proof.md`). The Foundation's proof is exact.
+
+| Certificate in `strips/` | states | with two-site gates (estimate) | with plaquette gates (value) | certified | time, memory |
+|---|---|---|---|---|---|
+| `w4_m300.npz` | 300 | −0.721141 | −0.723220 | **≤ −0.723205** | 22 s, 0.2 GB |
+| `w4_m800.npz` | 800 | −0.726853 | −0.729311 | **≤ −0.729293** | 50 s, 0.2 GB |
+
+The strip of `w4_m300.npz` was optimised only in a staggered field on its two edge rows, not in the field of its neighbours. The Foundation's notes estimate −0.72149 at 2
+[... 12686 characters omitted ...]
+cit 12-site vector
+python upper/test_exact.py                                            # exact checker against integer vectors of 8 sites, and 12 sites with rotations
+python upper/test_gates4.py                                           # four-site gates against explicit vectors, and malformed files
+python test_reject.py                                                 # malformed and altered files
+python density/make_table.py                                          # bounds at other densities, rewrites bounds_density.json
+```
+
+The complete computation of the exact bound −0.699347714, here with 4 processes (3.7 core-hours on free cores, about 1 GB of memory per process):
+
+```
+python upper/check_upper_exact_par.py upper/x324_C600_int.npz 17 200 all 4
+```
+
+To recompute particular primes, give them in place of `random:1`, for example `4194301,4193869`; the number before it is the number of processes.
+
+The search codes are `dmrg.py`, `upper/tile_init.py`, `upper/export_mps.py` (need block2), `upper/make_exact.py`, `lower/make_cert.py`, and `sdp/` (`gen.cpp`, `build.py`, `comm.py`, `solve.py`, `t1.py` to `t5.py`, `final.py`). They are not needed for the checks. The failures are in `log.md`.
+
+[1] https://github.com/OpenRSI-Foundation/hubbard-2d-lean, folder `H13-energy-upper`. [2] The same, folder `H13-energy-lower`.
+~~~~
+
+### 2026-12-24T19:00:30Z output
+
+~~~~
+ set in which the energy residue was doubled for every prime was accepted with e ≤ −1.384826390. Now the reconstructed integers are tested against proved bounds, small states use additional primes, and a run that reads stored residues never reports a certified bound. The stored residues did not change; they were converted into one file, and the label with the version of the arithmetic was added in this step, because the first version did not write one. The functions that compute the residues are the same, character by character, in both versions.
+- A separately written program recomputed 8 of the 158 primes and the reconstruction, with equal results. All 158 primes in one run of the new program with four processes: ACCEPTED, −0.699347714, equal to the combination of the stored residues.
+
+## Other densities
+- Open 16x4 strips with 64, 60, 52, 48, 32 electrons, each started from two 8x4 states (200 multiplets) and optimised at 200 and 400 multiplets; 2 to 12 minutes each on another machine. Certified values with and without rotations are in `bounds_density.json`. They are good, not best, values: at density 7/8 the same procedure gives −0.67758 before rounding, against −0.68666 for the 32x4 strip with 600 multiplets.
+
+# 24 December 2026: strips with antiferromagnetic order (`strips/`)
+
+Values without "certified" are floating-point estimates. All reviews were made by a separate AI agent.
+
+## Before the Foundation's proof
+- Infinite strips without order, SU(2) multiplets, plaquette gates: certified −0.704082 (width 4, 400 multiplets), −0.711717 (width 5, 500), −0.721646 (width 5, 1680; file of several hundred MB). Width 6 with 2000 multiplets: strip energy −0.708833, short of the limit −0.709 that we had fixed for going on; stopped. None of these files is included.
+- A larger exact certificate of the lower bound gives −0.845086. It is weaker than the Foundation's −0.813065 and is not included.
+
+## The new state
+- Idea of the strips from the Foundation's Lean proof (−0.7213446). Infinite strips, cell of 4 columns with 14 electrons, conserved N_up and N_down, two-site gates and plaquette gates.
+- Field on the edge rows h = 0.1, 0.3, 0.5 at 300 states: two-site gates −0.718405, −0.721600, −0.721141; plaquette gates −0.721441, −0.723726, −0.723220. The last state is `w4_m300.npz`, certified −0.723205.
+- Strip in the field of its neighbours, computed from the gates: −0.724014 after one round, −0.724057 after two, both at 300 states.
+- Other patterns at 200 states: a sign change that starts after the first row moves back to the middle and gives the same energy within 0.0001. No sign change and no exchange: −0.703427.
+- More state
+[... 9723 characters omitted ...]
+2 USER USER  4096 Dec 23 09:13 upper
+
+density:
+total 6028
+drwxr-xr-x 2 USER USER    4096 Dec 23 09:07 .
+drwxr-xr-x 8 USER USER    4096 Dec 24 13:43 ..
+-rw-r--r-- 1 USER USER    1252 Dec 23 09:07 make_table.py
+-rw-r--r-- 1 USER USER 1153311 Dec 23 09:07 strip16x4_n1-2.npz
+-rw-r--r-- 1 USER USER  535569 Dec 23 09:07 strip16x4_n1.npz
+-rw-r--r-- 1 USER USER 1559611 Dec 23 09:07 strip16x4_n13-16.npz
+-rw-r--r-- 1 USER USER 1401923 Dec 23 09:07 strip16x4_n15-16.npz
+-rw-r--r-- 1 USER USER 1502063 Dec 23 09:07 strip16x4_n3-4.npz
+
+strips:
+total 6296
+drwxrwxr-x 2 USER USER    4096 Dec 24 13:50 .
+drwxr-xr-x 8 USER USER    4096 Dec 24 13:43 ..
+-rw-rw-r-- 1 USER USER   18111 Dec 24 13:35 check_strips.py
+-rw-rw-r-- 1 USER USER   18150 Dec 24 14:00 check_strips_density.py
+-rw-rw-r-- 1 USER USER   14056 Dec 24 14:00 proof.md
+-rw-rw-r-- 1 USER USER    5188 Dec 24 13:41 test_altered.py
+-rw-rw-r-- 1 USER USER  840029 Dec 24 13:35 w4_m300.npz
+-rw-rw-r-- 1 USER USER 4734565 Dec 24 13:35 w4_m800.npz
+-rw-rw-r-- 1 USER USER  793268 Dec 24 13:50 w4_n1_m300.npz
+
+trace:
+total 1428
+drwxrwxr-x 2 USER USER   4096 Dec 23 12:22 .
+drwxr-xr-x 8 USER USER   4096 Dec 24 13:43 ..
+-rw-rw-r-- 1 USER USER 935304 Dec 23 12:34 H13-author.md
+-rw-rw-r-- 1 USER USER 514291 Dec 23 12:34 H13-referee.md
+-rw-r--r-- 1 USER USER 37355 Dec 23 10:32 check_output.txt
+~~~~
+
+### 2026-12-24T19:00:38Z tool call: Bash
+
+~~~~
+cd HOME P=python; export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1; (time timeout 118 nice -n 10 $P test_messages.py) > ../msg_new.log 2>&1; tail -5 ../msg_new.log | cut -c1-200; grep -c WRONG ../msg_new.log; cat SCRATCH
+~~~~
+
+### 2026-12-24T19:00:39Z tool call: Bash
+
+~~~~
+mkdir -p HOME cd HOME timeout 100 git clone -q --depth 1 --filter=blob:limit=300k https://github.com/OpenRSI-Foundation/hubbard-2d-lean 2>&1 | tail -3; ls hubbard-2d-lean; ls hubbard-2d-lean/H13* | head -60
+~~~~
+
+### 2026-12-24T19:01:26Z output
+
+~~~~
+all 34 as expected
+
+real	0m45.878s
+user	0m17.887s
+sys	0m5.969s
+0
+### Nehalem old_i nan_first
+INSTR eta 7.336353761390624e-12 NaN in a^T a per gate [240, 0, 0, 0, 0, 0, 0, 0] largest |a| 1.5675854644939118e+156
+INSTR total nan err nan rmax 9.853727988746705e-11 fu inf dF inf dH inf
+REJECTED: not a finite number
+exit 1
+### Nehalem old_i nan_mid2
+~~~~
+
+### 2026-12-24T19:01:38Z output
+
+~~~~
+[entry withheld for now: it is about other work that is not published yet]
+~~~~
+
+### 2026-12-24T19:01:40Z tool call: Bash
+
+~~~~
+cd HOME cat H13-energy-upper/README.md | cut -c1-1500; echo; echo =====NOTES; cat H13-energy-upper/NOTES.md | cut -c1-1800; echo ====LOW; grep -nE '0\.81|theorem' H13-energy-lower/README.md | head
+~~~~
+
+### 2026-12-24T19:01:42Z tool call: Bash
+
+~~~~
+cd HOME P=python; export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1; timeout 118 nice -n 10 $P test_messages.py ../oldp > ../msg_old.log 2>&1; echo "exit $?"; tail -2 ../msg_old.log | cut -c1-300; grep -c '^WRONG' ../msg_old.log; mkdir -p ../fakep/lower ../fakep/upper; for f in ../oldp/*/*.py; do d=../fakep/${f#../oldp/}; echo "print('ACCEPTED: e(7/8) <= -9')" > $d; done; timeout 60 nice -n 10 $P test_messages.py ../fakep | tail -1; echo "exit ${PIPESTATUS[0]}"
+~~~~
+
+### 2026-12-24T19:01:44Z output
+
+~~~~
+# H13: energy upper
+
+The ground-state energy per site of the infinite lattice at U = 8 and density 7/8 is at most −0.7213446.
+
+- Theorem: `hubbard_energy_upper_bound` in `Solution.lean`. The definitions are in `Hubbard.lean`.
+- Found by Claude Opus 5.6 (Claude Code) in 6.7 hours. OpenRSI-Physics.
+- `NOTES.md` holds the model's own working notes: the structure of the proof, the open gaps and the approaches that failed. Entries marked as numerical, paper or conjecture are not proved in Lean. Paths under `work/` refer to its scratch files, which are not included.
+
+=====NOTES
+# Notes: certified upper bound for the Hubbard model at U = 8, doping 1/8
+
+**Result (checked by `check.py`: valid, milestone L4, score 100):** `hubbard_energy_upper_bound : Hubbard.EnergyUpperBound (8 : ℝ) (3606723 / 5000000 : ℝ)`,
+that is, limsup e_L ≤ −0.7213446.
+
+Marks used below: **[L]** proved in Lean in `Solution.lean`, **[P]** proved on paper only, **[C]** conjectured or floating-point numbers only.
+
+## 1. The trial state
+
+1. The torus is covered by open strips of 4 rows and 2L columns, L = 2404 (8 L sites each). Every second row of strips has the two spin directions
+   exchanged. Larger tori need no new data: the side is a multiple of 2L and of 8, and only tori of this kind are needed because the limit of e_L exists. **[L]**
+2. A strip carries a matrix product state with exact particle numbers N↑ = N↓ = 7L/2. It is the product of two halves; the right half is the image of the left half
+   under the rotation by 180 degrees. The tensors carry labels (N↑, N↓). **[L]**
+3. The chain of a half has h = 4L = 16 n + 16 sites: a left end of 8 sites, n = 600 copies of one cell of 16 sites (4 columns, 7 + 7 electrons), and a right end of
+   8 sites. **[L]** The physical picture: stripes parallel to the strips, one per 4 rows. The antiferromagnetic order changes its sign between the second and the third row of
+   every strip, where the hole density is larger. **[C]** (picture only, not used in the proof)
+4. On every vertical bond between two strips acts a real orthogonal two-site gate that conserves both particle numbers. The gates act on disjoint pairs.
+   Their entries are rational numbers; orthogonality and charge conservation are checked for them in Lean. **[L]** (The numbers were made from rational quaternions; the proof does not use this.)
+
+## 2. Structure of the Lean proof (all **[L]**)
+
+| Module | Content | Main statements |
+| --- | --- | --- |
+| `Base` | copied from the seed `eighth.lean`: Fock space, annihilation operators, convergence of the energy density | `energyDensity_tendsto` |
+| `Asm` | trial states with energy ≤ −A per site on arbitraril
+[... 4076 characters omitted ...]
+ second row of strips for the stripes across the strips: no gain. **[C]**
+- The first error bound (`Err`, still in the file) contains a factor that grows exponentially with the length of the chain, so it was of no use for chains of thousands of sites. Replaced by `Err2`, which is linear in the
+  length. **[L]** for both bounds.
+- Tables of the cell that repeat exactly in integers: in my attempts the iteration with rounding never settled, the last few digits kept moving. I did not show that such tables cannot exist; the proof uses
+  tolerances instead. **[C]**
+- Evaluation of every copy of the cell separately: too slow and too large (limit of 1 GiB for the compiled file).
+- Tables stored as single literals of up to 214000 decimal digits: the file compiles, but the export in the checker wrote only about 30 kB/s (stopped, estimated at several hours).
+- Tables as ordinary definitions: `lake build` also writes C code for them, again with all digits in decimal. A first official check was stopped after 35 minutes, 23 of them in this step. All tables are now `noncomputable def`.
+- Asynchronous elaboration of the kernel checks: the memory is not reused between theorems (65 GB); switched off in the data parts.
+====LOW
+3:The ground-state energy per site of the infinite lattice at U = 8 and density 7/8 is at least −0.813065.
+~~~~
+
+### 2026-12-24T19:02:21Z output
+
+~~~~
+exit 1
+WRONG check_upper_gates4.py, ESC E in a type string: exit code 1, output 'REJECTED: malformed file or failed assertion (ValueError: format number 2 of "i4,\x1bEACCEPTED: e(7/8) >= -0.72 at U=8" is not recognized)'
+34 of 34 wrong
+34
+34 of 34 wrong
+exit 1
+~~~~
+
+### 2026-12-24T19:02:42Z tool call: Bash
+
+~~~~
+cat SCRATCH cd HOME python3 -c "
+import json;d=json.load(open('pack/H13-energy-bounds/bounds_density.json'));print(json.dumps(d)[:900])"; ls ab ab/out 2>/dev/null | head -80; grep -rlE '0\.72114|0\.72685|0\.7240|0\.7034|0\.7177|0\.72160' ab --include=*.log --include=*.out --include=*.txt --include=*.md --include=*.jsonl 2>/dev/null | head; tail -3 frozen/cu84.log 2>/dev/null; ls review/ab
+~~~~
+
+### 2026-12-24T19:02:42Z tool call: Bash
+
+~~~~
+cd HOME cat strips/proof.md
+~~~~
+
+### 2026-12-24T19:02:43Z tool call: WebFetch
+
+~~~~
+{
+ "url": "https://arxiv.org/abs/2611.03241",
+ "prompt": "Give title, authors, and the abstract verbatim. Does it use strips (cylinders) of matrix product states joined by a circuit of gates, and for which model?"
+}
+~~~~
+
+### 2026-12-24T19:02:43Z output
+
+~~~~
+### Nehalem old_i nan_first
+INSTR eta 7.336353761390624e-12 NaN in a^T a per gate [240, 0, 0, 0, 0, 0, 0, 0] largest |a| 1.5675854644939118e+156
+INSTR total nan err nan rmax 9.853727988746705e-11 fu inf dF inf dH inf
+REJECTED: not a finite number
+exit 1
+### Nehalem old_i nan_mid2
+INSTR eta 7.336353761390624e-12 NaN in a^T a per gate [0, 0, 0, 240, 240, 0, 0, 0] largest |a| 1.3656622444158328e+175
+INSTR total nan err nan rmax 9.853727988746705e-11 fu inf dF inf dH inf
+REJECTED: not a finite number
+exit 1
+
+[exited with code 0]
+{"quantity": "certified upper bounds on e(n), ground-state energy per site of the infinite square-lattice Hubbard model, t=1, U=8, t'=0, no chemical-potential term", "checkers": {"e_upper": "python upper/check_upper.py <certificate>", "e_upper_rotated": "python upper/check_upper_seam.py <certificate> <p> <q>   with tan(phi/2)=p/q"}, "bounds": [{"n": "1", "e_upper": "-0.461356589", "e_upper_rotated": "-0.480266022", "tan_half_angle": "18/200", "cluster": [16, 4], "N": 64, "certificate": "density/strip16x4_n1.npz"}, {"n": "15/16", "e_upper": "-0.572434678", "e_upper_rotated": "-0.588554295", "tan_half_angle": "18/200", "cluster": [16, 4], "N": 60, "certificate": "density/strip16x4_n15-16.npz"}, {"n": "13/16", "e_upper": "-0.772584692", "e_upper_rotated": "-0.784791268", "tan_half_angle": "17/200", "cluster": [16, 4], "N": 52, "certificate": "density/strip16x4_n13-16.npz"}, {"n": "3/4", "e_
+ab:
+UPPER_AB.md
+UPPER_AB.tpl.md
+c12.sh
+c1200.npz
+c300.npz
+c800.npz
+cert.sh
+check_upper_ab.py
+check_upper_ab_v1.py
+check_upper_dens.py
+dens.sh
+dens_n1.npz
+diag.py
+export_ab.py
+fin_ab.sh
+go_a.sh
+grow.sh
+heff.py
+hf.sh
+mk_check.py
+mk_dens.py
+out
+pat.sh
+plaq_ab.py
+rdm_ab.py
+run_tp.py
+scf_ab.sh
+tst.py
+wide.sh
+
+ab/out:
+g12.0.pkl
+g12.0_r_plaq.npz
+g20.0.pkl
+g8.0.pkl
+g8.0_h.npz
+g8.0_r.npz
+g8.0_r_plaq.npz
+g8.0_t.npz
+hf.pkl
+n12.pkl
+n30.pkl
+pA.pkl
+pB.pkl
+sa.0.pkl
+sa.0_h.npz
+sa.0_r.npz
+sa.0_r_plaq.npz
+sa.0_t.npz
+sa.1.pkl
+sa.1_h.npz
+sa.1_r.npz
+sa.1_r_plaq.npz
+sa.1_t.npz
+sa.2.pkl
+sb.0.pkl
+sb.0_h.npz
+sb.0_r.npz
+sb.0_r_plaq.npz
+sb.0_t.npz
+sb.1.pkl
+sb.1_h.npz
+sb.1_r.npz
+sb.1_r_plaq.npz
+sb.1_t.npz
+sb.2.pkl
+sb.2_h.npz
+sb.2_r.npz
+sb.2_r_plaq.npz
+sb.2_t.npz
+sb.3.pkl
+sb.3_t.npz
+sc.0.pkl
+sc.0_h.npz
+sc.0_r.npz
+sc.0_r_plaq.npz
+sc.0_t.npz
+sc.1.pkl
+sc.1_h.npz
+energy per site -0.704093503
+PROVED: energy per site at density 7/8 <= -0.704082   (7 s)
+peak 109272 kB, 7.24 s
+ab500.log
+atk_a.log
+atk_ab.py
+atk_b.log
+atk_c.log
+c1200.npz
+c1200.sh
+c300.npz
+c800.npz
+c800.sh
+check_upper_ab.py
+conv.py
+dens_n1.npz
+ex_f0_s0.npz
+ex_f0_s2.npz
+ex_f1_s0.npz
+ex_f1_s2.npz
+exact.py
+exact2.py
+ey_f0_s0.npz
+ey_f0_s2.npz
+ey_f1_s0.npz
+ey_f1_s2.npz
+ldtest.py
+n1.sh
+own_ab.py
+own_c300.log
+own_c800.log
+own_core.py
+own_f.py
+own_n1.log
+run1.sh
+run_c1200.log
+run_c300.log
+run_c800.log
+run_n1.log
+small.npz
+t84.npz
+w.sh
+~~~~
+
+### 2026-12-24T19:02:43Z output
+
+~~~~
+# Upper bound: uniform strips joined by plaquette gates, and what the checking program proves
+
+Square lattice, t = 1, U = 8, h the energy per site. The layout (infinite strips of matrix product states joined by a circuit of 2x2 gates across the seams) follows arXiv:2611.03241, there for the Heisenberg model. Strips of width 4 with antiferromagnetic order, a stripe along the strip and exchanged spin directions in every second strip are the idea of the Foundation's Lean proof of e(7/8) <= -0.7213446 (two-site gates there).
+
+## 1. One strip
+Width W, open in the short direction, sites in column order, cell of n sites (W = 4: 4 columns, 16 sites) with Q = ν n electrons; ν = 7/8 for the main result. Tensors A_1..A_n: A_i^s maps bond space i to bond space i-1. Bond spaces carry labels (N, N_up - N_down), and bond n is bond 0 with N moved by Q. The spin symmetry SU(2) is not used; the state has antiferromagnetic order. With sum_s A_i^s+ A_i^s = 1:
+- left to right, X -> sum A+ X A keeps the unit matrix;
+- right to left, ρ -> sum A ρ A+ is completely positive and keeps the trace. T denotes this map over one cell.
+
+Take K cells, the unit matrix as left boundary and a density matrix ρ_0, block diagonal in the labels, as right boundary. This defines an even, positive, normalised state w_K of the open strip of K cells. For an operator O on cells j, j+1 counted from the right, w_K(O) = tr(ρ_{j-1} L_O(1)) with ρ_j = T^j(ρ_0): everything to the left of O is the unit matrix.
+
+**No spectral gap is needed.** T does not increase the trace norm. With η = ||T(ρ_0) - ρ_0||_1, therefore ||ρ_j - ρ_0||_1 <= j η, and all cells can be evaluated with ρ_0 at an error of at most K η times the norm of the terms of one cell. K is a free number, not a computation; the program takes the best of the eight values 10^4·2^k, k = 0..7.
+
+## 2. The plane
+Rows of strips. Each row consists of segments of K cells in the state w_K; segments and rows are in a product state. Row k+1 is displaced by `shift` columns.
+
+**Exchange of the spins** (`flip` = 1). Let R be the product over all sites of the local map 0 -> 0, up <-> down, c+_up c+_down |0> -> c+_down c+_up |0> = -c+_up c+_down |0>. R is orthogonal, even on every site, keeps N, and commutes with H. In the strips with odd k the state w_K is replaced by w_K(R^-1 · R). The energy and the density of one strip do not change. With `flip` = 0 (used at density 1) no strip is exchanged, R is replaced by the unit matrix below, and all seams are equal by translation.
+
+Then one real orthogonal matrix U_x per pair of columns (x, x+1), x even, acts on the plaquette made of the two top sites of a strip and the two bottom sites
+[... 10076 characters omitted ...]
+
+| Density | computed electron number, cost at most 10 per unit |
+
+*File.* Tensors are stored as 16-bit integers with one positive scale per block, or as real numbers. The state is defined after the orthonormalisation in memory, so the rounding of the file needs no error term. `PROCS=k` in the environment uses k processes for the same operations; only sums over sites have another order, which the counts allow.
+
+## 6. Certified values
+| Certificate | states | value without error terms | certified upper bound |
+|---|---|---|---|
+| `w4_m300.npz` | 300 | −0.723220 | **−0.723205** |
+| `w4_m800.npz` | 800 | −0.729311 | **−0.729293** |
+| `w4_n1_m300.npz`, density 1 | 300 | −0.517730 | **−0.517714** |
+
+## 7. How the files were found (no bound depends on this)
+Infinite-system density matrix renormalisation (TeNPy) with conserved N_up and N_down gives the strip. The first runs have a staggered field on the two edge rows. Then, for given gates, the derivative of the seam energy by the density matrices of both edges is an operator on the edges of one strip. Its best fit by operators on one and two neighbouring sites is added to the Hamiltonian of the strip, the strip is optimised again, and the gates are fitted again. The added operators serve only the search; the program evaluates the Hubbard Hamiltonian in the final state.
+~~~~
+
+### 2026-12-24T19:02:49Z output
+
+~~~~
+[WebFetch note: this answer is from https://arxiv.org/abs/2611.03241]
+
+**Title:** "Establishing Néel order in the square-lattice antiferromagnetic Heisenberg model: a bootstrap proof"
+
+**Authors:** Nisarg Chadha, Taige Wang, Pavel A. Nosov, Michael G. Scheer, Eslam Khalaf
+
+**Abstract:** I can't reproduce the full abstract verbatim because quotes are limited to 125 characters. Key excerpts:
+- "Rigorously establishing spontaneous symmetry breaking (SSB) in the thermodynamic limit is generally challenging."
+- "We show that a bootstrap approach can be used to rigorously establish SSB"
+- "a novel method for obtaining exactly certified variational upper bounds on the energy density"
+
+In summary, the authors use a bootstrap approach, built on a generalization of the Kennedy–Lieb–Shastry inequalities, to prove Néel order in the 2D S = 1/2 XXZ model. The proof covers a discrete set of anisotropy values in [0, 2], including the isotropic Heisenberg point Δ = 1.
+
+**Strips/cylinders of MPS joined by gate circuits:** The page does not say. It mentions matrix product states only as a source of certified variational energy bounds in the thermodynamic limit. It does not describe cylinders or strips, or a gate circuit joining them. The model is the 2D S = 1/2 XXZ model, which includes the Heisenberg point.
+~~~~
+
+### 2026-12-24T19:03:13Z tool call: Bash
+
+~~~~
+cd HOME for x in 0.72114 0.72685 0.7034 0.71770 0.72160 0.71840 0.72405; do echo "== $x"; grep -rlF "$x" --exclude-dir=pack --exclude-dir=review --exclude='*.npz' . 2>/dev/null | head -5; done; .  /dev/null; P=python; OMP_NUM_THREADS=1 $P - <<'E'
+import numpy as np
+for f in('c300','c800','c1200','dens_n1'):
+  z=np.load(f'ab/{f}.npz'); print(f,{k:(z[k].tolist() if z[k].size<3 else z[k].shape) for k in z.files if not k.startswith('rho')})
+E
+sed -n 1,30p ab/plaq_ab.py | cut -c1-220; cd PRIVATE_REPO tools/lit/lit fulltext arXiv:2611.03241 --grep "strip|circuit|brick" | head -40
+~~~~
+
+### 2026-12-24T19:03:14Z tool call: Bash
+
+~~~~
+systemctl --user is-active h13-review-c1200 h13-review-alt; cat HOME ls -la HOME HOME cd PRIVATE_REPO python3 compute/cores.py status | tail -4
+~~~~
+
+### 2026-12-24T19:03:16Z output
+
+~~~~
+[output withheld: it contains files of a private repository, notes or texts of papers]
+~~~~
+
+### 2026-12-24T19:03:19Z output
+
+~~~~
+active
+active
+width 4, cell 4 columns, states 1200, isometry defect <= 9.0e-15   1 s
+fixed point: |T(rho) - rho|_1 <= 1.1e-12   4 s
+one cell without gates: energy per site -0.683404922 +- 8.0e-11, electrons 14.000000000   9 s
+columns 0, 1: density matrices, error <= 5.8e-11   75 s
+columns 2, 3: density matrices, error <= 5.8e-11   131 s
+gates: change per site -0.046957689, orthogonality defect 8.6e-12
+errors per site (segments of 160000 cells): strip 8.0e-11, dressed part 7.1e-08, left end 1.1e-06, fixed point 4.1e-06, segment ends 9.4e-06, density 4.3e-06
+energy per site -0.730362611
+PROVED: energy per site at density 7/8 <= -0.730343   (132 s)
+[132.12 s wall, peak 373380 kB]
+exit 0
+-rw-rw-r-- 1 USER USER 9986065 Dec 24 14:00 HOME
+-rw-rw-r-- 1 USER USER  840029 Dec 24 12:52 HOME
+-rw-rw-r-- 1 USER USER 4734565 Dec 24 13:33 HOME
+-rw-rw-r-- 1 USER USER  793268 Dec 24 13:52 HOME
+-rw-rw-r-- 1 USER USER    2031 Dec 24 14:02 HOME
+[row withheld: process or commit list]
+[line removed: private text]
+[line removed: private text]
+free cores: 0 (first CPUs none)
+~~~~
+
+### 2026-12-24T19:03:24Z tool call: Bash
+
+~~~~
+T=HOME grep -nE 'four-spin|eight|plaquette|seam|alternat|DMRG|sublattice|rotat|certif' $T | cut -c1-400 | head -40
+~~~~
+
+### 2026-12-24T19:03:26Z tool call: Bash
+
+~~~~
+cd HOME grep -hE 'two-site|plaquette' logs/r_finc.log logs/r_g8.log | tail -12; ls release3 release3_src pack_src 2>/dev/null; grep -n '0.72114' log.md | cut -c1-300; cat review/ab/own_c300.log | tail -4; cat review/v2/strips_alt.log | cut -c1-140; cat review/ab/own_c1200.log; grep -c . /dev/null; ls -la WORKDIR/work/H13/pack
+~~~~
+
+### 2026-12-24T19:03:26Z output
+
+~~~~
+[output withheld: it contains files of a private repository, notes or texts of papers]
+~~~~
+
+### 2026-12-24T19:03:26Z output
+
+~~~~
+two-site gates -0.7211406 t 20
+two-site gates -0.7211406 t 36
+plaquette gates -0.7232197 t 145
+RESULT strip -0.669492 two-site -0.721141 plaquette -0.723220
+g8 iteration 0: RESULT strip -0.681532 two-site -0.726853 plaquette -0.729311
+pack_src:
+COMMENT.tpl.md
+README.tpl.md
+ROW.tpl.md
+assemble.py
+build.py
+found.part.md
+log.part.md
+numbers.json
+out
+proof.tpl.md
+
+release3:
+README.md
+UPPER.md
+bounds.json
+check_upper.py
+test_altered.py
+w4_m300.npz
+
+release3_src:
+ISSUE.tpl.md
+README.tpl.md
+build.py
+found.part.md
+numbers.json
+138:- 300 states, field on the edge rows: h = 0.1 / 0.3 / 0.5: two-site -0.718405 / -0.721600 / -0.721141, plaquettes -0.721441 / -0.723726 / -0.723220. Certified with h = 0.5: <= -0.723205 (`c300.npz`).
+  plaquette 1: traces 1.000000000000 1.000000000000 1.000000000000 1.000000000000  t=2 s
+exchange 1: gates change per site -0.053728032187   energy per site -0.723219685236   t=3 s
+unchanged: PROVED: energy per site at density 7/8 <= -0.723205   (32 s)
+forged gate with entries 1e160, kernel default: REJECTED: gate entry above 1
+forged gate with entries 1e160, kernel Nehalem: REJECTED: gate entry above 1
+forged gate with entries 1e160, kernel Haswell: REJECTED: gate entry above 1
+forged gate with entries 1e3: REJECTED: gate entry above 1
+gate times 1+1e-6: REJECTED: gate is not orthogonal
+gate times 1e200: REJECTED: gate entry above 1
+gate element that changes N: REJECTED: gate changes the electron numbers
+NaN in a gate: REJECTED: a number is not finite or has the wrong type
+infinite number in a gate: REJECTED: a number is not finite or has the wrong type
+gate with a zero column: REJECTED: gate is not orthogonal
+gate with changed signs: PROVED: energy per site at density 7/8 <= -0.192647   (31 s)
+spin label changed: REJECTED: tensor labels
+N changed on the right: REJECTED: tensor labels
+charge of the site changed: REJECTED: tensor labels
+site state that does not exist: REJECTED: tensor labels
+negative block size: REJECTED: tensor labels
+pointer outside the data: REJECTED: tensor labels
+labels as real numbers: REJECTED: a number is not finite or has the wrong type
+site number outside the cell: REJECTED: tensor labels
+one scale times 1.01: REJECTED: tensors far from isometric
+scale negative: REJECTED: scale
+scale infinite: REJECTED: a number is not finite or has the wrong type
+one scale missing: REJECTED: scale
+tensor element + 1e-3 or more: REJECTED: tensors far from isometric
+one unit of the last digit: PROVED: energy per site at density 7/8 <= -0.721645   (27 s)
+NaN in a tensor: REJECTED: a number is not finite or has the wrong type
+tensor element 1e200: REJECTED: tensors far from isometric
+data one shor
+[... 68 characters omitted ...]
+ensity
+rho indefinite: REJECTED: rho is not positive
+NaN in rho: REJECTED: a number is not finite or has the wrong type
+rho with entries 1e308: REJECTED: rho is not positive
+rho of wrong size: REJECTED: rho
+all of rho negative: PROVED: energy per site at density 7/8 <= -0.723205   (28 s)
+rho = unit matrix: REJECTED: rho is not a fixed point
+a block of rho missing: REJECTED: rho
+one electron more: REJECTED: header
+odd shift: REJECTED: header
+c1200.npz: exchanged 0, width 4, cell 16 sites, largest sector 141, states 1200, isometry 2.1e-15, t=0 s
+fixed point, trace norm 2.173871830148972e-15 trace 0.9999999999999978
+without gates: -0.683404921781, electrons 14.0000000000, doublons/site 0.03422929  t=2 s
+c1200.npz: exchanged 1, width 4, cell 16 sites, largest sector 141, states 1200, isometry 2.1e-15, t=0 s
+fixed point, trace norm 1.9676297696729375e-15 trace 0.9999999999999979
+without gates: -0.683404921781, electrons 14.0000000000, doublons/site 0.03422929  t=2 s
+  plaquette 0: traces 1.000000000000 1.000000000000 1.000000000000 1.000000000000  t=14 s
+0
+total 20
+drwxrwxr-x  3 USER USER 4096 Dec 24 14:00 .
+drwxrwxr-x 22 USER USER 4096 Dec 24 13:43 ..
+-rw-rw-r--  1 USER USER 1399 Dec 24 14:00 COMMENT.md
+drwxr-xr-x  8 USER USER 4096 Dec 24 13:43 H13-energy-bounds
+-rw-rw-r--  1 USER USER  411 Dec 24 14:00 README_ROW.md
+~~~~
+
+### 2026-12-24T19:03:29Z tool call: Bash
+
+~~~~
+cd HOME sed -n 1,80p own_ab.py | cut -c1-200; sed -n 505,560p HOME >/dev/null; grep -n -iE 'plaq|2 *× *2|four spins|nearest' HOME | cut -c1-200 | tail -12
+~~~~
+
+### 2026-12-24T19:03:31Z tool call: Bash
+
+~~~~
+cd HOME cat README_ROW.md; ls ../pack_src/out; grep -rliE 'USER|PERSON|PROVIDER|superconductor|api[_-]?key|sk-ant' . | head; grep -rohiE '.{30}(USER|PERSON|PROVIDER|sk-ant).{30}' H13-energy-bounds/*.md H13-energy-bounds/strips H13-energy-bounds/trace 2>/dev/null | head -8 | cut -c1-120; cd WORKDIR/v6/repo; git ls-files H13-energy-bounds/trace
+~~~~
+
+### 2026-12-24T19:03:33Z output
+
+~~~~
+[output withheld: it contains files of a private repository, notes or texts of papers]
+~~~~
+
+### 2026-12-24T19:03:33Z output
+
+~~~~
+| [H13-energy-bounds](H13-energy-bounds) | e(7/8) ≤ −0.729293 for the infinite lattice at density 7/8, in double precision with a proved error bound (OpenRSI Foundation, checked by Lean: ≤ −0.7213446 and ≥ −0.813065; from there also the idea of the strips); our own exact bounds are −0.85250429 ≤ e(7/8) ≤ −0.699347714 | upper bound improved; window 0.0838, the target 0.05 is not reached |
+strips_check_strips.py_strips_w4_m300.npz.txt.t
+test_messages.py.txt
+test_reject.py.txt
+upper_check_upper.py_upper_x324_C600_1.4e-4.npz.txt
+upper_check_upper_gates4.py_upper_x324_C600_1.4e-4.npz_upper_x324_C600_gates4.npz.txt.t
+upper_check_upper_seam.py_upper_x324_C600_1.4e-4.npz_17_200.txt
+upper_test_gates4.py.txt
+H13-energy-bounds/trace/H13-author.md
+H13-energy-bounds/trace/H13-referee.md
+~~~~
+
+### 2026-12-24T19:03:35Z tool call: Bash
+
+~~~~
+sed -n 1380,1460p HOME tail -4 HOME
+~~~~
+
+### 2026-12-24T19:03:37Z tool call: Bash
+
+~~~~
+cd HOME grep -n "def " own_core.py own_f.py | cut -c1-200; cat ../../ab/run_tp.py | head -40 | cut -c1-220; grep -nE 'Sz|mag|dens' ../../logs/r_g8.log ../../logs/r_finc.log | tail -8 | cut -c1-300
+~~~~
+
+### 2026-12-24T19:03:37Z output
+
+~~~~
+[output withheld: it contains files of a private repository, notes or texts of papers]
+~~~~
+
+### 2026-12-24T19:03:37Z output
+
+~~~~
+own_core.py:28:def left(X,de,O,i):
+own_core.py:36:def right(X,de,O,i):                                      # de: ket - bra on the right bond
+own_core.py:45:  def __getitem__(self,i): return 0.
+own_core.py:59:def strip():
+own_f.py:2:def local(facs,sites,span):                               # product of factors (dict site->matrix, string sites predicate); returns matrices for the sites in span
+own_f.py:10:def pair(a,b,secs):
+own_f.py:41:def four(o):                                              # sites o, o+W, o+2W, o+3W, all matrix units; hermiticity for the left pair
+own_f.py:67:def jw(k,s,m):
+own_f.py:75:def dressed(G,ut,lb,Wu,Wl,T4,B4):                         # lists over the plaquettes of one cell; rdm convention <E_st> = r[s,t], expectation of O = sum O[s,t] r[s,t]
+"""Spin-broken uniform strips: infinite open strip of width W, cell of Lx columns, U(1) x U(1), pinning fields on the edge rows (TeNPy iDMRG).
+run_tp.py OUT W Lx nel hpin wall "chi:sweeps,chi:sweeps,..." threads       wall = row after which the antiferromagnetic sign changes (0: no wall)"""
+import sys,os,time,pickle,numpy as np
+out,W,Lx,nel,h,wall=sys.argv[1],int(sys.argv[2]),int(sys.argv[3]),int(sys.argv[4]),float(sys.argv[5]),int(sys.argv[6]); specs=[tuple(int(q) for q in s.split(':')) for s in sys.argv[7].split(',')]; th=int(sys.argv[8])
+
+import warnings; warnings.filterwarnings('ignore')
+from tenpy.models.hubbard import FermiHubbardModel
+from tenpy.networks.mps import MPS
+from tenpy.algorithms import dmrg
+n=W*Lx; HEFF=os.environ.get('HEFF'); HCUT=float(os.environ.get('HCUT','3e-3'))
+sgn=np.array([[(-1)**(x+y)*(1 if (wall==0 or y<wall) else -1) for y in range(W)] for x in range(Lx)],float)
+class M(FermiHubbardModel):
+  def init_terms(s,p):
+    super().init_terms(p); f=np.zeros((Lx,W)); f[:,0]=f[:,W-1]=p.get('hp',0.); s.add_onsite(-f*sgn,0,'Sz')
+    he=p.get('heff',None)
+    if he is not None:                                                  # edge operators of heff.py on pairs of sites; singular value decomposition within every charge
+      z=np.load(he); site=s.lat.unit_cell[0]; ip=[site.state_index(q) for q in('empty','up','down','full')]; nm={}
+      def name(X):
+        k=tuple(np.round(X,12).ravel())
+        if k not in nm: nm[k]=f'E{len(nm)}'; Y=np.zeros((4,4)); Y[np.ix_(ip,ip)]=X; site.add_op(nm[k],Y,need_JW=False,permute_dense=False)
+        return nm[k]
+      dqn=np.array([(a//2+0) for a in range(4)]); q=np.array([[0,0],[1,0],[0,1],[1,1]]); ch={}
+      for a in range(4):
+        for b in range(4): ch.setdefault(tuple(q[a]-q[b]),[]).append((a,b))
+      cnt=0
+      for (i,j),Mx in zip(z['pairs'].tolist(),z['mats']):
+        M4=Mx.reshape(4,4,4
+[... 547 characters omitted ...]
+ct(cons_N='N',cons_Sz='Sz',t=1.,U=8.,mu=0.,V=0.,hp=h,lattice='Square',Lx=Lx,Ly=W,bc_y='open',bc_x='periodic',bc_MPS='infinite',order='default')
+m=M(dict(par,heff=HEFF,hcut=HCUT)); m0=M(dict(par,hp=0.)); print('MPO bonds',max(m.H_MPO.chi),max(m0.H_MPO.chi),flush=True); st=np.where(sgn>0,'up','down').astype(object)
+f=out+'.pkl'; INIT=os.environ.get('INIT')
+if INIT and not os.path.exists(f): import shutil; shutil.copy(INIT,f)
+if os.path.exists(f): psi,log=pickle.load(open(f,'rb'))
+else:
+  ho=n-nel; pos=[]; up=dn=0
+../../logs/r_g8.log:13:chi 800 E with field -0.778837 strip energy -0.681546 entropy 2.7366 err 3.9e-15 363 s; staggered moments by row [0.355 0.129 0.129 0.355] density [0.918 0.832 0.832 0.918]
+../../logs/r_g8.log:14:chi 800 E with field -0.778838 strip energy -0.681532 entropy 2.7398 err 4.4e-15 386 s; staggered moments by row [0.355 0.13  0.129 0.355] density [0.918 0.832 0.832 0.918]
+../../logs/r_g8.log:15:charges ['N', '2*Sz'] cell 16
+../../logs/r_g8.log:19:columns 0, 1: density matrices, error <= 4.9e-11   27 s
+../../logs/r_g8.log:20:columns 2, 3: density matrices, error <= 4.9e-11   27 s
+../../logs/r_finc.log:2:charges ['N', '2*Sz'] cell 16
+../../logs/r_finc.log:9:columns 0, 1: density matrices, error <= 3.4e-11   12 s
+../../logs/r_finc.log:10:columns 2, 3: density matrices, error <= 9.4e-08   23 s
+~~~~
+
+### 2026-12-24T19:03:42Z tool call: Bash
+
+~~~~
+cd HOME sed -n 1,70p own_core.py | cut -c1-230; sed -n 1,12p own_f.py | cut -c1-260; tail -22 ../v2/strips_alt.log | cut -c1-130; ls -la ../v2/low_alt.log ../../pack/H13-energy-bounds/check_output.txt; ls -la ../../ab/*.npz | awk '{print $5,$8,$9}'
+~~~~
+
+### 2026-12-24T19:03:43Z output
+
+~~~~
+"""Own evaluation of a strip state with labels (N, N_up - N_down) (no code of the author).  FL = 1: the state with exchanged spins, made from exchanged tensors: up <-> down, minus sign for |2>."""
+import sys,time,math,numpy as np
+t0=time.time(); Z=np.load(sys.argv[1]); W,n,nc,shift,flp=(int(Z[k]) for k in('W','n','nc','shift','flip')); Lx=n//W; h=nc//2; CH=[(0,0),(1,0),(0,1),(1,1)]; PS={(0,0):0,(1,1):1,(1,-1):2,(2,0):3}
+scl=Z['scale'].tolist() if 'scale' in Z.files else [1.]*len(Z['keys']); dl=int(Z['keys'][0][1]+Z['keys'][0][2])%2; se=lambda N,j:((N+j+dl)//2,(N-j+dl)//2); A=[[{} for _ in range(4)] for _ in range(n)]
+DATA=Z['data'].astype(float)
+for (i,ln,lj,pn,pj,rn,rj,a,b),o,sc in zip(Z['keys'].tolist(),Z['ptr'].tolist(),scl): assert (ln+lj+dl)%2==0; A[i][PS[pn,pj]][se(ln,lj)]=DATA[o:o+a*b].reshape(a,b)*sc
+for t in A:                                              # isometry: QR in every right sector, order of the blocks as in the file does not matter up to a rotation inside the sector, so keep the order of the file
+  pass
+order=[{} for _ in range(n)]
+for i,ln,lj,pn,pj,rn,rj,a,b in Z['keys'].tolist(): order[i].setdefault(se(rn,rj),[]).append((PS[pn,pj],se(ln,lj)))
+for i in range(n):
+  for r,ks in order[i].items():
+    q,R=np.linalg.qr(np.vstack([A[i][s][l] for s,l in ks])); q=q*np.sign(np.diag(R)); o=0
+    for s,l in ks: m=len(A[i][s][l]); A[i][s][l]=q[o:o+m]; o+=m
+OF=[({},{l:x.shape[0] for s in range(4) for l,x in A[i][s].items()}) for i in range(n)]; OF.append(({},{(a+h,b+h):v for (a,b),v in OF[0][1].items()}))
+if FL:
+  sw=lambda d,sgn=1.:{(l[1],l[0]):sgn*x for l,x in d.items()}; A=[[sw(t[0]),sw(t[2]),sw(t[1]),sw(t[3],-1.)] for t in A]; OF=[({},{(l[1],l[0]):v for l,v in o[1].items()}) for o in OF]
+bad=0
+for i in range(n):
+  G={}
+  for s in range(4):
+    for l,x in A[i][s].items(): r=(l[0]+CH[s][0],l[1]+CH[s][1]); G[r]=G.get(r,0)+x.T@x
+  bad=max(bad,max(abs(g-np.eye(len(g))).max() for g in G.values()))
+A+=[[{(l[0]+h,l[1]+h):x for l,x in d.items()} for d in A[i]] for i in range(4*W)]
+print(f'{sys.argv[1]}: exchanged {FL}, width {W}, cell {n} sites, largest sector {max(max(o[1].values()) for o in OF)}, states {max(sum(o[1].values()) for o in OF)}, isometry {bad:.1e}, t={time.time()-t0:.0f} s',flush=True)
+add=lambda a,b:(a[0]+b[0],a[1]+b[1])
+# environments: dict q -> array (batch, dim q, dim q+delta); O: 4x4 matrix, all entries with the same charge
+def left(X,de,O,i):
+  st=[(s,t,O[s,t]) for s in range(4) for t in range(4) if O[s,t]]; s0,t0_,_=st[0]; nd=(de[0]+CH[t0_][0]-CH[s0][0],de[1]+CH[t0_][1]-CH[s0][1]); out={}
+  for q,x in X.items():
+    for s,t,c in st:
+      a=A[i][s].get(q); b=A[i][t].get(add(q,de))
+      if a is
+[... 3363 characters omitted ...]
+utside the cell: REJECTED: tensor labels
+one scale times 1.01: REJECTED: tensors far from isometric
+scale negative: REJECTED: scale
+scale infinite: REJECTED: a number is not finite or has the wrong type
+one scale missing: REJECTED: scale
+tensor element + 1e-3 or more: REJECTED: tensors far from isometric
+one unit of the last digit: PROVED: energy per site at density 7/8 <= -0.721645   (27 s)
+NaN in a tensor: REJECTED: a number is not finite or has the wrong type
+tensor element 1e200: REJECTED: tensors far from isometric
+data one short: REJECTED: tensor labels
+one block of rho times 1.001: REJECTED: density
+rho indefinite: REJECTED: rho is not positive
+NaN in rho: REJECTED: a number is not finite or has the wrong type
+rho with entries 1e308: REJECTED: rho is not positive
+rho of wrong size: REJECTED: rho
+all of rho negative: PROVED: energy per site at density 7/8 <= -0.723205   (28 s)
+rho = unit matrix: REJECTED: rho is not a fixed point
+a block of rho missing: REJECTED: rho
+one electron more: REJECTED: header
+odd shift: REJECTED: header
+ls: cannot access '../v2/low_alt.log': No such file or directory
+-rw-r--r-- 1 USER USER 37355 Dec 23 10:32 ../../pack/H13-energy-bounds/check_output.txt
+[row withheld: process or commit list]
+~~~~
+
+### 2026-12-24T19:03:48Z tool call: Bash
+
+~~~~
+cd HOME export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1; P=python; cat > mom.py <<'E'
+exec(open('own_core.py').read(),dict(globals(),__name__='a',FL=0))
+E
+cat > mom.py <<'E'
+import sys; g={'__name__':'a','FL':0}; exec(open('own_core.py').read(),g); np=g['np']
+SZ=np.diag([0.,1,-1,0]); W=g['W']; f=lambda O,i:float(g['dot'](g['left'](*g['one'](i),O,i),g['R'][i+1])[0,0])
+for x in range(g['Lx']): print('column',x,'n_up-n_dn',[round(f(SZ,x*W+y),4) for y in range(W)],'n',[round(f(g['NN'],x*W+y),4) for y in range(W)])
+E
+for f in c1200 c800 dens_n1; do nice -n 10 $P mom.py $f.npz | grep column; done; cd ../v2; grep -n 'argv\|part' other.py | head; grep -n check_lower other.py | head
+~~~~
+
+### 2026-12-24T19:03:49Z tool call: Bash
+
+~~~~
+systemctl --user is-active h13-review-c1200 h13-review-alt; tail -5 HOME | cut -c1-150; ls HOME | head -60; sed -n 1,40p HOME | cut -c1-260
+~~~~
+
+### 2026-12-24T19:03:53Z output
+
+~~~~
+column 0 n_up-n_dn [0.714, -0.2122, -0.2132, 0.7132] n [0.9214, 0.8279, 0.828, 0.921]
+column 1 n_up-n_dn [-0.6836, 0.3126, 0.3137, -0.6829] n [0.9129, 0.8395, 0.8396, 0.9126]
+column 2 n_up-n_dn [0.686, -0.2931, -0.2921, 0.6864] n [0.9138, 0.8362, 0.8362, 0.9143]
+column 3 n_up-n_dn [-0.7167, 0.1927, 0.1924, -0.7172] n [0.9223, 0.8257, 0.8258, 0.9226]
+column 0 n_up-n_dn [0.7233, -0.2124, -0.2106, 0.7246] n [0.922, 0.8257, 0.8263, 0.9223]
+column 1 n_up-n_dn [-0.6929, 0.3324, 0.3328, -0.6929] n [0.9128, 0.8415, 0.8415, 0.9128]
+column 2 n_up-n_dn [0.6961, -0.3057, -0.3056, 0.696] n [0.914, 0.8368, 0.8367, 0.9146]
+column 3 n_up-n_dn [-0.7279, 0.1855, 0.1852, -0.728] n [0.9237, 0.8228, 0.8229, 0.9239]
+column 0 n_up-n_dn [0.7924, -0.7063, 0.7063, -0.7924] n [1.0, 1.0, 1.0, 1.0]
+column 1 n_up-n_dn [-0.7924, 0.7063, -0.7063, 0.7925] n [1.0, 1.0, 1.0, 1.0]
+column 2 n_up-n_dn [0.7924, -0.7063, 0.7063, -0.7924] n [1.0, 1.0, 1.0, 1.0]
+column 3 n_up-n_dn [-0.7924, 0.7063, -0.7063, 0.7925] n [1.0, 1.0, 1.0, 1.0]
+3:PUB=os.path.expanduser('WORKDIR/v6/repo'); T=os.path.abspath('to'); shutil.rmtree(T,ignore_errors=True); os.makedirs(T); w=sys.argv[1]
+28:  for prog,src,mem,s in(('ab/check_upper_ab.py','ab/small.npz','data','<='),('u3/check_upper3.py','u3/known_i.npz','data','<='),('low/check_lower.py',f'{T}/s1.npz','entries0','>=')):
+~~~~
+
+### 2026-12-24T19:03:53Z output
+
+~~~~
+inactive
+active
+rho = unit matrix: REJECTED: rho is not a fixed point
+a block of rho missing: REJECTED: rho
+one electron more: REJECTED: header
+odd shift: REJECTED: header
+shift by two columns: PROVED: energy per site at density 7/8 <= -0.723176   (29 s)
+H13f
+ab
+ab_a.log
+ab_b.log
+ab_c.log
+all.sh
+alt.sh
+c300_v2.log
+dead.log
+dens1.py
+fakep
+found
+gates4_old.py
+h13_gates4.log
+h13_reject.log
+ld_small.log
+low
+low_altered.log
+msg
+msg_new.log
+msg_old.log
+nan
+oldp
+other.py
+other1.log
+other2.log
+pub.log
+pub.py
+pubf.log
+pubf.py
+strips_alt.log
+t3
+u3
+u3_a.log
+u3_b.log
+u3_c.log
+u3_cu84.log
+u3_d.log
+u3_e.log
+"""1. frozen programs of tonight: exceptions outside the named tests; 2. the other public folders: text of a file in the output"""
+import subprocess,sys,os,io,zipfile,struct,json,copy,shutil,gzip,numpy as np
+PUB=os.path.expanduser('WORKDIR/v6/repo'); T=os.path.abspath('to'); shutil.rmtree(T,ignore_errors=True); os.makedirs(T); w=sys.argv[1]
+def npy(h,b=b''): h=h.encode('latin1'); return b'\x93NUMPY\x01\x00'+struct.pack('<H',len(h))+h+b
+def show(name,r,key):
+  l=[x for x in r.stdout.splitlines() if x.startswith(key)]; e=[x for x in r.stderr.splitlines() if x.startswith(key)]
+  print(f'{name}: exit {r.returncode} | lines on stdout that begin like a verdict: {[x[:120] for x in l]}'+(f' | on stderr: {[x[:100] for x in e]}' if e else '')+(f' | stderr ends {r.stderr.strip().splitlines()[-1][:110]!r}' if r.stderr.strip() else ''),flush=
+def go(a,env={},key=('PROVED','REJECTED'),t=110,pre=None):
+  try: return subprocess.run([sys.executable,*a],capture_output=True,text=True,env=dict(os.environ,**env),timeout=t,preexec_fn=pre)
+  except subprocess.TimeoutExpired as x: return subprocess.CompletedProcess(a,'stopped by the test',(x.stdout or b'').decode(),(x.stderr or b'').decode())
+def zipd(src,ex,out,comp=None,flag=0):
+  z=np.load(src)
+  with zipfile.ZipFile(out,'w') as zf:
+    for k in z.files:
+      if k not in ex: s=io.BytesIO(); np.save(s,z[k]); zf.writestr(k+'.npy',s.getvalue())
+    for k,b in ex.items(): zf.writestr(k+'.npy',b)
+  if comp or flag:
+    b=bytearray(open(out,'rb').read()); i=b.find(b'PK\x01\x02')
+    while i>=0:
+      if comp: b[i+10]=comp
+      if flag: b[i+8]|=flag
+      i=b.find(b'PK\x01\x02',i+4)
+    open(out,'wb').write(b)
+  return out
+if w=='1':
+  PR='PROVED: energy per site at density 7/8 {} -9.000000   (1 s)'
+  Z=json.load(gzip.open('low/s1.json.gz','rt')); E=[np.array(S.pop('entries'),np.int64) for S in Z['sectors']]; np.savez(f'{T}/s1.npz',text=np.frombuffer(json.dumps(Z).encode(),np.uint8),**{f'entries{k}':e for k,e in enumerate(E)})
+  for prog,src,mem,s in(('ab/check_upper_ab.py','ab/small.npz','data','<='),('u
+[... 945 characters omitted ...]
+63','0','00','1','2','0002','1e2'): show(f'{prog} PROCS={p!r}',go([prog,src],env={'PROCS':p}),('PROVED','REJECTED'))
+    z=dict(np.load(src))
+    for k in('data','gates','scale',[k for k in z if k.startswith('rho')][0]): y=dict(z); y[k]=y[k].astype(np.longdouble); np.savez(f,**y); show(f'{prog} {k} in long double',go([prog,f]),('PROVED','REJECTED'))
+    import resource; show(prog+' without memory (address space 500 MB)',go([prog,'c300.npz' if 0 else ('ab/c300.npz' if 'ab' in prog else 'u3/cu84_i.npz')],pre=lambda:resource.setrlimit(resource.RLIMIT_AS,(500<<20,500<<20))),('PROVED','REJECTED'))
+    s_=open(prog).read(); q=s_.replace("def site_terms(i):\n","def site_terms(i):\n  if i==5: raise RuntimeError('x\\n"+P+"')\n",1); assert q!=s_; open(f'{T}/w.py','w').write(q); show(prog+' exception in a worker, PROCS=2',go([f'{T}/w.py',src],env={'PROCS':'2'
+    q=s_.replace("def site_terms(i):\n","def site_terms(i):\n  if i==5: os.kill(os.getpid(),9)\n",1); open(f'{T}/w.py','w').write(q); show(prog+' worker killed, PROCS=2',go([f'{T}/w.py',src],env={'PROCS':'2'}),('PROVED','REJECTED'))
+    r=subprocess.run(f'{sys.executable} {prog} {src} > /dev/full; echo exit $?',shell=True,capture_output=True,text=True); print(prog,'output device full:',r.stdout.strip(),r.stderr.strip().splitlines()[-1][:90] if r.stderr.strip() else '')
+~~~~
+
+### 2026-12-24T19:03:58Z tool call: Bash
+
+~~~~
+cd HOME export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1; P=python; mkdir -p low; [ -f low/s1.json.gz ] || cp ../../release2/lower/s1.json.gz low/; cp ../../frozen/check_lower_v3.py low/check_lower.py; cmp low/check_lower.py ../../release2/lower/check_lower.py && $P - > l3.py <<'E'
+s=open('other.py').read()
+a=s.index("  for prog,src,mem,s in((");b=s.index("('low/check_lower.py'")
+s=s[:a]+"  for prog,src,mem,s in(("+s[b+1:].replace("'>=')):","'>='),):",1) if 0 else s.replace("(('ab/check_upper_ab.py','ab/small.npz','data','<='),('u3/check_upper3.py','u3/known_i.npz','data','<='),('low/check_lower.py',f'{T}/s1.npz','entries0','>='))","(('low/check_lower.py',f'{T}/s1.npz','entries0','>='),)")
+print(s)
+E
+timeout 118 nice -n 10 $P l3.py 1 2>&1 | cut -c1-330; rm -rf to
+~~~~
+
+### 2026-12-24T19:04:00Z tool call: Bash
+
+~~~~
+cd HOME ls -la review/v2/*alt.log; grep -n "13 malformed\|17\|malformed" review/v2/h13_gates4.log | tail -3 | cut -c1-200; tail -3 review/v2/h13_reject.log | cut -c1-300; cat review/v2/H13f/../h13_gates4.log | tail -3 | cut -c1-200; grep -c 'rejected\|REJECTED' review/v2/h13_reject.log; diff -r pack/H13-energy-bounds WORKDIR/v6/repo/H13-energy-bounds -q; git -C WORKDIR/v6/repo cat-file -t 20f150f34713; git -C WORKDIR/v6/repo log -1 --format=%s 20f150f34713
+~~~~
+
+### 2026-12-24T19:04:02Z output
+
+~~~~
+cp: cannot create regular file 'low/check_lower.py': Permission denied
+low/check_lower.py ../../release2/lower/check_lower.py differ: byte 554, line 9
+python: can't open file 'HOME': [Errno 2] No such file or directory
+~~~~
+
+### 2026-12-24T19:04:02Z output
+
+~~~~
+-rw-rw-r-- 1 USER USER 2352 Dec 24 14:03 review/v2/strips_alt.log
+32:all comparisons passed, all malformed files rejected
+  32x4 state, one prime missing: exit code 1, REJECTED: residue file: a prime is missing, repeated or not in the list
+cases: {'malformed': 118, 'altered': 19, 'stored residues': 51}
+every malformed file was rejected; every altered file was rejected or gave a weaker bound; stored residues never gave a certified bound
+  repeated block: REJECTED: repeated block
+  exponents 127: REJECTED: exponent range
+all comparisons passed, all malformed files rejected
+166
+Files pack/H13-energy-bounds/README.md and HOME differ
+Files pack/H13-energy-bounds/bounds.json and HOME differ
+Files pack/H13-energy-bounds/log.md and HOME differ
+Files pack/H13-energy-bounds/lower/check_lower.py and HOME differ
+Files pack/H13-energy-bounds/lower/check_sos.py and HOME differ
+Only in pack/H13-energy-bounds: strips
+Only in pack/H13-energy-bounds: test_messages.py
+Files pack/H13-energy-bounds/upper/check_upper.py and HOME differ
+Files pack/H13-energy-bounds/upper/check_upper_exact.py and HOME differ
+Files pack/H13-energy-bounds/upper/check_upper_exact_par.py and HOME differ
+Files pack/H13-energy-bounds/upper/check_upper_gates4.py and HOME differ
+Files pack/H13-energy-bounds/upper/check_upper_seam.py and HOME differ
+commit
+Certified bounds for the square-lattice Hubbard model at U = 8: H13 and H12
+~~~~
+
+### 2026-12-24T19:04:04Z agent
+
+~~~~
+`low/check_lower.py` is my own older read-only copy, so I'll leave it alone and use a new folder.
+~~~~
+
+### 2026-12-24T19:04:07Z tool call: Bash
+
+~~~~
+cd HOME export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1; P=python; mkdir -p l3/low; cd l3; cp ../../../release2/lower/s1.json.gz low/; cp ../../../frozen/check_lower_v3.py low/check_lower.py; cmp low/check_lower.py ../../../release2/lower/check_lower.py && echo identical; cp ../other.py o.py; python3 - <<'E'
+s=open('o.py').read(); a="(('ab/check_upper_ab.py','ab/small.npz','data','<='),('u3/check_upper3.py','u3/known_i.npz','data','<='),('low/check_lower.py',f'{T}/s1.npz','entries0','>='))"
+assert a in s; open('l3.py','w').write(s.replace(a,"(('low/check_lower.py',f'{T}/s1.npz','entries0','>='),)"))
+E
+timeout 118 nice -n 10 $P l3.py 1 2>&1 | cut -c1-300; rm -rf to
+~~~~
+
+### 2026-12-24T19:04:09Z tool call: Bash
+
+~~~~
+cd HOME export OMP_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1; P=python; mkdir -p t4; cp t3/test_altered.py t3/s1.json.gz t4/; echo "print('PROVED: energy per site at density 7/8 >= -0.1   (1 s)')" > t4/check_lower.py; cd t4; timeout 100 nice -n 10 $P test_altered.py s1.json.gz | tail -3 | cut -c1-200; echo "exit ${PIPESTATUS[0]}"; tail -3 ../strips_alt.log | cut -c1-150; ls -la ../low_alt.log
+~~~~
+
+### 2026-12-24T19:04:17Z output
+
+~~~~
+identical
+low/check_lower.py open bracket in a header: exit 1 | lines on stdout that begin like a verdict: ['REJECTED: the program stopped with an exception (TokenError)']
+low/check_lower.py wrong indentation in a header: exit 1 | lines on stdout that begin like a verdict: ['REJECTED: the program stopped with an exception (IndentationError)']
+low/check_lower.py type string: exit 1 | lines on stdout that begin like a verdict: ['REJECTED: malformed file (ValueError)']
+low/check_lower.py shape 10^13: exit 1 | lines on stdout that begin like a verdict: ['REJECTED: the program stopped with an exception (MemoryError)']
+low/check_lower.py unknown compression: exit 1 | lines on stdout that begin like a verdict: ['REJECTED: the program stopped with an exception (NotImplementedError)']
+low/check_lower.py encrypted: exit 1 | lines on stdout that begin like a verdict: ['REJECTED: the program stopped with an exception (RuntimeError)']
+low/check_lower.py no argument: exit 1 | lines on stdout that begin like a verdict: ['REJECTED: malformed file (IndexError)']
+low/check_lower.py file does not exist: exit 1 | lines on stdout that begin like a verdict: ['REJECTED: malformed file (FileNotFoundError)']
+low/check_lower.py directory: exit 1 | lines on stdout that begin like a verdict: ['REJECTED: malformed file (IsADirectoryError)']
+~~~~
+
+### 2026-12-24T19:05:06Z output
+
+~~~~
+UNEXPECTED not a certificate file: PROVED: energy per site at density 7/8 >= -0.1   (1 s)
+UNEXPECTED json file without entries: PROVED: energy per site at density 7/8 >= -0.1   (1 s)
+28 UNEXPECTED
+exit 1
+all as expected
+250.91 s
+exit 0
+-rw-rw-r-- 1 USER USER 456 Dec 24 14:05 ../low_alt.log
+~~~~
+
+### 2026-12-24T19:05:11Z tool call: Bash
+
+~~~~
+cd HOME grep -cvE '^unchanged|^all as expected|^[0-9.]+ s$|^exit' review/v2/strips_alt.log; grep -E 'PROVED' review/v2/strips_alt.log | cut -c1-120; grep -rl '0.704093503' logs frozen review/ab review/v2 ab u3 upper 2>/dev/null | head; for f in $(grep -rl '0.704093503' logs frozen review/ab review/v2 2>/dev/null | head -5); do echo "--$f"; head -2 $f | cut -c1-160; done; tail -5 review/ab/own_c1200.log; ls -la ab/*.npz | awk '{print $5,$8,$9}'; head -5 logs/r_g8.log | cut -c1-300; ls logs/*.sh ab/*.sh; cat ab/grow.sh | head -20
+~~~~
+
+### 2026-12-24T19:05:15Z tool call: Bash
+
+~~~~
+cd HOME diff pack/H13-energy-bounds/lower/check_lower.py pack/../review/v2/H13f/lower/check_lower.py && echo same_lower; for f in lower/check_lower.py lower/check_sos.py upper/check_upper.py upper/check_upper_seam.py upper/check_upper_exact.py upper/check_upper_exact_par.py; do cmp pack/H13-energy-bounds/$f review/v2/H13f/$f && echo "$f same"; done; export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1; P=python; cd review/v2/msg; for a in "upper/check_upper.py upper/m84_3e-4.npz" "lower/check_sos.py lower/sos_small_cert.npz"; do for d in . ../oldp; do set -- $a; echo "$d $1: $(timeout 100 nice -n 10 $P $d/$1 $2 2>&1 | grep ACCEPTED)"; done; done; echo "new gates4 id: $(cd ../nan; timeout 115 nice -n 10 $P new.py m84_3e-4.npz id.npz | grep ACCEPTED)"
+~~~~
+
+### 2026-12-24T19:05:15Z output
+
+~~~~
+47
+unchanged: PROVED: energy per site at density 7/8 <= -0.723205   (32 s)
+gate with changed signs: PROVED: energy per site at density 7/8 <= -0.192647   (31 s)
+one unit of the last digit: PROVED: energy per site at density 7/8 <= -0.721645   (27 s)
+all of rho negative: PROVED: energy per site at density 7/8 <= -0.723205   (28 s)
+shift by two columns: PROVED: energy per site at density 7/8 <= -0.723176   (29 s)
+spins not exchanged: PROVED: energy per site at density 7/8 <= -0.646388   (28 s)
+logs/r_cu84.log
+frozen/cu84.log
+logs/cu84_fixed.log
+--logs/r_cu84.log
+[line removed: private text]
+energy per site -0.704093503
+--logs/cu84_fixed.log
+width 4, cell 8 columns, multiplets 200, isometry defect <= 3.6e-15   0 s
+fixed point: |T(rho) - rho|_1 <= 3.0e-13   0 s
+--frozen/cu84.log
+c1bfa97ff6b8f50650b89f79ba95aa9f  check_upper.py
+width 4, cell 8 columns, multiplets 200, isometry defect <= 3.6e-15   0 s
+  plaquette 0: traces 1.000000000000 1.000000000000 1.000000000000 1.000000000000  t=14 s
+  plaquette 1: traces 1.000000000000 1.000000000000 1.000000000000 1.000000000000  t=25 s
+exchange 1: gates change per site -0.046957689415   energy per site -0.730362611196   t=25 s
+[25.08 s wall, peak 505408 kB]
+exit 0
+[row withheld: process or commit list]
+[line removed: private text]
+final DMRG state not in canonical form up to norm_tol=1.00e-05: norm_err=4.18e-04
+norm_err=4.18e-04 still too high after environment_sweeps
+final DMRG state not in canonical form up to norm_tol_final=1.00e-10: norm_err=4.18e-04, calling psi.canonical_form()
+final DMRG state not in canonical form up to norm_tol=1.00e-05: norm_err=2.93e-04
+ls: cannot access 'logs/*.sh': No such file or directory
+ab/c12.sh
+ab/c16.sh
+ab/cert.sh
+ab/dens.sh
+ab/fin_ab.sh
+ab/go_a.sh
+ab/grow.sh
+ab/hf.sh
+ab/pat.sh
+ab/scf_ab.sh
+ab/wide.sh
+# grow.sh NAME STATE_PREFIX "chi:sweeps,chi:sweeps" TH: more states in the field PREFIX_h.npz (made if missing), then gates; result NAME.0.* can be continued by scf_ab.sh NAME
+cd WORKDIR/work/H13/ab; PY=PRIVATE_REPO; export OMP_NUM_THREADS=$4 OPENBLAS_NUM_THREADS=$4; p=$2
+[ -e ${p}_h.npz ] || $PY heff.py ${p}_r.npz ${p}_r_plaq.npz ${p}_h.npz 2>/dev/null | tail -1
+[ -e out/$1.0.pkl ] || HCUT=${HCUT:-0.01} HEFF=${p}_h.npz INIT=$p.pkl $PY -u run_tp.py out/$1.0 ${W:-4} ${LX:-4} ${NEL:-14} 0 ${WALL:-2} $3 $4 | grep --line-buffered -E "MPO|strip|rror"
+WARM=${p}_r_plaq.npz TH=$4 bash scf_ab.sh $1 none 0; echo "$1 grown"
+~~~~
+
+### 2026-12-24T19:06:20Z output
+
+~~~~
+same_lower
+lower/check_lower.py same
+lower/check_sos.py same
+upper/check_upper.py same
+upper/check_upper_seam.py same
+upper/check_upper_exact.py same
+upper/check_upper_exact_par.py same
+. upper/check_upper.py: ACCEPTED: e(7/8) <= -0.662830274
+../oldp upper/check_upper.py: ACCEPTED: e(7/8) <= -0.662830274
+. lower/check_sos.py: ACCEPTED: e(7/8) >= -0.90935145 at U=8
+../oldp lower/check_sos.py: ACCEPTED: e(7/8) >= -0.90935145 at U=8
+new gates4 id: ACCEPTED: e(7/8) <= -0.662830195
+~~~~
+
+### 2026-12-24T19:06:26Z tool call: Bash
+
+~~~~
+cd HOME cat logs/r_cu84.log | cut -c1-200; head -c 1500 ab/mk_check.py; ls frozen; grep -n '704093' -r log.md ab/UPPER_AB.md release3 pack_src/*.md 2>/dev/null | cut -c1-400; python3 - <<'E'
+import difflib
+a=open('frozen/check_upper_ab.py').read().split('\n')
+import glob
+for f in glob.glob('frozen/check_upper*.py')+glob.glob('ab/check_upper_ab_v1.py'):
+    b=open(f).read().split('\n'); s=set(x.strip() for x in b); n=[x for x in a if len(x.strip())>25]; print(f,len(n),'long lines, identical in the other program:',sum(x.strip() in s for x in n))
+E
+~~~~
+
+### 2026-12-24T19:06:27Z tool call: Bash
+
+~~~~
+cat HOME | cut -c1-150; cd HOME grep -nE 'c300|c800|own|ExactState|12-site|exact state' review/ab/*.log 2>/dev/null | head -5 | cut -c1-200; tail -3 review/ab/run_c800.log; cat review/ab/own_c800.log | tail -3
+~~~~
+
+### 2026-12-24T19:06:37Z output
+
+~~~~
+[line removed: private text]
+energy per site -0.704093503
+PROVED: energy per site at density 7/8 <= -0.704082   (7 s)
+peak 107176 kB, 7.15 s
+altered input: 14 rejected, 6 accepted
+cu84 job ended
+s=open('../upper/check_upper3.py').read()
+def rep(a,b,n=1):
+  global s; assert s.count(a)==n,(s.count(a),a[:80]); s=s.replace(a,b)
+i=s.index('"""Checks'); j=s.index('import sys,os'); s='''"""Checks an upper bound on the ground-state energy per site of the square-lattice Hubbard model (t = 1, U = 8, density 7/8) on the infinite lattice.
+State: open strips of width W, segments of K cells of one uniform matrix product state with the quantum numbers (N, N_up - N_down), the two spin directions exchanged
+in every second strip (flip = 1), joined across the seams by orthogonal 2x2 plaquette gates.   Proof and rounding analysis: UPPER.md.
+Floating point with a proved error bound; this program computes the bound, no number from the certificate is trusted.      check_upper_ab.py certificate.npz"""
+'''+s[j:]
+rep('import sys,os,time,itertools,math,numpy as np,mpmath\n','import sys,os,time,math,numpy as np\n')
+rep('from functools import lru_cache\n',''); rep('; mpmath.mp.prec=100','')
+i=s.index('# ---- SU(2) coupling'); j=s.index('try: Z=np.load'); s=s[:i]+s[j:]
+rep("HD=('W','n','nc','shift')","HD=('W','n','nc','shift','flip')"); rep("Z['keys'].shape[1]==8","Z['keys'].shape[1]==9"); rep('W,n,nc,shift=(int','W,n,nc,shift,flip=(int')
+rep("and n//W<=32 and 8*nc==7*n and shift%2==0,'header')","and 3*W<=n and n//W<=32 and 8*nc==7*n and shift%2==0 and flip in(0,1),'header')")
+rep("T=[]; site=[(0,0),(1,1),(2,0)]","T=[]; site=[(0,0),(1,1),(1,-1),(2,0)]                                   # labels (Ncert_s1.log
+cert_s2.log
+check_lower.py
+check_lower_v2.py
+check_lower_v3.py
+check_upper.py
+check_upper3.py
+check_upper3_v2.py
+check_upper_ab.py
+cu5_500.log
+cu84.log
+run.sh
+tamper_lower.log
+log.md:126:- **Smaller certificates** (`upper/compact.py`): tensors in single precision (cu5_500: 25 MB, same bound with the frozen checker) or as 16-bit integers with one scale per block (cu84: 1.1 MB, value -0.704093617 against -0.704093503; cu5_500: 12 MB). The right fixed point is computed anew. 16-bit files need `check_upper3.py`.
+log.md:137:- **`ab/run_tp.py`** (TeNPy, U(1) x U(1), cell of 4 columns, 14 electrons), `export_ab.py`, `rdm_ab.py`, `plaq_ab.py`, **`check_upper_ab.py`** (proof UPPER_AB.md). Singlet strip cu84 in the new labels: -0.704093503, as with the SU(2) checker.
+release3/README.md:27:  - A strip without order, for which an independently written program with SU(2) multiplets exists, gives the same energy in both programs (−0.704093503).
+pack_src/README.tpl.md:69:- `strips/test_altered.py` changes a certificate of `strips/` in {{NALT}} ways: every file was rejected or gave a bound that is not better. `test_messages.py` tests that text in a file cannot imitate a verdict (see `log.md`, 24 December). A strip without order gives the same energy in `check_strips.py` and in an independently written program with SU(2) multiplets, −0.7040
+frozen/check_upper_ab.py 150 long lines, identical in the other program: 150
+frozen/check_upper.py 150 long lines, identical in the other program: 71
+frozen/check_upper3_v2.py 150 long lines, identical in the other program: 99
+frozen/check_upper3.py 150 long lines, identical in the other program: 95
+ab/check_upper_ab_v1.py 150 long lines, identical in the other program: 144
+~~~~
+
+### 2026-12-24T19:06:43Z output
+
+~~~~
+unchanged: PROVED: energy per site at density 7/8 >= -0.904708   (6 s)
+one entry, not Hermitian: REJECTED: Hermitian
+diagonal entry lowered by 0.01: REJECTED: not positive: a1/2 grid points (0, 0)..
+diagonal entry raised by 0.01: PROVED: energy per site at density 7/8 >= -0.909083   (5 s)
+off-diagonal entry changed by 0.001: REJECTED: not positive: a1/2 grid points (0, 0)..
+neutral block, constant lowered by 0.02: REJECTED: not positive: neutral block
+neutral block, linear part changed: REJECTED: not positive: neutral block
+spin relation, multiplier changed by 0.01: PROVED: energy per site at density 7/8 >= -0.934708   (5 s)
+coefficient in a type doubled: REJECTED: operator identity fails, remainder 4.564543688424749
+range declared one smaller: REJECTED: range
+coarse check grid: REJECTED: not positive: a1/2 grid points (0, 0)..
+other U: REJECTED: header
+one sector removed: REJECTED: operator identity fails, remainder 45.376727133194095
+neutral sector renamed: REJECTED: one centred neutral sector
+sector name 'a1/2\nPROVED:: REJECTED: sector names
+sector name 'A1/2': REJECTED: sector names
+sector name '': REJECTED: sector names
+sector name 7: REJECTED: sector names
+type index out of range: REJECTED: entries
+huge distance: REJECTED: entries
+entries not integers: REJECTED: entries
+an entry twice: REJECTED: an entry occurs twice
+a column missing: REJECTED: entries
+type coefficient 1.5: REJECTED: types
+spin label 2: REJECTED: types
+huge centre: REJECTED: centres
+constant 10^400: REJECTED: header
+linear part 10^400: REJECTED: neutral block
+spin multiplier 10^400: REJECTED: spin
+type coefficient 10^400: REJECTED: types
+key missing: REJECTED: malformed file (KeyError)
+odd operator in a stationarity relation: REJECTED: stationary
+entries of one sector missing: REJECTED: malformed file (KeyError)
+not a certificate file: REJECTED: malformed file (ValueError)
+json file without entries: REJECTED: malformed file (KeyError)
+all as expected
+82.24 s
+exit 0
+review/ab/own_c800.log:1:c800.npz: exchanged 0, width 4, cell 16 sites, largest sector 99, states 800, isometry 1.8e-15, t=1 s
+review/ab/own_c800.log:4:c800.npz: exchanged 1, width 4, cell 16 sites, largest sector 99, states 800, isometry 1.8e-15, t=1 s
+PROVED: energy per site at density 7/8 <= -0.729293   (74 s)
+[74.11 s wall, 72.29 s user, peak 205380 kB]
+exit 0
+exchange 1: gates change per site -0.047778529425   energy per site -0.729310617228   t=18 s
+[18.68 s wall, 16.03 s user, peak 261884 kB]
+exit 0
+~~~~
+
+### 2026-12-24T19:06:49Z tool call: Bash
+
+~~~~
+cd HOME grep -rn '0\.4802' --include=*.md --include=*.txt --include=*.json . | grep -v trace | cut -c1-260; cd WORKDIR/v6/repo; for c in 20f150f34713 HEAD; do echo $c; git show $c:H13-energy-bounds/README.md | grep -n '0.48\|density 1\|half' | cut -c1-250; git show $c:H13-energy-bounds/bounds_density.json | tr ',' '\n' | grep -n '0.48'; done; sed -n 1,30p H13-energy-bounds/density/make_table.py | cut -c1-240; grep -rn '0\.480' HOME | cut -c1-200
+~~~~
+
+### 2026-12-24T19:06:51Z tool call: Bash
+
+~~~~
+cd HOME export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1; P=python; python3 -c "
+import json
+for b in json.load(open('bounds_density.json'))['bounds']: print(b['n'],b['e_upper'],b['e_upper_rotated'],b['tan_half_angle'])"; time timeout 118 nice -n 10 $P upper/check_upper_seam.py density/strip16x4_n1.npz 18 200 | grep ACC; tail -12 check_output.txt | cut -c1-300
+~~~~
+
+### 2026-12-24T19:06:57Z output
+
+~~~~
+H13-energy-bounds/README.md:38:**Density 1.** Strips without the change of sign and without the exchange, 300 states, give **e(1) ≤ −0.517714** (`strips/w4_n1_m300.npz`, value −0.517730). The first version had −0.480223122; the Monte Carlo literature has about
+H13-energy-bounds/bounds_density.json:11:   "e_upper_rotated": "-0.480266022",
+H13-energy-bounds/check_output.txt:501:{'n': '1', 'e_upper': '-0.461356589', 'e_upper_rotated': '-0.480266022', 'tan_half_angle': '18/200', 'cluster': [16, 4], 'N': 64, 'certificate': 'density/strip16x4_n1.npz'}
+20f150f34713
+49:- *Upper bound.* Liu et al., arXiv:2502.13454, Table II, give energies per site of open clusters at this density: −0.68537 for 16×4 from the density matrix renormalisation group, and −0.69928(3) for 8×8 from a projected entangled pair state, sampl
+21:   "e_upper_rotated": "-0.480266022"
+HEAD
+49:- *Upper bound.* Liu et al., arXiv:2502.13454, Table II, give energies per site of open clusters at this density: −0.68537 for 16×4 from the density matrix renormalisation group, and −0.69928(3) for 8×8 from a projected entangled pair state, sampl
+21:   "e_upper_rotated": "-0.480266022"
+# certify the states at other densities and write ../bounds_density.json      usage: make_table.py   (from any directory)
+import subprocess,sys,json,os
+H=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); rows=[]
+def run(*a):
+  r=subprocess.run([sys.executable,*a],capture_output=True,text=True,cwd=H); assert r.returncode==0,r.stdout+r.stderr; o=json.loads(r.stdout.strip().split('\n')[-1]); assert o['valid']; return o
+for f,p in(('n1',18),('n15-16',18),('n13-16',17),('n3-4',16),('n1-2',14)):
+  c=f'density/strip16x4_{f}.npz'; a=run('upper/check_upper.py',c); b=run('upper/check_upper_seam.py',c,str(p),'200'); assert a['n']==b['n']
+  rows.append(dict(n=a['n'],e_upper=f"{a['e_upper_float']:.9f}",e_upper_rotated=f"{b['e_upper_float']:.9f}",tan_half_angle=f'{p}/200',cluster=a['cluster'],N=a['N'],certificate=c)); print(rows[-1],flush=True)
+json.dump(dict(quantity="certified upper bounds on e(n), ground-state energy per site of the infinite square-lattice Hubbard model, t=1, U=8, t'=0, no chemical-potential term",checkers=dict(e_upper='python upper/check_upper.py <certificate>
+HOME 1.** Strips without the change of sign and without the exchange, 300 states, give **e(1) ≤ {mn}{n1['bound']}** (`strips/{n1['file'
+HOME'n': '1', 'e_upper': '-0.461356589', 'e_upper_rotated': '-0.480266022', 'tan_half_angle': '18/200', 'cluster': [16, 4],
+~~~~
+
+### 2026-12-24T19:07:20Z output
+
+~~~~
+1 -0.461356589 -0.480266022 18/200
+15/16 -0.572434678 -0.588554295 18/200
+13/16 -0.772584692 -0.784791268 17/200
+3/4 -0.858592312 -0.868774470 16/200
+1/2 -0.962545650 -0.966147961 14/200
+ACCEPTED: e(1) <= -0.480266022
+
+real	0m22.748s
+user	0m22.258s
+sys	0m0.456s
+  32x4 state, one prime missing: exit code 1, REJECTED: residue file: a prime is missing, repeated or not in the list
+cases: {'malformed': 118, 'altered': 19, 'stored residues': 51}
+every malformed file was rejected; every altered file was rejected or gave a weaker bound; stored residues never gave a certified bound
+[exit code 0]
+
+$ python density/make_table.py
+{'n': '1', 'e_upper': '-0.461356589', 'e_upper_rotated': '-0.480266022', 'tan_half_angle': '18/200', 'cluster': [16, 4], 'N': 64, 'certificate': 'density/strip16x4_n1.npz'}
+{'n': '15/16', 'e_upper': '-0.572434678', 'e_upper_rotated': '-0.588554295', 'tan_half_angle': '18/200', 'cluster': [16, 4], 'N': 60, 'certificate': 'density/strip16x4_n15-16.npz'}
+{'n': '13/16', 'e_upper': '-0.772584692', 'e_upper_rotated': '-0.784791268', 'tan_half_angle': '17/200', 'cluster': [16, 4], 'N': 52, 'certificate': 'density/strip16x4_n13-16.npz'}
+{'n': '3/4', 'e_upper': '-0.858592312', 'e_upper_rotated': '-0.868774470', 'tan_half_angle': '16/200', 'cluster': [16, 4], 'N': 48, 'certificate': 'density/strip16x4_n3-4.npz'}
+{'n': '1/2', 'e_upper': '-0.962545650', 'e_upper_rotated': '-0.966147961', 'tan_half_angle': '14/200', 'cluster': [16, 4], 'N': 32, 'certificate': 'density/strip16x4_n1-2.npz'}
+[exit code 0]
+~~~~
+
+### 2026-12-24T19:07:24Z tool call: Bash
+
+~~~~
+cd WORKDIR/v6/repo; grep -rn '480223122' . --include=*.md --include=*.json --include=*.txt --include=*.py | cut -c1-220 | head; sed -n 1,40p HOME | cut -c1-400 | grep -n '480\|first' ; git log --oneline -- H13-energy-bounds | cat; cd HOME ls pack_src/out; ls -la ab/*.npz | wc -l; systemctl --user is-active h13-review-alt; grep -n 'ACCEPTED\|PROVED' pack_src/out/* | cut -c1-200 | head -30; grep -n "arXiv:2611.03241" -r pack/COMMENT.md pack/H13-energy-bounds/*.md pack/H13-energy-bounds/strips/*.md | cut -c1-160
+~~~~
+
+### 2026-12-24T19:07:33Z output
+
+~~~~
+H03-pair-order-ceiling/README.md:24:| (a) | −0.85250429 | −0.699347714 | n = 1: −0.480223122; n = 1/2: −0.966073221 |
+H03-pair-order-ceiling/README.md:101:| e(1) ≤ −0.480223122 | `python check_upper_exact.py n1.npz 9 100` | 24 min |
+H03-pair-order-ceiling/check_output.txt:336:energy per site h/(nu L) = -0.4613102317330354, with rotations tan(phi/2) = 9/100: -0.48022312232562614
+H03-pair-order-ceiling/check_output.txt:337:ACCEPTED: e(1) <= -0.480223122
+H03-pair-order-ceiling/check_output.txt:338:{"valid": true, "n": "1", "U": 8, "e_upper": "-240111561/500000000", "e_upper_float": -0.480223122, "cluster": [16, 4], "N": 64, "gate": [9, 100], "norm": "20864700827699527350
+H03-pair-order-ceiling/energy/output_densities.txt:3:energy per site h/(nu L) = -0.4613102317330354, with rotations tan(phi/2) = 9/100: -0.48022312232562614
+H03-pair-order-ceiling/energy/output_densities.txt:4:ACCEPTED: e(1) <= -0.480223122
+H03-pair-order-ceiling/energy/output_densities.txt:5:{"valid": true, "n": "1", "U": 8, "e_upper": "-240111561/500000000", "e_upper_float": -0.480223122, "cluster": [16, 4], "N": 64, "gate": [9, 100], "norm": "20864700827
+H03-pair-order-ceiling/log.md:61:19. **Exact energies**: the upper bounds at densities 1 and 1/2 were converted to integer states and evaluated with the exact program: −0.480223122 and −0.966073221. With e(7/8) ≤ −0.6786
+H03-pair-order-ceiling/proof.md:183:| e(1) ≤ | −0.480223122 | exact | (a) |
+11:**Density 1.** Strips without the change of sign and without the exchange, 300 states, give **e(1) ≤ {mn}{n1['bound']}** (`strips/{n1['file']}`, value {mn}{n1['value']}). The first version had −0.480223122; the Monte Carlo literature has about −0.525. The program `strips/check_strips_density.py` differs from `check_strips.py` in the density condition and in the printed text only; section 3 of `str
+20f150f Certified bounds for the square-lattice Hubbard model at U = 8: H13 and H12
+density_make_table.py.txt
+lower_check_lower.py_lower_c33.json.txt
+lower_check_sos.py_lower_sos_cert.npz.txt
+lower_check_sos.py_lower_sos_free_cert.npz.txt
+lower_check_sos.py_lower_sos_small_cert.npz.txt
+lower_test_sos_algebra.py_lower_sos_small_cert.npz_300_full.txt
+strips_check_strips.py_strips_w4_m300.npz.txt
+strips_check_strips.py_strips_w4_m300.npz.txt.t
+strips_check_strips.py_strips_w4_m800.npz.txt
+strips_check_strips_density.py_strips_w4_n1_m300.npz.txt
+strips_test_altered.py_strips_w4_m300.npz.txt
+test_messages.py.txt
+test_reject.py.txt
+upper_check_upper.py_upper_m84_3e-4.npz.txt
+upper_check_upper.py_upper_x324_C600_1.4e-4.npz.txt
+upper_check_upper_exact.py_upper_m84_int.npz.txt
+upper_check_upper_exact.py_upper_m84_int.npz_9_
+[... 4588 characters omitted ...]
+ED: e(7
+pack_src/out/test_messages.py.txt:13:check_upper.py, line break in a type string: exit code 1, output 'REJECTED: malformed file or failed assertion (ValueError: \'format number 2 of "i4,\\nACCEPTED: e
+pack_src/out/test_messages.py.txt:14:check_upper_seam.py, line break in a type string: exit code 1, output 'REJECTED: malformed file or failed assertion (ValueError: \'format number 2 of "i4,\\nACCEPT
+pack_src/out/test_messages.py.txt:15:check_upper_exact.py, line break in a type string: exit code 1, output 'REJECTED: malformed file or failed assertion (ValueError: \'format number 2 of "i4,\\nACCEP
+pack_src/out/test_messages.py.txt:16:check_upper_exact_par.py, line break in a type string: exit code 1, output 'REJECTED: malformed file or failed assertion (ValueError: \'format number 2 of "i4,\\nA
+pack_src/out/test_messages.py.txt:17:check_upper_gates4.py, line break in a type string: exit code 1, output 'REJECTED: malformed file or failed assertion (ValueError: \'format number 2 of "i4,\\nACCE
+pack/H13-energy-bounds/README.md:23:*Taken from the Foundation's proof [1]:* the trial state consists of strips of width 4. Each strip has antiferromagnetic ord
+pack/H13-energy-bounds/strips/proof.md:3:Square lattice, t = 1, U = 8, h the energy per site. The layout (infinite strips of matrix product states joined by a c
+~~~~
+
+### 2026-12-24T19:08:09Z tool call: Bash
+
+~~~~
+cd HOME rm -rf found fakep t4 l3 msg t3; systemctl --user list-units 'h13-review*' --no-legend; ls HOME cmp ../../ab/check_upper_dens.py <(cat ../../ab/check_upper_dens.py) ; diff ../../ab/check_upper_dens.py ../../pack/H13-energy-bounds/strips/check_strips_density.py | head -20 | cut -c1-200; cmp ../../ab/dens_n1.npz ../../pack/H13-energy-bounds/strips/w4_n1_m300.npz && echo same; python3 -c "print(0.813065-0.730343, 0.755-0.730343, 0.77-0.730343)"
+~~~~
+
+### 2026-12-24T19:08:11Z output
+
+~~~~
+HOME
+HOME
+HOME
+HOME
+3,4c3,4
+< in every second strip (flip = 1), joined across the seams by orthogonal 2x2 plaquette gates.   Proof and rounding analysis: UPPER.md.
+< Floating point with a proved error bound; this program computes the bound, no number from the certificate is trusted.      check_upper_ab.py certificate.npz"""
+---
+> in every second strip (flip = 1), joined across the seams by orthogonal 2x2 plaquette gates.   Proof and rounding analysis: proof.md.
+> Floating point with a proved error bound; this program computes the bound, no number from the certificate is trusted.      check_strips_density.py certificate.npz"""
+18c18
+< gam=lambda k:1.01*k*u                                                   # k = number of roundings on the longest path to a result; the counts are derived in UPPER.md
+---
+> gam=lambda k:1.01*k*u                                                   # k = number of roundings on the longest path to a result; the counts are derived in proof.md
+same
+0.08272200000000007 0.02465700000000004 0.03965700000000005
+~~~~
+
+### 2026-12-24T19:08:24Z tool call: SubagentHandback
+
+~~~~
+H13 second reading (my files: HOME no author file changed). Items 1-4 and c1200: YES. Item 5: NO, five corrections needed.
+1. dens_n1.npz: YES. Rerun gives -0.517714 (24 s). My contraction gives -0.517730220497, the program -0.517730220.
+1b. c1200.npz: YES. Rerun gives -0.730343 (132 s on the loaded machine, 0.37 GB). My contraction gives -0.730362611196. If it goes in: width 0.0827, and "0.025 to 0.040 above the estimates".
+2. Old check_upper_gates4.py: a NaN gate does pass the orthogonality test, but I found no way to ACCEPTED. I reached this before reading log.md; its four steps match the public code (lines 211, 212, 228, 244).
+ - Forged signed blocks (stored entries up to 2) grow to 1e156-1e215 in the Newton steps. With the Nehalem kernel a^T a has 240-992 NaN, eta stays 7e-12, then fu = dH = inf and err = NaN: "not a finite number", exit 1. Tested with the bad gate first, last, in two middle columns and in all.
+ - With the Haswell kernel the same files give inf and stop at the orthogonality test. So do huge same-sign entries and finite 1e25 entries (run with Nehalem). The new line 72 rejects the NaN files directly.
+ - log.md says "one matrix kernel"; I saw the NaN with three (Sandybridge, Nehalem, Prescott).
+2b. Same pattern elsewhere, by reading only; no path to ACCEPTED found. H13 check_upper.py and check_upper_seam.py line 97 (g, gmax), and seam `rad=max(rad,...)`, `rmax=max(...)`, also drop a NaN. There the tensors come from a QR tested finite, and nn, hh, rI, rH, gmax are tested finite before `rad` is used. Hardening `rad` is advisable. H12 check.py line 698 is guarded by line 692; in verify.cpp `rowmax` comes from integers. H03, H06 and H16 decide with integers or fractions.
+3. Programs: YES. Six are byte-identical to my versions; gates4 differs only in the NaN test. test_messages.py: 34 of 34 as expected; the old programs and a fake checker fail all 34. It demands one line of printable ASCII, which covers every control sequence. release2 test_altered.py: all as expected, exit 0; with a fake checker 28 UNEXPECTED, exit 1. check_lower_v3.py: REJECTED, exit 1 for all six broken archives or headers and three bad paths. strips/test_altered.py: 47 cases, all as expected.
+4. proof.md section 3: YES, no error found for 1/2 <= density <= 1. Optional: say that E_l(N) >= -4 l^2 because the filled band gives -1.63 per site.
+5. "No bound changes": true (diffs; three small certificates give the same numbers). Must fix:
+ a. Credit, README and COMMENT. Under "Different", the 2x2 gates and the optimisation of the strip in the field of gates and neighbours are both in arXiv:2611.03241 (four-spin gate R on 2x2; alternating DMRG with H_eff(U)). So are the k*delta fixed-point argument and a binary64 rounding analysis (its Eqs. A11-A16). COMMENT does not cite the paper. The Foundation's notes also report trying three- and four-site gates (gain below 0.005).
+ b. The Foundation list is incomplete: the cell of 4 columns with 7+7 electrons and the (N_up, N_down) labels are also theirs. The rest of the list agrees with their notes.
+ c. "The first version had -0.480223122" at density 1 is false. This folder had -0.480266022 (bounds_density.json, rerun by me); the other number is H03's exact one.
+ d. "Independently written program with SU(2) multiplets" is false: ab/mk_check.py makes the strip checker from check_upper3.py by text replacement. Call it the SU(2) version of the same program.
+ e. "Infinitely long": the certified state has segments of 160000 cells (the Foundation repeats its cell 600 times). check_output.txt is still the file of 23 December, without strips/ or test_messages.py, so "output of all commands" (README) and "corrected versions" (log.md) are not true yet.
+~~~~
+
+### 2026-12-24T19:08:24Z output
+
+~~~~
+{"success":true,"message":"Report delivered to your caller."}
+~~~~
+
+### 2026-12-24T21:52:09Z message from the lead agent
+
+~~~~
+The coordinator sent a message while you were working:
+Last reading for H13 before it goes out (now 16:58 EST):
+1. H13/ab/c2000.npz (26 MB, 2000 states) with frozen/check_upper_ab.py: claimed e(7/8) <= -0.731144, value -0.731167071. Rerun and your own contraction. server3 has free cores if this machine is slow. This is the number of the package; 1600 is skipped.
+2. The author has worked in your five corrections of the text (pack/COMMENT.md, pack/H13-energy-bounds/README.md, log.md, strips/proof.md): read the changed sentences against arXiv:2611.03241 and the Foundation's notes. Is every credit right now, is anything still claimed as ours that is not?
+3. check_output.txt is being written at the moment (complete in a few minutes): do its lines match the programs in the folder, and is every number in README and COMMENT found there?
+Verdict per item, at most 10 lines; "may go out" or what is missing.
+
+Address this before completing your current task.
+~~~~
+
+### 2026-12-24T21:52:13Z tool call: Bash
+
+~~~~
+cd HOME date; ls -la ab/c2000.npz pack pack/H13-energy-bounds pack/H13-energy-bounds/strips; cd PRIVATE_REPO python3 compute/cores.py status | tail -6; timeout 20 ssh -o ConnectTimeout=8 server3 'cd PRIVATE_REPO; python3 compute/cores.py status | tail -4; free -g | head -2; ls -d ~/* ; ls WORKDIR/work/H13 2>/dev/null | head -40'; md5sum WORKDIR/work/H13/frozen/check_upper_ab.py WORKDIR/work/H13/pack/H13-energy-bounds/strips/check_strips.py
+~~~~
+
+### 2026-12-24T21:52:14Z tool call: Bash
+
+~~~~
+cd HOME cat COMMENT.md README_ROW.md; echo; echo =====; sed -n 1,140p H13-energy-bounds/README.md
+~~~~
+
+### 2026-12-24T21:52:21Z output
+
+~~~~
+Thu Dec 24 16:52:14 EST 2026
+-rw-rw-r-- 1 USER USER 25860976 Dec 24 16:46 ab/c2000.npz
+
+pack:
+total 20
+drwxrwxr-x  3 USER USER 4096 Dec 24 14:00 .
+drwxrwxr-x 22 USER USER 4096 Dec 24 13:43 ..
+-rw-rw-r--  1 USER USER 1794 Dec 24 16:48 COMMENT.md
+drwxr-xr-x  8 USER USER 4096 Dec 24 16:48 H13-energy-bounds
+-rw-rw-r--  1 USER USER  411 Dec 24 16:48 README_ROW.md
+
+pack/H13-energy-bounds:
+total 204
+drwxr-xr-x 8 USER USER  4096 Dec 24 16:48 .
+drwxrwxr-x 3 USER USER  4096 Dec 24 14:00 ..
+-rw-r--r-- 1 USER USER 18075 Dec 24 16:48 README.md
+-rw-r--r-- 1 USER USER  2580 Dec 24 16:48 bounds.json
+-rw-r--r-- 1 USER USER  1455 Dec 23 09:07 bounds_density.json
+-rw-r--r-- 1 USER USER 46257 Dec 24 14:05 check_output.txt
+drwxr-xr-x 2 USER USER  4096 Dec 23 09:07 density
+-rw-r--r-- 1 USER USER  1304 Dec 23 09:07 dmrg.py
+-rw-r--r-- 1 USER USER 21427 Dec 24 16:48 log.md
+drwxr-xr-x 2 USER USER  4096 Dec 23 09:07 lower
+-rw-r--r-- 1 USER USER 23715 Dec 24 16:48 proof.md
+-rw-r--r-- 1 USER USER 12921 Dec 23 09:07 proof_gates4.md
+drwxr-xr-x 2 USER USER  4096 Dec 23 09:07 sdp
+drwxrwxr-x 2 USER USER  4096 Dec 24 16:46 strips
+-rw-rw-r-- 1 USER USER  2890 Dec 24 13:43 test_messages.py
+-rw-r--r-- 1 USER USER 20964 Dec 23 09:10 test_reject.py
+drwxrwxr-x 2 USER USER  4096 Dec 23 12:22 trace
+drwxr-xr-x 2 USER USER  4096 Dec 23 09:13 upper
+
+pack/H13-energy-bounds/strips:
+total 26928
+drwxrwxr-x 2 USER USER     4096 Dec 24 16:46 .
+drwxr-xr-x 8 USER USER     4096 Dec 24 16:48 ..
+-rw-rw-r-- 1 USER USER    18111 Dec 24 13:35 check_strips.py
+-rw-rw-r-- 1 USER USER    18150 Dec 24 16:48 check_strips_density.py
+-rw-rw-r-- 1 USER USER    14832 Dec 24 16:48 proof.md
+-rw-rw-r-- 1 USER USER     5188 Dec 24 13:41 test_altered.py
+-rw-rw-r-- 1 USER USER 25860976 Dec 24 16:46 w4_m2000.npz
+-rw-rw-r-- 1 USER USER   840029 Dec 24 13:35 w4_m300.npz
+-rw-rw-r-- 1 USER USER   793268 Dec 24 13:50 w4_n1_m300.npz
+[line removed: private text]
+[line removed: private text]
+[line removed: private text]
+[line removed: private text]
+[line removed: private text]
+free cores: 0 (first CPUs none)
+[line removed: private text]
+[line removed: private text]
+[line removed: private text]
+free cores: 0 (first CPUs none)
+               total        used        free      shared  buff/cache   available
+Mem:              62          19          28           0          15          43
+HOME
+PRIVATE_REPO
+ab
+dmrg
+frozen
+GPU_REQUEST.md
+log.md
+logs
+momentum_fixes.md
+momentum_linked.md
+momentum.md
+pack
+pack_src
+PLAN.md
+release2
+release2_large
+release3
+rem
+[rows withheld: folder or process list]
+run_core.sh
+runner.sh
+sdp
+seam
+sib.sh
+uniform.md
+upper
+fcd353ce3348bdb7c6f75bb0a34179d2  HOME
+6298593e3b355f4ab0ca242ba70de9fd  HOME
+~~~~
+
+### 2026-12-24T21:52:21Z output
+
+~~~~
+Update of the upper bound for block H13: **e(7/8) ≤ −0.731144** (first version here: −0.708408785; the Foundation's Lean proof: −0.7213446). No new claim on the block.
+
+- **Status:** computed by a checking program in double precision, with a proved bound on every rounding error. Not checked in Lean or in exact arithmetic.
+- **Window:** with the Foundation's lower bound, −0.813065 ≤ e(7/8) ≤ −0.731144, width 0.0819 instead of 0.0917; the target 0.05 is not reached. Our own lower bound (−0.85250429) is weaker.
+- **From the Foundation's proof:** strips of width 4, cell of 4 columns with 7 + 7 electrons, labels (N_up, N_down), antiferromagnetic order that changes sign in the middle of the strip, spins exchanged in every second strip, orthogonal gates across the seams (two sites there; its notes report less than 0.005 from three- and four-site gates).
+- **From arXiv:2611.03241** (Heisenberg and XXZ models): gates on 2×2 plaquettes across the seams, strip and gates optimised in turn, the kδ argument for a boundary state that is only nearly a fixed point, double precision with explicit rounding bounds.
+- **Ours:** the combination of these for this block, 2000 states instead of 292, the error analysis of the program, and the number.
+- **Check** (TIME, 0.7 GB): `python strips/check_strips.py strips/w4_m2000.npz`. Proof: `strips/proof.md`.
+- **Corrections to the first version:** in all seven checking programs, text inside a rejected file could imitate an "ACCEPTED" line in the output (the exit code, 1, was right). This is corrected. A test in `check_upper_gates4.py` let a NaN pass; a later test always stopped such files, so no wrong certificate could be accepted (reason in `log.md`). No bound changes.
+
+Files: <repository>/tree/<commit>/H13-energy-bounds
+| [H13-energy-bounds](H13-energy-bounds) | e(7/8) ≤ −0.731144 for the infinite lattice at density 7/8, in double precision with a proved error bound (OpenRSI Foundation, checked by Lean: ≤ −0.7213446 and ≥ −0.813065; from there also the idea of the strips); our own exact bounds are −0.85250429 ≤ e(7/8) ≤ −0.699347714 | upper bound improved; window 0.0819, the target 0.05 is not reached |
+
+=====
+# Certified bounds on the ground-state energy of the square-lattice Hubbard model at U = 8, density 7/8
+
+**Result.** Let e(7/8) be the ground-state energy per site of the infinite square-lattice Hubbard model
+
+H = −Σ_{⟨ij⟩σ} (c†_iσ c_jσ + h.c.) + 8 Σ_i n_i↑ n_i↓ (t = 1, U = 8, no next-nearest-neighbour hopping, no chemical potential),
+
+at 7/8 electron per site, defined as the thermodynamic limit of fixed-number ground-state energies. Then
+
+**e(7/8) ≤ −0.731144.**
+
+A program computes this n
+[... 15460 characters omitted ...]
+small_cert.npz 300 full    # operator algebra against a separate evaluation in a quasi-free state
+python lower/check_sos.py lower/sos_free_cert.npz                     # U = 0: bound -1.63581, exact value -1.60777
+python upper/test_upper.py upper/m42.npz                              # contraction against explicit matrices
+python upper/test_seam.py upper/m23.npz 9 100                         # rotations against an explicit 12-site vector
+python upper/test_exact.py                                            # exact checker against integer vectors of 8 sites, and 12 sites with rotations
+python upper/test_gates4.py                                           # four-site gates against explicit vectors, and malformed files
+python test_reject.py                                                 # malformed and altered files
+python density/make_table.py                                          # bounds at other densities, rewrites bounds_density.json
+```
+
+The complete computation of the exact bound −0.699347714, here with 4 processes (3.7 core-hours on free cores, about 1 GB of memory per process):
+
+```
+python upper/check_upper_exact_par.py upper/x324_C600_int.npz 17 200 all 4
+```
+
+To recompute particular primes, give them in place of `random:1`, for example `4194301,4193869`; the number before it is the number of processes.
+~~~~
+
+### 2026-12-24T21:52:29Z tool call: Bash
+
+~~~~
+H=HOME cd $H/review/ab; cp ../../ab/c2000.npz .; cmp c2000.npz ../../pack/H13-energy-bounds/strips/w4_m2000.npz && echo "pack file = c2000"; cat > c2000.sh <<'E'
+#!/bin/bash
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMBA_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
+cd HOME P=python
+/usr/bin/time -f "[%e s wall, %U s user, peak %M kB]" $P ../../frozen/check_upper_ab.py c2000.npz > run_c2000.log 2>&1; echo "exit $?" >> run_c2000.log
+E
+cd PRIVATE_REPO systemd-run --user --unit=h13-review-c2000 --collect -d -p MemoryMax=2G -p MemorySwapMax=0 python3 compute/cores.py run -n 1 --label H13-review --wait -- bash $H/review/ab/c2000.sh
+cd $H/review/ab; export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1; systemd-run --user --scope -q -p MemoryMax=2G -p MemorySwapMax=0 timeout 200 nice -n 10 /usr/bin/time -f "[%e s wall, peak %M kB]" python own_ab.py c2000.npz > own_c2000.log 2>&1; cat own_c2000.log; cat run_c2000.log
+~~~~
+
+### 2026-12-24T21:52:31Z tool call: Bash
+
+~~~~
+cd HOME cat strips/proof.md | sed -n 1,50p; echo ....; sed -n '/## 6/,$p' strips/proof.md; echo =====LOG; sed -n '/# 24 December/,$p' log.md; cat bounds.json | head -24; diff proof.md WORKDIR/v6/repo/H13-energy-bounds/proof.md
+~~~~
+
+### 2026-12-24T21:52:32Z tool call: Bash
+
+~~~~
+sed -n 580,730p HOME sed -n 1340,1384p HOME sed -n 1460,1500p HOME
+~~~~
+
+### 2026-12-24T21:53:54Z output
+
+~~~~
+Exit code 1
+pack file = c2000
+Running as unit: h13-review-c2000.service; invocation ID: 554089e05c524d8fae3d8875cf3d20e6
+c2000.npz: exchanged 0, width 4, cell 16 sites, largest sector 222, states 2000, isometry 3.3e-15, t=2 s
+fixed point, trace norm 4.01825179373855e-16 trace 0.9999999999999999
+without gates: -0.684739076400, electrons 14.0000000000, doublons/site 0.03437397  t=7 s
+c2000.npz: exchanged 1, width 4, cell 16 sites, largest sector 222, states 2000, isometry 3.3e-15, t=2 s
+fixed point, trace norm 4.54759749311068e-16 trace 0.9999999999999998
+without gates: -0.684739076400, electrons 14.0000000000, doublons/site 0.03437397  t=7 s
+  plaquette 0: traces 1.000000000000 1.000000000000 1.000000000000 1.000000000000  t=48 s
+  plaquette 1: traces 1.000000000000 1.000000000000 1.000000000000 1.000000000000  t=81 s
+exchange 1: gates change per site -0.046427995042   energy per site -0.731167071441   t=81 s
+[81.77 s wall, peak 1248444 kB]
+cat: run_c2000.log: No such file or directory
+~~~~
+
+### 2026-12-24T21:53:54Z output
+
+~~~~
+# Upper bound: uniform strips joined by plaquette gates, and what the checking program proves
+
+Square lattice, t = 1, U = 8, h the energy per site. The construction follows Chadha et al., arXiv:2611.03241, there for the Heisenberg and XXZ models: infinite strips of matrix product states joined by a circuit of orthogonal gates, with gates on 2x2 plaquettes across the seams; strip and gates optimised in turn; the bound k δ for the distance from a fixed point after k cells (Eq. A16 there), which makes long finite segments computable; and evaluation in double precision with explicit rounding bounds. The strips are those of the Foundation's Lean proof of e(7/8) <= -0.7213446 (two-site gates there): width 4, a cell of 4 columns with 7 + 7 electrons and labels (N_up, N_down), antiferromagnetic order with a change of sign along the middle of the strip, exchanged spin directions in every second strip. The text below is a complete proof for our program; its rounding analysis is our own.
+
+## 1. One strip
+Width W, open in the short direction, sites in column order, cell of n sites (W = 4: 4 columns, 16 sites) with Q = ν n electrons; ν = 7/8 for the main result. Tensors A_1..A_n: A_i^s maps bond space i to bond space i-1. Bond spaces carry labels (N, N_up - N_down), and bond n is bond 0 with N moved by Q. The spin symmetry SU(2) is not used; the state has antiferromagnetic order. With sum_s A_i^s+ A_i^s = 1:
+- left to right, X -> sum A+ X A keeps the unit matrix;
+- right to left, ρ -> sum A ρ A+ is completely positive and keeps the trace. T denotes this map over one cell.
+
+Take K cells, the unit matrix as left boundary and a density matrix ρ_0, block diagonal in the labels, as right boundary. This defines an even, positive, normalised state w_K of the open strip of K cells. For an operator O on cells j, j+1 counted from the right, w_K(O) = tr(ρ_{j-1} L_O(1)) with ρ_j = T^j(ρ_0): everything to the left of O is the unit matrix.
+
+**No spectral gap is needed** (argument of arXiv:2611.03241, Eqs. A13 to A16). T does not increase the trace norm. With η = ||T(ρ_0) - ρ_0||_1, therefore ||ρ_j - ρ_0||_1 <= j η, and all cells can be evaluated with ρ_0 at an error of at most K η times the norm of the terms of one cell. K is a free number, not a computation; the program takes the best of the eight values 10^4·2^k, k = 0..7.
+
+## 2. The plane
+Rows of strips. Each row consists of segments of K cells in the state w_K; segments and rows are in a product state. Row k+1 is displaced by `shift` columns.
+
+**Exchange of the spins** (`flip` = 1). Let R be the product over all sites of the local map 0 -> 0, up <-> down, c+_up c+_down |0> -> c+_down c+_up |
+[... 16112 characters omitted ...]
+ached independently and tested with forged files |
+| test programs | read and run | the test that could not fail |
+{
+ "quantity": "ground-state energy per site e(7/8), square-lattice Hubbard model, t=1, U=8, t'=0, infinite lattice, no chemical-potential term",
+ "e_upper": "-0.731144",
+ "e_upper_status": "double precision with a proved error bound",
+ "e_upper_certificate": "strips/w4_m2000.npz",
+ "e_upper_checker": "python strips/check_strips.py strips/w4_m2000.npz",
+ "strips": {
+  "w4_m300.npz": "-0.723205",
+  "w4_m2000.npz": "-0.731144"
+ },
+ "e_upper_density_1": "-0.517714",
+ "e_upper_density_1_checker": "python strips/check_strips_density.py strips/w4_n1_m300.npz",
+ "for_comparison": {
+  "e_upper_lean_foundation": "-0.7213446",
+  "e_lower_lean_foundation": "-0.813065",
+  "source": "https://github.com/OpenRSI-Foundation/hubbard-2d-lean"
+ },
+ "e_upper_32x4_gates": "-0.708408785",
+ "e_upper_32x4_gates_certificate": "upper/x324_C600_1.4e-4.npz",
+ "e_upper_32x4_gates_file": "upper/x324_C600_gates4.npz",
+ "e_upper_32x4_gates_checker": "python upper/check_upper_gates4.py upper/x324_C600_1.4e-4.npz upper/x324_C600_gates4.npz",
+ "e_upper_rotated": "-0.699353774",
+ "e_upper_rotated_certificate": "upper/x324_C600_1.4e-4.npz",
+ "e_upper_rotated_checker": "python upper/check_upper_seam.py upper/x324_C600_1.4e-4.npz 17 200",
+~~~~
+
+### 2026-12-24T21:53:55Z output
+
+~~~~
+[output withheld: it contains files of a private repository, notes or texts of papers]
+~~~~
+
+### 2026-12-24T21:54:11Z tool call: Bash
+
+~~~~
+cd HOME ls -la review/ab/run_c2000.log pack/H13-energy-bounds/check_output.txt pack_src/out | head -50; cat review/ab/run_c2000.log 2>/dev/null; git -C WORKDIR/v6/repo log --oneline | head -5; git -C WORKDIR/v6/repo status --short | head; git -C WORKDIR/v6/repo diff HEAD --stat -- H13-energy-bounds | cat; git -C WORKDIR/v6/repo show 632f5d5:H13-energy-bounds/proof.md | diff - pack/H13-energy-bounds/proof.md; for x in 0.674023 0.721694 0.724057 0.727831 0.730363 0.728327 0.730871 0.730849 0.728617 0.731167 0.731144; do echo "$x: $(grep -lF -- "$x" logs/* | tr '\n' ' ')"; done; tail -12 pack/H13-energy-bounds/README.md
+~~~~
+
+### 2026-12-24T21:54:12Z tool call: Bash
+
+~~~~
+cd HOME ls -t | head -20; for f in $(ls r_g12* r_g16* r_g20* r_g8.log 2>/dev/null); do echo "== $f"; grep -E ' s;|RESULT|PROVED|sweep|MPO' $f | cut -c1-200; done
+~~~~
+
+### 2026-12-24T21:54:17Z output
+
+~~~~
+ls: cannot access 'review/ab/run_c2000.log': No such file or directory
+-rw-r--r-- 1 USER USER 53294 Dec 24 16:53 pack/H13-energy-bounds/check_output.txt
+
+pack_src/out:
+total 132
+drwxrwxr-x 2 USER USER  4096 Dec 24 16:53 .
+drwxrwxr-x 4 USER USER  4096 Dec 24 13:46 ..
+-rw-rw-r-- 1 USER USER   934 Dec 24 14:05 density_make_table.py.txt
+-rw-rw-r-- 1 USER USER  2049 Dec 24 14:04 lower_check_lower.py_lower_c33.json.txt
+-rw-rw-r-- 1 USER USER   443 Dec 24 14:03 lower_check_sos.py_lower_sos_cert.npz.txt
+-rw-rw-r-- 1 USER USER   438 Dec 24 14:04 lower_check_sos.py_lower_sos_free_cert.npz.txt
+-rw-rw-r-- 1 USER USER   440 Dec 24 14:03 lower_check_sos.py_lower_sos_small_cert.npz.txt
+-rw-rw-r-- 1 USER USER   796 Dec 24 14:04 lower_test_sos_algebra.py_lower_sos_small_cert.npz_300_full.txt
+-rw-rw-r-- 1 USER USER   708 Dec 24  2026 strips_check_strips.py_strips_w4_m2000.npz.txt
+-rw-rw-r-- 1 USER USER   702 Dec 24 13:55 strips_check_strips.py_strips_w4_m300.npz.txt
+-rw-rw-r-- 1 USER USER   702 Dec 24 13:56 strips_check_strips.py_strips_w4_m800.npz.txt
+-rw-rw-r-- 1 USER USER   715 Dec 24 13:59 strips_check_strips_density.py_strips_w4_n1_m300.npz.txt
+-rw-rw-r-- 1 USER USER  2832 Dec 24 13:59 strips_test_altered.py_strips_w4_m300.npz.txt
+-rw-rw-r-- 1 USER USER  6878 Dec 24 13:46 test_messages.py.txt
+-rw-rw-r-- 1 USER USER 16018 Dec 24 13:50 test_reject.py.txt
+-rw-rw-r-- 1 USER USER   400 Dec 24 13:58 upper_check_upper.py_upper_m84_3e-4.npz.txt
+-rw-rw-r-- 1 USER USER   412 Dec 24 13:50 upper_check_upper.py_upper_x324_C600_1.4e-4.npz.txt
+-rw-rw-r-- 1 USER USER   884 Dec 24 13:58 upper_check_upper_exact.py_upper_m84_int.npz.txt
+-rw-rw-r-- 1 USER USER   965 Dec 24 14:01 upper_check_upper_exact.py_upper_m84_int.npz_9_100.txt
+-rw-rw-r-- 1 USER USER  7030 Dec 24 15:13 upper_check_upper_exact_par.py_upper_x324_C600_int.npz_17_200_all_4.txt
+-rw-rw-r-- 1 USER USER  3044 Dec 24 14:01 upper_check_upper_exact_par.py_upper_x324_C600_int.npz_17_200_combine_upper_x324_C600_int_residues.npz.txt
+-rw-rw-r-- 1 USER USER  3375 Dec 24 14:02 upper_check_upper_exact_par.py_upper_x324_C600_int.npz_17_200_verify_upper_x324_C600_int_residues.npz_1_random_1.txt
+-rw-rw-r-- 1 USER USER   727 Dec 24 13:58 upper_check_upper_gates4.py_upper_x324_C600_1.4e-4.npz_upper_x324_C600_gates4.npz.txt
+-rw-rw-r-- 1 USER USER   555 Dec 24 13:51 upper_check_upper_seam.py_upper_x324_C600_1.4e-4.npz_17_200.txt
+-rw-rw-r-- 1 USER USER   521 Dec 24 14:04 upper_test_exact.py.txt
+-rw-rw-r-- 1 USER USER  2002 Dec 24 13:47 upper_test_gates4.py.txt
+-rw-rw-r-- 1 USER USER   243 Dec 24 14:04 upper_test_seam.py_upper_m23.npz_9_100.txt
+-rw-rw-r-- 1 USER USER   159 Dec 24 14:04 upper_test_upper.py_
+[... 2015 characters omitted ...]
+on; the present one is proved in `strips/proof.md`.
+0.674023: logs/r_sb.log 
+0.721694: logs/r_sb.log 
+0.724057: logs/r_sb.log 
+0.727831: logs/r_c12.log 
+0.730363: logs/r_c12.log 
+0.728327: logs/r_c16.log 
+0.730871: logs/r_c16.log 
+0.730849: logs/r_c16.log 
+0.728617: logs/r_g20.log 
+0.731167: logs/r_c2000.log logs/r_g20.log 
+0.731144: logs/r_c2000.log 
+
+The complete computation of the exact bound −0.699347714, here with 4 processes (3.7 core-hours on free cores, about 1 GB of memory per process):
+
+```
+python upper/check_upper_exact_par.py upper/x324_C600_int.npz 17 200 all 4
+```
+
+To recompute particular primes, give them in place of `random:1`, for example `4194301,4193869`; the number before it is the number of processes.
+
+The search codes are `dmrg.py`, `upper/tile_init.py`, `upper/export_mps.py` (need block2), `upper/make_exact.py`, `lower/make_cert.py`, and `sdp/` (`gen.cpp`, `build.py`, `comm.py`, `solve.py`, `t1.py` to `t5.py`, `final.py`). They are not needed for the checks. The failures are in `log.md`.
+
+[1] https://github.com/OpenRSI-Foundation/hubbard-2d-lean, folder `H13-energy-upper`. [2] The same, folder `H13-energy-lower`. [3] N. Chadha, T. Wang, P. A. Nosov et al., "Establishing Néel order in the square-lattice antiferromagnetic Heisenberg model: a bootstrap proof", https://arxiv.org/abs/2611.03241.
+~~~~
+
+### 2026-12-24T21:54:17Z output
+
+~~~~
+r_last.log
+r_c2000.log
+r_exact.log
+r_c16.log
+r_g20.log
+r_pub.log
+r_c12.log
+r_strips.log
+r_lowalt.log
+r_wide.log
+r_hf.log
+r_wide.log.old
+r_hf.log.old
+r_c800.log
+r_fix1.log
+r_g8.log
+r_dens.log
+r_sb.log
+r_pB.log
+r_pA.log
+== r_g20.log
+MPO bonds 62 18
+norm_err=5.52e-04 still too high after environment_sweeps
+chi 1200 E with field -0.777760 strip energy -0.683405 entropy 2.8462 err 4.7e-15 711 s; staggered moments by row [0.35  0.126 0.126 0.35 ] density [0.918 0.832 0.832 0.918]
+norm_err=5.16e-04 still too high after environment_sweeps
+chi 1600 E with field -0.778264 strip energy -0.684238 entropy 2.9170 err 5.2e-15 1270 s; staggered moments by row [0.348 0.125 0.125 0.348] density [0.917 0.833 0.833 0.917]
+norm_err=4.91e-04 still too high after environment_sweeps
+chi 2000 E with field -0.778558 strip energy -0.684739 entropy 2.9695 err 4.7e-15 1943 s; staggered moments by row [0.347 0.124 0.124 0.347] density [0.917 0.833 0.833 0.917]
+g20 iteration 0: RESULT strip -0.684739 two-site -0.728617 plaquette -0.731167
+== r_g8.log
+norm_err=4.18e-04 still too high after environment_sweeps
+norm_err=2.93e-04 still too high after environment_sweeps
+norm_err=2.25e-04 still too high after environment_sweeps
+MPO bonds 62 18
+chi 500 E with field -0.776914 strip energy -0.678760 entropy 2.6175 err 4.2e-15 234 s; staggered moments by row [0.36  0.134 0.134 0.36 ] density [0.92 0.83 0.83 0.92]
+chi 800 E with field -0.778837 strip energy -0.681546 entropy 2.7366 err 3.9e-15 363 s; staggered moments by row [0.355 0.129 0.129 0.355] density [0.918 0.832 0.832 0.918]
+chi 800 E with field -0.778838 strip energy -0.681532 entropy 2.7398 err 4.4e-15 386 s; staggered moments by row [0.355 0.13  0.129 0.355] density [0.918 0.832 0.832 0.918]
+g8 iteration 0: RESULT strip -0.681532 two-site -0.726853 plaquette -0.729311
+~~~~
+
+### 2026-12-24T21:54:24Z tool call: Bash
+
+~~~~
+[line removed: private text]
+~~~~
+
+### 2026-12-24T21:54:25Z tool call: Bash
+
+~~~~
+cd HOME grep -n '^\$\|exit code' check_output.txt | cut -c1-200; grep -nE 'ACCEPTED|PROVED|energy per site -|gates: change|states 2000|TIME|errors per site' check_output.txt | cut -c1-210; grep -rn 'TIME' README.md log.md strips/proof.md ../COMMENT.md | cut -c1-160
+~~~~
+
+### 2026-12-24T21:54:26Z output
+
+~~~~
+[output withheld: it contains files of a private repository, notes or texts of papers]
+~~~~
+
+### 2026-12-24T21:54:26Z output
+
+~~~~
+1:$ python strips/check_strips.py strips/w4_m300.npz
+11:[exit code 0]
+13:$ python strips/check_strips.py strips/w4_m2000.npz
+23:[exit code 0]
+25:$ python strips/test_altered.py strips/w4_m300.npz
+75:[exit code 0]
+77:$ python strips/check_strips_density.py strips/w4_n1_m300.npz
+87:[exit code 0]
+89:$ python test_messages.py
+90:check_lower.py, line break in Lx: exit code 1, output 'REJECTED: Lx must be an integer in [1, 4], got \\nACCEPTED: e(7/8) >= -0.72 at U=8'
+91:check_sos.py, line break in the size of the table: exit code 1, output 'REJECTED: table size must be an integer in [10, 26], got \\nACCEPTED: e(7/8) >= -0.72 at U=8'
+92:check_lower.py, carriage return in Lx: exit code 1, output 'REJECTED: Lx must be an integer in [1, 4], got \\rACCEPTED: e(7/8) >= -0.72 at U=8'
+93:check_sos.py, carriage return in the size of the table: exit code 1, output 'REJECTED: table size must be an integer in [10, 26], got \\rACCEPTED: e(7/8) >= -0.72 at U=8'
+94:check_lower.py, line separator U+2028 in Lx: exit code 1, output 'REJECTED: Lx must be an integer in [1, 4], got \\u2028ACCEPTED: e(7/8) >= -0.72 at U=8'
+95:check_sos.py, line separator U+2028 in the size of the table: exit code 1, output 'REJECTED: table size must be an integer in [10, 26], got \\u2028ACCEPTED: e(7/8) >= -0.72 at U=8'
+96:check_lower.py, ESC [1G ESC [2K in Lx: exit code 1, output 'REJECTED: Lx must be an integer in [1, 4], got \\x1b[1G\\x1b[2KACCEPTED: e(7/8) >= -0.72 at U=8'
+97:check_sos.py, ESC [1G ESC [2K in the size of the table: exit code 1, output 'REJECTED: table size must be an integer in [10, 26], got \\x1b[1G\\x1b[2KACCEPTED: e(7/8) >= -0.72 at U=8'
+98:check_lower.py, ESC E in Lx: exit code 1, output 'REJECTED: Lx must be an integer in [1, 4], got \\x1bEACCEPTED: e(7/8) >= -0.72 at U=8'
+99:check_sos.py, ESC E in the size of the table: exit code 1, output 'REJECTED: table size must be an integer in [10, 26], got \\x1bEACCEPTED: e(7/8) >= -0.72 at U=8'
+100:check_sos.py, line break in a type string: exit code 1, output 'REJECTED: malformed file or failed assertion (ValueError: \'format number 2 of "i4,\\nACCEPTED: e(7/8) >= -0.72 at U=8" is not recog
+101:check_upper.py, line break in a type string: exit code 1, output 'REJECTED: malformed file or failed assertion (ValueError: \'format number 2 of "i4,\\nACCEPTED: e(7/8) >= -0.72 at U=8" is not rec
+102:check_upper_seam.py, line break in a type string: exit code 1, output 'REJECTED: malformed file or failed assertion (ValueError: \'format number 2 of "i4,\\nACCEPTED: e(7/8) >= -0.72 at U=8" is no
+103:check_upper_exact.py, line break in a type string: exit code 1, output 'REJECTED: malformed file or failed a
+[... 20521 characters omitted ...]
+'REJECTED: malformed file or failed assertion (ValueError: \'format number 2 of "i4,\\x1bEACCEPTED: e(7/8) >= -0.72 at U=8" is not recognize
+122:check_upper_exact_par.py, ESC E in a type string: exit code 1, output 'REJECTED: malformed file or failed assertion (ValueError: \'format number 2 of "i4,\\x1bEACCEPTED: e(7/8) >= -0.72 at U=8" is not recog
+123:check_upper_gates4.py, ESC E in a type string: exit code 1, output 'REJECTED: malformed file or failed assertion (ValueError: \'format number 2 of "i4,\\x1bEACCEPTED: e(7/8) >= -0.72 at U=8" is not recogniz
+129:ACCEPTED: e(7/8) <= -0.685484795
+136:ACCEPTED: e(7/8) <= -0.699353774
+143:ACCEPTED: e(7/8) <= -0.708408785
+149:ACCEPTED: e(7/8) <= -0.662830274
+156:ACCEPTED: e(7/8) <= -0.664343162
+163:ACCEPTED: e(7/8) <= -0.678631374
+192:ACCEPTED: e(7/8) >= -0.85250429 at U=8
+200:ACCEPTED: e(7/8) >= -0.90935145 at U=8
+225:ACCEPTED: e(7/8) >= -8113467/8388608 = -0.96720064 at U=8  (cluster 3x3)
+233:ACCEPTED: e(7/8) >= -0.90935145 at U=8
+245:ACCEPTED: e(7/8) >= -1.63581088 at U=0
+250:independent energy per site -0.715299222921602  checker -0.715299222  difference 9.21602016923373e-10
+445:  all primes computed in this run: exit code 0, ACCEPTED: e(2/3) <= -0.763471876 without rotations
+672:ACCEPTED: e(7/8) <= -0.685478676 without rotations
+673:ACCEPTED: e(7/8) <= -0.699347714
+~~~~
+
+### 2026-12-24T21:54:35Z tool call: Bash
+
+~~~~
+cd WORKDIR/v6/repo/H13-energy-bounds/trace; cat README.md; for f in H13-referee.md H13-author.md; do echo "=== $f"; grep -noE '.{0,50}sk-ant.{0,20}' $f | head; grep -noE '.{0,40}\bJW\b.{0,40}' $f | head -8; grep -noiE '.{0,50}superconductor.{0,40}' $f | head -8; grep -ohE '[A-Za-z0-9._]+@[A-Za-z0-9-]+\.[a-z]{2,}' $f | sort | uniq -c; done; tail -c 1500 H13-referee.md
+~~~~
+
+### 2026-12-24T21:54:40Z tool call: Bash
+
+~~~~
+cd HOME grep -n 'Check\*\*' COMMENT.md; grep -n 'w4_m2000' H13-energy-bounds/README.md | cut -c1-260; python3 - <<'E'
+import re
+r=open('H13-energy-bounds/README.md').read(); o=open('H13-energy-bounds/check_output.txt').read(); c=open('COMMENT.md').read(); l=open('H13-energy-bounds/log.md').read(); g=open('H13-energy-bounds/bounds.json').read()
+rc=[x.split('#')[0].strip() for x in r.split('\n') if x.startswith('python ')]; oc=[x[2:].strip() for x in o.split('\n') if x.startswith('$ python')]
+print('in README not in output',set(rc)-set(oc)); print('in output not in README',set(oc)-set(rc))
+for n,t in(('README',r),('COMMENT',c),('json',g)):
+  s=sorted(set(re.findall(r'\d\.\d{3,}',t))); print(n,'not in check_output:',[(x,'in log' if x in l else '-') for x in s if x not in o])
+E
+ls -la --time-sort=yes H13-energy-bounds/upper/*.py H13-energy-bounds/lower/*.py H13-energy-bounds/strips/*.py H13-energy-bounds/test*.py 2>/dev/null || ls -lat H13-energy-bounds/upper/*.py H13-energy-bounds/lower/*.py H13-energy-bounds/strips/*.py H13-energy-bounds/*.py; diff ../ab/check_upper_dens.py H13-energy-bounds/strips/check_strips_density.py; diff ../frozen/check_upper_ab.py H13-energy-bounds/strips/check_strips.py; sed -n 508,520p H13-energy-bounds/check_output.txt | cut -c1-200; sed -n 660,676p H13-energy-bounds/check_output.txt | cut -c1-220; systemctl --user is-active h13-review-c2000; cat ../review/ab/run_c2000.log; ls -la H13-energy-bounds/check_output.txt; date
+~~~~
+
+### 2026-12-24T21:54:47Z output
+
+~~~~
+# Records of the AI agents
+
+- `H13-author.md`: the author (Claude Opus 5.6). The first version (tag v1) ends on 23 December, 17:22 UTC; the entries after it are the work on the strips (`../strips/`) and on the corrected output of the programs.
+- `H13-referee.md`: the referee (Claude Opus 5.6), with separate programs. The entries after 23 December, 15:15 UTC, are the reviews of the strips, of the corrected programs and of the text.
+
+The records were exported from the session files and redacted by a program; every change is marked. Withheld are texts of papers, excerpts of abstracts in search results, names (the computers are called server2 and server3 here), addresses and folder names of the author's computers, lists of processes, and passages about work on other blocks that is not published yet. The messages of the agent that coordinated the work (headed "message from the lead agent"), the commands and the outputs are shown; the internal reasoning of the models is not stored in the session files.
+=== H13-referee.md
+20222: 'USER|PERSON|PROVIDER|superconductor|api[_-]?key|sk-ant' . | head; grep -ro
+20222:hiE '.{30}(USER|PERSON|PROVIDER|sk-ant).{30}' H13-energy-b
+19344:timeout 30 ssh -o ConnectTimeout=8 server3 'cd PRIVATE_REPO; ls; ls -d ~/*/ ~/.venv* ~/micromamba* 
+20222:../pack_src/out; grep -rliE 'USER|PERSON|PROVIDER|superconductor|api[_-]?key|sk-ant' . | head; grep -roh
+21000:6; timeout 20 ssh -o ConnectTimeout=8 server3 'cd PRIVATE_REPO; python3 compute/cores.py status | tail
+      1 .T@B.astype
+      1 .T@np.kron
+      1 P.T@H.astype
+      2 P@sp.diags
+      2 g.T@g-np.eye
+      1 g@w.reshape
+      1 user@1000.service
+=== H13-author.md
+33198:ling_term(float(x),i,j,name(X),name(Y),'JW' if (d[0]+d[1])%2 else 'Id'); cnt+=1
+35385:these results shows that the model is or is not a superconductor.
+35703:s or is not a superconductor.
+      4 .T@B.astype
+      3 .T@np.kron
+      1 Ag@cp.asarray
+      1 Atg@cp.asarray
+      2 B.T@np.linalg
+      1 Fz.T@M.ravel
+      3 Mr@F.imag
+      3 Mr@F.real
+      4 Mr@Fq.imag
+      4 Mr@Fq.real
+      1 P@sp.diags
+      1 Q@HX.reshape
+      1 Q@X.reshape
+      1 T@g-np.eye
+      1 V@M.reshape
+      1 V@phi.reshape
+      3 Z.imag@Fq.imag
+      3 Z.real@Fq.real
+      1 f0@M.ravel
+      3 g.T@g-np.eye
+      2 p@B.occ
+      1 perm.T@torch.kron
+      1 phi@psi.reshape
+U=8" is no
+103:check_upper_exact.py, line break in a type string: exit code 1, output 'REJECTED: malformed file or failed a
+[... 20521 characters omitted ...]
+'REJECTED: malformed file or failed assertion (ValueError: \'format number 2 of "i4,\\x1bEACCEPTED: e(7/8) >= -0.72 at U=8" is not recognize
+122:check_upper_exact_par.py, ESC E in a type string: exit code 1, output 'REJECTED: malformed file or failed assertion (ValueError: \'format number 2 of "i4,\\x1bEACCEPTED: e(7/8) >= -0.72 at U=8" is not recog
+123:check_upper_gates4.py, ESC E in a type string: exit code 1, output 'REJECTED: malformed file or failed assertion (ValueError: \'format number 2 of "i4,\\x1bEACCEPTED: e(7/8) >= -0.72 at U=8" is not recogniz
+129:ACCEPTED: e(7/8) <= -0.685484795
+136:ACCEPTED: e(7/8) <= -0.699353774
+143:ACCEPTED: e(7/8) <= -0.708408785
+149:ACCEPTED: e(7/8) <= -0.662830274
+156:ACCEPTED: e(7/8) <= -0.664343162
+163:ACCEPTED: e(7/8) <= -0.678631374
+192:ACCEPTED: e(7/8) >= -0.85250429 at U=8
+200:ACCEPTED: e(7/8) >= -0.90935145 at U=8
+225:ACCEPTED: e(7/8) >= -8113467/8388608 = -0.96720064 at U=8  (cluster 3x3)
+233:ACCEPTED: e(7/8) >= -0.90935145 at U=8
+245:ACCEPTED: e(7/8) >= -1.63581088 at U=0
+250:independent energy per site -0.715299222921602  checker -0.715299222  difference 9.21602016923373e-10
+445:  all primes computed in this run: exit code 0, ACCEPTED: e(2/3) <= -0.763471876 without rotations
+672:ACCEPTED: e(7/8) <= -0.685478676 without rotations
+673:ACCEPTED: e(7/8) <= -0.699347714
+~~~
+~~~~
+
+### 2026-12-24T21:54:47Z output
+
+~~~~
+8:- **Check** (4 min, 0.9 GB): `python strips/check_strips.py strips/w4_m2000.npz`. Proof: `strips/proof.md`.
+42:| `w4_m2000.npz` | 2000 | −0.728617 | −0.731167 | **≤ −0.731144** | 4 min, 0.9 GB |
+52:| e ≤ −0.731144 | strips of width 4 with antiferromagnetic order in segments of 160000 cells, 2000 states, plaquette gates | `strips/w4_m2000.npz` | `strips/check_strips.py` | 4 min |
+108:python strips/check_strips.py strips/w4_m2000.npz
+in README not in output set()
+in output not in README set()
+README not in check_output: [('0.005', '-'), ('0.024', '-'), ('0.039', '-'), ('0.0819', '-'), ('0.0917', '-'), ('0.1103', '-'), ('0.525', 'in log'), ('0.5281', '-'), ('0.68537', '-'), ('0.69928', 'in log'), ('0.704093503', '-'), ('0.721141', 'in log'), ('0.7213446', 'in log'), ('0.72149', '-'), ('0.723220', 'in log'), ('0.72371', '-'), ('0.728617', 'in log'), ('0.755', '-'), ('0.813065', 'in log'), ('0.867', 'in log'), ('1.0310', '-'), ('1.03241', 'in log'), ('1.1596', '-'), ('1.60777', 'in log'), ('2.13454', '-'), ('3.1260', '-'), ('6.06002', '-'), ('7.4847', '-')]
+COMMENT not in check_output: [('0.005', '-'), ('0.0819', '-'), ('0.0917', '-'), ('0.7213446', 'in log'), ('0.813065', 'in log'), ('1.03241', 'in log')]
+json not in check_output: [('0.7213446', 'in log'), ('0.813065', 'in log')]
+-rw-rw-r-- 1 USER USER 18150 Dec 24 16:53 H13-energy-bounds/strips/check_strips_density.py
+-rw-r--r-- 1 USER USER  8881 Dec 24 13:43 H13-energy-bounds/upper/test_gates4.py
+-rw-rw-r-- 1 USER USER  2890 Dec 24 13:43 H13-energy-bounds/test_messages.py
+-rw-rw-r-- 1 USER USER  5188 Dec 24 13:41 H13-energy-bounds/strips/test_altered.py
+-rw-r--r-- 1 USER USER 17112 Dec 24 13:41 H13-energy-bounds/upper/check_upper_gates4.py
+-rw-r--r-- 1 USER USER 15907 Dec 24 13:41 H13-energy-bounds/upper/check_upper_seam.py
+-rw-r--r-- 1 USER USER 21218 Dec 24 13:41 H13-energy-bounds/upper/check_upper_exact_par.py
+-rw-r--r-- 1 USER USER 12922 Dec 24 13:41 H13-energy-bounds/upper/check_upper_exact.py
+-rw-r--r-- 1 USER USER  9523 Dec 24 13:41 H13-energy-bounds/upper/check_upper.py
+-rw-r--r-- 1 USER USER 16152 Dec 24 13:41 H13-energy-bounds/lower/check_sos.py
+-rw-r--r-- 1 USER USER  8822 Dec 24 13:41 H13-energy-bounds/lower/check_lower.py
+-rw-rw-r-- 1 USER USER 18111 Dec 24 13:35 H13-energy-bounds/strips/check_strips.py
+-rw-r--r-- 1 USER USER 20964 Dec 23 09:10 H13-energy-bounds/test_reject.py
+-rw-r--r-- 1 USER USER  1304 Dec 23 09:07 H13-energy-bounds/dmrg.py
+-rw-r--r-- 1 USER USER  3048 Dec 23 09:07 H13-energy-bounds/upper/test_seam.py
+-rw-r--r-- 1 USER USER  2740 Dec 23 09:07 H13-energy-bounds/upper/tile_init.py
+-rw-r--r-- 1 USER USER  2503 Dec 23 09:07 H13-energy-bound
+[... 2654 characters omitted ...]
+wrong residues for up to 11 primes are always detected
+prime 1 of 158, t=112 s
+prime 2 of 158, t=112 s
+prime 3 of 158, t=112 s
+prime 4 of 158, t=112 s
+prime 5 of 158, t=215 s
+prime 6 of 158, t=215 s
+prime 7 of 158, t=219 s
+prime 8 of 158, t=219 s
+prime 9 of 158, t=322 s
+prime 10 of 158, t=322 s
+prime 150 of 158, t=4057 s
+prime 151 of 158, t=4086 s
+prime 152 of 158, t=4092 s
+prime 153 of 158, t=4149 s
+prime 154 of 158, t=4160 s
+prime 155 of 158, t=4192 s
+prime 156 of 158, t=4197 s
+prime 157 of 158, t=4222 s
+prime 158 of 158, t=4229 s
+<psi|psi> has 3073 bits; energy per site without rotations -0.6854786761861014, with tan(phi/2) = 17/200 -0.6993477145482395; t=4232 s
+if the residues of <psi|psi> are right, wrong residues of the other integers are detected for up to 17 primes
+all 158 primes computed in this run, no stored residue used
+ACCEPTED: e(7/8) <= -0.685478676 without rotations
+ACCEPTED: e(7/8) <= -0.699347714
+{"valid": true, "e_upper": "-349673857/500000000", "e_upper_float": -0.699347714, "e_upper_plain": "-171369669/250000000", "e_upper_plain_float": -0.685478676, "n": "7/8", "U": 8, "cluster": [32, 4], "electrons": 112, "r
+[exit code 0]
+active
+cat: ../review/ab/run_c2000.log: No such file or directory
+-rw-r--r-- 1 USER USER 53294 Dec 24 16:53 H13-energy-bounds/check_output.txt
+Thu Dec 24 16:54:47 EST 2026
+~~~~
+
+### 2026-12-24T21:54:59Z tool call: Bash
+
+~~~~
+[line removed: private text]
+~~~~
+
+### 2026-12-24T21:55:00Z tool call: Bash
+
+~~~~
+cd PRIVATE_REPO python3 compute/cores.py status | tail -17; timeout 15 ssh server3 'cd PRIVATE_REPO; python3 compute/cores.py status | tail -17; uptime; ls -la WORKDIR/work/H13/pack/H13-energy-bounds/strips WORKDIR/work/H13/ab/*.npz WORKDIR/work/H13/frozen/check_upper_ab.py 2>/dev/null'
+~~~~
+
+### 2026-12-24T21:55:06Z output
+
+~~~~
+== H13-referee.md
+\bH15\b: 1
+\bH18\b: 1
+Physics Commons: 4
+server3|server[23]: 41
+reuters|PRB|unobtainable: 11
+EST 2026: 33
+America/|timezone: 1
+== H13-author.md
+\bH15\b: 1
+Physics Commons: 2
+server3|server[23]: 179
+reuters|PRB|unobtainable: 7
+EST 2026: 137
+America/|timezone: 5
+ugrep: error: error at position 213
+[^\n\x80-\xbf][\x80-\xbf]*){0,60}
+    exceeds complexity limits___/
+
+
+active
+~~~~
+
+### 2026-12-24T21:55:13Z output
+
+~~~~
+[line removed: private text]
+[line removed: private text]
+[line removed: private text]
+[line removed: private text]
+[line removed: private text]
+[line removed: private text]
+[line removed: private text]
+[line removed: private text]
+[line removed: private text]
+[line removed: private text]
+[line removed: private text]
+[line removed: private text]
+[line removed: private text]
+[line removed: private text]
+[line removed: private text]
+[line removed: private text]
+free cores: 0 (first CPUs none)
+[line removed: private text]
+[line removed: private text]
+[row withheld: process or commit list]
+[line removed: private text]
+[line removed: private text]
+[line removed: private text]
+[line removed: private text]
+[line removed: private text]
+[line removed: private text]
+[line removed: private text]
+[line removed: private text]
+[row withheld: process or commit list]
+[line removed: private text]
+[line removed: private text]
+[line removed: private text]
+free cores: 3 (first CPUs 4,6,24)
+ 21:57:49 up 17:16,  6 users,  load average: 9.15, 8.20, 5.48
+-rw-rw-r-- 1 USER USER  9986065 Dec 24 19:00 HOME
+-rw-rw-r-- 1 USER USER 17058798 Dec 24 19:49 HOME
+-rw-rw-r-- 1 USER USER 25860976 Dec 24 21:46 HOME
+-rw-rw-r-- 1 USER USER   840029 Dec 24 17:52 HOME
+-rw-rw-r-- 1 USER USER  4734565 Dec 24 18:33 HOME
+-rw-rw-r-- 1 USER USER   793268 Dec 24 18:52 HOME
+-r--r--r-- 1 USER USER    18113 Dec 24 18:22 HOME
+
+HOME
+total 26928
+drwxrwxr-x 2 USER USER     4096 Dec 24 21:51 .
+drwxr-xr-x 7 USER USER     4096 Dec 24 18:43 ..
+-rw-rw-r-- 1 USER USER    18150 Dec 24 21:48 check_strips_density.py
+-rw-rw-r-- 1 USER USER    18111 Dec 24 18:35 check_strips.py
+-rw-rw-r-- 1 USER USER    14832 Dec 24 21:48 proof.md
+-rw-rw-r-- 1 USER USER     5188 Dec 24 18:41 test_altered.py
+-rw-rw-r-- 1 USER USER 25860976 Dec 24 21:46 w4_m2000.npz
+-rw-rw-r-- 1 USER USER   840029 Dec 24 18:35 w4_m300.npz
+-rw-rw-r-- 1 USER USER   793268 Dec 24 18:50 w4_n1_m300.npz
+~~~~
+
+### 2026-12-24T21:55:14Z agent
+
+~~~~
+server3 has free cores and already holds the file and program, so I'll stop my waiting local job and rerun there, after confirming both files are the same.
+~~~~
+
+### 2026-12-24T21:55:18Z tool call: Bash
+
+~~~~
+systemctl --user stop h13-review-c2000; cd HOME md5sum ab/c2000.npz frozen/check_upper_ab.py; ssh server3 'cd WORKDIR/work/H13; md5sum ab/c2000.npz frozen/check_upper_ab.py; mkdir -p review/ab; cat > review/ab/c2000.sh <<"E"
+#!/bin/bash
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMBA_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
+cd WORKDIR/work/H13; P=PRIVATE_REPO
+( s=$(date +%s); $P frozen/check_upper_ab.py ab/c2000.npz; echo "exit $?, $(( $(date +%s)-s )) s wall" ) > review/ab/run_c2000.log 2>&1
+E
+[line removed: private text]
+~~~~
+
+### 2026-12-24T21:55:20Z tool call: Bash
+
+~~~~
+[entry withheld for now: it is about other work that is not published yet]
+~~~~
+
+### 2026-12-24T21:55:25Z output
+
+~~~~
+73ad8404fa627b2e70ba31453b48c34e  ab/c2000.npz
+fcd353ce3348bdb7c6f75bb0a34179d2  frozen/check_upper_ab.py
+73ad8404fa627b2e70ba31453b48c34e  ab/c2000.npz
+fcd353ce3348bdb7c6f75bb0a34179d2  frozen/check_upper_ab.py
+Running as unit: h13-review-c2000.service; invocation ID: 467776d1c1ac492a84999596e467ad65
+active
+~~~~
+
+### 2026-12-24T21:55:25Z output
+
+~~~~
+[entry withheld for now: it is about other work that is not published yet]
+~~~~
+
+### 2026-12-24T21:55:35Z tool call: Bash
+
+~~~~
+cd HOME grep -n "entropy" run_tp.py | cut -c1-500; grep -n "t0=" run_tp.py | cut -c1-200; ls -la --time-style=full-iso out/g8* out/g12* out/g20* 2>/dev/null | awk '{print $5,$7,$9}'; grep -n 'weekly\|40 min' ../log.md | head -3; cd ../pack; cat COMMENT.md | head -12; grep -n '2000' H13-energy-bounds/README.md | cut -c1-300
+~~~~
+
+### 2026-12-24T21:55:36Z tool call: Bash
+
+~~~~
+sleep 200; ssh server3 'cat WORKDIR/work/H13/review/ab/run_c2000.log; systemctl --user is-active h13-review-c2000'
+~~~~
+
+### 2026-12-24T21:56:01Z output
+
+~~~~
+50:  sz=psi.expectation_value('Sz').reshape(Lx,W); nn=psi.expectation_value('Ntot').reshape(Lx,W); r=(chi,sw,float(E),float(e0),max(psi.chi),float(psi.entanglement_entropy().max()),time.time()-t); log.append(r)
+51:  print(f'chi {r[4]} E with field {E:.6f} strip energy {e0:.6f} entropy {r[5]:.4f} err {psi.norm_test().max():.1e} {r[6]:.0f} s; staggered moments by row',np.round((sz*sgn).mean(0),3),'density',np.round(nn.mean(0),3),flush=True); pickle.dump((psi,log),open(f+'.tmp','wb')); os.replace(f+'.tmp',f)
+41815224 13:46:56.370035710 out/g12.0.pkl
+4196980 13:56:59.971815530 out/g12.0_r.npz
+1086712 14:00:23.765104762 out/g12.0_r_plaq.npz
+40173869 13:55:27.190773330 out/g12.0_t.npz
+109699947 14:39:39.112654531 out/g20.0.pkl
+4196980 14:42:00.234243172 out/g20.0_r.npz
+1086712 14:45:01.122279154 out/g20.0_r_plaq.npz
+105780903 14:39:49.754774342 out/g20.0_t.npz
+19508715 13:29:43.568438178 out/g8.0.pkl
+41784 13:34:09.294421341 out/g8.0_h.npz
+4196980 13:30:13.748776938 out/g8.0_r.npz
+1086712 13:32:44.653471008 out/g8.0_r_plaq.npz
+18654213 13:29:46.662472906 out/g8.0_t.npz
+Update of the upper bound for block H13: **e(7/8) ≤ −0.731144** (first version here: −0.708408785; the Foundation's Lean proof: −0.7213446). No new claim on the block.
+
+- **Status:** computed by a checking program in double precision, with a proved bound on every rounding error. Not checked in Lean or in exact arithmetic.
+- **Window:** with the Foundation's lower bound, −0.813065 ≤ e(7/8) ≤ −0.731144, width 0.0819 instead of 0.0917; the target 0.05 is not reached. Our own lower bound (−0.85250429) is weaker.
+- **From the Foundation's proof:** strips of width 4, cell of 4 columns with 7 + 7 electrons, labels (N_up, N_down), antiferromagnetic order that changes sign in the middle of the strip, spins exchanged in every second strip, orthogonal gates across the seams (two sites there; its notes report less than 0.005 from three- and four-site gates).
+- **From arXiv:2611.03241** (Heisenberg and XXZ models): gates on 2×2 plaquettes across the seams, strip and gates optimised in turn, the kδ argument for a boundary state that is only nearly a fixed point, double precision with explicit rounding bounds.
+- **Ours:** the combination of these for this block, 2000 states instead of 292, the error analysis of the program, and the number.
+- **Check** (4 min, 0.9 GB): `python strips/check_strips.py strips/w4_m2000.npz`. Proof: `strips/proof.md`.
+- **Corrections to the first version:** in all seven checking programs, text inside a rejected file could imitate an "ACCEPTED" line in the output (the exit code, 1, was right). This is corrected. A test in `check_upper_gates4.py` let a NaN pass; a later test always stopped such files, so no wrong certificate could be accepted (reason in `log.md`). No bound changes.
+
+Files: <repository>/tree/<commit>/H13-energy-bounds
+37:*Ours:* the combination of these parts for block H13, 2000 states on a bond instead of 292, the error analysis of our program (`strips/proof.md`), and the number. The certified state consists of segments of 160000 cells. The Foundation's proof is exact, ours is not.
+42:| `w4_m2000.npz` | 2000 | −0.728617 | −0.731167 | **≤ −0.731144** | 4 min, 0.9 GB |
+52:| e ≤ −0.731144 | strips of width 4 with antiferromagnetic order in segments of 160000 cells, 2000 states, plaquette gates | `strips/w4_m2000.npz` | `strips/check_strips.py` | 4 min |
+108:python strips/check_strips.py strips/w4_m2000.npz
+~~~~
+
+### 2026-12-24T21:59:02Z output
+
+~~~~
+Command was moved to the background (ID: b1ut1ibsv) after running for 180s. Output is being written to: SCRATCH You will be notified when it completes. It is running now: do not start a second copy while it runs. No output had been read from it when it was moved. A program that buffers its output, or a pipe into one such as tail, can keep the output file empty until the command finishes. To check interim output, use Read on that file path.
+~~~~
+
+### 2026-12-24T21:59:07Z tool call: Bash
+
+~~~~
+grep -h peak HOME cd WORKDIR/v6/repo; diff -rq HOME H13-energy-bounds | head; git log -1 --format=%h; sleep 60; cat SCRATCH ssh server3 'cat WORKDIR/work/H13/review/ab/run_c2000.log'
+~~~~
+
+### 2026-12-24T22:00:08Z output
+
+~~~~
+peak 886024 kB, 127.63 s
+Files HOME and H13-energy-bounds/trace/H13-author.md differ
+Files HOME and H13-energy-bounds/trace/H13-referee.md differ
+Only in H13-energy-bounds/trace: README.md
+632f5d5
+width 4, cell 4 columns, states 2000, isometry defect <= 1.4e-14   1 s
+fixed point: |T(rho) - rho|_1 <= 1.4e-12   3 s
+one cell without gates: energy per site -0.684739076 +- 2.2e-10, electrons 14.000000000   11 s
+columns 0, 1: density matrices, error <= 7.3e-11   131 s
+active
+
+[exited with code 0]
+width 4, cell 4 columns, states 2000, isometry defect <= 1.4e-14   1 s
+fixed point: |T(rho) - rho|_1 <= 1.4e-12   3 s
+one cell without gates: energy per site -0.684739076 +- 2.2e-10, electrons 14.000000000   11 s
+columns 0, 1: density matrices, error <= 7.3e-11   131 s
+columns 2, 3: density matrices, error <= 7.3e-11   250 s
+gates: change per site -0.046427995, orthogonality defect 8.6e-12
+errors per site (segments of 160000 cells): strip 2.2e-10, dressed part 7.1e-08, left end 1.8e-06, fixed point 5.3e-06, segment ends 9.4e-06, density 5.9e-06
+energy per site -0.731167071
+PROVED: energy per site at density 7/8 <= -0.731144   (250 s)
+exit 0, 251 s wall
+~~~~
+
+### 2026-12-24T22:00:10Z tool call: Bash
+
+~~~~
+scp -q server3:.cache/orsi-scr/work/H13/review/ab/run_c2000.log HOME systemctl --user list-units 'h13-review*' --no-legend; ssh server3 "systemctl --user list-units 'h13-review*' --no-legend"; cd WORKDIR/v6/repo/H13-energy-bounds/trace; LC_ALL=C grep -anE "cd PRIVATE_REPO" *.md | cut -c1-90; LC_ALL=C grep -acE '\b[A-Z0-9]{36}\b' *.md
+~~~~
+
+### 2026-12-24T22:00:17Z output
+
+~~~~
+H13-referee.md:19344:timeout 30 ssh -o ConnectTimeout=8 server3 'cd PRIVATE_REPO; ls; ls
+H13-referee.md:21000:cd HOME date; ls -la ab/c2000.npz pack pack/H13-energy-bounds pack/H1
+H13-author.md:0
+H13-referee.md:0
+README.md:0
+~~~~
+
+### 2026-12-24T22:00:24Z tool call: SubagentHandback
+
+~~~~
+H13 last reading: may go out. No number or credit is wrong; the four text edits below are small and need no further reading by me.
+1. c2000: YES. The rerun on server3 (same md5 for file and program) gives value -0.731167071 and "PROVED <= -0.731144", exit 0, 251 s on one thread. My own contraction gives -0.731167071441. pack/strips/w4_m2000.npz is the same file.
+2. Credits: YES. I read the changed sentences against the text of arXiv:2611.03241 (2x2 gates R, second layer on 2x4, alternating optimisation, k*delta in Eqs. A13-A16, binary64 rounding bounds) and against the Foundation's notes (cell, labels, change of sign, exchange, two-site gates, "gain below 0.005"). All are right, and I found nothing still claimed as ours that is not. The new sentence in proof.md section 3 (E_l(N) >= -1.63 l^2) is correct. The table of states in log.md agrees with the run logs.
+3. check_output.txt: YES. It has exactly the README's commands, with exit code 3 only for the two runs on stored residues. The programs are the reviewed ones; the strip checkers differ only in comments. Every bound in README, COMMENT and bounds.json is there, except those quoted from others.
+ Numbers of ours that are not in it: the two-site estimates -0.721141 and -0.728617 (in log.md), and -0.704093503, which is neither there nor in log.md.
+Small edits:
+ a. README: say that -0.704093503 comes from a file that is not included.
+ b. README and bounds.json give 3.7 core-hours for `all`; the run now in check_output.txt took 4232 s with 4 processes, 4.7 core-hours. Write "3.7 to 4.7".
+ c. README and log.md, review of strips/: add my values for 2000 states (-0.731167071441) and density 1 (-0.517730220497).
+ d. New trace files in the public clone (not in pack/ yet): by pattern search I found no key, network address or e-mail of a person. H13-referee.md lines 19344 and 21000 still show the name of the author's private folder ("cd ..."), which trace/README.md says is withheld. Redact it before the push.
+~~~~
+
+### 2026-12-24T22:00:25Z output
 
 ~~~~
 {"success":true,"message":"Report delivered to your caller."}

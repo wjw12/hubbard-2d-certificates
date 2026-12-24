@@ -17,9 +17,9 @@ is a rational number, evaluated with integers of arbitrary size.
 import sys,json,time,numpy as np
 from fractions import Fraction as F
 t0=time.time(); U=8
-def fail(m): print('REJECTED:',m); sys.exit(1)
+def fail(m): print('REJECTED:',ascii(str(m))[1:-1]); sys.exit(1)      # one line: text from the file cannot imitate a verdict
 if not __debug__: fail('do not run with -O: assertions are part of the check')
-def malformed(t,v,tb): print(f'REJECTED: malformed file or failed assertion ({t.__name__}: {str(v)[:100]})')
+def malformed(t,v,tb): print(f'REJECTED: malformed file or failed assertion ({t.__name__}: {ascii(str(v)[:100])})')
 sys.excepthook=malformed
 if len(sys.argv) not in(2,4): fail('usage: check_upper_exact.py state.npz [p q]')
 pq=(int(sys.argv[2]),int(sys.argv[3])) if len(sys.argv)==4 else None
