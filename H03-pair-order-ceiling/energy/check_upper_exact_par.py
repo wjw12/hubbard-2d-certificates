@@ -23,15 +23,18 @@ holds for any k primes.  If the residues of nu are right, |H| nu can replace V, 
 does.  A reader who does not trust the file runs "all", or "verify" for primes of his own choice.  A file that gives a wrong number and passes
 "combine" is wrong for at least k+1 primes, so a random selection finds an error with the probability printed by "verify random:k".
 """
-import sys,os
+import re,builtins,warnings,sys,os
 os.environ.setdefault('OMP_NUM_THREADS','1'); os.environ.setdefault('OPENBLAS_NUM_THREADS','1')          # one thread per process, m processes
 import json,time,hashlib,io,math,zipfile,random,multiprocessing,numpy as np
 from concurrent.futures import ProcessPoolExecutor
 from fractions import Fraction as F
 t0=time.time(); U=8
-def fail(m): print('REJECTED:',m); sys.exit(1)
+def print(*a,**k): builtins.print(*[re.sub('[^ -~]','?',str(x)) for x in a],**k)          # nothing but plain characters reaches the terminal: no line break, no control sequence
+warnings.showwarning=lambda m,*a,**k: print('warning:',clean(m),file=sys.stderr)
+def clean(s): return re.sub('(?i)accepted|verdict','_',re.sub('[^ -~]','?',str(s)))          # text from a file cannot start a new line or imitate the result
+def fail(m): print('REJECTED:',clean(m)); sys.exit(1)
 if not __debug__: fail('do not run with -O: assertions are part of the check')
-def malformed(t,v,tb): print(f'REJECTED: malformed file or failed assertion ({t.__name__}: {str(v)[:100]})')
+def malformed(t,v,tb): print(f'REJECTED: malformed file or failed assertion ({t.__name__}: {clean(v)[:100]})')
 sys.excepthook=malformed
 arg=sys.argv[1:]; mode=arg[3] if len(arg)>3 else ''; num={'all':(5,6),'combine':(5,),'verify':(7,)}
 if mode not in num or len(arg) not in num[mode]: fail('usage: check_upper_exact_par.py state.npz p q all m [residues.npz] | combine residues.npz | verify residues.npz m WHICH')

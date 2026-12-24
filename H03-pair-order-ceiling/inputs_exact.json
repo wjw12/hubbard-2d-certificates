@@ -10,61 +10,66 @@
    "-0.480223122"
   ],
   [
+   "3/4",
+   "-0.868677209"
+  ],
+  [
    "1/2",
    "-0.966073221"
   ]
  ],
- "e_lower": "-0.85250429",
+ "e_lower": [
+  "7/8",
+  "-0.85250429"
+ ],
  "families": [
   {
    "ends": [
-    "cert/a_0.25.npz",
-    "cert/a_0.75.npz",
-    "cert/a_1.25.npz",
-    "cert/a_1.75.npz",
-    "cert/a_2.25.npz",
-    "cert/a_3.15.npz"
+    "cert/S2fw_3o4.npz",
+    "cert/S2fw_13o10.npz",
+    "cert/S2fw_3o2.npz",
+    "cert/S2fw_47o20.npz"
    ],
    "middles": [
-    "cert/a_0.25_0.75.npz",
-    "cert/a_0.75_1.25.npz",
-    "cert/a_1.25_1.75.npz",
-    "cert/a_1.75_2.25.npz",
-    "cert/a_2.25_3.15.npz"
+    "cert/S2fw_3o4_13o10.npz",
+    "cert/S2fw_13o10_3o2.npz",
+    "cert/S2fw_3o2_47o20.npz"
    ]
   },
   {
    "ends": [
-    "cert/l_0.25.npz",
-    "cert/l_0.75.npz",
-    "cert/l_1.25.npz",
-    "cert/l_1.75.npz",
-    "cert/l_2.25.npz",
-    "cert/l_3.15.npz"
+    "cert/S1fw_1o2.npz",
+    "cert/S1fw_4o5.npz"
    ],
    "middles": [
-    "cert/l_0.25_0.75.npz",
-    "cert/l_0.75_1.25.npz",
-    "cert/l_1.25_1.75.npz",
-    "cert/l_1.75_2.25.npz",
-    "cert/l_2.25_3.15.npz"
+    "cert/S1fw_1o2_4o5.npz"
    ]
   },
   {
    "ends": [
-    "cert/r_0.25.npz",
-    "cert/r_0.75.npz",
-    "cert/r_1.25.npz",
-    "cert/r_1.75.npz",
-    "cert/r_2.25.npz",
-    "cert/r_3.15.npz"
+    "cert/S1cw_47o20.npz",
+    "cert/S1cw_27o10.npz"
    ],
    "middles": [
-    "cert/r_0.25_0.75.npz",
-    "cert/r_0.75_1.25.npz",
-    "cert/r_1.25_1.75.npz",
-    "cert/r_1.75_2.25.npz",
-    "cert/r_2.25_3.15.npz"
+    "cert/S1cw_47o20_27o10.npz"
+   ]
+  },
+  {
+   "ends": [
+    "cert/S1cw_1o4_6.5054.npz",
+    "cert/S1cw_3o4_6.5054.npz"
+   ],
+   "middles": [
+    "cert/S1cw_1o4_3o4_6.5054.npz"
+   ]
+  },
+  {
+   "ends": [
+    "cert/S1cw_9o4_6.5054.npz",
+    "cert/S1cw_63o20_6.5054.npz"
+   ],
+   "middles": [
+    "cert/S1cw_9o4_63o20_6.5054.npz"
    ]
   }
  ]

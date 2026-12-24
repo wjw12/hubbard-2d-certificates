@@ -14,12 +14,15 @@ With p q: the product state is dressed with the two-site rotation tan(phi/2) = p
 The one- and two-site matrices <psi| |s><t| |psi> are integers of size <= nu.  They are reconstructed in the same way, and the change of the energy
 is a rational number, evaluated with integers of arbitrary size.
 """
-import sys,json,time,numpy as np
+import sys,re,json,time,builtins,warnings,numpy as np
 from fractions import Fraction as F
 t0=time.time(); U=8
-def fail(m): print('REJECTED:',m); sys.exit(1)
+def print(*a,**k): builtins.print(*[re.sub('[^ -~]','?',str(x)) for x in a],**k)          # nothing but plain characters reaches the terminal: no line break, no control sequence
+warnings.showwarning=lambda m,*a,**k: print('warning:',clean(m),file=sys.stderr)
+def clean(s): return re.sub('(?i)accepted|verdict','_',re.sub('[^ -~]','?',str(s)))          # text from a file cannot start a new line or imitate the result
+def fail(m): print('REJECTED:',clean(m)); sys.exit(1)
 if not __debug__: fail('do not run with -O: assertions are part of the check')
-def malformed(t,v,tb): print(f'REJECTED: malformed file or failed assertion ({t.__name__}: {str(v)[:100]})')
+def malformed(t,v,tb): print(f'REJECTED: malformed file or failed assertion ({t.__name__}: {clean(v)[:100]})')
 sys.excepthook=malformed
 if len(sys.argv) not in(2,4): fail('usage: check_upper_exact.py state.npz [p q]')
 pq=(int(sys.argv[2]),int(sys.argv[3])) if len(sys.argv)==4 else None

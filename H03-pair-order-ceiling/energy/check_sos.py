@@ -15,12 +15,15 @@ Input rules.  Every number in the file must be an integer of the stated type and
 else is rejected before it is used.  Every fixed-width sum is bounded in advance: the magnitudes are added in floating point from
 range-checked factors, and the program stops before the total can reach 2^62.
 """
-import sys,re,json,time,numpy as np,numba as nb
+import builtins,warnings,sys,re,json,time,numpy as np,numba as nb
 from fractions import Fraction as F
 t0=time.time()
-def fail(m): print('REJECTED:',m); sys.exit(1)
+def print(*a,**k): builtins.print(*[re.sub('[^ -~]','?',str(x)) for x in a],**k)          # nothing but plain characters reaches the terminal: no line break, no control sequence
+warnings.showwarning=lambda m,*a,**k: print('warning:',clean(m),file=sys.stderr)
+def clean(s): return re.sub('(?i)accepted|verdict','_',re.sub('[^ -~]','?',str(s)))          # text from a file cannot start a new line or imitate the result
+def fail(m): print('REJECTED:',clean(m)); sys.exit(1)
 if not __debug__: fail('do not run with -O: assertions are part of the check')
-def malformed(t,v,tb): print(f'REJECTED: malformed file or failed assertion ({t.__name__}: {str(v)[:100]})')
+def malformed(t,v,tb): print(f'REJECTED: malformed file or failed assertion ({t.__name__}: {clean(v)[:100]})')
 sys.excepthook=malformed                                      # any exception ends the program with exit code 1
 def integer(x,lo,hi,what):
   if type(x) is not int or not lo<=x<=hi: fail(f'{what} must be an integer in [{lo}, {hi}], got {str(x)[:40]}')
