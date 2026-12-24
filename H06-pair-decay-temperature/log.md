@@ -20,3 +20,11 @@ Needed for exponent 1/4: κ(T,μ) < 16T/π, that is 1.4006 at T = 0.275 and 1.27
 - **Failures on the way.** Several runs were stopped by the memory limit; a faster assembly passed the test on the small set and needed too much memory on the large one, so the production used the older one. The first version of the checker allowed coordinates up to 8 and rejected one neutral operator of the large set. The first text used one rotation angle for all temperatures; a reviewer showed that this does not give the exponent 1/4 just above T = 0.319 for good certificates. The text now uses the angle of the earlier version there.
 - **Fixed N_↑ and N_↓.** The argument at fixed N gives two chemical potentials there. That needs certificates without spin rotation symmetry. Not done.
 - **T below 0.25.** Not tried. The smallest margin at T = 0.25 is 0.023 in κ.
+
+## Addition, 24 December 2026: N_↑ and N_↓ both fixed, different by at most 1
+
+- The Foundation has published a Lean proof of the exponent 1/4 for T >= 200/697 = 0.28694 at doping 1/8 with N_↑ = N_↓ fixed. Our first version did not cover these sectors (see the point on fixed N_↑ and N_↓ above).
+- `balanced.md` covers them for T >= 0.25. The idea: the limit argument needs a state in which operators may change S_z, because the certificates use spin rotations. The trace over one sector is not of this kind. The trace at fixed N with the weight K/(2S+K) on the total spin S is, and it agrees with the sector up to a factor K. The weight adds T[ln g_K, B] to the inequalities, which is O(1/K) for local B.
+- No new certificates and no new numbers. `proof.md`, the programs, the certificates and their outputs are unchanged.
+- The argument does not extend to |N_↑ - N_↓| >= 2: for a difference of order L² the weight has an edge that acts like a magnetic field.
+- Review by a second agent: every step derived again, no error. It asked for one sentence, on the condition Tr M_S >= 0 in (B1), which was added.
