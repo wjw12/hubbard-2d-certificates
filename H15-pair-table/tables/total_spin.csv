@@ -1,0 +1,11 @@
+run,Lx,ring,spin,states,dE,err,sizes,dE_extrapolated,err_extrapolated,valid,valid_spin0,outcome
+spin1_16x4_A,16,antiperiodic,1,2000,0.1324,0.009,630/1000/2000,0.2955,0.35,yes,no,undecided
+spin1_16x4_A,16,antiperiodic,1,4000,0.1399,0.009,1000/2000/4000,0.174,0.0869,no,yes,undecided
+spin1_16x4_A_review1,16,antiperiodic,1,2000,0.1269,0.009,630/1000/2000,0.181,0.3983,yes,no,undecided
+spin1_16x4_A_review2,16,antiperiodic,1,2000,0.1627,0.009,630/1000/2000,0.1786,4.1384,no,no,undecided
+spin1_16x4_P,16,periodic,1,2000,0.0923,0.009,630/1000/2000,0.0638,0.0467,yes,yes,higher
+spin1_8x4_A,8,antiperiodic,1,2000,0.0936,0.0045,630/1000/2000,0.8237,5.8124,no,yes,undecided
+spin1_8x4_A,8,antiperiodic,1,4000,0.0803,0.0045,1000/2000/4000,0.0942,1.0482,no,yes,undecided
+spin1_8x4_P,8,periodic,1,2000,0.1239,0.0045,630/1000/2000,0.117,0.01,yes,yes,higher
+spin2_16x4_A,16,antiperiodic,2,2000,0.2247,0.009,630/1000/2000,0.4156,0.3422,yes,no,undecided
+spin2_8x4_A,8,antiperiodic,2,2000,0.2695,0.0045,630/1000/2000,0.2218,0.2876,no,yes,undecided

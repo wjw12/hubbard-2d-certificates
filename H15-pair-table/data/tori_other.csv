@@ -1,0 +1,12 @@
+state,L,Q,Q_err,energy_per_site,operator,origin
+Loehr-Clark network,16,-1.21e-5,1.27e-5,-0.74455(4),one spin component,"arXiv:2612.27931, text after Eq. (23) and Table A2, periodic boundaries"
+Loehr-Clark network,24,-2.36e-5,1.98e-5,-0.74544(4),one spin component,as above
+Loehr-Clark network,32,1.05e-5,0.92e-5,-0.74543(4),one spin component,as above
+"Loehr-Clark network, twist average",16,-0.27e-5,1.44e-5,,one spin component,"arXiv:2612.27931, text after Eq. (23), mean over boundary twists"
+"Loehr-Clark network, twist average",24,1.27e-5,1.14e-5,,one spin component,as above
+"Loehr-Clark network, twist average",32,0.98e-5,1.41e-5,,one spin component,as above
+"Shang-Yang, series",16,-0.20e-5,3.29e-5,,same operator,"arXiv:2611.16430, Fig. 5C, read from the drawing"
+"Shang-Yang, series",24,-0.21e-5,1.46e-5,,same operator,as above
+"Shang-Yang, series",32,-0.82e-5,2.49e-5,-0.736(6),same operator,as above
+"Shang-Yang, best state",16,-17.4e-5,11.4e-5,-0.7466(38),same operator,"as above, energy from Table I"
+"Shang-Yang, best state",32,-0.09e-5,0.49e-5,-0.7476(37),same operator,"as above, energy from Table I"

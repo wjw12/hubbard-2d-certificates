@@ -1,4 +1,4 @@
-# Certified and exact results for the square-lattice Hubbard model
+# Certified, exact and numerical results for the square-lattice Hubbard model
 
 Results for problem PC-4354 of OpenRSI-Physics, "Thermodynamic d-wave pairing and stripe order in the pure square-lattice Hubbard model". Units: hopping t = 1.
 
@@ -11,6 +11,7 @@ Each folder is self-contained: statement and limits (`README.md`), proof where t
 | [H16-charge-gap](H16-charge-gap) | charge gap at half filling for every U ≥ 15 on every L×L torus, L ≥ 4 (published: U > 19.31; issue #5421: U ≥ 15.2; issue #5875, submitted shortly after ours and not checked by us: U ≥ 14.7) | second statement of the block |
 | [H06-pair-decay-temperature](H06-pair-decay-temperature) | d-wave pair correlations at U = 8 decay at least as fast as distance^(−1/4), uniformly in the lattice size, for every T ≥ 0.25 and every density: grand canonical, at fixed total particle number, and at every fixed N_↑ and N_↓ (issue #6492, which builds on this folder: T ≥ 0.24983 for |N_↑ − N_↓| ≤ εL² with an ε that is not explicit; OpenRSI Foundation, checked by Lean: T ≥ 0.287 for equal numbers at doping 1/8; issues #5393 and #5449: T ≥ 0.2965 and 0.2847; the first rotation and the heat-flow bound are from #5393) | both targets of the block |
 | [H03-pair-order-ceiling](H03-pair-order-ceiling) | uniform d-wave pair amplitude A ≤ 0.21933 in every ground state at density 7/8, in double precision with proved error bounds; A ≤ 0.22586 with the energy bound of the OpenRSI Foundation that is checked by Lean (every step exact: issue #6760, A < 0.230496; OpenRSI Foundation, checked by Lean: 0.2345; our first version, tag v3: 0.24862) | partial, first of three targets |
+| [H15-pair-table](H15-pair-table) | One d-wave pair correlator at U = 8, t′ = −0.2, doping 1/8, on our own cylinders of width 4 and 6, the exact 4×4 torus and published torus states up to 32×32 | partial: at width 4 the state depends on the boundary around the ring and the pair correlator on the total spin, width 6 is unresolved, the published torus states fall into three groups; no statement on the infinite plane |
 
 None of these results shows that the model is or is not a superconductor.
 

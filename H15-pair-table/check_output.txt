@@ -1,0 +1,46 @@
+$ python check.py
+31 runs, 822 distances, 96 torus fits compared
+ACCEPTED
+[exit code 0]
+
+$ python check.py --selftest
+rejected: pair matrix, one entry (cyl_24x4_P_1 2000 d=8: table and data differ)
+rejected: pair matrix, one side (cyl_24x4_P_1 2000: pair matrix not symmetric)
+rejected: rho, one entry (cyl_24x4_P_1 2000: particle number or symmetry of rho)
+rejected: seam sign (cyl_24x4_P_1: bond list)
+rejected: energy (cyl_24x4_P_1 2000: energy row differs)
+rejected: convergence flag (cyl_24x4_P_1 2000: energy row differs)
+rejected: ring boundary (cyl_24x4_P_1: bond list)
+rejected: torus map (torus Pfaffian 32: mean of the map 22.556 against the published 21.483)
+rejected: torus fit row (tori fit BCS backflow 1 all 1/L differs)
+rejected: number in the README (README.md: a table does not follow from the data)
+rejected: 4x4 torus, pair correlator of one state (4x4 test 4000: values differ)
+rejected: 4x4 torus, row of the test (4x4 test, window 630/1000/1400, S(1): differs)
+rejected: number in the text, from a paper (README.md: a number in the text differs from the list in check.py, near ['4', '0.011', '3', '0.057', '3', '1'])
+rejected: number in the text, computed (README.md, text: The rule below gives S(8) = 10.0 \xb1 3.4 for total spin 0)
+rejected: number in the text, energy (README.md: a number in the text differs from the list in check.py, near ['0.1', '8000', '24', '-0.79658', '0.0007', '0.0016'])
+rejected: a table twice, one altered (README.md: a block is missing, unknown or there twice)
+rejected: row deleted (tables/tori_fits.csv: rows missing, added or changed)
+rejected: row added (tables/tori_S.csv: rows missing, added or changed)
+rejected: row there twice (tables/cylinder_fits.csv: rows missing, added or changed)
+rejected: not a number in a pair matrix, tables rebuilt (cyl_16x4_A_3: a matrix holds numbers that are not finite)
+rejected: not a number in a density matrix (cyl_16x4_A_3: a matrix holds numbers that are not finite)
+rejected: not a number in a torus map, tables rebuilt (tori_maps.npz: maps missing or not finite)
+rejected: not a number in the exact torus (torus_4x4_exact/G: not a finite number)
+rejected: a run left out, tables rebuilt (runs.json: runs or sizes are not those of the list in check.py)
+rejected: name of a run with a line break (runs.json: runs or sizes are not those of the list in check.py)
+rejected: last sweep of a run marked converged (cyl_16x4_A_1 6000: marked converged, but the last sweep changed E by 1.2e-05 and S by 1.0e-02 (limit 9.9e-06))
+rejected: exact torus removed (FileNotFoundError: torus_4x4_exact.json)
+rejected: small cluster, exact energy, tables rebuilt (small clusters 2x4 antiperiodic spin 1: DMRG and exact value differ)
+rejected: small cluster, row missing, tables rebuilt (small clusters: rows missing or not expected)
+rejected: total spin of a run, tables rebuilt (spin1_16x4_A: comparison with spin 0 differs)
+rejected: spin comparison, outcome (spin1_16x4_A: comparison with spin 0 differs)
+rejected: spin comparison, change of pattern in the spin 0 state ignored (spin1_16x4_A: comparison with spin 0 differs)
+rejected: the word 'resolved' put back (cyl_16x4_A_1 S d=5: label resolved instead of withdrawn)
+rejected: run of the reviewing agent without its mark, tables rebuilt (spin1_16x4_A_review1: origin, ring or spin)
+rejected: 4x4 cylinder, exact energy, tables rebuilt (4x4 cylinder: exact states: total spin or order of the levels)
+rejected: 4x4 cylinder, density matrix of one state (4x4 cylinder: values of 1000 differ)
+rejected: 4x4 cylinder, density matrix of the exact state, tables rebuilt (4x4 cylinder: exact states: symmetry along the length or around the ring)
+rejected: 4x4 cylinder, exact correlator (4x4 cylinder: exact states: residual, particle number, symmetry or occupations)
+[exit code 0]
+

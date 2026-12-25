@@ -1,0 +1,39 @@
+state,pattern,window,L,Q,err
+BCS backflow,weak,1,12,127.235,7.13
+BCS backflow,weak,1,16,104.717,7.77
+BCS backflow,weak,1,20,87.972,6.53
+BCS backflow,weak,1,24,86.436,8.82
+NN-GPEPS,stripes,0.75,16,34.634,1.298
+NN-GPEPS,stripes,0.75,24,23.813,1.459
+NN-GPEPS,stripes,0.75,32,24.389,1.079
+NN-GPEPS,stripes,1,16,33.816,1.423
+NN-GPEPS,stripes,1,24,23.324,1.672
+NN-GPEPS,stripes,1,32,23.974,1.263
+NN-GPEPS,stripes,1.25,16,32.194,1.718
+NN-GPEPS,stripes,1.25,24,23.218,2.179
+NN-GPEPS,stripes,1.25,32,24.149,1.451
+NN-GPEPS,stripes,1.5,16,33.228,2.347
+NN-GPEPS,stripes,1.5,24,23.245,2.84
+NN-GPEPS,stripes,1.5,32,24.949,2.764
+NN-GPEPS 6n,weak,1,12,107.502,5.136
+NN-GPEPS 6n,weak,1,24,74.994,2.256
+NN-fPEPS,stripes,0.75,16,23.077,2.466
+NN-fPEPS,stripes,0.75,32,13.696,0.684
+NN-fPEPS,stripes,1,16,22.639,2.5
+NN-fPEPS,stripes,1,32,13.597,0.777
+NN-fPEPS,stripes,1.25,16,22.074,3.257
+NN-fPEPS,stripes,1.25,32,13.393,0.922
+NN-fPEPS,stripes,1.5,16,22.856,4.145
+NN-fPEPS,stripes,1.5,32,12.505,1.384
+Pfaffian,stripes,0.75,16,45.066,1.403
+Pfaffian,stripes,0.75,24,26.46,0.985
+Pfaffian,stripes,0.75,32,21.878,1.277
+Pfaffian,stripes,1,16,43.751,1.64
+Pfaffian,stripes,1,24,25.208,0.981
+Pfaffian,stripes,1,32,21.482,1.48
+Pfaffian,stripes,1.25,16,42.218,2.14
+Pfaffian,stripes,1.25,24,24.438,1.163
+Pfaffian,stripes,1.25,32,20.734,1.898
+Pfaffian,stripes,1.5,16,41.227,3.565
+Pfaffian,stripes,1.5,24,24.207,1.699
+Pfaffian,stripes,1.5,32,21.139,3.407

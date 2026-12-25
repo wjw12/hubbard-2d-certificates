@@ -1,0 +1,23 @@
+state,sizes,sizes_used,form,Q_infinity,err,chi2,dof
+Loehr-Clark network,all,16 24 32,1/L,2.96,2.79,1.58,1
+Loehr-Clark network,all,16 24 32,1/L^2,1.37,1.67,1.77,1
+Loehr-Clark network,all,16 24 32,constant,-0.05,0.94,3.62,2
+Loehr-Clark network,without the smallest,24 32,1/L,11.28,6.99,0.0,0
+Loehr-Clark network,without the smallest,24 32,1/L^2,5.43,3.3,0.0,0
+Loehr-Clark network,without the smallest,24 32,constant,0.44,1.3,2.44,1
+"Loehr-Clark network, twist average",all,16 24 32,1/L,2.8,2.9,0.21,1
+"Loehr-Clark network, twist average",all,16 24 32,1/L^2,1.83,1.58,0.15,1
+"Loehr-Clark network, twist average",all,16 24 32,constant,0.76,0.75,0.74,2
+"Loehr-Clark network, twist average",without the smallest,24 32,1/L,0.11,6.6,0.0,0
+"Loehr-Clark network, twist average",without the smallest,24 32,1/L^2,0.61,3.54,0.0,0
+"Loehr-Clark network, twist average",without the smallest,24 32,constant,1.16,0.89,0.03,1
+"Shang-Yang, series",all,16 24 32,1/L,-1.13,5.66,0.03,1
+"Shang-Yang, series",all,16 24 32,1/L^2,-0.65,2.82,0.03,1
+"Shang-Yang, series",all,16 24 32,constant,-0.34,1.18,0.05,2
+"Shang-Yang, series",without the smallest,24 32,1/L,-2.65,10.88,0.0,0
+"Shang-Yang, series",without the smallest,24 32,1/L^2,-1.6,5.99,0.0,0
+"Shang-Yang, series",without the smallest,24 32,constant,-0.37,1.26,0.04,1
+"Shang-Yang, best state",all,16 32,1/L,17.22,11.44,0.0,0
+"Shang-Yang, best state",all,16 32,1/L^2,5.68,3.86,0.0,0
+"Shang-Yang, best state",all,16 32,constant,-0.12,0.74,2.3,1
+"Shang-Yang, best state",without the smallest,32,constant,-0.09,0.49,0.0,0
